@@ -33,6 +33,7 @@ export const UI_STRINGS = {
     en: 'Highlighting {count} linked styles',
   },
   'app.langToggleTitle': { zh: '切换语言 / Switch language', en: 'Switch language / 切换语言' },
+  'app.loadingView': { zh: '展厅加载中…', en: 'Loading gallery…' },
 
   // ===== region.* =====
   'region.global': { zh: '全球全景', en: 'Global' },
@@ -536,6 +537,54 @@ export const UI_STRINGS = {
     zh: '没有找到匹配的舞种，换个关键词试试',
     en: 'No matching styles found — try another keyword',
   },
+
+  // ===== about.* =====
+  'about.buttonTitle': { zh: '关于与版权说明', en: 'About & Attribution' },
+  'about.title': { zh: '关于 Dance Atlas', en: 'About Dance Atlas' },
+  'about.subtitle': {
+    zh: '非商业性开源舞蹈文化档案',
+    en: 'Non-Commercial Open Dance Archive',
+  },
+  'about.intro': {
+    zh: '一座面向舞者、老师与音乐爱好者的零后端交互式 3D 舞蹈谱系博物馆，以离线全球地球仪、时间轴切片、动作 DNA 对照台与主题导览，系统呈现街头、俱乐部与拉丁/非裔加勒比舞种的百年迁徙与共振脉络。',
+    en: 'A zero-backend interactive 3D dance genealogy museum for dancers, educators, and music lovers—mapping a century of street, club, and Afro-Latin/Caribbean lineages via an offline globe, era scrubber, Move DNA Lab, and curated trails.',
+  },
+  'about.statsLine': {
+    zh: '{styles} 舞种 · {pioneers} 先驱 · {edges} 脉络 · {sources} 来源',
+    en: '{styles} styles · {pioneers} pioneers · {edges} links · {sources} sources',
+  },
+  'about.evidenceHeading': {
+    zh: '三级证据标准',
+    en: 'Three-Tier Evidence Standard',
+  },
+  'about.evidenceDocDesc': {
+    zh: '具有明确师承口述史、学术著作、纪录片或官方历史档案支撑的传承与影响关系。',
+    en: 'Lineage and influence backed by oral histories, scholarly books, documentaries, or primary archives.',
+  },
+  'about.evidenceScholDesc': {
+    zh: '基于音乐学、文化研究或舞蹈人类学学界普遍采纳的宏观分析框架与分期划分。',
+    en: 'Macro analytical frameworks and periodizations widely adopted in musicology and dance studies.',
+  },
+  'about.evidenceCompDesc': {
+    zh: '用于对照身体发力、重心轴线与重拍位置的教学视角比较，不代表直接历史师承。',
+    en: 'Pedagogical comparisons of body mechanics, axis, and accents—not a claim of direct lineage.',
+  },
+  'about.attributionHeading': {
+    zh: '肖像、视频与版权撤图说明',
+    en: 'Attribution & Takedown Notice',
+  },
+  'about.attributionBody': {
+    zh: '先驱肖像来自 Wikimedia Commons / Wikipedia 及经核验的教学向 YouTube 视频帧；现场与示范视频统一内嵌 Bilibili / YouTube 官方播放器。本项目为非商业性教育文化档案，如权利人认为任何素材涉及署名偏差或版权疑虑，请通过 GitHub Issues 联系，我们将第一时间移除或替换。',
+    en: 'Pioneer portraits are sourced from Wikimedia Commons / Wikipedia and verified educational YouTube video frames. Live and instructional clips embed official Bilibili / YouTube players. This is a non-commercial educational archive; rights holders may request prompt removal or replacement via GitHub Issues.',
+  },
+  'about.licenseHeading': { zh: '双协议开源', en: 'Dual Open-Source License' },
+  'about.licenseCode': { zh: '代码：MIT License', en: 'Code: MIT License' },
+  'about.licenseData': { zh: '数据：CC BY-SA 4.0', en: 'Data: CC BY-SA 4.0' },
+  'about.githubCta': {
+    zh: '勘误 / 撤图联系 → GitHub Issues',
+    en: 'Corrections / Takedown → GitHub Issues',
+  },
+  'about.close': { zh: '关闭', en: 'Close' },
 } as const;
 
 export type UiKey = keyof typeof UI_STRINGS;

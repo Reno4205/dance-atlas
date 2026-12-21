@@ -1,7 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Compass,
   Globe2,
+  Info,
   Languages,
   Layers,
   Map as MapIcon,
@@ -18,12 +19,28 @@ import { localizeAtlasData } from './i18n/localizeData';
 import { useLanguage } from './i18n/LanguageContext';
 import { GROOVE_PRESETS, useGroovePlayer } from './audio/grooveEngine';
 import { GlobeAtlas } from './components/GlobeAtlas';
-import { AtlasCanvas } from './components/AtlasCanvas';
-import { NodeDrawer } from './components/NodeDrawer';
-import { MoveLabView } from './components/MoveLabView';
-import { TrailGuideView } from './components/TrailGuideView';
-import { PassportModal } from './components/PassportModal';
-import { MobileExplorer } from './components/MobileExplorer';
+
+const AtlasCanvas = React.lazy(() =>
+  import('./components/AtlasCanvas').then((m) => ({ default: m.AtlasCanvas })),
+);
+const NodeDrawer = React.lazy(() =>
+  import('./components/NodeDrawer').then((m) => ({ default: m.NodeDrawer })),
+);
+const MoveLabView = React.lazy(() =>
+  import('./components/MoveLabView').then((m) => ({ default: m.MoveLabView })),
+);
+const TrailGuideView = React.lazy(() =>
+  import('./components/TrailGuideView').then((m) => ({ default: m.TrailGuideView })),
+);
+const PassportModal = React.lazy(() =>
+  import('./components/PassportModal').then((m) => ({ default: m.PassportModal })),
+);
+const MobileExplorer = React.lazy(() =>
+  import('./components/MobileExplorer').then((m) => ({ default: m.MobileExplorer })),
+);
+const AboutModal = React.lazy(() =>
+  import('./components/AboutModal').then((m) => ({ default: m.AboutModal })),
+);
 
 type ViewTab = 'globe' | 'moves' | 'trails' | 'atlas';
 
@@ -106,6 +123,7 @@ function AppContent() {
     initial.moveId ?? baseAtlasData.moves[0]?.id ?? null,
   );
   const [isPassportOpen, setIsPassportOpen] = useState(false);
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [mobileShowFullAtlas, setMobileShowFullAtlas] = useState(false);
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 768,
@@ -276,6 +294,16 @@ function AppContent() {
 
           <button
             type="button"
+            onClick={() => setIsAboutOpen(true)}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#CBD3E1] transition hover:border-amber-300/40 hover:bg-white/10 hover:text-[#F4F1EA]"
+            title={t('about.buttonTitle')}
+            aria-label={t('about.buttonTitle')}
+          >
+            <Info className="h-3.5 w-3.5" />
+          </button>
+
+          <button
+            type="button"
             onClick={() => setIsPassportOpen(true)}
             className="flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-amber-300/25 bg-amber-300/10 px-2.5 text-xs font-medium text-amber-200 transition hover:bg-amber-300/20 md:px-3"
             title={t('app.passportTitle')}
@@ -307,22 +335,30 @@ function AppContent() {
         {activeTab === 'atlas' &&
           (showMobileLanding ? (
             <div className="h-full overflow-y-auto pb-4">
-              <MobileExplorer
-                data={atlasData}
-                collectedStampCodes={collectedStampCodes}
-                onOpenAtlasFull={(styleIds) => {
-                  if (styleIds && styleIds.length > 0) {
-                    setHighlightStyleIds(styleIds);
-                    setSelectedStyleId(styleIds[0]);
-                  }
-                  setMobileShowFullAtlas(true);
-                }}
-                onOpenMove={handleOpenMove}
-                onOpenTrails={() => setActiveTab('trails')}
-                onOpenPassport={() => setIsPassportOpen(true)}
-                onSelectStyle={(styleId) => setSelectedStyleId(styleId)}
-                groovePlayer={groovePlayer}
-              />
+              <Suspense
+                fallback={
+                  <div className="flex h-full items-center justify-center text-xs tracking-wider text-[#8D96AA]">
+                    {t('app.loadingView')}
+                  </div>
+                }
+              >
+                <MobileExplorer
+                  data={atlasData}
+                  collectedStampCodes={collectedStampCodes}
+                  onOpenAtlasFull={(styleIds) => {
+                    if (styleIds && styleIds.length > 0) {
+                      setHighlightStyleIds(styleIds);
+                      setSelectedStyleId(styleIds[0]);
+                    }
+                    setMobileShowFullAtlas(true);
+                  }}
+                  onOpenMove={handleOpenMove}
+                  onOpenTrails={() => setActiveTab('trails')}
+                  onOpenPassport={() => setIsPassportOpen(true)}
+                  onSelectStyle={(styleId) => setSelectedStyleId(styleId)}
+                  groovePlayer={groovePlayer}
+                />
+              </Suspense>
             </div>
           ) : (
             <div className="relative h-full w-full">
@@ -335,14 +371,22 @@ function AppContent() {
                   {t('app.mobileBackCards')}
                 </button>
               )}
-              <AtlasCanvas
-                data={atlasData}
-                selectedStyleId={selectedStyleId}
-                highlightStyleIds={highlightStyleIds}
-                onSelectStyle={handleSelectStyle}
-                onOpenMove={handleOpenMove}
-                groovePlayer={groovePlayer}
-              />
+              <Suspense
+                fallback={
+                  <div className="flex h-full items-center justify-center text-xs tracking-wider text-[#8D96AA]">
+                    {t('app.loadingView')}
+                  </div>
+                }
+              >
+                <AtlasCanvas
+                  data={atlasData}
+                  selectedStyleId={selectedStyleId}
+                  highlightStyleIds={highlightStyleIds}
+                  onSelectStyle={handleSelectStyle}
+                  onOpenMove={handleOpenMove}
+                  groovePlayer={groovePlayer}
+                />
+              </Suspense>
               {highlightStyleIds.length > 0 && (
                 <button
                   type="button"
@@ -358,40 +402,58 @@ function AppContent() {
 
         {activeTab === 'moves' && (
           <div className="h-full overflow-y-auto pb-6 md:pb-0">
-            <MoveLabView
-              data={atlasData}
-              activeMoveId={activeMoveId}
-              onSelectMove={(moveId) => setActiveMoveId(moveId)}
-              onViewInAtlas={handleViewInAtlas}
-              groovePlayer={groovePlayer}
-            />
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center text-xs tracking-wider text-[#8D96AA]">
+                  {t('app.loadingView')}
+                </div>
+              }
+            >
+              <MoveLabView
+                data={atlasData}
+                activeMoveId={activeMoveId}
+                onSelectMove={(moveId) => setActiveMoveId(moveId)}
+                onViewInAtlas={handleViewInAtlas}
+                groovePlayer={groovePlayer}
+              />
+            </Suspense>
           </div>
         )}
 
         {activeTab === 'trails' && (
           <div className="h-full overflow-y-auto pb-6 md:pb-0">
-            <TrailGuideView
-              data={atlasData}
-              collectedStampCodes={collectedStampCodes}
-              onCollectStamp={handleCollectStamp}
-              onViewInAtlas={handleViewInAtlas}
-              onOpenMove={handleOpenMove}
-              onOpenPassport={() => setIsPassportOpen(true)}
-              groovePlayer={groovePlayer}
-            />
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center text-xs tracking-wider text-[#8D96AA]">
+                  {t('app.loadingView')}
+                </div>
+              }
+            >
+              <TrailGuideView
+                data={atlasData}
+                collectedStampCodes={collectedStampCodes}
+                onCollectStamp={handleCollectStamp}
+                onViewInAtlas={handleViewInAtlas}
+                onOpenMove={handleOpenMove}
+                onOpenPassport={() => setIsPassportOpen(true)}
+                groovePlayer={groovePlayer}
+              />
+            </Suspense>
           </div>
         )}
 
         {/* Style Detail Drawer ONLY for 2D/2.5D Atlas & Mobile Explorer */}
         {activeTab === 'atlas' && (
-          <NodeDrawer
-            data={atlasData}
-            styleId={selectedStyleId}
-            onClose={() => setSelectedStyleId(null)}
-            onSelectStyle={(styleId) => setSelectedStyleId(styleId)}
-            onOpenMove={handleOpenMove}
-            groovePlayer={groovePlayer}
-          />
+          <Suspense fallback={null}>
+            <NodeDrawer
+              data={atlasData}
+              styleId={selectedStyleId}
+              onClose={() => setSelectedStyleId(null)}
+              onSelectStyle={(styleId) => setSelectedStyleId(styleId)}
+              onOpenMove={handleOpenMove}
+              groovePlayer={groovePlayer}
+            />
+          </Suspense>
         )}
       </main>
 
@@ -450,12 +512,23 @@ function AppContent() {
       )}
 
       {/* Passport Modal */}
-      <PassportModal
-        isOpen={isPassportOpen}
-        onClose={() => setIsPassportOpen(false)}
-        data={atlasData}
-        collectedStampCodes={collectedStampCodes}
-      />
+      <Suspense fallback={null}>
+        <PassportModal
+          isOpen={isPassportOpen}
+          onClose={() => setIsPassportOpen(false)}
+          data={atlasData}
+          collectedStampCodes={collectedStampCodes}
+        />
+      </Suspense>
+
+      {/* About & Attribution Modal */}
+      <Suspense fallback={null}>
+        <AboutModal
+          isOpen={isAboutOpen}
+          onClose={() => setIsAboutOpen(false)}
+          data={atlasData}
+        />
+      </Suspense>
     </div>
   );
 }
