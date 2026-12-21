@@ -100,6 +100,7 @@ export function localizeAtlasData(
     return {
       ...mv,
       title: ov.title ?? mv.enTitle ?? mv.title,
+      evidenceNote: ov.evidenceNote ?? mv.evidenceNote,
       tagline: ov.tagline ?? mv.tagline,
       beginnerSummary: ov.beginnerSummary ?? mv.beginnerSummary,
       veteranInsight: ov.veteranInsight ?? mv.veteranInsight,

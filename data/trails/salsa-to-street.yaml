@@ -6,33 +6,33 @@ stampTitle: "跨界身体解码者"
 stampCode: "ATLAS-CROSS-01"
 intro: "很多跳拉丁双人舞的人第一次走进街舞课，会觉得一切陌生；但当你把时间轴拉回 1905 年的古巴鼓声，你会惊讶地发现：胸肩滚转、侧向波浪、交叉碎步和“同名不同物”的陷阱，早就把两边连成了一张网。"
 stops:
-  - title: "胸肩滚转的百年远亲：Orishas → Popping"
+  - title: "胸肩滚转的跨时空美学呼应：Orishas ↔ Popping"
     focusStyleIds: ["orishas", "popping"]
     focusMoveId: "rolls-orishas-popping"
     groovePreset: "rumba-guaguanco"
-    narrative: "先听一段 Batá 圣鼓与康加鼓。古巴 Orishas 神祇舞里 Oshún 与 Yemayá 的胸廓波浪和肩部滚转，看似与弗雷斯诺街头的 Popping 毫无关系，但在身体运动学上，它们都依赖于逐节隔离胸椎、锁骨与肩胛骨。"
+    narrative: "先听一段 Batá 圣鼓与康加鼓。古巴 Orishas 神祇舞里 Oshún 与 Yemayá 的胸廓波浪和肩部滚转，与弗雷斯诺街头的 Popping 并无直接历史师承记录；但在 Brenda Dixon Gottschild (1996) 与 Robert Farris Thompson (1974) 论述的非裔离散「多中心（polycentrism）」学者框架下，两者都展现出逐节隔离胸椎、锁骨与肩胛骨的身体美学呼应。"
     miniChallenge:
-      question: "下面哪一对舞种在“胸肩波浪 / 隔离控制”上存在跨世纪的身体力学呼应？"
+      question: "下面哪一对舞种在“胸肩波浪 / 隔离控制”上体现了非裔离散多中心学者框架下的跨时空呼应？"
       options:
         - "Orishas 神祇舞 ↔ Popping"
         - "International Jive ↔ Acid House"
         - "Urban Dance Camp ↔ Tap"
       correctIndex: 0
-      explanation: "尽管没有直接师承证书，但 Orishas 的胸肩波动与 Popping 的 chest/shoulder roll 共享相似的脊柱逐节隔离机制。"
+      explanation: "两者之间并无古巴→弗雷斯诺的直接师承史料；这种呼应属于 Gottschild (1996) / Thompson (1974) 所讨论的非裔离散「多中心」美学框架。"
 
-  - title: "从 Snake Wave 到 Bachata Side Wave"
+  - title: "身体力学横向对照：Popping Snake ↔ Bachata Side Wave"
     focusStyleIds: ["popping", "bachata-sensual"]
     focusMoveId: "snake-vs-side-wave"
     groovePreset: "salsa-clave"
-    narrative: "2008 年西班牙加的斯的 Korke & Judith 把 Bachata Sensual 推向全球。当你拆解双人引带里的 side wave（侧波）时，会发现它的传递顺序几乎就是把 Popping 的 snake wave 装进了双人框架。"
+    narrative: "2008 年西班牙加的斯的 Korke & Judith 把 Bachata Sensual 推向全球。官方表述其身体波浪与隔离技术源于当代舞、爵士、芭蕾与艺术体操，而非直接师承 Popping 的 Snake；但从身体力学横向对照来看，把 side wave（侧波）放进双人框架拆解时，它的逐节传递顺序与 Popping 的 snake wave 高度相似，非常适合跨舞种教学比较。"
     miniChallenge:
-      question: "Bachata Sensual 是在传统多米尼加 Bachata 骨架上额外吸收了哪种核心控制能力？"
+      question: "关于 Bachata Sensual 的 Side Wave 与 Popping Snake 的关系，哪种说法更符合史料？"
       options:
-        - "仅加快 BPM 到 176 拍"
-        - "躯干波浪、头部滚转与受街头/现代舞启发的隔离控制"
+        - "Korke & Judith 直接拜师 Electric Boogaloos 学习 Snake"
+        - "属于身体力学对照而非直接师承：官方溯源于当代舞/爵士/芭蕾与艺术体操"
         - "取消所有基础拍点，只做自由抛接"
       correctIndex: 1
-      explanation: "Bachata Sensual 保留八拍四步基础框架，同时引入身体波浪、隔离与慢歌呼吸感，因此常被视为跨界融合分支。"
+      explanation: "Bachata Sensual 保留八拍四步基础框架，其波浪隔离技术按创始人表述来自当代舞、爵士、芭蕾与艺术体操；与 Popping Snake 并列仅作教学与身体力学比较，并非直接史料师承。"
 
   - title: "同名不同物陷阱（一）：两支完全不同的 Rumba"
     focusStyleIds: ["cuban-rumba", "cuban-son", "intl-rumba"]

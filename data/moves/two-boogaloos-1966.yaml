@@ -5,6 +5,8 @@ category: "history-contrast"
 tagline: "1966 年前后，纽约西班牙语哈莱姆和加州奥克兰几乎同时唱红了「Boogaloo」——它们共享一个名字，却长出了两套身体密码。"
 beginnerSummary: "很多人查舞蹈史时会被「Boogaloo」彻底绕晕：一边是 1966 年纽约波多黎各青年在 Salsa 前夜跳的拉丁灵魂热舞，一边是西海岸奥克兰黑人社区发明、后来被 Fresno 的 Boogaloo Sam 推演成 Popping 的流体滚动。它们并不是「谁抄谁」，而是在同一年民权运动与唱片浪潮里各自爆发的同名双生子。"
 veteranInsight: "理解这场「双城同名谜案」，能瞬间打通 20 世纪美国流行舞的隐秘地图：东海岸 Latin Boogaloo 把 Mambo 的切分脚步与 R&B/Soul 的击掌合唱塞进同一首歌；西海岸 Oakland Boogaloo 则用极度放松的膝盖、脚踝扭转（twist）和骨盆滚转（roll）制造流体错觉。直到 1970 年代后期，Electric Boogaloos 把「波浪流体 + 肌肉急停 pop」焊在一起，世界才把 Boogaloo 误认成 Popping 的单一子项。"
+evidenceLevel: "documented"
+evidenceNote: "有明确历史文献与团体档案记载的「同名异实」对照：纽约 1966 年 Latin Boogaloo 见于 Flores 与 Sublette 对拉丁灵魂乐潮的研究；加州奥克兰 Boogaloo 与 Fresno Electric Boogaloos 的演进脉络见于 Electric Boogaloos 官方档案与 Durden (2019)。"
 styleIds:
   - "latboog"
   - "oakboog"
@@ -13,10 +15,10 @@ groovePresets:
   - "salsa-clave"
   - "funk-one"
 sourceIds:
+  - "flores-latin-boogaloo"
   - "cuba-and-its-music"
-  - "kqed-cities"
-  - "red-bull-dance"
-  - "wikipedia-ref"
+  - "eb-archive"
+  - "durden-beginning-hiphop"
 comparisons:
   - styleId: "latboog"
     styleLabel: "Latin Boogaloo（纽约东海岸 1966）"

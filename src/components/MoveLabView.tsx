@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   ExternalLink,
+  Info,
   Layers,
   MapPin,
   Pause,
@@ -11,7 +12,7 @@ import {
   Sparkles,
   Volume2,
 } from 'lucide-react';
-import type { AtlasData, MoveCategory, MoveComparison, MoveDNA } from '../types/atlas';
+import type { AtlasData, EvidenceLevel, MoveCategory, MoveComparison, MoveDNA } from '../types/atlas';
 import {
   GROOVE_PRESETS,
   type GroovePlayerState,
@@ -44,6 +45,30 @@ const CATEGORY_META: Record<MoveCategory, { labelKey: UiKey; badgeClass: string 
   'history-contrast': {
     labelKey: 'moves.catContrast',
     badgeClass: 'bg-rose-500/12 text-rose-300 border-rose-400/25',
+  },
+};
+
+const EVIDENCE_STYLE: Record<
+  EvidenceLevel,
+  { labelKey: UiKey; badgeClass: string; calloutClass: string; iconClass: string }
+> = {
+  documented: {
+    labelKey: 'evidence.documented',
+    badgeClass: 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200/90',
+    calloutClass: 'border-emerald-400/25 bg-emerald-500/[0.07] text-emerald-100/90',
+    iconClass: 'text-emerald-300',
+  },
+  scholarly_framework: {
+    labelKey: 'evidence.scholarly_framework',
+    badgeClass: 'border-indigo-400/30 bg-indigo-500/12 text-indigo-200',
+    calloutClass: 'border-indigo-400/28 bg-indigo-500/[0.08] text-indigo-100/90',
+    iconClass: 'text-indigo-300',
+  },
+  comparative_note: {
+    labelKey: 'evidence.comparative_note',
+    badgeClass: 'border-cyan-400/30 bg-cyan-500/10 text-cyan-200',
+    calloutClass: 'border-cyan-400/25 bg-cyan-500/[0.07] text-cyan-100/90',
+    iconClass: 'text-cyan-300',
   },
 };
 
@@ -411,6 +436,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
       : 'grid-cols-1 md:grid-cols-2';
 
   const catMeta = CATEGORY_META[activeMove.category];
+  const activeEvidenceMeta = EVIDENCE_STYLE[activeMove.evidenceLevel] ?? EVIDENCE_STYLE.documented;
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6 overflow-x-hidden px-3 py-4 pb-8 md:space-y-8 md:px-6 md:py-8 lg:px-8">
@@ -444,12 +470,24 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                   : 'border-white/10 bg-[#121622]/80 hover:border-white/25 hover:bg-[#171B25]/70'
               }`}
             >
-              <div className="flex w-full items-center justify-between gap-2">
-                <span
-                  className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${meta.badgeClass}`}
-                >
-                  {t(meta.labelKey)}
-                </span>
+              <div className="flex w-full flex-wrap items-center justify-between gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${meta.badgeClass}`}
+                  >
+                    {t(meta.labelKey)}
+                  </span>
+                  {(() => {
+                    const ev = EVIDENCE_STYLE[move.evidenceLevel] ?? EVIDENCE_STYLE.documented;
+                    return (
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${ev.badgeClass}`}
+                      >
+                        {t(ev.labelKey)}
+                      </span>
+                    );
+                  })()}
+                </div>
                 <span className="text-[11px] text-white/45">
                   {t('moves.stylesCount', { count: move.styleIds.length })}
                 </span>
@@ -476,6 +514,11 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
               >
                 {t(catMeta.labelKey)}
               </span>
+              <span
+                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${activeEvidenceMeta.badgeClass}`}
+              >
+                {t(activeEvidenceMeta.labelKey)}
+              </span>
               {!isEn && (
                 <span className="text-xs tracking-wide text-white/45">
                   {activeMove.enTitle}
@@ -498,6 +541,23 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
             {t('moves.highlightOnGlobe')}
           </button>
         </div>
+
+        {/* Evidence Boundary Note */}
+        {activeMove.evidenceNote && (
+          <div
+            className={`flex items-start gap-2.5 rounded-2xl border px-3.5 py-3 text-xs leading-relaxed sm:px-4 ${activeEvidenceMeta.calloutClass}`}
+          >
+            <Info className={`mt-0.5 h-4 w-4 shrink-0 ${activeEvidenceMeta.iconClass}`} />
+            <div className="space-y-0.5">
+              <div className="text-[11px] font-semibold tracking-wider uppercase opacity-90">
+                {t('evidence.noteLabel')}
+              </div>
+              <p className="text-[12.5px] leading-relaxed opacity-90">
+                {activeMove.evidenceNote}
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* Beginner / Veteran Toggle Panel */}
         <div className="space-y-3 rounded-2xl border border-white/10 bg-[#171B25] p-3.5 sm:p-5">
@@ -727,7 +787,9 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                   <div className="space-y-0.5">
                     <div className="font-medium text-[#EAE5DA]">{src.title}</div>
                     <div className="text-white/50">
-                      {src.author} · {src.year}
+                      {src.author} ({src.year})
+                      {src.publisher ? ` · ${src.publisher}` : ''}
+                      {src.isbn ? ` · ISBN ${src.isbn}` : ''}
                     </div>
                   </div>
                   {src.url && (

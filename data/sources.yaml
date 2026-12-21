@@ -1,23 +1,77 @@
-- id: how-to-dance-hiphop
-  title: "How to Dance Hip Hop"
-  author: "Canadian university instructional reference (varied editions/authors)"
-  year: 2010
+- id: durden-beginning-hiphop
+  title: "Beginning Hip-Hop Dance"
+  author: "E. Moncell Durden"
+  year: 2019
   kind: "book"
-  note: "加拿大高校通识街舞教材常引用的基础入门参考；各版本编者与出版年份略有差异，此处不虚构 ISBN。"
+  publisher: "Human Kinetics"
+  isbn: "978-1492544456"
+  url: "https://us.humankinetics.com/products/beginning-hip-hop-dance-with-web-resource"
+  note: "用户指定的权威入门教材，系统涵盖 Hip-Hop 基础律动、社交舞步、Breaking/Popping/Locking 历史脉络与音乐性训练。"
+
+- id: gottschild-africanist
+  title: "Digging the Africanist Presence in American Performance: Dance and Other Contexts"
+  author: "Brenda Dixon Gottschild"
+  year: 1996
+  kind: "book"
+  publisher: "Praeger"
+  isbn: "978-0313296840"
+  note: "提出美国表演艺术中的五项非裔美学框架（含多中心性与复节奏），为跨舞种躯干分化与律动比较提供学理依据。"
+
+- id: thompson-african-art
+  title: "African Art in Motion: Icon and Act"
+  author: "Robert Farris Thompson"
+  year: 1974
+  kind: "book"
+  publisher: "University of California Press"
+  note: "非洲艺术与身体美学的经典专著，阐释低重心、复节奏、冷静表情（cool）及跨大西洋动作传统。"
+
+- id: malone-steppin
+  title: "Steppin' on the Blues: The Visible Rhythms of African American Dance"
+  author: "Jacqui Malone"
+  year: 1996
+  kind: "book"
+  publisher: "University of Illinois Press"
+  note: "梳理非裔美国人舞蹈的视觉化节奏传统，覆盖教堂、军乐队、踢踏、Lindy Hop 与街头派对的身体美学。"
+
+- id: stearns-jazz-dance
+  title: "Jazz Dance: The Story of American Vernacular Dance"
+  author: "Marshall & Jean Stearns"
+  year: 1968
+  kind: "book"
+  publisher: "Macmillan / Da Capo Press"
+  note: "美国本土爵士与民间舞的奠基史著，记录踢踏、Lindy Hop、Savoy 舞厅与百老汇剧场爵士的早期演变。"
 
 - id: cant-stop-wont-stop
   title: "Can't Stop Won't Stop: A History of the Hip-Hop Generation"
   author: "Jeff Chang"
   year: 2005
   kind: "book"
+  publisher: "St. Martin's Press"
   note: "记录布朗克斯街区派对、DJ Kool Herc 与嘻哈世代诞生的经典社会史著作。"
+
+- id: schloss-foundation
+  title: "Foundation: B-Boys, B-Girls and Hip-Hop Culture in New York"
+  author: "Joseph G. Schloss"
+  year: 2009
+  kind: "book"
+  publisher: "Oxford University Press"
+  note: "基于纽约资深 B-Boy/B-Girl 长期田野访谈的人类学专著，剖析 Breaking 的技术谱系、教学伦理与文化记忆。"
+
+- id: flores-latin-boogaloo
+  title: "From Bomba to Hip-Hop: Puerto Rican Culture and Latino Identity"
+  author: "Juan Flores"
+  year: 2000
+  kind: "book"
+  publisher: "Columbia University Press"
+  note: "研究波多黎各与纽约拉丁裔文化如何贯通 Bomba、Mambo、Latin Boogaloo、Salsa 与早期嘻哈街舞社群。"
 
 - id: love-saves-the-day
   title: "Love Saves the Day: A History of American Dance Music Culture, 1970–1979"
   author: "Tim Lawrence"
   year: 2003
   kind: "book"
-  note: "详述 The Loft、Paradise Garage 与纽约 disco/俱乐部 DJ 文化如何重塑舞池社交结构。"
+  publisher: "Duke University Press"
+  note: "详述 The Loft、Paradise Garage 与 1970 年代纽约 Disco 及俱乐部 DJ 文化如何重塑舞池社交结构。"
 
 - id: check-your-body
   title: "Check Your Body at the Door"
@@ -31,43 +85,75 @@
   author: "David LaChapelle"
   year: 2005
   kind: "documentary"
-  note: "把南洛杉矶 Clowning 与 Krump（Tommy the Clown、Tight Eyez、Big Mijo）带入全球视野的纪录片。"
+  note: "将南洛杉矶 Clowning 与 Krump（Tommy the Clown、Tight Eyez、Big Mijo）带入全球视野的纪录片。"
 
 - id: paris-is-burning
   title: "Paris Is Burning"
   author: "Jennie Livingston"
   year: 1990
   kind: "documentary"
-  note: "1980 年代末纽约哈莱姆黑人与拉丁裔酷儿 ballroom 文化的里程碑纪录片。"
+  note: "记录 1980 年代末纽约哈莱姆黑人与拉丁裔酷儿 Ballroom 文化的里程碑纪录片。"
+
+- id: vogue-ballroom-oral
+  title: "An Oral History of Ballroom"
+  author: "Vogue Magazine"
+  year: 2023
+  kind: "oral-history"
+  note: "汇总 Ballroom 社群资深成员对 Old Way、New Way、Vogue Fem 与主流化争议的口述回忆。"
 
 - id: cuba-and-its-music
   title: "Cuba and Its Music: From the First Drums to the Mambo"
   author: "Ned Sublette"
   year: 2004
   kind: "book"
-  note: "梳理非洲鼓乐、古巴宗教律动、Son 到 Mambo 跨大西洋音乐史的权威专著。"
+  publisher: "Chicago Review Press"
+  note: "梳理非洲鼓乐、古巴宗教律动、Son、Danzón 到 Mambo 的跨大西洋音乐史专著。"
 
 - id: rumba-cuba-daniel
   title: "Rumba: Dance and Social Change in Contemporary Cuba"
   author: "Yvonne Daniel"
   year: 1995
   kind: "book"
-  note: "人类学视角研究古巴马坦萨斯与哈瓦那 Rumba（Yambú、Guaguancó、Columbia）及其与国际标准舞的根本区隔。"
+  publisher: "Indiana University Press"
+  note: "以人类学视角研究古巴马坦萨斯与哈瓦那 Rumba（Yambú、Guaguancó、Columbia）及社会语境。"
+
+- id: pacini-bachata
+  title: "Bachata: A Social History of a Dominican Popular Music"
+  author: "Deborah Pacini Hernandez"
+  year: 1995
+  kind: "book"
+  publisher: "Temple University Press"
+  note: "多米尼加 Bachata 社会史专著，梳理其从市井吉他歌谣走向主流与国际化的演变过程。"
 
 - id: african-american-social-dance
   title: "Jookin': The Rise of Social Dance Formations in African-American Culture"
   author: "Katrina Hazzard-Gordon"
   year: 1990
   kind: "book"
+  publisher: "Temple University Press"
   note: "梳理非裔美国人 jook joints 与社交舞场所如何孕育摇摆、派对与街舞传统。"
 
+- id: freshest-kids
+  title: "The Freshest Kids: A History of the B-Boy"
+  author: "Israel (dir.)"
+  year: 2002
+  kind: "documentary"
+  note: "涵盖纽约早期 Breaking 社群、Rock Steady Crew 与街舞全球化进程的经典口述纪录片。"
+
+- id: eb-archive
+  title: "Electric Boogaloos Official History & Sam Solomon Interviews"
+  author: "Electric Boogaloos"
+  year: 2020
+  kind: "oral-history"
+  note: "Boogaloo Sam 与 Electric Boogaloos 官方整理的一手历史访谈，说明 Popping、Boogaloo 与 funk styles 的命名与演变。"
+
 - id: red-bull-dance
-  title: "Red Bull Dance Archives & Dancer Interviews"
+  title: "Red Bull Dance Archives & Pioneer Interviews"
   author: "Red Bull Dance"
   year: 2022
   kind: "oral-history"
   url: "https://www.redbull.com/int-en/dance"
-  note: "收录全球街舞先驱与当代 battle 舞者的口述访谈与风格梳理。"
+  note: "收录全球街舞先驱与当代 battle 舞者的口述访谈、风格档案与赛事记录。"
 
 - id: kqed-cities
   title: "If Cities Could Dance"
@@ -75,32 +161,74 @@
   year: 2019
   kind: "documentary"
   url: "https://www.kqed.org/arts/programs/if-cities-could-dance"
-  note: "聚焦美国各城市本土舞种（Oakland Turfing、Detroit Jit、Memphis Jookin、Chicago Footwork、New Orleans Bounce 等）的短纪录片系列。"
-
-- id: vogue-ballroom-oral
-  title: "Vogue Ballroom Oral History"
-  author: "Vogue Magazine"
-  year: 2023
-  kind: "oral-history"
-  note: "汇总 ballroom 社群多位资深成员对 Old Way、New Way、Vogue Fem 与主流化争议的口述回忆。"
-
-- id: eb-archive
-  title: "Electric Boogaloos Official Archive"
-  author: "Electric Boogaloos"
-  year: 2020
-  kind: "article"
-  note: "Popping、Boogaloo 与 funk styles 命名脉络及成员历史的一手整理资料。"
-
-- id: wikipedia-ref
-  title: "Wikipedia Dance Genealogy Entries"
-  author: "Wikipedia Contributors"
-  year: 2025
-  kind: "article"
-  note: "用于交叉核对 Vogue、House dance、Waacking、Turfing、J-Setting、Litefeet、Krump、K-pop 等词条的常见年代与拼写。"
+  note: "聚焦美国各城市本土舞种（Turfing、Detroit Jit、Memphis Jookin、Chicago Footwork、New Orleans Bounce 等）的短纪录片系列。"
 
 - id: ballroom-istd
-  title: "ISTD / WDSF International Latin Syllabus"
-  author: "Imperial Society of Teachers of Dancing / WDSF"
-  year: 2023
-  kind: "article"
-  note: "国际标准舞拉丁舞系（Rumba、Cha-cha-cha、Jive 等）的技术大纲与历史标准化脉络。"
+  title: "Technique of Latin Dancing & ISTD International Latin Syllabus"
+  author: "Walter Laird / ISTD"
+  year: "1961 / 2003"
+  kind: "book"
+  note: "国际标准舞拉丁舞系（Rumba、Cha-cha-cha、Jive 等）的经典技术教材与标准化大纲。"
+
+- id: capoeira-lewis
+  title: "Ring of Liberation: Deceptive Discourse in Brazilian Capoeira"
+  author: "J. Lowell Lewis"
+  year: 1992
+  kind: "book"
+  publisher: "University of Chicago Press"
+  note: "巴西 Capoeira 的民族志经典，深入解析 roda 圆圈互动、berimbau 节奏与身体博弈。"
+
+- id: vianna-samba
+  title: "The Mystery of Samba: Popular Music and National Identity in Brazil"
+  author: "Hermano Vianna"
+  year: 1999
+  kind: "book"
+  publisher: "University of North Carolina Press"
+  note: "研究里约热内卢非裔社区、狂欢节与桑巴如何演变并成为巴西国家文化符号的专著。"
+
+- id: waxer-cali-salsa
+  title: "The City of Musical Memory: Salsa, Record Grooves, and Popular Culture in Cali, Colombia"
+  author: "Lise Waxer"
+  year: 2002
+  kind: "book"
+  publisher: "Wesleyan University Press"
+  note: "哥伦比亚卡利 Salsa 文化民族志，记录黑胶加速文化与本地舞厅如何塑造独特的 Salsa Caleña。"
+
+- id: stolzoff-dancehall
+  title: "Wake the Town and Tell the People: Dancehall Culture in Jamaica"
+  author: "Norman C. Stolzoff"
+  year: 2000
+  kind: "book"
+  publisher: "Duke University Press"
+  note: "牙买加 Sound System 与 Dancehall 舞厅文化的权威研究，解析本地社会语境与舞步传播机制。"
+
+- id: reynolds-energy-flash
+  title: "Energy Flash: A Journey Through Rave Music and Dance Culture"
+  author: "Simon Reynolds"
+  year: 1998
+  kind: "book"
+  publisher: "Picador"
+  note: "全面记录英国 Acid House、Second Summer of Love 与欧洲 Rave 电子舞池文化的经典著作。"
+
+- id: fuhr-kpop
+  title: "Globalization and Popular Music in South Korea: Sounding Out K-Pop"
+  author: "Michael Fuhr"
+  year: 2016
+  kind: "book"
+  publisher: "Routledge"
+  note: "分析韩国流行音乐产业、练习生制度与 K-pop 全球化传播机制的学术专著。"
+
+- id: oh-kpop-dance
+  title: "K-Pop Dance: Fandoming Yourself on Social Media"
+  author: "Chuyun Oh"
+  year: 2022
+  kind: "book"
+  publisher: "Routledge"
+  note: "研究 K-pop 编舞、Point Dance、练习室视频、翻跳文化与社交媒体全球扩散的专著。"
+
+- id: korke-judith-method
+  title: "Bachata Sensual Methodology & Public Interviews"
+  author: "Korke Escalona & Judith Cordero"
+  year: 2018
+  kind: "oral-history"
+  note: "Korke 与 Judith 关于 Bachata Sensual 教学体系、融合现代舞/爵士孤立控制与芭蕾及艺术体操训练背景的公开访谈与方法论。"

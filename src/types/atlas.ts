@@ -107,6 +107,11 @@ export interface StyleNode {
   controversy?: string;
 }
 
+export type EvidenceLevel =
+  | "documented"
+  | "scholarly_framework"
+  | "comparative_note";
+
 export type EdgeKind =
   | "lineage"
   | "influence"
@@ -120,6 +125,7 @@ export interface Edge {
   source: string;
   target: string;
   kind: EdgeKind;
+  evidenceLevel: EvidenceLevel;
   note: string;
   sourceIds?: string[];
 }
@@ -166,6 +172,8 @@ export interface MoveDNA {
   title: string;
   enTitle: string;
   category: MoveCategory;
+  evidenceLevel: EvidenceLevel;
+  evidenceNote?: string;
   tagline: string;
   beginnerSummary: string;
   veteranInsight: string;
@@ -212,6 +220,8 @@ export interface SourceRef {
   author: string;
   year: string | number;
   kind: SourceKind;
+  publisher?: string;
+  isbn?: string;
   url?: string;
   note?: string;
 }

@@ -28,8 +28,9 @@
   musicIds:
     - "blues-rnb"
   sourceIds:
+    - "stearns-jazz-dance"
+    - "malone-steppin"
     - "african-american-social-dance"
-    - "wikipedia-ref"
 
 - id: lindy
   lane: harlem
@@ -60,8 +61,9 @@
   musicIds:
     - "blues-rnb"
   sourceIds:
+    - "stearns-jazz-dance"
+    - "malone-steppin"
     - "african-american-social-dance"
-    - "wikipedia-ref"
 
 - id: ballroom
   lane: harlem
@@ -95,7 +97,6 @@
   sourceIds:
     - "paris-is-burning"
     - "vogue-ballroom-oral"
-    - "wikipedia-ref"
 
 - id: vogenew
   lane: harlem
@@ -153,7 +154,7 @@
     - "house-music"
   sourceIds:
     - "vogue-ballroom-oral"
-    - "wikipedia-ref"
+    - "paris-is-burning"
 
 # ===== L1 百老汇 · 剧场爵士 (broadway) =====
 - id: jazz
@@ -183,8 +184,9 @@
   musicIds:
     - "blues-rnb"
   sourceIds:
-    - "wikipedia-ref"
-    - "african-american-social-dance"
+    - "stearns-jazz-dance"
+    - "gottschild-africanist"
+    - "malone-steppin"
 
 - id: jazzfunk
   lane: broadway
@@ -213,7 +215,8 @@
     - "funk"
     - "rnb-pop"
   sourceIds:
-    - "wikipedia-ref"
+    - "durden-beginning-hiphop"
+    - "oh-kpop-dance"
   controversy: "舞室里的 Jazz Funk 属于商业舞蹈术语，与 1970 年代 Herbie Hancock 等代表的 jazz-funk 音乐流派无直接历史对应关系。"
 
 - id: commercial
@@ -243,8 +246,9 @@
     - "hiphop-music"
     - "rnb-pop"
   sourceIds:
+    - "durden-beginning-hiphop"
     - "red-bull-dance"
-    - "wikipedia-ref"
+    - "oh-kpop-dance"
   controversy: "由于常被初学者误解为一个独立舞种（Urban Dance），2020 年后越来越多舞室改称 Choreography 或 Commercial。"
 
 # ===== L2 布朗克斯 · 街头嘻哈 (bronx) =====
@@ -280,8 +284,9 @@
     - "funk"
   sourceIds:
     - "cant-stop-wont-stop"
-    - "how-to-dance-hiphop"
-    - "red-bull-dance"
+    - "schloss-foundation"
+    - "freshest-kids"
+    - "durden-beginning-hiphop"
   controversy: "社群内部通常坚持使用 Breaking / B-boying / B-girling，认为主流媒体发明的“Breakdance”弱化了其街区派对与嘻哈文化根源。"
 
 - id: hipparty
@@ -311,8 +316,8 @@
     - "hiphop-music"
   sourceIds:
     - "cant-stop-wont-stop"
-    - "how-to-dance-hiphop"
-    - "red-bull-dance"
+    - "durden-beginning-hiphop"
+    - "malone-steppin"
 
 - id: flexing
   lane: bronx
@@ -343,7 +348,7 @@
     - "reggae-dancehall"
   sourceIds:
     - "red-bull-dance"
-    - "wikipedia-ref"
+    - "durden-beginning-hiphop"
 
 - id: litefeet
   lane: bronx
@@ -372,7 +377,7 @@
     - "hiphop-music"
   sourceIds:
     - "red-bull-dance"
-    - "wikipedia-ref"
+    - "durden-beginning-hiphop"
 
 # ===== L3 纽约 · 夜店与俱乐部 (nyc-club) =====
 - id: disco
@@ -472,5 +477,4 @@
   sourceIds:
     - "vogue-ballroom-oral"
     - "paris-is-burning"
-    - "wikipedia-ref"
   controversy: "长期引发关于文化挪用、主流署名权以及黑人/拉丁裔酷儿原创社群未获得对等经济回报的争论。"

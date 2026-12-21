@@ -5,6 +5,8 @@ category: "footwork"
 tagline: "同样是「前交叉、换重心、侧撤开」，在三种鼓组下长出了完全不同的膝盖高度、躯干倾角和呼吸节奏。"
 beginnerSummary: "如果只把「交叉步」拍成俯视脚印图，Salsa 的 Suzy Q、Breaking 的 Toprock Cross Step 和 House 的 Pas de Bourrée 看起来简直像是同一个动作。但只要放回音乐里看膝盖和重心的落点，你会立刻明白：脚步形状只是外壳，鼓点哲学才是灵魂。"
 veteranInsight: "交叉步是检验舞者「是否真懂舞种」的试金石。Salsa 把交叉拧转变成围绕骨盆轴线的连续摩擦（球前掌转轴 + Clave 切分）；Toprock 用 2 & 4 军鼓把交叉变成对抗性展示的「起势蓄力」；House 则把芭蕾的 Pas de Bourrée 解压成四拍落地（four-on-the-floor）上的轻盈飘浮，重心几乎一直在脚尖与空气之间。"
+evidenceLevel: "documented"
+evidenceNote: "有明确口述史与民族志支撑的纽约舞池交叠：早期布朗克斯 Breaking 中的波多黎各裔舞者将 Salsa 交叉切分带入 Toprock（Schloss 2009；Flores），而 1980–90 年代纽约地下 House 俱乐部社群与拉丁/街头舞者高度重合（Sommer《Check Your Body at the Door》；Durden 2019）。"
 styleIds:
   - "salsa"
   - "breaking"
@@ -14,10 +16,10 @@ groovePresets:
   - "hiphop-boombap"
   - "house-4floor"
 sourceIds:
-  - "how-to-dance-hiphop"
-  - "cant-stop-wont-stop"
-  - "love-saves-the-day"
-  - "cuba-and-its-music"
+  - "check-your-body"
+  - "schloss-foundation"
+  - "flores-latin-boogaloo"
+  - "durden-beginning-hiphop"
 comparisons:
   - styleId: "salsa"
     styleLabel: "Salsa（Suzy Q / Crossover Shines）"

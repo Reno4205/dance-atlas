@@ -25,7 +25,7 @@
     - "blues-rnb"
   sourceIds:
     - "ballroom-istd"
-    - "wikipedia-ref"
+    - "stearns-jazz-dance"
 
 - id: intl-rumba
   lane: ballroom-intl
@@ -87,7 +87,7 @@
     - "clave-son-salsa"
   sourceIds:
     - "ballroom-istd"
-    - "wikipedia-ref"
+    - "cuba-and-its-music"
 
 # ===== L12 东亚与欧洲 (east-asia-europe) =====
 - id: rave
@@ -117,7 +117,7 @@
     - "house-music"
     - "techno"
   sourceIds:
-    - "wikipedia-ref"
+    - "reynolds-energy-flash"
 
 - id: kpop
   lane: east-asia-europe
@@ -146,7 +146,8 @@
     - "kpop-music"
     - "hiphop-music"
   sourceIds:
-    - "wikipedia-ref"
+    - "fuhr-kpop"
+    - "oh-kpop-dance"
 
 - id: udc
   lane: east-asia-europe
@@ -173,7 +174,8 @@
     - "rnb-pop"
     - "hiphop-music"
   sourceIds:
-    - "wikipedia-ref"
+    - "oh-kpop-dance"
+    - "red-bull-dance"
   controversy: "在亚洲舞室课表普及中意外放大了“Urban 是一种独立舞种”的误解。"
 
 - id: million
@@ -204,7 +206,8 @@
     - "kpop-music"
     - "rnb-pop"
   sourceIds:
-    - "wikipedia-ref"
+    - "oh-kpop-dance"
+    - "fuhr-kpop"
 
 - id: term
   lane: east-asia-europe
@@ -231,5 +234,6 @@
     - "rnb-pop"
     - "hiphop-music"
   sourceIds:
-    - "wikipedia-ref"
+    - "durden-beginning-hiphop"
+    - "gottschild-africanist"
   controversy: "围绕“urban”一词是否构成对黑人原创文化命名的抹平与商业洗白，舞圈经历了广泛的公开讨论与课程改名。"

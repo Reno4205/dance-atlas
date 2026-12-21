@@ -19,6 +19,7 @@ import type {
   AtlasData,
   Edge,
   EdgeKind,
+  EvidenceLevel,
   MusicBar,
   PioneerProfile,
   SourceRef,
@@ -27,6 +28,7 @@ import type {
 } from '../types/atlas';
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage, type Lang } from '../i18n/LanguageContext';
+import type { UiKey } from '../i18n/ui';
 import type { DetailSheetMode } from './GlobeRadialConstellation';
 
 export interface GlobeSpotlightPanelProps {
@@ -87,6 +89,24 @@ const EDGE_LABEL_KEY: Record<EdgeKind, 'edge.lineageShort' | 'edge.influenceShor
   venue_overlap: 'edge.venue_overlapShort',
   contrast: 'edge.contrastShort',
   terminology: 'edge.terminologyShort',
+};
+
+const EVIDENCE_BADGE_STYLE: Record<
+  EvidenceLevel,
+  { labelKey: UiKey; className: string }
+> = {
+  documented: {
+    labelKey: 'evidence.documented',
+    className: 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200/85',
+  },
+  scholarly_framework: {
+    labelKey: 'evidence.scholarly_framework',
+    className: 'border-indigo-400/35 bg-indigo-500/14 text-indigo-200',
+  },
+  comparative_note: {
+    labelKey: 'evidence.comparative_note',
+    className: 'border-cyan-400/35 bg-cyan-500/12 text-cyan-200',
+  },
 };
 
 function pickDefaultVideoSource(
@@ -1044,6 +1064,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
               {connections.slice(0, 12).map(({ edge, direction, other, crossCity }) => {
                 const styleMeta = EDGE_KIND_STYLE[edge.kind] ?? EDGE_KIND_STYLE.influence;
                 const labelKey = EDGE_LABEL_KEY[edge.kind] ?? EDGE_LABEL_KEY.influence;
+                const evidenceMeta = EVIDENCE_BADGE_STYLE[edge.evidenceLevel] ?? EVIDENCE_BADGE_STYLE.documented;
                 return (
                   <button
                     key={edge.id}
@@ -1051,8 +1072,8 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                     onClick={() => onFocusStyle(other.id)}
                     className="group w-full rounded-xl border border-white/10 bg-white/[0.025] p-2.5 text-left transition-all hover:border-amber-300/35 hover:bg-white/[0.06] cursor-pointer"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                         <span
                           className="shrink-0 rounded-full border px-1.5 py-0.5 text-[9.5px] font-medium"
                           style={{
@@ -1063,6 +1084,11 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                         >
                           {t(labelKey)}
                         </span>
+                        <span
+                          className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[9.5px] font-medium ${evidenceMeta.className}`}
+                        >
+                          {t(evidenceMeta.labelKey)}
+                        </span>
                         <span className="text-[10.5px] text-amber-200/85 truncate">
                           {other.geo?.city ?? t('constellation.unknownCity')}
                         </span>
@@ -1072,7 +1098,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                           </span>
                         )}
                       </div>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-museum-muted transition-transform group-hover:translate-x-0.5 group-hover:text-amber-200" />
+                      <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-museum-muted transition-transform group-hover:translate-x-0.5 group-hover:text-amber-200" />
                     </div>
                     <p className="mt-1 text-xs font-medium text-museum-ink">
                       <span className="text-museum-muted font-normal mr-1">
@@ -1155,7 +1181,9 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                     )}
                   </div>
                   <p className="mt-0.5 text-[10px] text-museum-muted">
-                    {src.author} · {src.year}
+                    {src.author} ({src.year})
+                    {src.publisher ? ` · ${src.publisher}` : ''}
+                    {src.isbn ? ` · ISBN ${src.isbn}` : ''}
                   </p>
                 </div>
               ))}

@@ -57,6 +57,15 @@ export const UI_STRINGS = {
   'edge.contrastShort': { zh: '同名辨析', en: 'Contrast' },
   'edge.terminologyShort': { zh: '术语', en: 'Terms' },
 
+  // ===== evidence.* =====
+  'evidence.documented': { zh: '史料实证', en: 'Documented' },
+  'evidence.scholarly_framework': { zh: '学术理论框架', en: 'Scholarly Framework' },
+  'evidence.comparative_note': {
+    zh: '力学对照 · 非史料传承',
+    en: 'Biomechanical Comparison · Not Lineage',
+  },
+  'evidence.noteLabel': { zh: '史料边界说明', en: 'Evidence Note' },
+
   // ===== globe.* =====
   'globe.searchPlaceholder': {
     zh: '搜城市 / 舞种 / 人物 / 音乐 / 动作',

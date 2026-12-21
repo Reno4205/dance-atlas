@@ -30,8 +30,9 @@
     - "funk"
     - "soul"
   sourceIds:
+    - "eb-archive"
+    - "durden-beginning-hiphop"
     - "red-bull-dance"
-    - "wikipedia-ref"
 
 - id: waacking
   lane: la
@@ -65,7 +66,7 @@
     - "funk"
   sourceIds:
     - "red-bull-dance"
-    - "wikipedia-ref"
+    - "love-saves-the-day"
   controversy: "早年曾与 Locking、Whacking 等名称混用，部分先驱强调 Punking 才是涵盖叙事表演的完整原名，而 Waacking 最初仅指甩臂动作。"
 
 - id: clowning
@@ -96,7 +97,7 @@
     - "hiphop-music"
   sourceIds:
     - "rize"
-    - "wikipedia-ref"
+    - "durden-beginning-hiphop"
 
 - id: krump
   lane: la
@@ -130,7 +131,7 @@
   sourceIds:
     - "rize"
     - "red-bull-dance"
-    - "wikipedia-ref"
+    - "durden-beginning-hiphop"
 
 - id: waackrev
   lane: la
@@ -162,7 +163,7 @@
     - "house-music"
   sourceIds:
     - "red-bull-dance"
-    - "wikipedia-ref"
+    - "check-your-body"
 
 # ===== L5 湾区 · 奥克兰 / 弗雷斯诺 (bay-area) =====
 - id: oakboog
@@ -239,7 +240,7 @@
   soloOrPartner: "solo"
   setting: "street"
   summary: "Sam Solomon（Boogaloo Sam）在弗雷斯诺把奥克兰 boogaloo 与肌肉瞬间收紧的 pop 合成一套体系：pop、hit、wave、roll、tut、animation。他的艺名与舞名来自 James Brown 的 boogaloo 歌曲和叔叔一句“Boy, do that boogaloo!”。严格说，popping 并非一人一天发明，但 Electric Boogaloos 是把它整理成教程、带向世界的人。"
-  deepDive: "Popping 的身体控制语言（波浪 passing wave、胸肩滚动 roll、蛇行 snake）与古巴 Orishas 神祇舞中的胸廓/脊柱波动、以及当代 Bachata Sensual 的 side wave 形成了跨越百年的“身体几何远亲”。"
+  deepDive: "Popping 与 Boogaloo 的技术语汇（hit / pop、wave、roll、robot、tutting）直接成型于 1960–70 年代加州本土语境：Oakland Boogaloo 的波浪律动、James Brown 的放克重拍、默剧与木偶/机器人错觉、以及卡通动作，后由 Sam Solomon（Boogaloo Sam）与 Electric Boogaloos 整理为可教学体系（eb-archive；Durden 2019）。学者 Brenda Dixon Gottschild（1996）曾在“非裔美学多中心性（polycentrism）”的宏观视角下讨论躯干独立控制，但这并非古巴 Orishas 舞蹈直接传入弗雷斯诺的历史谱系。"
   pioneers:
     - "Boogaloo Sam"
     - "Popin' Pete"
@@ -259,6 +260,8 @@
     - "electro"
   sourceIds:
     - "eb-archive"
+    - "durden-beginning-hiphop"
+    - "gottschild-africanist"
     - "red-bull-dance"
   controversy: "严格来说“Popping”这一总称由后期媒体与舞圈普及，Electric Boogaloos 强调 Popping 与 Boogaloo 是并列且互补的两套技术。"
 
@@ -293,7 +296,7 @@
     - "electro"
   sourceIds:
     - "eb-archive"
-    - "wikipedia-ref"
+    - "durden-beginning-hiphop"
 
 - id: tech
   lane: bay-area
@@ -353,4 +356,4 @@
   sourceIds:
     - "kqed-cities"
     - "red-bull-dance"
-    - "wikipedia-ref"
+    - "durden-beginning-hiphop"

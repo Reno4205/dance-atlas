@@ -5,6 +5,8 @@ category: "history-contrast"
 tagline: "国标拉丁舞里慢情歌般的「伦巴」，真正的直系祖先其实是古巴 Son 与 Bolero，而不是街头的 Guaguancó。"
 beginnerSummary: "几乎每个第一次来古巴或看 Afro-Cuban 舞的人都会懵圈：「这满地拍鼓、男女追逐闪躲的 Cuban Rumba，怎么跟我小时候学的比赛伦巴完全不是一个东西？」答案非常干脆：20 世纪上半叶欧美把所有古巴音乐统称为 Rumba，国标舞老师当年在哈瓦那学回欧洲的，主要是慢速、抒情、走方步的 Son / Bolero，却沿用了「Rumba」这个好卖的名字。"
 veteranInsight: "这不仅是命名错位，更是身体美学的彻底反转。Matanzas 街头的 Cuban Rumba（Yambú / Guaguancó / Columbia）根植于非洲裔打鼓社群，膝盖微屈贴地、肩胸松弛敏捷、节奏由 Rumba Clave 与 Conga 即兴驱动；而 ISTD 体系规范化的 International Rumba 把它重塑成「4-1 重心延迟 + 极致拉长伸直支撑腿 + 雕塑化舞台张力」，服务的是竞技场评委的视觉评分表。"
+evidenceLevel: "documented"
+evidenceNote: "有明确人类学研究与舞蹈大纲文献支撑的历史对照：古巴民间 Rumba（Yambú / Guaguancó / Columbia）及与国标命名混淆的考证见 Yvonne Daniel (1995) 与 Ned Sublette (2004)；International Rumba 标准化技术规范见 ISTD / WDSF 官方拉丁舞大纲。"
 styleIds:
   - "cuban-rumba"
   - "cuban-son"
@@ -13,10 +15,9 @@ groovePresets:
   - "rumba-guaguanco"
   - "salsa-clave"
 sourceIds:
-  - "cuba-and-its-music"
   - "rumba-cuba-daniel"
+  - "cuba-and-its-music"
   - "ballroom-istd"
-  - "wikipedia-ref"
 comparisons:
   - styleId: "cuban-rumba"
     styleLabel: "Cuban Rumba（Matanzas 街头 Guaguancó）"

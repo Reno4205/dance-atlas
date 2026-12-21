@@ -98,7 +98,7 @@ styles:
     title: "West African Yoruba & Polyrhythmic Roots"
     subtitle: "West Africa · Yoruba Sacred Drumming & Polyrhythmic Matrix"
     yearLabel: "Pre-19th c.–Present"
-    summary: "Rooted in West African Yoruba polyrhythmic drumming, call-and-response singing, and grounded movement traditions. Carried across the Atlantic by the slave trade, this physical language became the shared ancestor of Cuban Orishas, Brazilian Capoeira and Samba, North American Black social dance, and contemporary Afrobeats."
+    summary: "Rooted in West African Yoruba polyrhythmic drumming, call-and-response singing, and grounded movement traditions. Carried across the Atlantic by the slave trade, this physical language formed a major cultural matrix informing Cuban Orishas, Brazilian Capoeira and Samba, North American Black social dance, and contemporary Afrobeats."
     deepDive: "Its core somatic codes include a low, softly bent-knee grounded bounce, layered isolations of pelvis, ribs, and shoulders, and an ear attuned to interlocking drum lines. From Bronx block parties to Rio Carnival, its echo remains unmistakable centuries later."
     city: "Ile-Ife / Lagos"
     country: "Nigeria"
@@ -110,7 +110,7 @@ styles:
     subtitle: "Yoruba / Lucumí · Cuban Sacred Drum Tradition"
     yearLabel: "19th c.–early 1900s"
     summary: "A Yoruba / Lucumí sacred dance system carried to Cuba through the transatlantic slave trade. To the sound of Batá drums and call-and-response chants, dancers embody deities and forces of nature: Oshún (rivers and love), Yemayá (the ocean), Eleguá (roads and crossroads), Ogún (iron and labor), and Changó (thunder and fire)."
-    deepDive: "Biomechanically, Orishas form a deep reservoir of ribcage and spinal wave mechanics across Afro-Latin and street dance: Oshún's supple chest-and-shoulder rolls, Yemayá's surging swells, and Changó's explosive downward drops echo clearly in modern Cuban Rumba, Salsa shines, and even Popping's chest and shoulder rolls."
+    deepDive: "Grounded in Yoruba and Lucumí ritual movement and aesthetics (Sublette 2004; Daniel 1995; Thompson 1974), Orishas express deity archetypes—Oshún's flowing torso arcs, Yemayá's surging swells, and Changó's decisive drops—through batá drum dialogue and grounded polycentrism. While these mechanics directly feed Cuban Rumba and Salsa movement, parallels noticed with modern Popping reflect Brenda Dixon Gottschild's (1996) broader Africanist polycentrism framework rather than any direct historical transmission to Fresno."
     city: "Havana"
     country: "Cuba"
     videoCaption: "Afro-Cuban Orisha dance rooted in Yoruba tradition, portraying the goddess Oshún through flowing arms and sweeping skirt work."
@@ -225,7 +225,7 @@ styles:
     subtitle: "2008 · Cádiz, Spain · Korke & Judith"
     yearLabel: "2008"
     summary: "A modern partner-dance branch created by Korke Escalona and Judith Cordero in Cádiz, Spain. Keeping Bachata's core count intact, it layers in body waves, head rolls, and ribcage isolations tailored to the phrasing and breath of contemporary pop ballads."
-    deepDive: "Bachata Sensual openly borrows isolation and wave mechanics from contemporary dance, hip-hop, and Popping—its side waves mirror the spinal articulation of a Popping snake wave—repackaging them inside partnered tension and physical frame."
+    deepDive: "Korke Escalona and Judith Cordero built Bachata Sensual by fusing contemporary dance, jazz/lyrical body isolations, and Judith's ballet and rhythmic gymnastics training into partnered tension and frame—not by tracing a lineage from Popping. Any parallel drawn between its side waves and Popping's Snake is strictly a cross-style biomechanical comparison, not historical lineage."
     controversy: "Some traditional Dominican dancers argue it strips away grassroots footwork syncopation and cultural context, functioning more as a contemporary partner fusion danced to Bachata music."
     city: "Cádiz"
     country: "Spain"
@@ -660,7 +660,7 @@ styles:
     subtitle: "1975–77 · Fresno · Boogaloo Sam"
     yearLabel: "1975–77"
     summary: "In Fresno, Sam Solomon (Boogaloo Sam) fused Oakland's rolling Boogaloo with crisp muscular contractions (pops) into a complete system: pop, hit, wave, roll, tut, and animation. Inspired by James Brown records and an uncle's catchphrase (\"Boy, do that boogaloo!\"), Sam didn't invent every move alone—but the Electric Boogaloos codified them into a teachable language that circled the globe."
-    deepDive: "Popping's body-control vocabulary—passing waves, chest rolls, and snake waves—shares a striking centuries-spanning kinematic kinship with Afro-Cuban Orishas spinal movement and modern Bachata Sensual side waves."
+    deepDive: "Popping emerged from Oakland Boogaloo, James Brown's funk grooves, mime/robot illusions, and TV/cartoon inspirations, which the Electric Boogaloos later systematized into a teachable vocabulary of hits, waves, rolls, and tutting. Scholars such as Brenda Dixon Gottschild (1996) frame independent torso articulation within a broader Africanist polycentrism aesthetic rather than any direct lineage from Cuba."
     controversy: "Technically, \"Popping\" became an umbrella popularized later by media and the wider dance scene; the Electric Boogaloos emphasize that Popping and Boogaloo are parallel, complementary styles."
     city: "Fresno, CA"
     country: "USA"
@@ -785,9 +785,9 @@ edges:
   e-reggae-breaking:
     note: "DJ Kool Herc transplanted Jamaica's heavy-bass sound system block-party blueprint straight into the Bronx birthplace of Breaking."
   e-orishas-popping:
-    note: "Cross-era somatic kin: Oshún and Yemayá's chest-shoulder rolls echo Popping's chest rolls and waves biomechanically."
+    note: "Scholarly framework (not direct lineage): no direct historical transmission from Afro-Cuban Orishas to 1970s Fresno Popping is documented. Both reflect independent torso articulation discussed under Africanist polycentrism (Gottschild 1996; Thompson 1974)."
   e-popping-bachata-sensual:
-    note: "Bachata Sensual's side waves and isolations borrow directly from street dance and Popping's joint-by-joint articulation."
+    note: "Biomechanical comparison only — not historical lineage: Korke & Judith credit contemporary dance, jazz/lyrical isolations, and ballet/rhythmic gymnastics rather than Popping's Snake."
   e-robot-popping:
     note: "Bay Area mechanical pauses and illusions (Robotting/Strutting) were systematically folded into Popping vocabulary."
   e-cuban-rumba-intl-rumba:
@@ -833,11 +833,11 @@ edges:
   e-yoruba-roots-orishas:
     note: "The transatlantic slave trade carried West African Yoruba polyrhythms and sacred dances to Cuba, blooming into Lucumí / Orishas."
   e-yoruba-roots-capoeira:
-    note: "West African low-center shifts, polyrhythms, and call-and-response circles anchor Brazil's Capoeira roda tradition."
+    note: "Broad West and Central African diaspora aesthetics—low-center shifts, polyrhythms, and call-and-response circles—informed Brazil's Capoeira roda tradition."
   e-yoruba-roots-lindy:
-    note: "Syncopation, grounded bounce, and improvised dialogue crossed centuries of Black tradition to ignite Harlem's swing floors."
+    note: "Africanist aesthetic framework (broad diaspora, not direct single-style lineage): syncopation, grounded bounce, and call-and-response dialogue shaped African-American social dance foundations before crystallizing in Harlem's swing floors."
   e-yoruba-roots-samba-rio:
-    note: "West African polycentric isolations and call-and-response percussion took root in Rio's Afro-Brazilian courtyards as Samba."
+    note: "Broad Africanist polycentrism and call-and-response percussion shaped Rio's Afro-Brazilian courtyard gatherings that gave rise to Samba."
   e-yoruba-roots-afrobeats:
     note: "Contemporary Lagos and Accra Afrobeats still pulse with homegrown West African polyrhythm and grounded bounce."
   e-salsa-salsa-calena:
@@ -929,7 +929,7 @@ pioneers:
   korke-judith:
     role: "Co-creators of Bachata Sensual"
     bio: "In Cádiz, Spain, partners Korke Escalona and Judith Cordero kept Dominican Bachata's eight-count, four-step skeleton while systematically layering in body waves, head rolls, and ribcage isolations. Their ultra-clear mechanical leading pedagogy propelled Bachata Sensual onto Latin social floors and congresses worldwide within a decade."
-    signatureNote: "Repackaged modern- and street-dance wave control inside the breath and physical tension of partner leading."
+    signatureNote: "Blended contemporary, jazz/lyrical, ballet, and rhythmic gymnastics isolations into the breath and physical tension of partner leading."
   pierre-lavelle:
     role: "Key Architect of British ISTD International Latin Standardization"
     bio: "In the 1950s, British dance teacher Pierre Lavelle traveled to Havana to study Cuba's social dances firsthand, returning to help ISTD colleagues codify the International Latin syllabus. He drove the competitive footwork and straight-leg rules of International Rumba (rooted in Son/Bolero) and International Cha-cha, defining ballroom floors ever since."

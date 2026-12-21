@@ -122,7 +122,7 @@
     - "hiphop-music"
   sourceIds:
     - "kqed-cities"
-    - "wikipedia-ref"
+    - "red-bull-dance"
 
 - id: jookin
   lane: south
@@ -183,5 +183,5 @@
     - "rnb-pop"
     - "hiphop-music"
   sourceIds:
-    - "wikipedia-ref"
+    - "african-american-social-dance"
     - "red-bull-dance"

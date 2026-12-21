@@ -113,6 +113,12 @@ const StyleNodeSchema = z.object({
   controversy: z.string().optional(),
 });
 
+const EvidenceLevelSchema = z.enum([
+  'documented',
+  'scholarly_framework',
+  'comparative_note',
+]);
+
 const EdgeSchema = z.object({
   id: z.string().min(1),
   source: z.string().min(1),
@@ -125,6 +131,7 @@ const EdgeSchema = z.object({
     'contrast',
     'terminology',
   ]),
+  evidenceLevel: EvidenceLevelSchema,
   note: z.string().min(1),
   sourceIds: z.array(z.string()).optional(),
 });
@@ -181,6 +188,8 @@ const MoveDNASchema = z.object({
     'groove-rhythm',
     'history-contrast',
   ]),
+  evidenceLevel: EvidenceLevelSchema,
+  evidenceNote: z.string().optional(),
   tagline: z.string().min(1),
   beginnerSummary: z.string().min(1),
   veteranInsight: z.string().min(1),
@@ -223,6 +232,8 @@ const SourceRefSchema = z.object({
   author: z.string().min(1),
   year: z.union([z.string(), z.number()]),
   kind: z.enum(['book', 'documentary', 'oral-history', 'article']),
+  publisher: z.string().optional(),
+  isbn: z.string().optional(),
   url: z.string().optional(),
   note: z.string().optional(),
 });
@@ -429,6 +440,14 @@ function main(): void {
     return videos ? { ...s, videos } : s;
   });
 
+  // Hard CI guards for verifiable citation rigor
+  const BANNED_SOURCE_IDS = new Set(['wikipedia-ref', 'how-to-dance-hiphop']);
+  for (const src of sources) {
+    if (BANNED_SOURCE_IDS.has(src.id)) {
+      errors.push(`[citation-policy] Banned placeholder/generic source id found: "${src.id}"`);
+    }
+  }
+
   // Referential integrity checks
   for (const s of styles) {
     if (!laneIds.has(s.lane)) {
@@ -441,6 +460,9 @@ function main(): void {
       if (!musicIds.has(mid)) {
         errors.push(`[ref] Style "${s.id}" references unknown musicId "${mid}"`);
       }
+    }
+    if (!s.sourceIds || s.sourceIds.length === 0) {
+      errors.push(`[citation-policy] Style "${s.id}" must cite at least one verifiable sourceId`);
     }
     for (const sid of s.sourceIds ?? []) {
       if (!sourceIds.has(sid)) {
@@ -469,6 +491,11 @@ function main(): void {
     if (!styleIds.has(e.target)) {
       errors.push(`[ref] Edge "${e.id}" references unknown target style "${e.target}"`);
     }
+    if (e.evidenceLevel !== 'comparative_note' && (!e.sourceIds || e.sourceIds.length === 0)) {
+      errors.push(
+        `[citation-policy] Edge "${e.id}" (${e.evidenceLevel}) must cite at least one verifiable sourceId`,
+      );
+    }
     for (const sid of e.sourceIds ?? []) {
       if (!sourceIds.has(sid)) {
         errors.push(`[ref] Edge "${e.id}" references unknown sourceId "${sid}"`);
@@ -488,6 +515,11 @@ function main(): void {
           `[ref] Move "${m.id}" comparison references unknown styleId "${c.styleId}"`,
         );
       }
+    }
+    if (m.evidenceLevel !== 'comparative_note' && (!m.sourceIds || m.sourceIds.length === 0)) {
+      errors.push(
+        `[citation-policy] Move "${m.id}" (${m.evidenceLevel}) must cite at least one verifiable sourceId`,
+      );
     }
     for (const srcId of m.sourceIds ?? []) {
       if (!sourceIds.has(srcId)) {

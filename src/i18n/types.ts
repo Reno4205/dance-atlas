@@ -31,6 +31,7 @@ export interface AtlasEnOverlay {
     string,
     {
       title?: string;
+      evidenceNote?: string;
       tagline?: string;
       beginnerSummary?: string;
       veteranInsight?: string;

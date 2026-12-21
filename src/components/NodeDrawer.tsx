@@ -17,6 +17,7 @@ import type {
   DanceSetting,
   Edge,
   EdgeKind,
+  EvidenceLevel,
   SoloOrPartner,
   SourceKind,
 } from '../types/atlas';
@@ -97,6 +98,24 @@ const SOURCE_KIND_LABEL: Record<SourceKind, UiKey> = {
   documentary: 'sheet.sourceDocumentary',
   'oral-history': 'sheet.sourceOralHistory',
   article: 'sheet.sourceArticle',
+};
+
+const EVIDENCE_BADGE_STYLE: Record<
+  EvidenceLevel,
+  { labelKey: UiKey; className: string }
+> = {
+  documented: {
+    labelKey: 'evidence.documented',
+    className: 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200/85',
+  },
+  scholarly_framework: {
+    labelKey: 'evidence.scholarly_framework',
+    className: 'border-indigo-400/35 bg-indigo-500/14 text-indigo-200',
+  },
+  comparative_note: {
+    labelKey: 'evidence.comparative_note',
+    className: 'border-cyan-400/35 bg-cyan-500/12 text-cyan-200',
+  },
 };
 
 // Placeholder repository URL for community contributions / corrections
@@ -435,6 +454,7 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                           const other = stylesById.get(otherId);
                           if (!other) return null;
                           const otherFam = data.families.find((f) => f.id === other.family);
+                          const evidenceMeta = EVIDENCE_BADGE_STYLE[edge.evidenceLevel] ?? EVIDENCE_BADGE_STYLE.documented;
                           return (
                             <button
                               key={edge.id}
@@ -442,8 +462,8 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                               onClick={() => onSelectStyle(other.id)}
                               className="group w-full rounded-xl border border-white/8 bg-[#131722]/75 px-3 py-2 text-left transition hover:border-white/22 hover:bg-[#191F2E]"
                             >
-                              <div className="flex items-center justify-between gap-2">
-                                <div className="flex min-w-0 items-center gap-2">
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                                   <span
                                     className="h-2 w-2 shrink-0 rounded-full"
                                     style={{ backgroundColor: otherFam?.color ?? '#9AA0AE' }}
@@ -454,8 +474,13 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                                   <span className="shrink-0 text-[10.5px] text-[#7D879D]">
                                     {direction === 'out' ? t('sheet.outgoing') : t('sheet.incoming')}
                                   </span>
+                                  <span
+                                    className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[9.5px] font-medium ${evidenceMeta.className}`}
+                                  >
+                                    {t(evidenceMeta.labelKey)}
+                                  </span>
                                 </div>
-                                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#6F7990] transition group-hover:translate-x-0.5 group-hover:text-[#F4F1EA]" />
+                                <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6F7990] transition group-hover:translate-x-0.5 group-hover:text-[#F4F1EA]" />
                               </div>
                               <p className="mt-1 text-[11.5px] leading-[1.55] text-[#98A2B7]">
                                 {edge.note}
@@ -539,7 +564,9 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                       </span>
                     </div>
                     <div className="mt-0.5 text-[11px] text-[#8A94AA]">
-                      {src.author} · {src.year}
+                      {src.author} ({src.year})
+                      {src.publisher ? ` · ${src.publisher}` : ''}
+                      {src.isbn ? ` · ISBN ${src.isbn}` : ''}
                       {src.note ? ` · ${src.note}` : ''}
                     </div>
                   </li>

@@ -5,6 +5,8 @@ category: "groove-rhythm"
 tagline: "同样是 4/4 拍，Salsa 追着非对称的 Clave，Funk 砸在第一拍，Hip-Hop 沉在 2 & 4 军鼓，House 悬浮在 120 BPM 四拍底鼓上。"
 beginnerSummary: "很多人学第二支舞总觉得「身体怪怪的、怎么都跳不对味」，其实不是动作没记住，而是身体还卡在上一支舞的重拍习惯里。这四套最经典的重拍哲学，只要放在同一段 8 拍时间轴上对比，你一秒就能听懂四种完全不同的「身体引力」。"
 veteranInsight: "真正的跨舞种高手，切换舞种时切换的不是「招式菜单」，而是「重力落点与预期系统」：Salsa 的重心永远在不对称的 2-3 / 3-2 张力中循环；Locking 在 James Brown 式的 On the One 上炸开并立刻悬停；Hip-Hop Party Bounce 把下沉重心钉死在 2 & 4 军鼓上；House 则利用 120 BPM 均等底鼓消除生硬断点，让身体像波浪般持续浮在节拍上方。"
+evidenceLevel: "documented"
+evidenceNote: "基于四类舞种公认音乐史与教学文献的节拍重音对照：Clave 与拉丁打击乐结构见 Sublette (2004)；Funk「On the One」与 Hip-Hop 律动分析见 Durden《Beginning Hip-Hop Dance》(2019)；地下 Disco / House 四拍底鼓俱乐部文化见 Lawrence (2003) 与 Sommer (2011)。"
 styleIds:
   - "salsa"
   - "locking"
@@ -17,10 +19,9 @@ groovePresets:
   - "house-4floor"
 sourceIds:
   - "cuba-and-its-music"
-  - "how-to-dance-hiphop"
-  - "cant-stop-wont-stop"
+  - "durden-beginning-hiphop"
   - "love-saves-the-day"
-  - "african-american-social-dance"
+  - "check-your-body"
 comparisons:
   - styleId: "salsa"
     styleLabel: "Salsa（非对称 Clave 2-3 / 3-2）"

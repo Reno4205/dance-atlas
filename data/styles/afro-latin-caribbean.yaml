@@ -25,6 +25,8 @@
     - "afro-cuban-percussion"
   sourceIds:
     - "cuba-and-its-music"
+    - "thompson-african-art"
+    - "gottschild-africanist"
 
 - id: orishas
   lane: afro-latin
@@ -37,7 +39,7 @@
   soloOrPartner: "group"
   setting: "sacred-folk"
   summary: "随跨大西洋奴隶贸易传入古巴的约鲁巴（Yoruba / Lucumí）祭祀舞蹈体系，在 Batá 圣鼓与呼应吟唱中描绘各神祇的性格与自然力量：Oshún（河流与爱）、Yemayá（海洋）、Eleguá（道路与门扉）、Ogún（铁与劳动）、Changó（雷电与火焰）。"
-  deepDive: "从身体力学看，Orishas 是整个非裔拉丁与街头舞蹈胸廓/脊柱波浪的深层母库：Oshún 的柔和胸肩滚转、Yemayá 的浪涌式起伏、Changó 的爆裂下沉重拍，都能在现代 Cuban Rumba、Salsa Shines 乃至 Popping 的 chest roll / shoulder roll 中找到清晰的运动学远亲。"
+  deepDive: "Orishas 的身体词汇植根于约鲁巴 / Lucumí 祭祀传统与自然意象（Sublette 2004；Daniel 1995；Thompson 1974）：Oshún 的柔和胸肩波动、Yemayá 的浪涌式起伏、Changó 的爆发性下沉重拍，直接塑造了古巴 Rumba 与现代 Salsa Shines 的躯干表达。至于现代 Popping 舞者常注意到的胸廓与脊柱分化相似感，在学术上更宜放在 Gottschild（1996）所论述的“非裔美学多中心性（polycentrism）”大框架下理解，而非二者之间存在直接传入弗雷斯诺的历史谱系。"
   pioneers:
     - "Yoruba / Lucumí 祭祀社群"
     - "Conjunto Folklórico Nacional de Cuba"
@@ -53,6 +55,8 @@
   sourceIds:
     - "cuba-and-its-music"
     - "rumba-cuba-daniel"
+    - "thompson-african-art"
+    - "gottschild-africanist"
 
 - id: cuban-rumba
   lane: afro-latin
@@ -98,7 +102,7 @@
   soloOrPartner: "both"
   setting: "social"
   summary: "在巴西非裔社群中发展起来的武术、舞蹈与音乐融合体。在 Berimbau 单弦弓的节奏下，两名舞者在圆圈（roda）内以摇摆步 ginga 为基础，用倒立、扫腿、闪避与腾空踢展开即兴对话。"
-  deepDive: "Capoeira 对现代街头舞的跨界影响尤为显著：它低重心、双手撑地的流动轨迹直接启发了早期 Breaking 的 floorwork 与 freeze，也被许多纽约 House 舞者吸收进 lofting 与地板动作中。"
+  deepDive: "Capoeira 的跨界影响常被舞史研究提及：它低重心、双手撑地与倒置转体的运动方式，常被视为早期 Breaking floorwork 与 freeze 的平行参照或影响来源之一（与体操、武术并列），也被许多纽约 House 舞者吸收进 lofting 与地板动作中。"
   pioneers:
     - "Mestre Bimba"
     - "Mestre Pastinha"
@@ -114,8 +118,8 @@
   musicIds:
     - "afro-cuban-percussion"
   sourceIds:
+    - "capoeira-lewis"
     - "red-bull-dance"
-    - "wikipedia-ref"
 
 - id: samba-rio
   lane: afro-latin
@@ -143,7 +147,7 @@
   musicIds:
     - "afro-cuban-percussion"
   sourceIds:
-    - "wikipedia-ref"
+    - "vianna-samba"
 
 - id: cuban-son
   lane: afro-latin
@@ -208,7 +212,7 @@
     - "clave-son-salsa"
   sourceIds:
     - "cuba-and-its-music"
-    - "wikipedia-ref"
+    - "flores-latin-boogaloo"
 
 - id: chachacha
   lane: afro-latin
@@ -264,7 +268,7 @@
   musicIds:
     - "bachata-music"
   sourceIds:
-    - "wikipedia-ref"
+    - "pacini-bachata"
 
 - id: latboog
   lane: afro-latin
@@ -296,8 +300,8 @@
     - "clave-son-salsa"
     - "soul"
   sourceIds:
+    - "flores-latin-boogaloo"
     - "cuba-and-its-music"
-    - "wikipedia-ref"
   controversy: "与同年加州奥克兰的 Oakland Boogaloo 同名异实；前者是纽约拉丁灵魂派对舞潮，后者是西海岸 Popping 的直系前身。"
 
 - id: salsa
@@ -331,6 +335,7 @@
     - "clave-son-salsa"
   sourceIds:
     - "cuba-and-its-music"
+    - "flores-latin-boogaloo"
     - "rumba-cuba-daniel"
 
 - id: salsa-calena
@@ -359,6 +364,7 @@
   musicIds:
     - "clave-son-salsa"
   sourceIds:
+    - "waxer-cali-salsa"
     - "cuba-and-its-music"
 
 - id: bachata-sensual
@@ -372,7 +378,7 @@
   soloOrPartner: "partner"
   setting: "social"
   summary: "由西班牙加的斯的 Korke Escalona 与 Judith Cordero 创立的现代双人分支：在保留 Bachata 基础拍点框架的前提下，大幅引入身体波浪（body waves）、头部滚转（head rolls）与胸廓隔离，强调跟随流行慢歌旋律的呼吸感。"
-  deepDive: "Bachata Sensual 的身体控制显然借鉴了现代舞、Hip-hop 以及 Popping 的隔离与波浪原理（例如 Side Wave 与 Popping 的 Snake Wave 在脊柱逐节传递机制上高度相似），但把它重新封装进双人引带的物理张力里。"
+  deepDive: "根据 Korke Escalona 与 Judith Cordero 的公开访谈及教学方法论（korke-judith-method），Bachata Sensual 的身体控制主要融合了现代舞、爵士/抒情舞的身体隔离，以及 Judith 本人的芭蕾与艺术体操训练背景，再通过双人引带张力贴合旋律呼吸。它与 Popping 的 Snake Wave 之间若做对比，仅属于生物力学或教学法层面的平行类比，并不存在历史传承关系。"
   pioneers:
     - "Korke Escalona"
     - "Judith Cordero"
@@ -389,7 +395,8 @@
     - "bachata-music"
     - "rnb-pop"
   sourceIds:
-    - "wikipedia-ref"
+    - "korke-judith-method"
+    - "pacini-bachata"
   controversy: "部分多米尼加传统舞者认为其大幅削弱了原生态脚下切分与地域文化语境，更像是一种“贴着 Bachata 音乐跳的现代双人融合舞”。"
 
 # ===== L10 加勒比与现代非洲 (caribbean-africa) =====
@@ -421,8 +428,8 @@
   musicIds:
     - "reggae-dancehall"
   sourceIds:
+    - "stolzoff-dancehall"
     - "cant-stop-wont-stop"
-    - "wikipedia-ref"
 
 - id: dhall
   lane: caribbean-africa
@@ -452,8 +459,8 @@
   musicIds:
     - "reggae-dancehall"
   sourceIds:
+    - "stolzoff-dancehall"
     - "red-bull-dance"
-    - "wikipedia-ref"
 
 - id: azonto
   lane: caribbean-africa
@@ -482,7 +489,6 @@
     - "afrobeats-music"
   sourceIds:
     - "red-bull-dance"
-    - "wikipedia-ref"
 
 - id: afrobeats
   lane: caribbean-africa
@@ -512,5 +518,4 @@
     - "afrobeats-music"
   sourceIds:
     - "red-bull-dance"
-    - "wikipedia-ref"
   controversy: "必须与 Fela Kuti 1970 年代充满政治反抗精神的爵士放克曲风 Afrobeat（单数）区分。"
