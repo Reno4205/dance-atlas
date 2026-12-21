@@ -4,10 +4,6 @@
       videoId: "sCv03EolhMQ"
       title: "Yorùbá Bàtá: A Living Drum and Dance Tradition from Nigeria"
       status: "candidate"
-    bilibili:
-      bvid: "BV1aQ4y1M7Sj"
-      title: "约鲁巴族的传说「Yemanja」"
-      status: "candidate"
     searchQueryBili: "约鲁巴 Bata鼓 传统舞蹈 尼日利亚"
     searchQueryYt: "Yoruba Bata drumming traditional dance Nigeria"
     caption: "尼日利亚约鲁巴 Bàtá 圣鼓与传统舞蹈的活态田野影像，展示鼓舞对话与奥里沙文化根源。"
@@ -15,40 +11,32 @@
 - styleId: mambo
   videos:
     youtube:
-      videoId: "6XAUlvIWEsE"
-      title: "Tito Puente • “El Mambo Diablo” • LIVE 1963 [Reelin' In The Years Archive]"
-      status: "candidate"
-    bilibili:
-      bvid: "BV1G64y1x7NQ"
-      title: "Tito Puente - Ran Kan Kan"
+      videoId: "1wzkELAaXPI"
+      title: "Palladium Dancers in the 50's"
       status: "candidate"
     searchQueryBili: "Tito Puente Palladium Mambo 曼波舞"
     searchQueryYt: "Palladium Mambo Cuban Pete Tito Puente live"
-    caption: "曼波之王 Tito Puente 1963 年经典现场与代表作，还原纽约 Palladium 黄金时代律动。"
+    caption: "1950 年代纽约 Palladium 舞厅传奇舞者（Cuban Pete、Millie Donay 等）珍贵影像，还原黄金时代曼波舞姿。"
 
 - styleId: chachacha
   videos:
     youtube:
-      videoId: "rbhlFvlwHno"
-      title: "La Engañadora"
+      videoId: "ZzjI5L7IL98"
+      title: "Cuban Cha Cha Cha Demonstration"
       status: "candidate"
     searchQueryBili: "古巴恰恰舞 Enrique Jorrin La Enganadora 社交舞"
     searchQueryYt: "Cuban Cha Cha Cha social dance Enrique Jorrin La Enganadora"
-    caption: "Enrique Jorrín 创作的首支恰恰恰名曲《La Engañadora》，记录古巴恰恰舞的诞生节奏。"
+    caption: "古巴传统恰恰恰社交舞示范，展现源自《La Engañadora》时代的三步切分与松弛律动，区别于国际标准拉丁恰恰。"
 
 - styleId: reggae
   videos:
     youtube:
-      videoId: "lbJY-MZdWV4"
-      title: "Real Roots Sound System at Westival track Prince David - His Foundation"
-      status: "candidate"
-    bilibili:
-      bvid: "BV1FFDDYCE36"
-      title: "【雷鬼音乐】Screwdriver - International Herb (Official Video)"
+      videoId: "DF-cuCfxu1I"
+      title: "UNOD 2015 JAH SHAKA DANCING 1080HD SOUND PRO"
       status: "candidate"
     searchQueryBili: "牙买加 根源雷鬼 Roots Reggae Sound System"
     searchQueryYt: "Jamaica roots reggae sound system dance"
-    caption: "根源雷鬼音响系统现场与牙买加经典雷鬼影像，感受重低音驱动下的松弛摇摆与街头派对氛围。"
+    caption: "根源雷鬼音响系统先驱 Jah Shaka 现场舞动影像，感受重低音驱动下的松弛摇摆与 Sound System 派对文化。"
 
 - styleId: azonto
   videos:
@@ -169,10 +157,6 @@
     youtube:
       videoId: "wi-eGzxTIjA"
       title: "How To Bounce Like The Queen Of New Orleans! | Big Freedia’s Bounce Etiquette"
-      status: "candidate"
-    bilibili:
-      bvid: "BV1tA41157dz"
-      title: "Rent - Big Freedia"
       status: "candidate"
     searchQueryBili: "新奥尔良 Bounce Big Freedia 舞蹈"
     searchQueryYt: "New Orleans Bounce Big Freedia dance"

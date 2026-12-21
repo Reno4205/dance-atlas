@@ -35,7 +35,7 @@ comparisons:
         status: "candidate"
       youtube:
         videoId: "zd-Swz5oaKM"
-        title: "How to Dance Salsa: Learning How to Listen to the Clave"
+        title: "How to Dance Salsa, Learning how to listen the Clave"
         status: "candidate"
       searchQueryBili: "Salsa Clave 2-3 3-2 节奏 教学"
       searchQueryYt: "salsa clave 2-3 3-2 basic rhythm dance tutorial"
@@ -46,12 +46,12 @@ comparisons:
     musicality: "直接诞生于 James Brown 等人奠定的 Funk「On the One」革命——不管前面切分多花哨，第 1 拍一定重重落地归位。"
     videos:
       bilibili:
-        bvid: "BV1sx411s7G9"
-        title: "Locking 基础律动 Groove 教学"
+        bvid: "BV1aQ4y1R7jV"
+        title: "从头开始学Locking第一期：基础律动的练习"
         status: "candidate"
       youtube:
         videoId: "fAK3o_fO6BU"
-        title: "How to GROOVE in Locking (Locking Dance Basics)"
+        title: "How to GROOVE in Locking | Locking Dance Basics"
         status: "candidate"
       searchQueryBili: "Locking 律动 Groove On the One 教学"
       searchQueryYt: "locking dance on the one funk groove tutorial"
@@ -62,8 +62,8 @@ comparisons:
     musicality: "相比 Funk 对 1 的极致强调，Golden Era Hip-Hop 把最肥厚的鼓点空间留给 2 & 4 反拍的点头与社交呼应。"
     videos:
       bilibili:
-        bvid: "BV1YR4y1f7fV"
-        title: "Hiphop 基础律动 Bounce 讲解与练习"
+        bvid: "BV1A9UVBeEn1"
+        title: "【从0开始学Hiphop】第一期:Bounce"
         status: "candidate"
       youtube:
         videoId: "Aj34T435FAg"
@@ -79,11 +79,11 @@ comparisons:
     videos:
       bilibili:
         bvid: "BV1e3HXzGEb2"
-        title: "【基础House教学】Jacking 律动"
+        title: "【基础House教学】(2) | Jacking律动"
         status: "candidate"
       youtube:
         videoId: "UPZVAe8pKhI"
-        title: "House Dance Tutorial: Basic Jack"
+        title: "House Dance Tutorial - Basic Jack"
         status: "candidate"
       searchQueryBili: "House Dance Jacking 律动 教学"
       searchQueryYt: "house dance jack groove tutorial 120 bpm"

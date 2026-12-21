@@ -166,7 +166,7 @@ styles:
     city: "Manhattan, NYC"
     country: "USA"
     venue: "Palladium Ballroom"
-    videoCaption: "Mambo King Tito Puente live in 1963, evoking the golden-era energy of New York's Palladium Ballroom."
+    videoCaption: "Archival 1950s footage of Palladium Ballroom Mambo dancers including Millie Donay & Cuban Pete."
 
   chachacha:
     title: "Cha-cha-chá"
@@ -176,7 +176,7 @@ styles:
     deepDive: "Traditional Cuban social Cha-cha-chá emphasizes relaxed knees, cheeky syncopation, and a grounded feel. Decades later, European and international competition floors reshaped it into International Cha-cha with locked straight legs, razor-sharp rotations, and amplified stage lines."
     city: "Havana"
     country: "Cuba"
-    videoCaption: "Enrique Jorrín's landmark tune \"La Engañadora,\" documenting the very rhythm that birthed Cuban Cha-cha-chá."
+    videoCaption: "Demonstration of Cuban social Cha-cha-chá rhythm, timing, and compact footwork."
 
   bachata:
     title: "Bachata"
@@ -207,7 +207,7 @@ styles:
     city: "Manhattan, NYC"
     country: "USA"
     venue: "Fania / Cheetah Club"
-    videoCaption: "\"Mambo King\" Eddie Torres demonstrating New York Salsa On2 groove and classic workshop material."
+    videoCaption: "\"Mambo King\" Eddie Torres demonstrating New York Salsa On2, paired with Eddie Torres Jr. social dancing."
 
   salsa-calena:
     title: "Salsa Caleña"
@@ -239,7 +239,7 @@ styles:
     deepDive: "Jamaican sound system culture was also DJ Kool Herc's direct blueprint for bringing massive bass stacks, block parties, and mic hosting to the Bronx, linking Reggae/Dancehall directly to the birth environment of Breaking."
     city: "Kingston"
     country: "Jamaica"
-    videoCaption: "Roots reggae sound system session and classic Jamaican visuals highlighting heavy-bass groove and street-party spirit."
+    videoCaption: "Jah Shaka roots reggae sound system session showing live crowd dancing and heavy-bass dub culture."
 
   dhall:
     title: "Dancehall"
@@ -291,7 +291,7 @@ styles:
     controversy: "A textbook \"same name, different dance\" case: it borrowed the name Rumba, yet its technical roots lie in Cuban Son and Bolero."
     city: "London"
     country: "UK"
-    videoCaption: "International Open Latin Rumba competition at Blackpool's iconic Winter Gardens."
+    videoCaption: "Dedicated International Rumba showcase from Blackpool Dance Festival's Professional Latin floor."
 
   intl-chacha:
     title: "International Cha-cha"
@@ -364,7 +364,7 @@ styles:
     city: "Chicago, IL"
     country: "USA"
     venue: "The Warehouse"
-    videoCaption: "Early Frankie Knuckles mixing at Chicago's The Warehouse paired with a breakdown of House's foundational Jacking groove."
+    videoCaption: "Breakdown and demonstration of House dance's foundational Jacking groove and torso wave mechanics."
 
   footwork:
     title: "Footwork / Juke"
@@ -450,7 +450,7 @@ styles:
     city: "Harlem, NYC"
     country: "USA"
     venue: "Harlem Drag Balls"
-    videoCaption: "Classic Harlem underground ballroom runway and posing footage from Paris Is Burning."
+    videoCaption: "Classic Harlem ballroom footage from Paris Is Burning paired with Old Way Voguing by Yanou Ninja."
 
   vogenew:
     title: "Old Way → New Way"
@@ -556,7 +556,7 @@ styles:
     city: "Manhattan, NYC"
     country: "USA"
     venue: "The Loft / Paradise Garage"
-    videoCaption: "Classic 1970s Soul Train lines radiating golden-era funk and disco floor energy."
+    videoCaption: "Van McCoy & Pan's People performing \"Do the Hustle\" (1975), capturing iconic disco-era partner and line dancing."
 
   houseny:
     title: "House Dance"
@@ -589,7 +589,7 @@ styles:
     city: "Los Angeles, CA"
     country: "USA"
     venue: "Soul Train / Watts"
-    videoCaption: "Classic 1975 routine and documentary interview with Locking founder Don Campbell and The Lockers."
+    videoCaption: "Classic 1975 Soul Train performance by Locking founder Don Campbell and The Lockers."
 
   waacking:
     title: "Waacking / Punking"
@@ -601,7 +601,7 @@ styles:
     city: "Los Angeles, CA"
     country: "USA"
     venue: "Gino's / Paradise Ballroom"
-    videoCaption: "Waacking icon Tyrone Proctor and Princess Lockerooo reflecting on the roots and spirit of the style."
+    videoCaption: "Waacking pioneer Tyrone Proctor and Princess Lockerooo demonstrating the foundations and spirit of the style."
 
   clowning:
     title: "Clowning"
@@ -612,7 +612,7 @@ styles:
     city: "Los Angeles, CA"
     country: "USA"
     venue: "South Central LA"
-    videoCaption: "Tommy the Clown's South Central LA Clowning movement, the direct incubator for Krump culture."
+    videoCaption: "The \"Battle Zone\" sequence from RIZE, showcasing South Central LA Clowning against early Krump energy."
 
   krump:
     title: "Krump"
@@ -633,7 +633,7 @@ styles:
     deepDive: "The revival reconnected 1970s originators with young women and queer dancers across Asia and Europe, expanding the style's speed, musicality, and theatrical range for modern battle stages."
     city: "Los Angeles, CA"
     country: "USA"
-    videoCaption: "Kumari Suraj and top international competitors battling in the global Waacking revival wave."
+    videoCaption: "Top international competitors battling at Summer Dance Forever during the global Waacking revival."
 
   oakboog:
     title: "Oakland Boogaloo"
@@ -653,7 +653,7 @@ styles:
     deepDive: "Drawing from mime, marionettes, and mechanical start-stop illusions, Robotting turned smooth travel punctuated by razor-sharp halts into living optical illusion, later folded straight into the Popping toolkit."
     city: "Oakland, CA"
     country: "USA"
-    videoCaption: "Bay Area Boogaloo Robot Strut lineage carried forward into modern robotic freeze illusions."
+    videoCaption: "Bay Area Boogaloo Robot Strut lineage alongside Robert Shields & Yarnell's foundational robotic mime artistry."
 
   popping:
     title: "Popping / Boogaloo"
@@ -675,7 +675,7 @@ styles:
     deepDive: "They unified scattered West Coast grooves—boogaloo, robot, pop, and tick—into a clear, teachable lineage, etching these kinetic illusions into global pop memory through collaborations with icons like Michael Jackson."
     city: "Fresno, CA"
     country: "USA"
-    videoCaption: "The Electric Boogaloos' foundational 1980 Soul Train group Popping performance."
+    videoCaption: "The Electric Boogaloos' foundational 1980 Soul Train appearance and group showcase."
 
   tech:
     title: "Popping Technique Branching"

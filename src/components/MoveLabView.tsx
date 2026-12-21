@@ -207,30 +207,52 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
         <div className="mt-auto space-y-2.5 pt-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex rounded-lg border border-white/10 bg-[#0B0D13] p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setSource('bilibili')}
-                disabled={!hasBili && hasYt}
-                className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium transition-colors ${
-                  effectiveSource === 'bilibili'
-                    ? 'bg-white/12 text-[#F4F1EA]'
-                    : 'text-white/50 hover:text-white/80 disabled:cursor-not-allowed disabled:opacity-35'
-                }`}
-              >
-                {t('sheet.biliTab')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setSource('youtube')}
-                disabled={!hasYt && hasBili}
-                className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium transition-colors ${
-                  effectiveSource === 'youtube'
-                    ? 'bg-white/12 text-[#F4F1EA]'
-                    : 'text-white/50 hover:text-white/80 disabled:cursor-not-allowed disabled:opacity-35'
-                }`}
-              >
-                {t('sheet.ytTab')}
-              </button>
+              {hasBili ? (
+                <button
+                  type="button"
+                  onClick={() => setSource('bilibili')}
+                  className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                    effectiveSource === 'bilibili'
+                      ? 'bg-[#00A1D6]/20 text-[#5CCBF2] border border-[#00A1D6]/40'
+                      : 'text-white/55 hover:text-white/85 border border-transparent'
+                  }`}
+                >
+                  {t('sheet.biliTab')}
+                </button>
+              ) : (
+                <a
+                  href={biliSearchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[32px] items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-white/55 transition-colors hover:text-[#5CCBF2]"
+                >
+                  <span>{t('sheet.biliMissingSearch')}</span>
+                  <ExternalLink className="h-3 w-3 opacity-70" />
+                </a>
+              )}
+              {hasYt ? (
+                <button
+                  type="button"
+                  onClick={() => setSource('youtube')}
+                  className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                    effectiveSource === 'youtube'
+                      ? 'bg-[#FF4E4E]/18 text-[#FF8A8A] border border-[#FF4E4E]/35'
+                      : 'text-white/55 hover:text-white/85 border border-transparent'
+                  }`}
+                >
+                  {t('sheet.ytTab')}
+                </button>
+              ) : (
+                <a
+                  href={ytSearchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[32px] items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-white/55 transition-colors hover:text-[#FF8A8A]"
+                >
+                  <span>{t('sheet.ytMissingSearch')}</span>
+                  <ExternalLink className="h-3 w-3 opacity-70" />
+                </a>
+              )}
             </div>
             {activeClipStatus === 'candidate' && hasActiveClip && (
               <span className="rounded-full border border-amber-400/25 bg-amber-500/10 px-2 py-0.5 text-[10px] text-amber-200/90">

@@ -37,13 +37,9 @@ comparisons:
     bodyMechanics: "优雅直立的闭式双人拥抱、克制平稳的重心转移与柔和的古巴式胯部摆动（Cuban motion），没有街头追逐的剧烈幅度，讲究男女步伐像钟表齿轮一样咬合。"
     musicality: "吉他 Tres、Bongo、低音贝斯（Tumbao）与 Son Clave 编织出的抒情旋律与摇曳感——这正是后来被欧洲老师改造为国标慢伦巴的底本。"
     videos:
-      bilibili:
-        bvid: "BV1B84y1E7dh"
-        title: "古巴 Son / Salsa 基础与律动教学"
-        status: "candidate"
       youtube:
         videoId: "ybB6HpnxMMU"
-        title: "Son Cubano Timing & Basic Steps"
+        title: "son cubano 🇨🇺 timing & basic steps"
         status: "candidate"
       searchQueryBili: "古巴 Son 基本步 Contratiempo 教学"
       searchQueryYt: "cuban son basic step contratiempo tutorial"
@@ -55,11 +51,11 @@ comparisons:
     videos:
       bilibili:
         bvid: "BV1a24y1w7CC"
-        title: "国标小学堂拉丁舞步篇：伦巴基本步与重心运用"
+        title: "【國標小學堂 拉丁舞步篇】倫巴基本步 Lesson 3---Spot Turn | Switch Turn | Underarm Turn"
         status: "candidate"
       youtube:
         videoId: "uK5tqvhEL70"
-        title: "International Rumba Basic Steps (International Latin Syllabus)"
+        title: "International Rumba Basic Steps by Loreta Kriksciukaityte I International Latin Syllabus"
         status: "candidate"
       searchQueryBili: "国标 伦巴 基本步 ISTD 教学"
       searchQueryYt: "international rumba basic step tutorial ballroom"

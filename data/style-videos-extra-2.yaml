@@ -5,12 +5,12 @@
       title: "Paris is Burning Voguing / Pop Dip and Spin"
       status: "candidate"
     bilibili:
-      bvid: "BV1GtLdziE2g"
-      title: "【TED】Ballroom文化：Voguing的语言"
+      bvid: "BV1rD4y1U7w5"
+      title: "YANOU NINJA - VOGUE OLD WAY"
       status: "candidate"
     searchQueryBili: "巴黎在燃烧 Paris Is Burning Ballroom 舞会文化"
     searchQueryYt: "Paris Is Burning ballroom voguing"
-    caption: "哈林区地下舞会文化与《Paris Is Burning》经典走秀定格影像。"
+    caption: "哈林区地下舞会文化《Paris Is Burning》走秀定格与 Old Way Voguing 经典演绎。"
 
 - styleId: vogenew
   videos:
@@ -75,8 +75,8 @@
       title: "Sportscar - Tate McRae /Choreography by Kiel Tutin"
       status: "candidate"
     bilibili:
-      bvid: "BV1AW411q7sy"
-      title: "【Millennium Dance Complex红房子】MDC舞蹈定义者-最高级的性感是对音乐的理解"
+      bvid: "BV1NA41197qm"
+      title: "【红房子帅气编舞】Wow - Post Malone编舞with Calvit Hodges  Millennium Dance Complex"
       status: "candidate"
     searchQueryBili: "Millennium Dance Complex 商业街舞 LA Style 编舞"
     searchQueryYt: "Millennium Dance Complex commercial LA style choreography"
@@ -113,16 +113,12 @@
 - styleId: disco
   videos:
     youtube:
-      videoId: "Mms687brfus"
-      title: "Soul Train Line Dancers (1974) | “Cold Blooded” – James Brown 🔥 Funk Classic"
-      status: "candidate"
-    bilibili:
-      bvid: "BV1rt411Z7GK"
-      title: "Soul Train灵魂列车dancer舞蹈秀 70年代篇Soul Dance"
+      videoId: "V3kE0rvAJhM"
+      title: "Van McCoy & Pan's People » Do the Hustle (1975)"
       status: "candidate"
     searchQueryBili: "Soul Train 70年代 Disco 迪斯科 舞蹈"
-    searchQueryYt: "1970s disco dancing Soul Train line dance"
-    caption: "1970 年代《Soul Train》灵魂列车双列长龙与黄金迪斯科律动。"
+    searchQueryYt: "1970s disco dancing Hustle Studio 54"
+    caption: "1975 年 Van McCoy《Do the Hustle》与 Pan's People 经典迪斯科舞步演示，定格纽约 Hustle 黄金时代。"
 
 - styleId: madonna
   videos:
@@ -141,12 +137,12 @@
 - styleId: clowning
   videos:
     youtube:
-      videoId: "Sm3fMuUN9FM"
-      title: "RIZE | DOCUMENTARY | Full Movie"
+      videoId: "4VSH6_Hwfh8"
+      title: "Rize - Battle Zone"
       status: "candidate"
     searchQueryBili: "Tommy the Clown Clowning 小丑舞 Rize 纪录片"
     searchQueryYt: "Tommy the Clown clowning dance battle Rize"
-    caption: "洛杉矶中南部 Tommy the Clown 开创小丑舞，直接孕育了后来的 Krump 文化。"
+    caption: "纪录片《RIZE》Battle Zone 精选片段，直击洛杉矶小丑舞与 Krump 街头对决。"
 
 - styleId: waackrev
   videos:
@@ -155,12 +151,12 @@
       title: "Doma vs Kumari Suraj TOP 24 Waacking Forever | Summer Dance Forever 2023"
       status: "candidate"
     bilibili:
-      bvid: "BV1Fh4y1Y7K9"
-      title: "Kumari Suraj 印度风格waacking教学"
+      bvid: "BV1PG8Z6LEty"
+      title: "sdf 2026 waacking top24 ibuki vs waabee(w)"
       status: "candidate"
     searchQueryBili: "Waacking Kumari Suraj Summer Dance Forever 甩手舞"
     searchQueryYt: "Kumari Suraj waacking Waacking Forever battle"
-    caption: "Waacking 复兴浪潮中 Kumari Suraj 与国际顶尖赛事的甩手舞对决。"
+    caption: "Waacking 复兴浪潮中 Summer Dance Forever 国际顶尖赛事甩手舞对决。"
 
 - styleId: robot
   videos:
@@ -169,12 +165,12 @@
       title: "(BRS) BOOGALOO ROBOT STRUT (BAY AREA DANCE)"
       status: "candidate"
     bilibili:
-      bvid: "BV1hx411B76x"
-      title: "【世界顶级舞蹈机械】【Top10】屌爆了！high爆坚持向后看完！啊！Break dance and Robot dance in the world 2017"
+      bvid: "BV1h541157jj"
+      title: "【Popper必看】机器人默剧之王Robert Shields及妻子Yarnell:影响了Robot Style和Popping历史的艺术家"
       status: "candidate"
     searchQueryBili: "Robot Dance 机械舞 Strutting 经典"
     searchQueryYt: "Bay Area strutting robot dance classic"
-    caption: "湾区 Boogaloo Robot Strut 传统与现代机械舞定格错觉的延续。"
+    caption: "湾区 Boogaloo Robot Strut 传统与默剧先锋 Shields & Yarnell 的机械舞定格错觉源流。"
 
 - styleId: ebs
   videos:
@@ -183,8 +179,8 @@
       title: "Electric Boogaloos Dance to Bar-Kays “Up in Here” | Soul Train (1980) #classicsoul"
       status: "candidate"
     bilibili:
-      bvid: "BV1gp411d7G3"
-      title: "【Electric Boogaloos】珍藏级别的popping老视频"
+      bvid: "BV118mSzQE5E"
+      title: "Special Guest - Electric Boogaloos"
       status: "candidate"
     searchQueryBili: "Electric Boogaloos Soul Train Popping 经典"
     searchQueryYt: "Electric Boogaloos Soul Train 1980 performance"

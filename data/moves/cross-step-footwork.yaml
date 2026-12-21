@@ -29,11 +29,11 @@ comparisons:
     videos:
       bilibili:
         bvid: "BV1Ny4y1W7Xq"
-        title: "周宁舞蹈 SALSA Suzy Q 脚步干货教学"
+        title: "周宁舞蹈，让一切变得简单SALSA超干货，SUZY Q PLUS 拿走不谢"
         status: "candidate"
       youtube:
         videoId: "PZI5hsGhAEI"
-        title: "How to Do the Suzy Q Dance Step (Salsa Dancing)"
+        title: "How to Do the Suzy Q Dance Step | Salsa Dancing"
         status: "candidate"
       searchQueryBili: "Salsa Suzy Q 交叉脚步 教学"
       searchQueryYt: "salsa footwork cross step crossover susie q tutorial"
@@ -45,11 +45,11 @@ comparisons:
     videos:
       bilibili:
         bvid: "BV1pQ4y1P7t4"
-        title: "【breaking教学第一期】交叉步 toprock"
+        title: "【breaking教学第一期】交叉步toprock"
         status: "candidate"
       youtube:
         videoId: "l1XFiuu2nB4"
-        title: "How To Breakdance - Toprock - Crossover Step"
+        title: "How To Breakdance - Toprock - Crossover Step (Most Well Known Step)"
         status: "candidate"
       searchQueryBili: "Breaking Toprock Cross Step 交叉步 教学"
       searchQueryYt: "breaking toprock cross step tutorial"
@@ -61,7 +61,7 @@ comparisons:
     videos:
       bilibili:
         bvid: "BV1EhTFe3EKh"
-        title: "零基础街舞教学 House 初级 Pas De Bourree"
+        title: "【街舞教学】3/100零基础街舞教学 House初级 Pas De Bourree（更新中）"
         status: "candidate"
       youtube:
         videoId: "nVCtwnNPSA0"

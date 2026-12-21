@@ -15,8 +15,8 @@
 - styleId: locking
   videos:
     bilibili:
-      bvid: "BV1Xt4y1Y7R6"
-      title: "纪录片：The Lockers的故事——专访Don Campbell和Slim the Robot"
+      bvid: "BV1pf4y1i7mz"
+      title: "【经典时刻】Locking创始团体The Lockers 1975年1月25日在Soul Train上的表演"
       status: "candidate"
     youtube:
       videoId: "NqVhYKynIIo"
@@ -24,7 +24,7 @@
       status: "candidate"
     searchQueryBili: "Don Campbell The Lockers Soul Train Locking"
     searchQueryYt: "Don Campbell The Lockers Soul Train locking 1975"
-    caption: "锁舞创始人 Don Campbell 与 The Lockers 1975 年经典编舞及专访纪录片段。"
+    caption: "锁舞创始人 Don Campbell 与 The Lockers 1975 年 Soul Train 经典编舞现场。"
 
 - styleId: breaking
   videos:
@@ -44,7 +44,7 @@
   videos:
     bilibili:
       bvid: "BV1tJ411L7aF"
-      title: "Hellzapoppin' in full color Colorized with DeOldify"
+      title: "Hellzapoppin' in full color  Colorized with DeOldify"
       status: "candidate"
     youtube:
       videoId: "YFpU5ypLrKQ"
@@ -75,18 +75,18 @@
       title: "House Dance基础 Jacking的应用 groove"
       status: "candidate"
     youtube:
-      videoId: "jIpFqoXaet4"
-      title: "Best of Frankie Knuckles Dj Live@Warehouse, Chicago 1979.4"
+      videoId: "b-O5ZCVDrHs"
+      title: "How to Jack: Breakdown of the Jack | Beginner House Dance Tutorial"
       status: "candidate"
     searchQueryBili: "Chicago House Jacking 芝加哥 House 律动"
     searchQueryYt: "Frankie Knuckles Warehouse Chicago house jacking"
-    caption: "芝加哥 The Warehouse 现场 Frankie Knuckles 早期混音与 Jacking 核心律动解析。"
+    caption: "Jacking 核心律动分解教学，演示 House 舞蹈标志性的身体波浪与脚步配合。"
 
 - styleId: footwork
   videos:
     bilibili:
-      bvid: "BV1fbQqYuEd9"
-      title: "King Charles： Chicago Footwork Worldwide #27"
+      bvid: "BV1xJ411z7Fw"
+      title: "【HOW TO DO CHICAGO FOOTWORK】"
       status: "candidate"
     youtube:
       videoId: "JpHY8BiLcQs"
@@ -94,13 +94,13 @@
       status: "candidate"
     searchQueryBili: "Chicago Footwork 芝加哥脚步舞 RP Boo"
     searchQueryYt: "Chicago Footwork RP Boo Teklife Making Tracks"
-    caption: "芝加哥南区 Footwork 文化纪实与高速脚法斗舞现场。"
+    caption: "芝加哥 Footwork 脚步教学与南区文化纪实，展现高速碎步与律动控制。"
 
 - styleId: waacking
   videos:
     bilibili:
-      bvid: "BV1nZ4y1W7cv"
-      title: "泪崩！重温Waacking之父Tyrone Proctor的舞蹈观和人生观"
+      bvid: "BV1GE411X7Ju"
+      title: "【BIS 2019 Final】TYRONE | WAACKING 裁判秀"
       status: "candidate"
     youtube:
       videoId: "ZGw6qv2OJBA"
@@ -108,7 +108,7 @@
       status: "candidate"
     searchQueryBili: "Tyrone Proctor Princess Lockerooo Waacking"
     searchQueryYt: "Tyrone Proctor Princess Lockerooo Waacking"
-    caption: "Waacking 先驱 Tyrone Proctor 与 Princess Lockerooo 讲述甩手舞的起源与精神。"
+    caption: "Waacking 先驱 Tyrone Proctor 的 BIS 裁判秀表演，以及与 Princess Lockerooo 的经典交流片段。"
 
 - styleId: krump
   videos:
@@ -141,8 +141,8 @@
 - styleId: cuban-rumba
   videos:
     bilibili:
-      bvid: "BV1Ej411i7K2"
-      title: "古巴非遗舞蹈La Rumba | 古巴国家民间舞团团长、艺术总监Leivan Garcia Valle"
+      bvid: "BV1uD421s7TH"
+      title: "古巴Rumba | 男人，女人，红裙，响棒民族的就是世界的。古巴民间舞蹈La Rumba，发源于街头，发源于平民，发源于一颗享受生活的心。"
       status: "candidate"
     youtube:
       videoId: "TPqWwldJHI0"
@@ -150,7 +150,7 @@
       status: "candidate"
     searchQueryBili: "Los Munequitos de Matanzas Guaguanco 古巴伦巴"
     searchQueryYt: "Los Munequitos de Matanzas Guaguanco rumba"
-    caption: "古巴国宝乐团 Los Muñequitos de Matanzas 演绎传统非遗 Guaguancó 伦巴。"
+    caption: "古巴传统 Rumba Guaguancó 现场即兴表演与国宝乐团 Los Muñequitos de Matanzas 演绎。"
 
 - styleId: orishas
   videos:
@@ -165,8 +165,8 @@
 - styleId: salsa
   videos:
     bilibili:
-      bvid: "BV1fS421K7fe"
-      title: "Workshop Cha-Cha - Eddie torres & Eddie Torres Jr & Shani Talmor"
+      bvid: "BV1CW411N7Qf"
+      title: "Eddie Torres Jr & Nadegda - Salsa social dancing _ 4th World Stars Salsa Festiva"
       status: "candidate"
     youtube:
       videoId: "scSrAHbHH8M"
@@ -174,14 +174,10 @@
       status: "candidate"
     searchQueryBili: "Eddie Torres Salsa On2 Mambo 纽约曼波"
     searchQueryYt: "Eddie Torres Salsa On2 Mambo shines New York"
-    caption: "“曼波之王” Eddie Torres 展示纽约 Salsa On2 律动与经典工作坊教学。"
+    caption: "纽约 Salsa On2 宗师 Eddie Torres 与 Eddie Torres Jr. 的经典律动与社交舞现场。"
 
 - styleId: salsa-calena
   videos:
-    bilibili:
-      bvid: "BV1Rz4y187An"
-      title: "哥伦比亚拉丁舞串烧：Cumbia，Salsa，Bachata，Merengue，Vallenato，Mambo"
-      status: "candidate"
     youtube:
       videoId: "LEWeIJ1PbTc"
       title: "SALSA CALEÑA FOOTWORK - COLUMBIAN STYLE"
@@ -263,13 +259,13 @@
 - styleId: intl-rumba
   videos:
     bilibili:
-      bvid: "BV1f4411R7R3"
-      title: "Blackpool Dance Festival 拉丁舞赛场合辑"
+      bvid: "BV1M4411n7P3"
+      title: "2019年黑池舞蹈节Austin & Nino的双人伦巴"
       status: "candidate"
     youtube:
-      videoId: "2KsHmOvfSaY"
-      title: "SEMI-FINAL | WDSF International Open Latin | Blackpool 2026 | Winter Gardens"
+      videoId: "zl-D9M045Vg"
+      title: "Pavel Gurov - Viktoria Kharchenko | Blackpool Dance Festival 2026 | Rumba | Professional Latin "
       status: "candidate"
     searchQueryBili: "黑池舞蹈节 国标伦巴 Blackpool Rumba"
     searchQueryYt: "International Rumba Blackpool Dance Festival WDSF"
-    caption: "黑池舞蹈节 Winter Gardens 国际公开赛拉丁组伦巴竞技现场。"
+    caption: "黑池舞蹈节（Blackpool）职业组拉丁伦巴单支现场实拍。"
