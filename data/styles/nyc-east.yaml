@@ -50,6 +50,9 @@
     - "George 'Shorty' Snowden"
   pioneerIds:
     - "frankie-manning"
+    - "benny-goodman"
+    - "machito-bauza"
+    - "chick-webb"
   geo:
     lat: 40.8116
     lng: -73.9465
@@ -83,6 +86,8 @@
     - "Willi Ninja"
   pioneerIds:
     - "crystal-labeija"
+    - "willi-ninja"
+    - "leiomy-maldonado"
   geo:
     lat: 40.8116
     lng: -73.9465
@@ -114,6 +119,8 @@
     - "Willi Ninja"
     - "Jose Xtravaganza"
     - "Avis Pendavis"
+  pioneerIds:
+    - "willi-ninja"
   geo:
     lat: 40.8116
     lng: -73.9465
@@ -143,6 +150,8 @@
     - "Tiny LaBeija"
     - "Leiomy Maldonado"
     - "Dashaun Wesley"
+  pioneerIds:
+    - "leiomy-maldonado"
   geo:
     lat: 40.8116
     lng: -73.9465
@@ -173,6 +182,8 @@
     - "Jack Cole"
     - "Bob Fosse"
     - "Jerome Robbins"
+  pioneerIds:
+    - "jack-cole"
   geo:
     lat: 40.7420
     lng: -73.9920
@@ -204,6 +215,8 @@
     - "Paula Abdul"
     - "Brian Friedman"
     - "Bobby Newberry"
+  pioneerIds:
+    - "jack-cole"
   geo:
     lat: 34.0522
     lng: -118.2437
@@ -271,6 +284,8 @@
     - "Frosty Freeze"
   pioneerIds:
     - "kool-herc"
+    - "james-brown"
+    - "crazy-legs"
   geo:
     lat: 40.8448
     lng: -73.8648
@@ -305,6 +320,9 @@
     - "Buddha Stretch"
     - "Mop Top Crew"
     - "Henry Link"
+  pioneerIds:
+    - "james-brown"
+    - "ejoe-wilson"
   geo:
     lat: 40.8448
     lng: -73.8648
@@ -398,6 +416,7 @@
     - "Nicky Siano"
   pioneerIds:
     - "larry-levan"
+    - "david-mancuso"
   geo:
     lat: 40.7420
     lng: -73.9920
@@ -432,6 +451,8 @@
     - "Tony McGregor"
   pioneerIds:
     - "brian-footwork-green"
+    - "david-mancuso"
+    - "ejoe-wilson"
   geo:
     lat: 40.7420
     lng: -73.9920
@@ -464,6 +485,8 @@
     - "Madonna"
     - "Jose Gutierez Xtravaganza"
     - "Luis Camacho Xtravaganza"
+  pioneerIds:
+    - "willi-ninja"
   geo:
     lat: 40.7420
     lng: -73.9920

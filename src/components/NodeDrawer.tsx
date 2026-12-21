@@ -1,15 +1,18 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   ExternalLink,
   Layers,
   Music,
   Play,
   Square,
+  User,
   X,
 } from 'lucide-react';
 import type {
@@ -18,6 +21,8 @@ import type {
   Edge,
   EdgeKind,
   EvidenceLevel,
+  PioneerCategory,
+  PioneerProfile,
   SoloOrPartner,
   SourceKind,
 } from '../types/atlas';
@@ -100,6 +105,36 @@ const SOURCE_KIND_LABEL: Record<SourceKind, UiKey> = {
   article: 'sheet.sourceArticle',
 };
 
+const PIONEER_CAT_META: Record<PioneerCategory, { labelKey: UiKey; className: string }> = {
+  dancer: {
+    labelKey: 'pioneer.catDancer',
+    className: 'border-amber-300/35 bg-amber-500/12 text-amber-200',
+  },
+  musician: {
+    labelKey: 'pioneer.catMusician',
+    className: 'border-emerald-300/35 bg-emerald-500/12 text-emerald-200',
+  },
+  dj: {
+    labelKey: 'pioneer.catDj',
+    className: 'border-sky-300/35 bg-sky-500/12 text-sky-200',
+  },
+  architect: {
+    labelKey: 'pioneer.catArchitect',
+    className: 'border-purple-300/35 bg-purple-500/12 text-purple-200',
+  },
+};
+
+function getInitials(name: string): string {
+  const parts = name
+    .replace(/[^A-Za-z0-9\s]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return name.slice(0, 2).toUpperCase();
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
 const EVIDENCE_BADGE_STYLE: Record<
   EvidenceLevel,
   { labelKey: UiKey; className: string }
@@ -132,11 +167,25 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
 }) => {
   const { isEn, t } = useLanguage();
   const [deepDiveOpen, setDeepDiveOpen] = useState(true);
+  const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set());
+  const pioneerScrollRef = useRef<HTMLDivElement | null>(null);
 
   const style = useMemo(
     () => (styleId ? data.styles.find((s) => s.id === styleId) ?? null : null),
     [data.styles, styleId]
   );
+
+  useEffect(() => {
+    pioneerScrollRef.current?.scrollTo({ left: 0 });
+  }, [style?.id]);
+
+  const matchedPioneers = useMemo<PioneerProfile[]>(() => {
+    if (!style) return [];
+    const list = data.pioneers ?? [];
+    if (list.length === 0) return [];
+    const idSet = new Set(style.pioneerIds ?? []);
+    return list.filter((p) => idSet.has(p.id) || (p.styleIds ?? []).includes(style.id));
+  }, [data.pioneers, style]);
 
   const family = useMemo(
     () => (style ? data.families.find((f) => f.id === style.family) : undefined),
@@ -319,7 +368,7 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                       {style.deepDive}
                     </p>
                   )}
-                  {style.pioneers && style.pioneers.length > 0 && (
+                  {matchedPioneers.length === 0 && style.pioneers && style.pioneers.length > 0 && (
                     <div className="mt-3">
                       <div className="mb-1.5 text-[10.5px] tracking-widest text-[#7F89A0] uppercase">
                         {t('sheet.keyFigures')}
@@ -338,6 +387,128 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                   )}
                 </div>
               )}
+            </section>
+          )}
+
+          {/* Pioneers Horizontal Snap-Scroll Carousel */}
+          {matchedPioneers.length > 0 && (
+            <section className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 min-w-0 text-[11px] font-semibold tracking-widest text-[#8B95AB] uppercase">
+                  <User className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                  <span className="truncate">{t('sheet.pioneers')}</span>
+                  {matchedPioneers.length > 1 && (
+                    <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-normal tracking-normal normal-case text-[#9AA4B8]">
+                      {t('pioneer.countScroll', { count: matchedPioneers.length })}
+                    </span>
+                  )}
+                </div>
+                {matchedPioneers.length > 1 && (
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      aria-label={t('pioneer.prevAria')}
+                      onClick={() =>
+                        pioneerScrollRef.current?.scrollBy({ left: -274, behavior: 'smooth' })
+                      }
+                      className="flex h-6 w-6 items-center justify-center rounded-full border border-white/14 bg-white/[0.05] text-[#9AA4B8] transition-colors hover:border-amber-300/50 hover:bg-amber-500/12 hover:text-amber-100 cursor-pointer"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={t('pioneer.nextAria')}
+                      onClick={() =>
+                        pioneerScrollRef.current?.scrollBy({ left: 274, behavior: 'smooth' })
+                      }
+                      className="flex h-6 w-6 items-center justify-center rounded-full border border-white/14 bg-white/[0.05] text-[#9AA4B8] transition-colors hover:border-amber-300/50 hover:bg-amber-500/12 hover:text-amber-100 cursor-pointer"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div
+                ref={pioneerScrollRef}
+                className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory pb-1.5 [scrollbar-width:thin]"
+              >
+                {matchedPioneers.map((p) => {
+                  const hasPhoto = Boolean(p.photo && !failedPhotos.has(p.photo));
+                  const catMeta = p.category ? PIONEER_CAT_META[p.category] : null;
+                  const crossCount = p.styleIds?.length ?? 0;
+                  return (
+                    <div
+                      key={p.id}
+                      title={
+                        hasPhoto && p.photoCredit
+                          ? `${t('constellation.photoCreditPrefix')}${p.photoCredit}`
+                          : p.name
+                      }
+                      className={`${
+                        matchedPioneers.length === 1 ? 'w-full' : 'w-[258px] shrink-0 snap-start'
+                      } rounded-xl border border-white/10 bg-[#121726]/85 p-3 flex flex-col gap-2`}
+                    >
+                      <div className="flex items-start gap-2.5">
+                        {hasPhoto ? (
+                          <img
+                            src={p.photo}
+                            alt={p.cnName ? `${p.name} (${p.cnName})` : p.name}
+                            title={
+                              p.photoCredit
+                                ? `${t('constellation.photoCreditPrefix')}${p.photoCredit}`
+                                : p.name
+                            }
+                            loading="lazy"
+                            onError={() => {
+                              setFailedPhotos((prev) => {
+                                const next = new Set(prev);
+                                next.add(p.photo!);
+                                return next;
+                              });
+                            }}
+                            className="h-11 w-11 shrink-0 rounded-xl border border-amber-300/35 object-cover object-top shadow-md"
+                          />
+                        ) : (
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-300/40 bg-gradient-to-br from-amber-400/25 to-amber-700/20 font-editorial text-xs font-semibold text-amber-200 shadow-inner">
+                            {getInitials(p.name)}
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-[13px] font-semibold leading-tight text-[#F4F1EA]">
+                            {p.name}
+                          </p>
+                          {p.cnName && !isEn && (
+                            <p className="truncate text-[11px] leading-tight text-amber-200/85 mt-0.5">
+                              {p.cnName}
+                            </p>
+                          )}
+                          <div className="mt-1 flex flex-wrap items-center gap-1">
+                            {catMeta && (
+                              <span
+                                className={`inline-flex items-center rounded-full border px-1.5 py-0.5 text-[9.5px] font-medium leading-none ${catMeta.className}`}
+                              >
+                                {t(catMeta.labelKey)}
+                              </span>
+                            )}
+                            {crossCount > 1 && (
+                              <span className="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 px-1.5 py-0.5 text-[9.5px] font-medium leading-none text-emerald-200">
+                                {t('pioneer.crossStyles', { count: crossCount })}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 truncate text-[10px] font-mono text-[#8E98AE]">
+                            {p.era}
+                          </p>
+                        </div>
+                      </div>
+                      <p className="line-clamp-3 text-[11.5px] leading-relaxed text-[#C8D0E0]">
+                        {p.bio}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
             </section>
           )}
 

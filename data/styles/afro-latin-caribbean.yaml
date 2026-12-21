@@ -39,7 +39,7 @@
   soloOrPartner: "group"
   setting: "sacred-folk"
   summary: "随跨大西洋奴隶贸易传入古巴的约鲁巴（Yoruba / Lucumí）祭祀舞蹈体系，在 Batá 圣鼓与呼应吟唱中描绘各神祇的性格与自然力量：Oshún（河流与爱）、Yemayá（海洋）、Eleguá（道路与门扉）、Ogún（铁与劳动）、Changó（雷电与火焰）。"
-  deepDive: "Orishas 的身体词汇植根于约鲁巴 / Lucumí 祭祀传统与自然意象（Sublette 2004；Daniel 1995；Thompson 1974）：Oshún 的柔和胸肩波动、Yemayá 的浪涌式起伏、Changó 的爆发性下沉重拍，直接塑造了古巴 Rumba 与现代 Salsa Shines 的躯干表达。至于现代 Popping 舞者常注意到的胸廓与脊柱分化相似感，在学术上更宜放在 Gottschild（1996）所论述的“非裔美学多中心性（polycentrism）”大框架下理解，而非二者之间存在直接传入弗雷斯诺的历史谱系。"
+  deepDive: "Orishas 的身体词汇深植于约鲁巴 / Lucumí 宇宙观、Batá 圣鼓对话与自然意象（Sublette 2004；Daniel 1995；Thompson 1974）：Oshún 的柔和胸肩波动如溪流涟漪，Yemayá 的起伏如海洋浪涌，Changó 的爆发性下沉呼应雷电重拍，Eleguá 的灵巧转折则象征道路与门扉的开启。这套神圣躯干表达构成了古巴 Rumba 与现代 Salsa 身体律动的深层源泉。"
   pioneers:
     - "Yoruba / Lucumí 祭祀社群"
     - "Conjunto Folklórico Nacional de Cuba"
@@ -167,6 +167,8 @@
     - "Arsenio Rodríguez"
   pioneerIds:
     - "arsenio-rodriguez"
+    - "celia-cruz"
+    - "machito-bauza"
   geo:
     lat: 23.1136
     lng: -82.3666
@@ -200,6 +202,10 @@
     - "Millie Donay"
   pioneerIds:
     - "tito-puente"
+    - "izzy-sanabria"
+    - "eddie-torres"
+    - "benny-goodman"
+    - "machito-bauza"
   geo:
     lat: 40.7420
     lng: -73.9920
@@ -314,8 +320,8 @@
   subtitle: "1970s · 纽约 · Fania 唱片"
   soloOrPartner: "partner"
   setting: "social"
-  summary: "1960 年代末，Fania 唱片把古巴 son、mambo、boogaloo 与纽约拉丁社群的声音整合成 salsa（酱汁，混合之意）。1970 年代它成为跨国的拉丁舞总称，并吸收 boogaloo 的切分进入双人舞。"
-  deepDive: "Salsa 的交叉步、转体节奏与单人拆步（shines）和街头舞生态有着千丝万缕的联系：在 1970–80 年代纽约，同一批拉丁青年既跳 Salsa，也跳 Breaking（Toprock）与 House，让交叉步与节律基因在俱乐部与街头之间自然串流。"
+  summary: "1960 年代末至 1970 年代，Fania 唱片创始人 Johnny Pacheco 与 Jerry Masucci 携手艺术总监、平面设计师兼《Latin NY》创办人及主持 Izzy Sanabria，将“Salsa”（酱汁，混合之意）推向全球，成为统一古巴 Son、Mambo、Boogaloo 与纽约拉丁社群声音的文化与商业总称；Eddie Torres（“曼波之王”）随后系统整理了纽约 Salsa On2 / Mambo 的节拍与单人拆步（shines）教学法。"
+  deepDive: "Salsa 既承载了 Fania 厂牌的跨国视觉与传播叙事，也因 Eddie Torres 对 On2 律动与 shines 步法的体系化规范而具备全球可教学性。其交叉步、转体节奏与单人拆步和街头舞生态高度交叠：在 1970–80 年代纽约，同一批拉丁青年既跳 Salsa，也跳 Breaking（Toprock）与 House，让交叉步与节律基因在俱乐部与街头之间自然串流。"
   pioneers:
     - "Fania All-Stars"
     - "Eddie Torres"
@@ -323,6 +329,11 @@
     - "Johnny Pacheco"
   pioneerIds:
     - "johnny-pacheco"
+    - "izzy-sanabria"
+    - "eddie-torres"
+    - "celia-cruz"
+    - "machito-bauza"
+    - "crazy-legs"
   geo:
     lat: 40.7420
     lng: -73.9920
@@ -378,7 +389,7 @@
   soloOrPartner: "partner"
   setting: "social"
   summary: "由西班牙加的斯的 Korke Escalona 与 Judith Cordero 创立的现代双人分支：在保留 Bachata 基础拍点框架的前提下，大幅引入身体波浪（body waves）、头部滚转（head rolls）与胸廓隔离，强调跟随流行慢歌旋律的呼吸感。"
-  deepDive: "根据 Korke Escalona 与 Judith Cordero 的公开访谈及教学方法论（korke-judith-method），Bachata Sensual 的身体控制主要融合了现代舞、爵士/抒情舞的身体隔离，以及 Judith 本人的芭蕾与艺术体操训练背景，再通过双人引带张力贴合旋律呼吸。它与 Popping 的 Snake Wave 之间若做对比，仅属于生物力学或教学法层面的平行类比，并不存在历史传承关系。"
+  deepDive: "Korke Escalona 与 Judith Cordero 在西班牙加的斯创立 Bachata Sensual，将当代舞、爵士/抒情舞的身体隔离，以及芭蕾与艺术体操的脊柱控制和延伸力学融入 Bachata 双人引带框架（korke-judith-method）。通过细腻的张力传导与呼吸节奏，舞者得以在双人贴合中呈现连贯的躯干波浪与旋律起伏。"
   pioneers:
     - "Korke Escalona"
     - "Judith Cordero"

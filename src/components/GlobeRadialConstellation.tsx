@@ -16,12 +16,33 @@ import type {
   Edge,
   MoveDNA,
   MusicBar,
+  PioneerCategory,
   PioneerProfile,
   StyleNode,
 } from '../types/atlas';
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage } from '../i18n/LanguageContext';
+import type { UiKey } from '../i18n/ui';
 import { computeRadialSatellites, type ViewportBounds } from '../utils/labelLayout';
+
+const PIONEER_CAT_META: Record<PioneerCategory, { labelKey: UiKey; className: string }> = {
+  dancer: {
+    labelKey: 'pioneer.catDancer',
+    className: 'border-amber-300/35 bg-amber-500/12 text-amber-200',
+  },
+  musician: {
+    labelKey: 'pioneer.catMusician',
+    className: 'border-emerald-300/35 bg-emerald-500/12 text-emerald-200',
+  },
+  dj: {
+    labelKey: 'pioneer.catDj',
+    className: 'border-sky-300/35 bg-sky-500/12 text-sky-200',
+  },
+  architect: {
+    labelKey: 'pioneer.catArchitect',
+    className: 'border-purple-300/35 bg-purple-500/12 text-purple-200',
+  },
+};
 
 export type GlobeFocus =
   | { type: 'city'; clusterId: string }
@@ -515,12 +536,23 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       },
     ];
 
-    // Up to 2 pioneers
+    // Up to 2 diverse pioneers (preferring different categories when available)
     const pioneerIdSet = new Set(style.pioneerIds ?? []);
     const matchedPioneers = (data.pioneers ?? []).filter(
       (p) => pioneerIdSet.has(p.id) || (p.styleIds ?? []).includes(style.id),
     );
-    for (const p of matchedPioneers.slice(0, 2)) {
+    const selectedPioneers: PioneerProfile[] = [];
+    if (matchedPioneers.length > 0) {
+      selectedPioneers.push(matchedPioneers[0]);
+      if (matchedPioneers.length > 1) {
+        const firstCat = matchedPioneers[0].category;
+        const diverse = firstCat
+          ? matchedPioneers.slice(1).find((p) => p.category && p.category !== firstCat)
+          : undefined;
+        selectedPioneers.push(diverse ?? matchedPioneers[1]);
+      }
+    }
+    for (const p of selectedPioneers) {
       const displayName = truncateText(isEn ? p.name : p.cnName || p.name, 14);
       const w = Math.round(Math.min(168, Math.max(118, estimateTextWidth(displayName) + 46)));
       descriptors.push({
@@ -1217,24 +1249,37 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       )
       .sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
 
+    const catMeta = pioneer.category ? PIONEER_CAT_META[pioneer.category] : null;
+
     const cardContent = (
       <div className="space-y-2.5">
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-start gap-3 min-w-0">
             {renderAvatar(pioneer, 'h-14 w-14 rounded-xl shadow-md', 'text-base')}
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[10px] text-amber-200/85">
-                <User className="h-3 w-3" />
-                <span>{t('constellation.bioHint')}</span>
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-amber-200/85">
+                {catMeta ? (
+                  <span
+                    className={`inline-flex items-center rounded-full border px-1.5 py-0.5 text-[9.5px] font-medium leading-none ${catMeta.className}`}
+                  >
+                    {t(catMeta.labelKey)}
+                  </span>
+                ) : (
+                  <>
+                    <User className="h-3 w-3" />
+                    <span>{t('constellation.bioHint')}</span>
+                  </>
+                )}
+                <span className="font-mono text-[10px] text-museum-muted">{pioneer.era}</span>
               </div>
-              <h3 className="mt-0.5 text-sm font-semibold leading-snug text-museum-ink">
+              <h3 className="mt-1 text-sm font-semibold leading-snug text-museum-ink">
                 {pioneer.name}
               </h3>
               {pioneer.cnName && !isEn && (
                 <p className="text-xs text-amber-200/90 leading-tight">{pioneer.cnName}</p>
               )}
               <p className="mt-0.5 text-[10px] text-museum-muted">
-                {pioneer.role} · <span className="font-mono">{pioneer.era}</span>
+                {pioneer.role}
               </p>
             </div>
           </div>

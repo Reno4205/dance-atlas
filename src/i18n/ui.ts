@@ -118,6 +118,14 @@ export const UI_STRINGS = {
   'globe.cityPillTooltipSingle': { zh: '{city} · {title}', en: '{city} · {title}' },
 
   // ===== constellation.* =====
+  'pioneer.catDancer': { zh: '舞者', en: 'Dancer' },
+  'pioneer.catMusician': { zh: '音乐人', en: 'Musician' },
+  'pioneer.catDj': { zh: 'DJ / 派对', en: 'DJ / Selector' },
+  'pioneer.catArchitect': { zh: '文化 / 品牌推手', en: 'Cultural Architect' },
+  'pioneer.countScroll': { zh: '{count} 位 · 左右滑动', en: '{count} figures · scroll' },
+  'pioneer.crossStyles': { zh: '跨 {count} 舞种', en: '{count} styles' },
+  'pioneer.prevAria': { zh: '查看上一位先驱', en: 'Previous pioneer' },
+  'pioneer.nextAria': { zh: '查看下一位先驱', en: 'Next pioneer' },
   'constellation.unknownCity': { zh: '未知城市', en: 'Unknown city' },
   'constellation.sameCityStyles': {
     zh: '同城其他舞种 ({count})',

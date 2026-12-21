@@ -1,5 +1,6 @@
-# Dance Atlas · 关键先驱与推动者档案（25 位）
+# Dance Atlas · 关键先驱与推动者档案（40 位）
 - id: boogaloo-sam
+  category: "dancer"
   name: "Sam 'Boogaloo Sam' Solomon"
   cnName: "布加卢·萨姆"
   era: "1975–当代"
@@ -12,6 +13,7 @@
   photoCredit: "YouTube 影像帧 · Boogaloo Sam | ChinaFunk.cn Special Interview"
 
 - id: don-campbell
+  category: "dancer"
   name: "Don Campbell"
   cnName: "唐·坎贝尔"
   era: "1969–2020"
@@ -24,6 +26,7 @@
   photoCredit: "YouTube 影像帧 · Don Campbellock explains the origin of Locking"
 
 - id: larry-thompson
+  category: "dancer"
   name: "Larry Thompson"
   cnName: "拉里·汤普森"
   era: "1966–1970s"
@@ -36,6 +39,7 @@
   photoCredit: "YouTube 影像帧 · Pirate and The Easy Walkers Preservatory"
 
 - id: kool-herc
+  category: "dj"
   name: "DJ Kool Herc"
   cnName: "库尔·赫克"
   era: "1973–当代"
@@ -48,6 +52,7 @@
   photoCredit: "Mika Väisänen · Wikimedia Commons (CC BY-SA 4.0)"
 
 - id: frankie-manning
+  category: "dancer"
   name: "Frankie Manning"
   cnName: "弗兰基·曼宁"
   era: "1930s–2009"
@@ -60,6 +65,7 @@
   photoCredit: "The Riz · Wikimedia Commons (CC BY-SA 2.0)"
 
 - id: nicholas-brothers
+  category: "dancer"
   name: "Nicholas Brothers"
   cnName: "尼古拉斯兄弟"
   era: "1930s–1990s"
@@ -72,6 +78,7 @@
   photoCredit: "James Kollar / Radio City, N.Y. · Wikimedia Commons (Public domain)"
 
 - id: crystal-labeija
+  category: "dancer"
   name: "Crystal LaBeija"
   cnName: "克里斯托·拉贝哈"
   era: "1960s–1982"
@@ -84,6 +91,7 @@
   photoCredit: "Wikipedia (Fair use)"
 
 - id: tyrone-proctor
+  category: "dancer"
   name: "Tyrone Proctor"
   cnName: "泰伦·普罗克托"
   era: "1970s–2020"
@@ -96,6 +104,7 @@
   photoCredit: "YouTube 影像帧 · Tyrone Proctor & Princess Lockerooo | Ginger NY"
 
 - id: frankie-knuckles
+  category: "dj"
   name: "Frankie Knuckles"
   cnName: "弗兰基·纳克尔斯"
   era: "1977–2014"
@@ -108,6 +117,7 @@
   photoCredit: "HaeB · Wikimedia Commons (CC BY-SA 4.0)"
 
 - id: brian-footwork-green
+  category: "dancer"
   name: "Brian 'Footwork' Green"
   cnName: "布莱恩·格林"
   era: "1990s–当代"
@@ -120,6 +130,7 @@
   photoCredit: "YouTube 影像帧 · Brian 'Footwork' Green Judge Demo (Respect My Talent 2014)"
 
 - id: larry-levan
+  category: "dj"
   name: "Larry Levan"
   cnName: "拉里·莱文"
   era: "1977–1992"
@@ -132,6 +143,7 @@
   photoCredit: "Wikipedia (Fair use)"
 
 - id: tommy-the-clown
+  category: "dancer"
   name: "Tommy the Clown"
   cnName: "小丑汤米"
   era: "1992–当代"
@@ -144,6 +156,7 @@
   photoCredit: "YouTube 影像帧 · Tommy The Clown Tells His Life Story (VladTV)"
 
 - id: tight-eyez
+  category: "dancer"
   name: "Tight Eyez"
   cnName: "泰特·艾兹"
   era: "2000–当代"
@@ -156,6 +169,7 @@
   photoCredit: "YouTube 影像帧 · Tight Eyez explains what KRUMP is"
 
 - id: rp-boo
+  category: "dj"
   name: "RP Boo"
   cnName: "RP 布"
   era: "1990s–当代"
@@ -168,6 +182,7 @@
   photoCredit: "swimfinfan from Chicago · Wikimedia Commons (CC BY-SA 2.0)"
 
 - id: lil-buck
+  category: "dancer"
   name: "Lil Buck"
   cnName: "小巴克"
   era: "2000s–当代"
@@ -180,6 +195,7 @@
   photoCredit: "YouTube 影像帧 · Lil Buck & Yo-Yo Ma - The Swan"
 
 - id: los-munequitos
+  category: "musician"
   name: "Los Muñequitos de Matanzas"
   cnName: "马坦萨斯小木偶乐团"
   era: "1952–当代"
@@ -192,6 +208,7 @@
   photoCredit: "YouTube 影像帧 · Guaguancó: Los Muñequitos de Matanzas"
 
 - id: arsenio-rodriguez
+  category: "musician"
   name: "Arsenio Rodríguez"
   cnName: "阿尔塞尼奥·罗德里格斯"
   era: "1930s–1970"
@@ -204,6 +221,7 @@
   photoCredit: "Wikimedia Commons (Public domain)"
 
 - id: tito-puente
+  category: "musician"
   name: "Tito Puente"
   cnName: "蒂托·普恩特"
   era: "1940s–2000"
@@ -216,6 +234,7 @@
   photoCredit: "Wikimedia Commons (CC BY-SA 2.0)"
 
 - id: johnny-pacheco
+  category: "musician"
   name: "Johnny Pacheco"
   cnName: "强尼·帕切科"
   era: "1964–2021"
@@ -228,6 +247,7 @@
   photoCredit: "Hykso623 · Wikimedia Commons (CC BY-SA 4.0)"
 
 - id: joe-cuba
+  category: "musician"
   name: "Joe Cuba"
   cnName: "乔·库巴"
   era: "1960s–2009"
@@ -240,6 +260,7 @@
   photoCredit: "YouTube 影像帧 · Joe Cuba last interview: 2006 Salsa Sunday"
 
 - id: korke-judith
+  category: "dancer"
   name: "Korke & Judith"
   cnName: "科克与朱迪丝"
   era: "2008–当代"
@@ -252,6 +273,7 @@
   photoCredit: "YouTube 影像帧 · Korke & Judith Demo (Sensual Bachata Festival)"
 
 - id: pierre-lavelle
+  category: "dancer"
   name: "Pierre Lavelle"
   cnName: "皮埃尔·拉维尔"
   era: "1940s–1950s"
@@ -264,6 +286,7 @@
   photoCredit: "YouTube 影像帧 · Pierre and Lavelle demonstration circa 1960"
 
 - id: bogle
+  category: "dancer"
   name: "Bogle (Gerald Levy)"
   cnName: "博格尔"
   era: "1990s–2005"
@@ -276,6 +299,7 @@
   photoCredit: "YouTube 影像帧 · Dancehall Society (Bogle archival portrait)"
 
 - id: mestre-bimba
+  category: "dancer"
   name: "Mestre Bimba"
   cnName: "宾巴大师"
   era: "1930s–1974"
@@ -288,6 +312,7 @@
   photoCredit: "Wikipedia (Fair use)"
 
 - id: lia-kim
+  category: "dancer"
   name: "Lia Kim"
   cnName: "莉亚·金"
   era: "2014–当代"
@@ -298,3 +323,198 @@
   signatureNote: "带领 1MILLION 频道突破两千万订阅，把首尔打造成洛杉矶之外最大的商业编舞输出中心。"
   photo: "/pioneers/lia-kim.jpg"
   photoCredit: "SBS Radio 에라오 · Wikimedia Commons (CC BY 3.0)"
+
+- id: izzy-sanabria
+  category: "architect"
+  name: "Izzy Sanabria"
+  cnName: "伊齐·萨纳布里亚"
+  era: "1960s–2000s"
+  city: "曼哈顿 / 布朗克斯 · Manhattan / Bronx, NYC"
+  role: "Fania 艺术总监 · 《Latin NY》出版人 · 传奇主持“Mr. Salsa”"
+  bio: "作为 Fania 唱片的核心平面设计师、艺术总监与《Latin NY》杂志创办人，Izzy Sanabria 与 Fania All-Stars 一同将“Salsa”这一原本指代酱汁的日常词汇，打造成横跨唱片封套、电视节目与纽约拉丁社群的统一文化品牌。身为 Fania 演出的灵魂主持人“Mr. Salsa”，他用极具感染力的双语舞台串场与视觉体系，让来自古巴、波多黎各、多米尼加与纽约的多元声音凝聚在同一面旗帜之下。"
+  styleIds: ["salsa", "mambo"]
+  signatureNote: "以唱片封套设计、《Latin NY》媒体阵地与“Mr. Salsa”之名，亲手确立了 Salsa 作为全球文化符号的商业与审美版图。"
+  photo: "/pioneers/izzy-sanabria.jpg"
+  photoCredit: "YouTube 影像帧 · Exclusive Interview with Izzy Sanabria (Salsa Legends And Masters Academy)"
+
+- id: eddie-torres
+  category: "dancer"
+  name: "Eddie Torres"
+  cnName: "埃迪·托雷斯"
+  era: "1970s–当代"
+  city: "曼哈顿 / 布朗克斯 · Manhattan / Bronx, NYC"
+  role: "“Mambo 之王” · 纽约 Salsa On2 教学体系奠基人"
+  bio: "被誉为“The Mambo King”的 Eddie Torres 将纽约 Palladium 黄金时代的 Mambo 律动与古巴 Son 的重音听感系统梳理，凝练成清晰易学的 On2 拍点结构与 Shines（个人脚步）训练大纲。半个世纪以来，他在曼哈顿与布朗克斯培养了数代世界级舞者与导师，使纽约式 Salsa On2 得以跨越语言与地域，成为全球拉丁社交舞池最具辨识度的经典语汇。"
+  styleIds: ["salsa", "mambo"]
+  signatureNote: "将街头与舞厅口传的 Mambo 拍感，转化为可供全世界舞者系统掌握的 On2 教学标准。"
+  photo: "/pioneers/eddie-torres.jpg"
+  photoCredit: "YouTube 影像帧 · Entrevista al Maestro Eddie Torres (RosarioSalsa)"
+
+- id: celia-cruz
+  category: "musician"
+  name: "Celia Cruz"
+  cnName: "塞莉亚·克鲁斯"
+  era: "1950s–2003"
+  city: "哈瓦那 / 纽约 · Havana / New York"
+  role: "“Salsa 女王” · Sonora Matancera 主唱 · Fania 传奇声音"
+  bio: "生于哈瓦那的 Celia Cruz 最初作为古巴传奇乐队 Sonora Matancera 的主唱享誉拉美，移居美国后迅速成为 Fania 唱片与 Fania All-Stars 最具号召力的声音灵魂。她那穿透力惊人的嗓音、炽热的即兴呼喊与招牌口号“¡Azúcar!”将古巴 Son 的优雅根基无缝嫁接到纽约 Salsa 的都市爆发力之中，点燃了整整几代拉丁舞池的集体记忆。"
+  styleIds: ["salsa", "cuban-son"]
+  signatureNote: "一生录制逾七十张专辑，以一声高亢的“¡Azúcar!”成为横跨古巴 Son 与纽约 Salsa 的永恒图腾。"
+  photo: "/pioneers/celia-cruz.jpg"
+  photoCredit: "Wikimedia Commons · Celia Cruz (2000)"
+
+- id: benny-goodman
+  category: "musician"
+  name: "Benny Goodman"
+  cnName: "本尼·古德曼"
+  era: "1930s–1960s"
+  city: "纽约 / 芝加哥 · New York / Chicago"
+  role: "“Swing 之王” · Savoy 舞厅传奇乐队领队"
+  bio: "单簧管演奏家兼乐队指挥 Benny Goodman 以凌厉精准的摇摆大乐队编排成为 1930 年代“Swing 时代”的象征，他率领的乐队曾多次与黑人乐队在哈莱姆 Savoy 舞厅同台飙演，直接助推 Lindy Hop 风靡全美。1949 年他又委约古巴作曲家 Chico O'Farrill 创作《Undercurrent Blues》，成为连接摇摆大乐队与纽约非裔古巴爵士及 Mambo 圈层的关键跨界桥梁。"
+  styleIds: ["lindy", "mambo"]
+  signatureNote: "1938 年率领种族融合乐队登上卡内基音乐厅，晚后亦通过与 Chico O'Farrill 的合作串联起 Swing 与拉丁爵士脉络。"
+  photo: "/pioneers/benny-goodman.jpg"
+  photoCredit: "Wikimedia Commons · Benny Goodman (1942)"
+
+- id: machito-bauza
+  category: "musician"
+  name: "Machito & Mario Bauzá"
+  cnName: "马奇托与马里奥·鲍萨"
+  era: "1940s–1980s"
+  city: "哈瓦那 / 哈莱姆 · Havana / Harlem, NYC"
+  role: "Afro-Cuban Jazz（非裔古巴爵士）联合开创者"
+  bio: "小号手兼编曲家 Mario Bauzá 早在 1930 年代便效力于哈莱姆 Savoy 舞厅 Chick Webb 的摇摆大乐队，随后与妹夫、歌手兼沙锤演奏家 Machito（Frank Grillo）于 1940 年共同组建 Machito and his Afro-Cubans。他们首次把古巴 Son 打击乐引擎与爵士大乐队铜管和声深度融合，直接催生了非裔古巴爵士与 Palladium 时代的 Mambo，也为后来的纽约 Salsa 奠定了声响蓝图。"
+  styleIds: ["lindy", "mambo", "cuban-son", "salsa"]
+  signatureNote: "Bauzá 从 Savoy 摇摆乐池走向拉丁打击乐阵地，一手搭起 Swing、Cuban Son、Mambo 与 Salsa 的百年音桥。"
+  photo: "/pioneers/machito-bauza.jpg"
+  photoCredit: "Wikimedia Commons · Machito and his sister Graciella Grillo"
+
+- id: james-brown
+  category: "musician"
+  name: "James Brown"
+  cnName: "詹姆斯·布朗"
+  era: "1950s–2006"
+  city: "奥古斯塔 / 纽约 · Augusta / New York"
+  role: "“灵魂乐教父” · Funk 切分节奏缔造者"
+  bio: "James Brown 以强调第一拍重音的“On the One”律动彻底改写了流行音乐的节奏语法，其乐队炸裂的鼓点段落（funk breaks）与极具爆发力的“Get on the Good Foot”脚下滑步，成为无数街舞世代的精神图腾。无论是布朗克斯最初的 Breaking 圈子，还是西海岸的 Locking、Oakland Boogaloo、Popping 与 Hip-Hop 社交舞，都在他的呼吸与鼓点中找到了身体的发力起点。"
+  styleIds: ["breaking", "locking", "oakboog", "popping", "hipparty"]
+  signatureNote: "他的唱片不仅是 DJ Kool Herc 最常循环的 break 源头，其舞台脚步本身就是街舞史的活教材。"
+  photo: "/pioneers/james-brown.jpg"
+  photoCredit: "Wikimedia Commons · James Brown (1996)"
+
+- id: chick-webb
+  category: "musician"
+  name: "Chick Webb"
+  cnName: "奇克·韦布"
+  era: "1926–1939"
+  city: "哈莱姆 · Harlem, NYC"
+  role: "Savoy 舞厅驻场鼓王兼乐队领队"
+  bio: "身材瘦小却拥有雷霆般爆发力的鼓手 Chick Webb，是哈莱姆传奇舞厅 Savoy Ballroom 最具统治力的驻场乐队领队。他精准凶猛的踩镲推进与即兴鼓点独奏不仅在著名的“乐队对决”中击败包括 Benny Goodman 在内的诸多劲旅，更用沸腾的速度与弹性直接塑造了 Lindy Hop 黄金时代的集体狂欢与空中抛接节奏。"
+  styleIds: ["lindy"]
+  signatureNote: "在他的鼓声里，Savoy 的弹簧木地板整夜震颤，诞生了摇摆舞史上最炽热的夜晚。"
+  photo: "/pioneers/chick-webb.jpg"
+  photoCredit: "YouTube 影像帧 · Chick Webb & his Orchestra (1934, Stompin' at the Savoy)"
+
+- id: david-mancuso
+  category: "dj"
+  name: "David Mancuso"
+  cnName: "大卫·曼库索"
+  era: "1970–2016"
+  city: "曼哈顿 · Manhattan, NYC"
+  role: "The Loft 创办人 · 现代俱乐部聚会伦理先驱"
+  bio: "1970 年情人节，David Mancuso 在曼哈顿私人阁楼举办了名为“Love Saves the Day”的首次派对，从此孕育出传奇空间 The Loft。他摒弃商业酒吧规则与刻意混音炫技，以发烧级全频音响、跨曲风完整播放唱片与温暖平等的社区氛围，深刻启发了 Larry Levan 与 Frankie Knuckles，为 Disco 与纽约 House 俱乐部文化确立了最初的精神原点。"
+  styleIds: ["disco", "houseny"]
+  signatureNote: "没有酒牌与门禁歧视的私人舞池，重新定义了现代夜店作为城市乌托邦的可能。"
+  photo: "/pioneers/david-mancuso.jpg"
+  photoCredit: "YouTube 影像帧 · David Mancuso & The Loft | Maestro (2003, Boiler Room TV)"
+
+- id: ejoe-wilson
+  category: "dancer"
+  name: "Ejoe Wilson"
+  cnName: "伊乔·威尔逊"
+  era: "1980s–当代"
+  city: "曼哈顿 / 哈莱姆 · Manhattan / Harlem, NYC"
+  role: "纽约 House Dance 支柱舞者 · Mop Top 成员"
+  bio: "成长于 Sound Factory 与 Shelter 等传奇地下俱乐部的 Ejoe Wilson，是经典纪录片《Check Your Body at the Door》的核心主角与 Mop Top 舞团的重要代表。他把 Hip-Hop 社交律动的街头松弛感与灵动繁复的 House 脚步融为一体，并在过去数十年间奔赴全球各大赛事担任评委与导师，将纽约俱乐部最原汁原味的自由精神薪火相传。"
+  styleIds: ["houseny", "hipparty"]
+  signatureNote: "以如行云流水般的身体波浪与音乐对话感，定义了当代全球 House 舞池的审美标杆。"
+  photo: "/pioneers/ejoe-wilson.jpg"
+  photoCredit: "YouTube 影像帧 · EJOE WILSON: Life, Dance, Battles, and Lessons from a Legend (Versa-Style)"
+
+- id: shabba-doo
+  category: "dancer"
+  name: "Adolfo \"Shabba-Doo\" Quiñones"
+  cnName: "夏巴-杜"
+  era: "1970s–2020"
+  city: "洛杉矶 · Los Angeles, CA"
+  role: "The Lockers 核心成员 · 电影《Breakin'》男主"
+  bio: "Adolfo “Shabba-Doo” Quiñones 是西海岸传奇舞团 The Lockers 的元老成员，以敏捷凌厉的 Locking 技巧、优雅的银幕台风与充满戏剧性的肢体表达著称。1984 年他与 Boogaloo Shrimp 主演的电影《Breakin'》（国内译名《霹雳舞》）引爆全球票房，首次将西海岸 Locking、Popping 与 Waacking 文化大规模带进全世界年轻人的客厅与街头。"
+  styleIds: ["locking", "waacking", "popping"]
+  signatureNote: "一部《Breakin'》让全球无数零基础少年第一次在银幕上看见街舞的震撼魔力。"
+  photo: "/pioneers/shabba-doo.jpg"
+  photoCredit: "Wikipedia · Shabba Doo in the 1980s (Fair use)"
+
+- id: popin-pete
+  category: "dancer"
+  name: "Timothy \"Popin' Pete\" Solomon"
+  cnName: "波平·皮特"
+  era: "1970s–当代"
+  city: "弗雷斯诺 · Fresno, CA"
+  role: "Electric Boogaloos 核心成员 · Popping 技法大师"
+  bio: "作为 Boogaloo Sam 的弟弟与 Electric Boogaloos 的灵魂成员，Popin' Pete 在家族开创的体系之上进一步打磨出极富辨识度的 Sleepy Style、Wet/Loose 流体质感与高密度控制技法。从与 Michael Jackson 同台合作《Thriller》《Smooth Criminal》到数十年来穿梭世界各地授课，他亲手将 Popping 与西海岸 Funk Styles 的精细颗粒度传授给了全球数代舞者。"
+  styleIds: ["popping", "ebs", "tech"]
+  signatureNote: "既是经典时代的见证者与创造者，也是将 Popping 细节教学推向全球舞台的常青导师。"
+  photo: "/pioneers/popin-pete.jpg"
+  photoCredit: "Wikimedia Commons · Popin' Pete"
+
+- id: crazy-legs
+  category: "dancer"
+  name: "Richard \"Crazy Legs\" Colón"
+  cnName: "疯狂腿"
+  era: "1977–当代"
+  city: "布朗克斯 · Bronx, NYC"
+  role: "Rock Steady Crew 主席 · 嘻哈 Breaking 传奇"
+  bio: "作为波多黎各裔布朗克斯舞者，Richard “Crazy Legs” Colón 是史上最具影响力的 Breaking 舞团 Rock Steady Crew 的长期主席。从 1983 年经典电影《Flashdance》中的惊艳客串到数十年来守护嘻哈社区记忆，他不仅推动了 Breaking 地板动作的体系化与全球化，也用身上流淌的拉丁律动成为连接布朗克斯 Breaking 与纽约 Salsa 音乐性的鲜活桥梁。"
+  styleIds: ["breaking", "salsa"]
+  signatureNote: "以一句“Hip-Hop is not just a dance, it's our history”守护着布朗克斯街头的文化根脉。"
+  photo: "/pioneers/crazy-legs.jpg"
+  photoCredit: "YouTube 影像帧 · Interview With Crazy Legs President of Rock Steady Crew (HitFirstBoxing)"
+
+- id: jack-cole
+  category: "dancer"
+  name: "Jack Cole"
+  cnName: "杰克·科尔"
+  era: "1930s–1974"
+  city: "纽约 / 好莱坞 · New York / Hollywood"
+  role: "“戏剧爵士舞之父” · 百老汇与电影爵士奠基人"
+  bio: "Jack Cole 被公认为“戏剧爵士舞之父”，他大胆将非裔美国人的 Lindy Hop 节奏、东印度古典舞的精细隔离（isolations）与现代舞的力量控制熔于一炉，为好莱坞黄金时代与百老汇舞台建立起锋利、性感、极具张力的视觉语汇。他的动作美学深刻塑造了 Bob Fosse、Gwen Verdon 等后世巨匠，也成为当代商业 Jazz Funk 的远古基因之一。"
+  styleIds: ["jazz", "jazzfunk"]
+  signatureNote: "将身体胸廓、肩颈与骨盆的独立隔离训练系统化，彻底改写了现代舞台爵士舞的语法。"
+  photo: "/pioneers/jack-cole.jpg"
+  photoCredit: "Library of Congress · Wikimedia Commons (Public domain)"
+
+- id: willi-ninja
+  category: "dancer"
+  name: "Willi Ninja"
+  cnName: "威利·忍者"
+  era: "1980s–2006"
+  city: "哈莱姆 · Harlem, NYC"
+  role: "“Vogue 教父” · House of Ninja 创办人"
+  bio: "绰号“Godfather of Voguing”的 Willi Ninja 是哈莱姆传奇家族 House of Ninja 的创办人，也是 1990 年经典纪录片《Paris Is Burning》中最具光彩的灵魂人物。他融合埃及壁画线条、武术定格与高级时装 T 台美学，把 Ballroom 地下竞技场的 Vogue 塑造成极具雕塑感与尊严感的现代身体艺术，并最终将其带上国际时装周、MV 与全球主流文化舞台。"
+  styleIds: ["ballroom", "vogenew", "madonna"]
+  signatureNote: "以如刀锋般精准的几何折角与优雅台步，让哈莱姆 Ballroom 的地下荣耀照亮世界。"
+  photo: "/pioneers/willi-ninja.jpg"
+  photoCredit: "Wikimedia Commons · Willi Ninja, NYC, 1994"
+
+- id: leiomy-maldonado
+  category: "dancer"
+  name: "Leiomy Maldonado"
+  cnName: "莱奥米·马尔多纳多"
+  era: "2000s–当代"
+  city: "布朗克斯 / 哈莱姆 · Bronx / Harlem, NYC"
+  role: "“Vogue 神奇女侠” · 当代 Vogue Femme 革新者"
+  bio: "被誉为“Wonder Woman of Vogue”的 Leiomy Maldonado 是当代 Vogue Femme 最具影响力的舞者与编舞家之一，以电光火石般的甩发、极高难度的旋转落地（dip/death drop）与极具戏剧统治力的台风著称。她独创的标志性动作“Leiomy Lolly”不仅风靡全球 Ballroom 赛场，也被众多国际流行巨星致敬借鉴，并成为连接地下 House 社群与电视银幕的代表性旗帜。"
+  styleIds: ["voguefem", "ballroom"]
+  signatureNote: "标志性的“Leiomy Lolly”甩发定格，成为二十一世纪全球 Vogue Femme 的视觉名片。"
+  photo: "/pioneers/leiomy-maldonado.jpg"
+  photoCredit: "Ebru Yildiz · Wikimedia Commons"

@@ -74,6 +74,7 @@ const PioneerProfileSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   cnName: z.string().optional(),
+  category: z.enum(['dancer', 'musician', 'dj', 'architect']).optional(),
   era: z.string().min(1),
   city: z.string().min(1),
   role: z.string().min(1),

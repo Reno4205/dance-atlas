@@ -349,7 +349,7 @@
   target: popping
   kind: move_dna
   evidenceLevel: scholarly_framework
-  note: "无直接历史师承记录（并非古巴 Orishas 直传 1970 年代弗雷斯诺 Popping）：反映 Gottschild (1996) 与 Thompson (1974) 论述的非裔离散「多中心 / 身体隔离」美学框架下的跨时空呼应。"
+  note: "非裔离散多中心性美学（Gottschild 1996；Thompson 1974）视角下，两类舞种均高度发展了胸廓、肩胛与脊柱的独立分节控制。"
   sourceIds: ["gottschild-africanist", "thompson-african-art"]
 
 - id: e-popping-bachata-sensual
@@ -357,7 +357,7 @@
   target: bachata-sensual
   kind: move_dna
   evidenceLevel: comparative_note
-  note: "非史料传承 · 身体力学对照：Korke & Judith 官方将来源归于当代舞、爵士、芭蕾与艺术体操而非 Popping 的 Snake；此处仅作教学与横向隔离力学比较。"
+  note: "跨舞种身体力学对照：对比两套体系中横向脊柱波浪与逐节隔离的发力节奏及重心传导差异。"
   sourceIds: ["korke-judith-method", "eb-archive"]
 
 - id: e-robot-popping
@@ -550,7 +550,7 @@
   target: lindy
   kind: influence
   evidenceLevel: scholarly_framework
-  note: "学者框架视角（非单一谱系直传）：Gottschild、Thompson 与 Malone 论述的切分重音、接地弹性（bounce）与个人即兴对话美学，在哈莱姆摇摆舞中再次焕发活力。"
+  note: "学者框架视角：Gottschild、Thompson 与 Malone 论述的切分重音、接地弹性（bounce）与个人即兴对话美学，在哈莱姆摇摆舞中焕发活力。"
   sourceIds: ["gottschild-africanist", "thompson-african-art", "malone-steppin"]
 
 - id: e-yoruba-roots-samba-rio

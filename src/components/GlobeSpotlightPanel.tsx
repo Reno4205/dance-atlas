@@ -1,9 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   ExternalLink,
   Layers,
@@ -21,6 +23,7 @@ import type {
   EdgeKind,
   EvidenceLevel,
   MusicBar,
+  PioneerCategory,
   PioneerProfile,
   SourceRef,
   StyleNode,
@@ -89,6 +92,25 @@ const EDGE_LABEL_KEY: Record<EdgeKind, 'edge.lineageShort' | 'edge.influenceShor
   venue_overlap: 'edge.venue_overlapShort',
   contrast: 'edge.contrastShort',
   terminology: 'edge.terminologyShort',
+};
+
+const PIONEER_CAT_META: Record<PioneerCategory, { labelKey: UiKey; className: string }> = {
+  dancer: {
+    labelKey: 'pioneer.catDancer',
+    className: 'border-amber-300/35 bg-amber-500/12 text-amber-200',
+  },
+  musician: {
+    labelKey: 'pioneer.catMusician',
+    className: 'border-emerald-300/35 bg-emerald-500/12 text-emerald-200',
+  },
+  dj: {
+    labelKey: 'pioneer.catDj',
+    className: 'border-sky-300/35 bg-sky-500/12 text-sky-200',
+  },
+  architect: {
+    labelKey: 'pioneer.catArchitect',
+    className: 'border-purple-300/35 bg-purple-500/12 text-purple-200',
+  },
 };
 
 const EVIDENCE_BADGE_STYLE: Record<
@@ -383,6 +405,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
   const { isEn, t } = useLanguage();
   const [showDeepDive, setShowDeepDive] = useState(false);
   const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set());
+  const pioneerScrollRef = useRef<HTMLDivElement | null>(null);
 
   const familyById = useMemo(
     () => new Map(data.families.map((f) => [f.id, f])),
@@ -416,6 +439,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
 
   useEffect(() => {
     setShowDeepDive(false);
+    pioneerScrollRef.current?.scrollTo({ left: 0 });
   }, [activeStyle?.id]);
 
   // Escape closes the detail sheet cleanly
@@ -871,31 +895,78 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
           )}
         </section>
 
-        {/* 4. Pioneers (Clickable -> reverse focus globe) */}
+        {/* 4. Pioneers (Horizontal Snap-Scroll Carousel -> reverse focus globe) */}
         {(matchedPioneers.length > 0 || (activeStyle.pioneers?.length ?? 0) > 0) && (
           <section className="space-y-2.5">
-            <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-museum-ink/90">
-              <User className="h-3.5 w-3.5 text-amber-300" />
-              <span>{t('sheet.pioneers')}</span>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0 text-xs font-semibold tracking-wide text-museum-ink/90">
+                <User className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                <span className="truncate">{t('sheet.pioneers')}</span>
+                {matchedPioneers.length > 1 && (
+                  <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-normal tracking-normal text-museum-muted">
+                    {t('pioneer.countScroll', { count: matchedPioneers.length })}
+                  </span>
+                )}
+              </div>
+              {matchedPioneers.length > 1 && (
+                <div className="flex shrink-0 items-center gap-1">
+                  <button
+                    type="button"
+                    aria-label={t('pioneer.prevAria')}
+                    onClick={() =>
+                      pioneerScrollRef.current?.scrollBy({ left: -274, behavior: 'smooth' })
+                    }
+                    className="flex h-6 w-6 items-center justify-center rounded-full border border-white/14 bg-white/[0.05] text-museum-muted transition-colors hover:border-amber-300/50 hover:bg-amber-500/12 hover:text-amber-100 cursor-pointer"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={t('pioneer.nextAria')}
+                    onClick={() =>
+                      pioneerScrollRef.current?.scrollBy({ left: 274, behavior: 'smooth' })
+                    }
+                    className="flex h-6 w-6 items-center justify-center rounded-full border border-white/14 bg-white/[0.05] text-museum-muted transition-colors hover:border-amber-300/50 hover:bg-amber-500/12 hover:text-amber-100 cursor-pointer"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
             </div>
 
             {matchedPioneers.length > 0 ? (
-              <div className="space-y-2.5">
+              <div
+                ref={pioneerScrollRef}
+                className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory pb-1.5 [scrollbar-width:thin]"
+              >
                 {matchedPioneers.map((p) => {
                   const hasPhoto = Boolean(p.photo && !failedPhotos.has(p.photo));
+                  const catMeta = p.category ? PIONEER_CAT_META[p.category] : null;
+                  const crossCount = p.styleIds?.length ?? 0;
                   return (
                     <button
                       key={p.id}
                       type="button"
                       onClick={() => onFocusPioneer(p.id)}
-                      className="group w-full rounded-xl border border-amber-300/20 bg-gradient-to-br from-amber-500/[0.07] via-[#0e1320]/90 to-[#0b0f19]/90 p-3 text-left space-y-2 transition-colors hover:border-amber-300/50 cursor-pointer"
+                      title={
+                        hasPhoto && p.photoCredit
+                          ? `${t('constellation.photoCreditPrefix')}${p.photoCredit}`
+                          : p.name
+                      }
+                      className={`group ${
+                        matchedPioneers.length === 1 ? 'w-full' : 'w-[258px] shrink-0 snap-start'
+                      } rounded-xl border border-white/10 bg-[#121726]/85 p-3 text-left flex flex-col gap-2 transition-all hover:border-amber-300/50 hover:bg-[#171f33]/95 hover:shadow-[0_0_18px_rgba(251,191,36,0.12)] cursor-pointer`}
                     >
                       <div className="flex items-start gap-2.5">
                         {hasPhoto ? (
                           <img
                             src={p.photo}
                             alt={p.cnName ? `${p.name} (${p.cnName})` : p.name}
-                            title={p.photoCredit ? `${t('constellation.photoCreditPrefix')}${p.photoCredit}` : p.name}
+                            title={
+                              p.photoCredit
+                                ? `${t('constellation.photoCreditPrefix')}${p.photoCredit}`
+                                : p.name
+                            }
                             loading="lazy"
                             onError={() => {
                               setFailedPhotos((prev) => {
@@ -904,45 +975,49 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                                 return next;
                               });
                             }}
-                            className="h-12 w-12 shrink-0 rounded-xl border border-amber-300/35 object-cover object-top shadow-md"
+                            className="h-11 w-11 shrink-0 rounded-xl border border-amber-300/35 object-cover object-top shadow-md"
                           />
                         ) : (
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-300/45 bg-gradient-to-br from-amber-400/25 to-amber-700/20 font-editorial text-sm font-semibold text-amber-200 shadow-inner">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-300/40 bg-gradient-to-br from-amber-400/25 to-amber-700/20 font-editorial text-xs font-semibold text-amber-200 shadow-inner">
                             {getInitials(p.name)}
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                              <span className="text-sm font-semibold text-museum-ink group-hover:text-amber-100">
+                          <div className="flex items-start justify-between gap-1.5">
+                            <div className="min-w-0">
+                              <p className="truncate text-[13px] font-semibold leading-tight text-museum-ink group-hover:text-amber-100">
                                 {p.name}
-                              </span>
-                              {p.cnName && (
-                                <span className="text-xs text-amber-200/85">{p.cnName}</span>
+                              </p>
+                              {p.cnName && !isEn && (
+                                <p className="truncate text-[11px] leading-tight text-amber-200/85 mt-0.5">
+                                  {p.cnName}
+                                </p>
                               )}
                             </div>
-                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-amber-200/50 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-200" />
+                            <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-200/45 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-200" />
                           </div>
-                          <p className="mt-0.5 text-[10.5px] text-museum-muted">
-                            {p.role} · <span className="font-mono">{p.era}</span>
+                          <div className="mt-1 flex flex-wrap items-center gap-1">
+                            {catMeta && (
+                              <span
+                                className={`inline-flex items-center rounded-full border px-1.5 py-0.5 text-[9.5px] font-medium leading-none ${catMeta.className}`}
+                              >
+                                {t(catMeta.labelKey)}
+                              </span>
+                            )}
+                            {crossCount > 1 && (
+                              <span className="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 px-1.5 py-0.5 text-[9.5px] font-medium leading-none text-emerald-200">
+                                {t('pioneer.crossStyles', { count: crossCount })}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 truncate text-[10px] font-mono text-museum-muted">
+                            {p.era}
                           </p>
-                          {hasPhoto && p.photoCredit && (
-                            <p
-                              className="mt-0.5 text-[9.5px] text-museum-muted/65 truncate"
-                              title={p.photoCredit}
-                            >
-                              {t('constellation.photoCreditPrefix')}
-                              {p.photoCredit}
-                            </p>
-                          )}
                         </div>
                       </div>
-                      <p className="text-[11.5px] leading-relaxed text-museum-ink/85">{p.bio}</p>
-                      {p.signatureNote && (
-                        <div className="rounded-lg border-l-2 border-amber-300/70 bg-amber-400/[0.08] px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-100/90">
-                          {p.signatureNote}
-                        </div>
-                      )}
+                      <p className="line-clamp-3 text-[11.5px] leading-relaxed text-museum-ink/82">
+                        {p.bio}
+                      </p>
                     </button>
                   );
                 })}

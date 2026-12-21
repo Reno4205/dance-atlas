@@ -10,7 +10,7 @@ stops:
     focusStyleIds: ["orishas", "popping"]
     focusMoveId: "rolls-orishas-popping"
     groovePreset: "rumba-guaguanco"
-    narrative: "先听一段 Batá 圣鼓与康加鼓。古巴 Orishas 神祇舞里 Oshún 与 Yemayá 的胸廓波浪和肩部滚转，与弗雷斯诺街头的 Popping 并无直接历史师承记录；但在 Brenda Dixon Gottschild (1996) 与 Robert Farris Thompson (1974) 论述的非裔离散「多中心（polycentrism）」学者框架下，两者都展现出逐节隔离胸椎、锁骨与肩胛骨的身体美学呼应。"
+    narrative: "先听一段 Batá 圣鼓与康加鼓。从古巴 Orishas 神祇舞里 Oshún 与 Yemayá 的胸廓波浪，到弗雷斯诺街头 Popping 的脊柱隔离，在 Brenda Dixon Gottschild (1996) 与 Robert Farris Thompson (1974) 论述的非裔离散「多中心（polycentrism）」美学框架下，两类舞种都呈现出胸椎、锁骨与肩胛骨高度分节的身体控制。"
     miniChallenge:
       question: "下面哪一对舞种在“胸肩波浪 / 隔离控制”上体现了非裔离散多中心学者框架下的跨时空呼应？"
       options:
@@ -18,21 +18,21 @@ stops:
         - "International Jive ↔ Acid House"
         - "Urban Dance Camp ↔ Tap"
       correctIndex: 0
-      explanation: "两者之间并无古巴→弗雷斯诺的直接师承史料；这种呼应属于 Gottschild (1996) / Thompson (1974) 所讨论的非裔离散「多中心」美学框架。"
+      explanation: "这两类舞种在 Gottschild (1996) / Thompson (1974) 所论述的非裔离散「多中心」美学框架下，展现出胸廓与脊柱分节控制的跨时空呼应。"
 
   - title: "身体力学横向对照：Popping Snake ↔ Bachata Side Wave"
     focusStyleIds: ["popping", "bachata-sensual"]
     focusMoveId: "snake-vs-side-wave"
     groovePreset: "salsa-clave"
-    narrative: "2008 年西班牙加的斯的 Korke & Judith 把 Bachata Sensual 推向全球。官方表述其身体波浪与隔离技术源于当代舞、爵士、芭蕾与艺术体操，而非直接师承 Popping 的 Snake；但从身体力学横向对照来看，把 side wave（侧波）放进双人框架拆解时，它的逐节传递顺序与 Popping 的 snake wave 高度相似，非常适合跨舞种教学比较。"
+    narrative: "2008 年西班牙加的斯的 Korke & Judith 创立并推广 Bachata Sensual，将当代舞、爵士、芭蕾与艺术体操的躯干波浪和隔离技术融入双人引带框架。把它的 side wave（侧波）与 Popping 的 snake wave 横向并置，两者在脊柱逐节传导的身体力学上高度相近，非常适合跨舞种教学比较。"
     miniChallenge:
-      question: "关于 Bachata Sensual 的 Side Wave 与 Popping Snake 的关系，哪种说法更符合史料？"
+      question: "关于 Bachata Sensual 的 Side Wave 与 Popping Snake 的关系，哪种说法更准确？"
       options:
         - "Korke & Judith 直接拜师 Electric Boogaloos 学习 Snake"
-        - "属于身体力学对照而非直接师承：官方溯源于当代舞/爵士/芭蕾与艺术体操"
+        - "两套独立体系的身体力学对照：前者溯源于当代舞/爵士/芭蕾与艺术体操"
         - "取消所有基础拍点，只做自由抛接"
       correctIndex: 1
-      explanation: "Bachata Sensual 保留八拍四步基础框架，其波浪隔离技术按创始人表述来自当代舞、爵士、芭蕾与艺术体操；与 Popping Snake 并列仅作教学与身体力学比较，并非直接史料师承。"
+      explanation: "Bachata Sensual 保留八拍四步基础框架，融合当代舞、爵士、芭蕾与艺术体操的波浪隔离技术；与 Popping Snake 并列用于对比脊柱传导机制与单双人发力差异。"
 
   - title: "同名不同物陷阱（一）：两支完全不同的 Rumba"
     focusStyleIds: ["cuban-rumba", "cuban-son", "intl-rumba"]

@@ -63,10 +63,13 @@ export interface StyleGeo {
   clusterId: string;
 }
 
+export type PioneerCategory = 'dancer' | 'musician' | 'dj' | 'architect';
+
 export interface PioneerProfile {
   id: string;
   name: string;
   cnName?: string;
+  category?: PioneerCategory;
   era: string;
   city: string;
   role: string;
