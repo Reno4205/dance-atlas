@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  BookOpen,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -18,33 +19,27 @@ import type {
   AtlasData,
   Edge,
   EdgeKind,
+  MusicBar,
   PioneerProfile,
+  SourceRef,
   StyleNode,
   StyleVideoSet,
 } from '../types/atlas';
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
-
-export interface GlobeSpotlightDesktopPlacement {
-  left: number;
-  top: number;
-  width: number;
-  maxHeight: number;
-  height: number;
-  isRight: boolean;
-}
+import type { DetailSheetMode } from './GlobeRadialConstellation';
 
 export interface GlobeSpotlightPanelProps {
   data: AtlasData;
-  selectedStyleId: string | null;
-  selectedClusterId: string | null;
-  activeYear: number | null;
-  calloutKey?: string;
-  anchorPoint?: { x: number; y: number } | null;
-  viewportSize?: { w: number; h: number };
-  desktopPlacement?: GlobeSpotlightDesktopPlacement | null;
+  styleId: string | null;
+  mode: Exclude<DetailSheetMode, null>; // 'video' | 'encyclopedia'
+  onSwitchMode: (mode: Exclude<DetailSheetMode, null>) => void;
   onClose: () => void;
-  onSelectStyle: (styleId: string) => void;
-  onOpenMove: (moveId: string) => void;
+  onFocusCity: (clusterId: string) => void;
+  onFocusStyle: (styleId: string) => void;
+  onFocusMusic: (musicId: string) => void;
+  onFocusPioneer: (pioneerId: string) => void;
+  onFocusMove: (moveId: string) => void;
+  onOpenMoveLab: (moveId: string) => void;
   groovePlayer: GroovePlayerState;
 }
 
@@ -269,7 +264,7 @@ function SpotlightVideoCard({
             onClick={() => setLoadedKey(currentKey)}
             className="group flex h-full w-full flex-col items-center justify-center gap-2.5 bg-[radial-gradient(circle_at_center,rgba(232,176,75,0.12),transparent_70%)] px-4 text-center transition-colors hover:bg-[#0d1424] cursor-pointer"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-amber-300/45 bg-amber-500/15 text-amber-200 shadow-lg transition-transform group-hover:scale-105">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-amber-300/45 bg-amber-500/15 text-amber-200 shadow-lg transition-transform group-hover:scale-105">
               <Play className="h-5 w-5 fill-current ml-0.5" />
             </span>
             <div className="space-y-1 max-w-[90%]">
@@ -335,14 +330,16 @@ function SpotlightVideoCard({
 
 export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
   data,
-  selectedStyleId,
-  selectedClusterId,
-  activeYear,
-  calloutKey,
-  desktopPlacement,
+  styleId,
+  mode,
+  onSwitchMode,
   onClose,
-  onSelectStyle,
-  onOpenMove,
+  onFocusCity,
+  onFocusStyle,
+  onFocusMusic,
+  onFocusPioneer,
+  onFocusMove,
+  onOpenMoveLab,
   groovePlayer,
 }) => {
   const [showDeepDive, setShowDeepDive] = useState(false);
@@ -360,38 +357,39 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
     () => new Map(data.music.map((m) => [m.id, m])),
     [data.music],
   );
+  const sourceById = useMemo(
+    () => new Map((data.sources ?? []).map((s) => [s.id, s])),
+    [data.sources],
+  );
+
+  const activeStyle = useMemo<StyleNode | null>(() => {
+    if (!styleId) return null;
+    return styleById.get(styleId) ?? null;
+  }, [styleId, styleById]);
 
   const clusterStyles = useMemo<StyleNode[]>(() => {
-    const targetCluster =
-      selectedClusterId ?? (selectedStyleId ? styleById.get(selectedStyleId)?.geo?.clusterId : null);
+    const targetCluster = activeStyle?.geo?.clusterId;
     if (!targetCluster) return [];
     return data.styles
       .filter((s) => s.geo?.clusterId === targetCluster)
       .sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
-  }, [data.styles, selectedClusterId, selectedStyleId, styleById]);
-
-  const activeStyle = useMemo<StyleNode | null>(() => {
-    if (selectedStyleId) {
-      const found = styleById.get(selectedStyleId);
-      if (found) return found;
-    }
-    if (clusterStyles.length > 0) {
-      if (activeYear !== null) {
-        const closest = [...clusterStyles].sort(
-          (a, b) => Math.abs(a.year - activeYear) - Math.abs(b.year - activeYear),
-        )[0];
-        if (closest) return closest;
-      }
-      return clusterStyles[0];
-    }
-    return null;
-  }, [selectedStyleId, styleById, clusterStyles, activeYear]);
+  }, [data.styles, activeStyle?.geo?.clusterId]);
 
   useEffect(() => {
     setShowDeepDive(false);
   }, [activeStyle?.id]);
 
-  // Linked pioneers (match style.pioneerIds AND reverse match pioneer.styleIds)
+  // Escape closes the detail sheet cleanly
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
   const matchedPioneers = useMemo<PioneerProfile[]>(() => {
     if (!activeStyle) return [];
     const list = data.pioneers ?? [];
@@ -400,7 +398,13 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
     return list.filter((p) => idSet.has(p.id) || (p.styleIds ?? []).includes(activeStyle.id));
   }, [activeStyle, data.pioneers]);
 
-  // Fallback video from style.videos OR move comparisons matching style.id
+  const linkedMusicBars = useMemo<MusicBar[]>(() => {
+    if (!activeStyle) return [];
+    return (activeStyle.musicIds ?? [])
+      .map((id) => musicById.get(id))
+      .filter((m): m is MusicBar => Boolean(m));
+  }, [activeStyle, musicById]);
+
   const resolvedVideos = useMemo<{ set: StyleVideoSet; caption?: string } | null>(() => {
     if (!activeStyle) return null;
     if (activeStyle.videos) {
@@ -429,33 +433,6 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
     };
   }, [activeStyle, data.moves]);
 
-  // Groove presets linked to musicIds
-  const playableGrooves = useMemo(() => {
-    if (!activeStyle) return [];
-    const seen = new Set<string>();
-    const items: Array<{
-      musicId: string;
-      musicTitle: string;
-      rhythmSignature: string;
-      bpmRange: [number, number];
-      presetId: NonNullable<ReturnType<typeof musicById.get>>['groovePreset'];
-    }> = [];
-    for (const mid of activeStyle.musicIds ?? []) {
-      const bar = musicById.get(mid);
-      if (!bar?.groovePreset || seen.has(bar.groovePreset)) continue;
-      seen.add(bar.groovePreset);
-      items.push({
-        musicId: bar.id,
-        musicTitle: bar.title,
-        rhythmSignature: bar.rhythmSignature,
-        bpmRange: bar.bpmRange,
-        presetId: bar.groovePreset,
-      });
-    }
-    return items;
-  }, [activeStyle, musicById]);
-
-  // Connected edges (prioritize cross-city, include same-city labeled cleanly)
   const connections = useMemo(() => {
     if (!activeStyle) return [];
     const items: Array<{ edge: Edge; direction: 'out' | 'in'; other: StyleNode; crossCity: boolean }> =
@@ -494,7 +471,6 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
     return items.sort((a, b) => Number(b.crossCity) - Number(a.crossCity));
   }, [activeStyle, data.edges, styleById]);
 
-  // Related moves
   const relatedMoves = useMemo(() => {
     if (!activeStyle) return [];
     return (data.moves ?? []).filter(
@@ -504,33 +480,166 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
     );
   }, [activeStyle, data.moves]);
 
+  const matchedSources = useMemo<SourceRef[]>(() => {
+    if (!activeStyle?.sourceIds) return [];
+    return activeStyle.sourceIds
+      .map((id) => sourceById.get(id))
+      .filter((s): s is SourceRef => Boolean(s));
+  }, [activeStyle?.sourceIds, sourceById]);
+
   if (!activeStyle) return null;
 
   const family = familyById.get(activeStyle.family);
   const accentColor = family?.color ?? '#E8B04B';
+  const clusterId = activeStyle.geo?.clusterId;
 
+  // ==================== MODE 1: VIDEO THEATER MODAL ====================
+  if (mode === 'video') {
+    return (
+      <div
+        className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-3 backdrop-blur-[2px]"
+        onClick={onClose}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${activeStyle.title} 视频剧场`}
+      >
+        <div
+          className="pointer-events-auto flex max-h-[88vh] w-full max-w-[540px] flex-col overflow-hidden rounded-2xl border border-white/16 bg-[#0b0f1a]/96 text-museum-ink shadow-[0_28px_80px_rgba(0,0,0,0.82),0_0_1px_rgba(232,176,75,0.45)] backdrop-blur-xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Top accent bar */}
+          <div
+            className="h-[2px] w-full shrink-0"
+            style={{
+              background: `linear-gradient(90deg, transparent, ${accentColor}, transparent)`,
+            }}
+          />
+
+          {/* Header */}
+          <div className="shrink-0 flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3.5">
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {clusterId ? (
+                  <button
+                    type="button"
+                    onClick={() => onFocusCity(clusterId)}
+                    className="inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-500/10 px-2 py-0.5 text-[10.5px] font-medium text-amber-200 transition-colors hover:border-amber-300/60 hover:bg-amber-500/18 cursor-pointer"
+                  >
+                    <MapPin className="h-3 w-3" />
+                    <span>{activeStyle.geo?.city ?? '未知城市'}</span>
+                  </button>
+                ) : (
+                  <span className="inline-flex items-center gap-1 text-[10.5px] text-amber-200/85">
+                    <MapPin className="h-3 w-3" />
+                    <span>{activeStyle.geo?.city ?? '未知城市'}</span>
+                  </span>
+                )}
+                <span
+                  className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium"
+                  style={{
+                    color: accentColor,
+                    borderColor: `${accentColor}55`,
+                    backgroundColor: `${accentColor}16`,
+                  }}
+                >
+                  {family?.name ?? activeStyle.family}
+                </span>
+                <span className="font-mono text-[10.5px] text-museum-muted">
+                  {activeStyle.yearLabel || activeStyle.year}
+                </span>
+              </div>
+              <h2 className="font-editorial text-xl font-semibold tracking-tight text-museum-ink leading-tight">
+                {activeStyle.title}
+              </h2>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => onSwitchMode('encyclopedia')}
+                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-museum-ink transition-colors hover:border-white/35 hover:bg-white/[0.12] cursor-pointer"
+              >
+                <BookOpen className="h-3 w-3 text-slate-300" />
+                <span>切换完整词条</span>
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="关闭视频剧场"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-museum-muted transition-colors hover:border-white/30 hover:text-museum-ink cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Body */}
+          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+            {resolvedVideos && (
+              <SpotlightVideoCard
+                styleId={activeStyle.id}
+                videos={resolvedVideos.set}
+                fallbackCaption={resolvedVideos.caption}
+              />
+            )}
+
+            {/* Clickable Linked Tags */}
+            {(linkedMusicBars.length > 0 ||
+              matchedPioneers.length > 0 ||
+              relatedMoves.length > 0) && (
+              <div className="space-y-2 border-t border-white/10 pt-3">
+                <p className="text-[10.5px] font-medium text-museum-muted">
+                  点击标签可在地球上反向聚焦：
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {matchedPioneers.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => onFocusPioneer(p.id)}
+                      className="inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-100 transition-colors hover:border-amber-300/65 hover:bg-amber-500/20 cursor-pointer"
+                    >
+                      <User className="h-3 w-3 text-amber-300" />
+                      <span>{p.cnName || p.name}</span>
+                    </button>
+                  ))}
+                  {linkedMusicBars.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => onFocusMusic(m.id)}
+                      className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-100 transition-colors hover:border-emerald-300/65 hover:bg-emerald-500/20 cursor-pointer"
+                    >
+                      <Music className="h-3 w-3 text-emerald-300" />
+                      <span>{m.title}</span>
+                    </button>
+                  ))}
+                  {relatedMoves.map((move) => (
+                    <button
+                      key={move.id}
+                      type="button"
+                      onClick={() => onFocusMove(move.id)}
+                      className="inline-flex items-center gap-1 rounded-full border border-purple-400/35 bg-purple-500/12 px-2.5 py-1 text-[11px] text-purple-100 transition-colors hover:border-purple-300/70 hover:bg-purple-500/22 cursor-pointer"
+                    >
+                      <Layers className="h-3 w-3 text-purple-300" />
+                      <span>{move.title}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ==================== MODE 2: ENCYCLOPEDIA SHEET ====================
   return (
     <aside
-      key={calloutKey ?? selectedClusterId ?? 'spotlight'}
-      aria-label="城市与舞种聚光灯面板"
-      style={
-        desktopPlacement
-          ? {
-              left: `${desktopPlacement.left}px`,
-              top: `${desktopPlacement.top}px`,
-              width: `${desktopPlacement.width}px`,
-              maxHeight: `${desktopPlacement.maxHeight}px`,
-              height: `${desktopPlacement.height}px`,
-              transformOrigin: desktopPlacement.isRight ? 'left center' : 'right center',
-              animation: 'calloutPopIn 280ms cubic-bezier(0.16, 1, 0.3, 1)',
-            }
-          : undefined
-      }
-      className={
-        desktopPlacement
-          ? 'pointer-events-auto absolute z-30 flex flex-col overflow-hidden rounded-2xl border border-white/14 bg-[#0b0f1a]/94 text-museum-ink shadow-[0_24px_70px_rgba(0,0,0,0.72),0_0_1px_rgba(232,176,75,0.4)] backdrop-blur-xl'
-          : 'pointer-events-auto fixed inset-x-0 bottom-0 z-30 flex max-h-[68vh] flex-col overflow-hidden rounded-t-2xl border border-white/12 bg-[#0b0f1a]/94 text-museum-ink shadow-[0_-16px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl'
-      }
+      key={activeStyle.id}
+      aria-label="舞种完整词条面板"
+      className="pointer-events-auto fixed inset-x-0 bottom-0 z-40 flex max-h-[72vh] flex-col overflow-hidden rounded-t-2xl border border-white/14 bg-[#0b0f1a]/95 text-museum-ink shadow-[0_24px_70px_rgba(0,0,0,0.75),0_0_1px_rgba(232,176,75,0.4)] backdrop-blur-xl md:inset-x-auto md:right-3 md:top-3 md:bottom-36 md:max-h-none md:w-[396px] md:rounded-2xl"
     >
       {/* Top gradient accent hairline */}
       <div
@@ -540,15 +649,30 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
         }}
       />
 
-      {/* 1. Location Header */}
+      {/* 1. Location & Mode Header */}
       <div className="shrink-0 border-b border-white/10 px-4 py-3.5">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 space-y-1">
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-amber-200/90">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-300" />
-              <span className="font-semibold tracking-wide">
-                {activeStyle.geo?.city ?? '未知城市'}
-              </span>
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              {clusterId ? (
+                <button
+                  type="button"
+                  onClick={() => onFocusCity(clusterId)}
+                  className="inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-500/10 px-2 py-0.5 text-amber-200 transition-colors hover:border-amber-300/60 hover:bg-amber-500/18 cursor-pointer"
+                >
+                  <MapPin className="h-3 w-3 shrink-0 text-amber-300" />
+                  <span className="font-semibold tracking-wide">
+                    {activeStyle.geo?.city ?? '未知城市'}
+                  </span>
+                </button>
+              ) : (
+                <span className="inline-flex items-center gap-1 text-amber-200/90">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                  <span className="font-semibold tracking-wide">
+                    {activeStyle.geo?.city ?? '未知城市'}
+                  </span>
+                </span>
+              )}
               {activeStyle.geo?.country && (
                 <span className="text-museum-muted">· {activeStyle.geo.country}</span>
               )}
@@ -567,21 +691,31 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="关闭聚光灯面板"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-museum-muted transition-colors hover:border-white/25 hover:text-museum-ink cursor-pointer"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => onSwitchMode('video')}
+              className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-500/12 px-2.5 py-1 text-[10.5px] font-medium text-amber-200 transition-colors hover:border-amber-300/70 hover:bg-amber-500/22 cursor-pointer"
+            >
+              <Video className="h-3 w-3" />
+              <span>切换视频剧场</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="关闭完整词条"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-museum-muted transition-colors hover:border-white/25 hover:text-museum-ink cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* 2. Cluster Style Switcher */}
         {clusterStyles.length > 1 && (
           <div className="mt-3">
             <div className="mb-1.5 flex items-center justify-between text-[10px] uppercase tracking-wider text-museum-muted">
-              <span>同城舞种切换（点击即看）</span>
+              <span>同城舞种切换</span>
               <span>{clusterStyles.length} 项</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -592,7 +726,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                   <button
                     key={st.id}
                     type="button"
-                    onClick={() => onSelectStyle(st.id)}
+                    onClick={() => onFocusStyle(st.id)}
                     className={`rounded-full border px-2.5 py-1 text-[11px] leading-tight transition-all cursor-pointer ${
                       isCurrent
                         ? 'text-museum-ink shadow-sm font-semibold'
@@ -694,7 +828,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
           )}
         </section>
 
-        {/* 4. 关键人物 · Pioneers */}
+        {/* 4. 关键人物 · Pioneers (Clickable -> reverse focus globe) */}
         {(matchedPioneers.length > 0 || (activeStyle.pioneers?.length ?? 0) > 0) && (
           <section className="space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-museum-ink/90">
@@ -707,9 +841,11 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                 {matchedPioneers.map((p) => {
                   const hasPhoto = Boolean(p.photo && !failedPhotos.has(p.photo));
                   return (
-                    <div
+                    <button
                       key={p.id}
-                      className="rounded-xl border border-amber-300/20 bg-gradient-to-br from-amber-500/[0.07] via-[#0e1320]/90 to-[#0b0f19]/90 p-3 space-y-2"
+                      type="button"
+                      onClick={() => onFocusPioneer(p.id)}
+                      className="group w-full rounded-xl border border-amber-300/20 bg-gradient-to-br from-amber-500/[0.07] via-[#0e1320]/90 to-[#0b0f19]/90 p-3 text-left space-y-2 transition-colors hover:border-amber-300/50 cursor-pointer"
                     >
                       <div className="flex items-start gap-2.5">
                         {hasPhoto ? (
@@ -733,11 +869,16 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                            <span className="text-sm font-semibold text-museum-ink">{p.name}</span>
-                            {p.cnName && (
-                              <span className="text-xs text-amber-200/85">{p.cnName}</span>
-                            )}
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                              <span className="text-sm font-semibold text-museum-ink group-hover:text-amber-100">
+                                {p.name}
+                              </span>
+                              {p.cnName && (
+                                <span className="text-xs text-amber-200/85">{p.cnName}</span>
+                              )}
+                            </div>
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-amber-200/50 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-200" />
                           </div>
                           <p className="mt-0.5 text-[10.5px] text-museum-muted">
                             {p.role} · <span className="font-mono">{p.era}</span>
@@ -758,7 +899,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                           {p.signatureNote}
                         </div>
                       )}
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -780,9 +921,18 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
         {/* 5. 现场视频 · Video Player */}
         {resolvedVideos && (
           <section className="space-y-2.5">
-            <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-museum-ink/90">
-              <Video className="h-3.5 w-3.5 text-sky-300" />
-              <span>现场视频 · Archive Clips</span>
+            <div className="flex items-center justify-between text-xs font-semibold tracking-wide text-museum-ink/90">
+              <div className="flex items-center gap-1.5">
+                <Video className="h-3.5 w-3.5 text-sky-300" />
+                <span>现场视频 · Archive Clips</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onSwitchMode('video')}
+                className="text-[10.5px] font-normal text-amber-200/85 hover:text-amber-200 hover:underline cursor-pointer"
+              >
+                剧场模式
+              </button>
             </div>
             <SpotlightVideoCard
               styleId={activeStyle.id}
@@ -792,49 +942,61 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
           </section>
         )}
 
-        {/* 6. 鼓点试听 */}
-        {playableGrooves.length > 0 && (
+        {/* 6. 关联音乐与鼓点试听 (Clickable -> reverse focus globe) */}
+        {linkedMusicBars.length > 0 && (
           <section className="space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-museum-ink/90">
               <Music className="h-3.5 w-3.5 text-emerald-300" />
-              <span>鼓点试听 · Groove Pulse</span>
+              <span>音乐基因与鼓点试听</span>
             </div>
             <div className="space-y-2">
-              {playableGrooves.map((item) => {
-                const presetId = item.presetId!;
-                const meta = GROOVE_PRESETS[presetId];
-                const isActive = groovePlayer.isPlaying && groovePlayer.activePreset === presetId;
+              {linkedMusicBars.map((bar) => {
+                const presetId = bar.groovePreset;
+                const meta = presetId ? GROOVE_PRESETS[presetId] : null;
+                const isActive =
+                  Boolean(presetId) &&
+                  groovePlayer.isPlaying &&
+                  groovePlayer.activePreset === presetId;
                 return (
-                  <button
-                    key={item.musicId}
-                    type="button"
-                    onClick={() => groovePlayer.toggle(presetId, meta.defaultBpm)}
-                    className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left transition-all cursor-pointer ${
+                  <div
+                    key={bar.id}
+                    className={`flex items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 transition-all ${
                       isActive
                         ? 'border-emerald-400/50 bg-emerald-500/12 shadow-[0_0_18px_rgba(52,211,153,0.16)]'
-                        : 'border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]'
+                        : 'border-white/10 bg-white/[0.03] hover:border-emerald-300/40 hover:bg-white/[0.06]'
                     }`}
                   >
-                    <div className="min-w-0 space-y-0.5">
-                      <p className="text-xs font-medium text-museum-ink truncate">{meta.name}</p>
-                      <p className="text-[10.5px] text-museum-muted truncate">
-                        {item.musicTitle} · {item.bpmRange[0]}–{item.bpmRange[1]} BPM
-                      </p>
-                    </div>
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                        isActive
-                          ? 'border-emerald-300/60 bg-emerald-400/20 text-emerald-200'
-                          : 'border-white/15 bg-white/5 text-museum-ink'
-                      }`}
+                    <button
+                      type="button"
+                      onClick={() => onFocusMusic(bar.id)}
+                      className="min-w-0 flex-1 text-left space-y-0.5 cursor-pointer"
                     >
-                      {isActive ? (
-                        <Square className="h-3 w-3 fill-current" />
-                      ) : (
-                        <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
-                      )}
-                    </span>
-                  </button>
+                      <p className="text-xs font-medium text-museum-ink truncate">
+                        {meta?.name ?? bar.title}
+                      </p>
+                      <p className="text-[10.5px] text-museum-muted truncate">
+                        {bar.title} · {bar.bpmRange[0]}–{bar.bpmRange[1]} BPM · {bar.rhythmSignature}
+                      </p>
+                    </button>
+                    {presetId && meta && (
+                      <button
+                        type="button"
+                        onClick={() => groovePlayer.toggle(presetId, meta.defaultBpm)}
+                        aria-label={isActive ? '停止鼓点' : '试听鼓点'}
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer ${
+                          isActive
+                            ? 'border-emerald-300/60 bg-emerald-400/20 text-emerald-200'
+                            : 'border-white/15 bg-white/5 text-museum-ink hover:border-emerald-300/50'
+                        }`}
+                      >
+                        {isActive ? (
+                          <Square className="h-3 w-3 fill-current" />
+                        ) : (
+                          <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
+                        )}
+                      </button>
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -857,7 +1019,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                   <button
                     key={edge.id}
                     type="button"
-                    onClick={() => onSelectStyle(other.id)}
+                    onClick={() => onFocusStyle(other.id)}
                     className="group w-full rounded-xl border border-white/10 bg-white/[0.025] p-2.5 text-left transition-all hover:border-amber-300/35 hover:bg-white/[0.06] cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -900,27 +1062,71 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
           </section>
         )}
 
-        {/* 8. 关联动作对照台 */}
+        {/* 8. 关联动作基因 / 对照台 */}
         {relatedMoves.length > 0 && (
-          <section className="space-y-2.5 pb-2">
+          <section className="space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-museum-ink/90">
               <Layers className="h-3.5 w-3.5 text-purple-300" />
-              <span>关联动作对照台</span>
+              <span>关联动作基因 · Move DNA</span>
             </div>
             <div className="space-y-2">
               {relatedMoves.map((move) => (
-                <button
+                <div
                   key={move.id}
-                  type="button"
-                  onClick={() => onOpenMove(move.id)}
-                  className="group flex w-full items-center justify-between gap-3 rounded-xl border border-purple-400/20 bg-purple-500/[0.07] px-3 py-2.5 text-left transition-all hover:border-purple-300/45 hover:bg-purple-500/[0.12] cursor-pointer"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-purple-400/20 bg-purple-500/[0.07] px-3 py-2.5 transition-all hover:border-purple-300/45 hover:bg-purple-500/[0.12]"
                 >
-                  <div className="min-w-0 space-y-0.5">
+                  <button
+                    type="button"
+                    onClick={() => onFocusMove(move.id)}
+                    className="min-w-0 flex-1 text-left space-y-0.5 cursor-pointer"
+                  >
                     <p className="text-xs font-medium text-museum-ink">{move.title}</p>
                     <p className="text-[10.5px] text-purple-200/80 truncate">{move.tagline}</p>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenMoveLab(move.id)}
+                    className="shrink-0 inline-flex items-center gap-1 rounded-full border border-purple-300/35 bg-purple-500/18 px-2 py-1 text-[10px] font-medium text-purple-100 hover:bg-purple-500/30 cursor-pointer"
+                  >
+                    <span>对照台</span>
+                    <ArrowRight className="h-2.5 w-2.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 9. 参考来源 */}
+        {matchedSources.length > 0 && (
+          <section className="space-y-2 pb-2">
+            <p className="text-[11px] font-semibold tracking-wide text-museum-muted">
+              文献与档案来源
+            </p>
+            <div className="space-y-1.5">
+              {matchedSources.map((src) => (
+                <div
+                  key={src.id}
+                  className="rounded-lg border border-white/8 bg-white/[0.02] px-2.5 py-2 text-[11px]"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-medium text-museum-ink/90">{src.title}</span>
+                    {src.url && (
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="shrink-0 text-amber-200/80 hover:text-amber-200"
+                        aria-label={`打开来源 ${src.title}`}
+                      >
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
                   </div>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-purple-200/80 transition-transform group-hover:translate-x-0.5" />
-                </button>
+                  <p className="mt-0.5 text-[10px] text-museum-muted">
+                    {src.author} · {src.year}
+                  </p>
+                </div>
               ))}
             </div>
           </section>

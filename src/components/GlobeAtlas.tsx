@@ -1,20 +1,46 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Globe, { type GlobeInstance } from 'globe.gl';
 import * as THREE from 'three';
 import * as topojson from 'topojson-client';
 import countriesTopo from 'world-atlas/countries-110m.json';
 import usStatesTopo from 'us-atlas/states-10m.json';
 import {
+  ArrowLeft,
+  ChevronRight,
   Compass,
   Globe as GlobeIcon,
+  Layers,
+  MapPin,
+  Music,
   Pause,
   Play,
   RotateCcw,
   Search,
+  User,
   X,
 } from 'lucide-react';
-import type { AtlasData, Edge, EdgeKind, PioneerProfile, StyleNode } from '../types/atlas';
+import type {
+  AtlasData,
+  Edge,
+  EdgeKind,
+  MoveDNA,
+  MusicBar,
+  PioneerProfile,
+  StyleNode,
+} from '../types/atlas';
 import type { GroovePlayerState } from '../audio/grooveEngine';
+import {
+  isPointVisibleOnGlobe,
+  resolveLabelCollisions,
+  type LabelInput,
+  type LabelPlaced,
+  type ViewportBounds,
+} from '../utils/labelLayout';
+import {
+  GlobeRadialConstellation,
+  type DetailSheetMode,
+  type GlobeFocus,
+} from './GlobeRadialConstellation';
 import { GlobeSpotlightPanel } from './GlobeSpotlightPanel';
 
 export interface GlobeAtlasProps {
@@ -41,6 +67,8 @@ interface CityCluster {
   hasBirthPulse: boolean;
   isSelected: boolean;
   isHighlighted: boolean;
+  isHub: boolean;
+  isDimmed: boolean;
 }
 
 interface GlobeArcDatum {
@@ -61,27 +89,17 @@ interface BorderPath {
   points: Array<{ lat: number; lng: number }>;
 }
 
-interface AnchorPoint {
-  x: number;
-  y: number;
-}
+type SearchResultKind = 'city' | 'style' | 'pioneer' | 'music' | 'move';
 
-interface CalloutPlacement {
-  left: number;
-  top: number;
-  width: number;
-  maxHeight: number;
-  height: number;
-  isRight: boolean;
-  cardEdgeX: number;
-  cardEdgeY: number;
+interface SearchResultItem {
+  key: string;
+  kind: SearchResultKind;
+  title: string;
+  subtitle: string;
+  accentColor: string;
+  focus: GlobeFocus;
+  score: number;
 }
-
-const CALLOUT_WIDTH = 392;
-const CALLOUT_GAP = 56;
-const CALLOUT_MARGIN = 16;
-const CALLOUT_TOP_SAFE = 96;
-const CALLOUT_BOTTOM_CLEARANCE = 142;
 
 const MIN_YEAR = 1900;
 const MAX_YEAR = 2025;
@@ -94,6 +112,17 @@ const REGION_PRESETS = [
   { id: 'africa-sa', label: '非洲与南美', pov: { lat: 0, lng: -24, altitude: 1.75 } },
   { id: 'eurasia', label: '东亚与欧洲', pov: { lat: 43, lng: 60, altitude: 1.85 } },
 ] as const;
+
+const FLAGSHIP_MUSIC_CONFIG: ReadonlyArray<{ id: string; label: string }> = [
+  { id: 'afro-cuban-percussion', label: 'Afro-Cuban' },
+  { id: 'clave-son-salsa', label: 'Clave / Salsa' },
+  { id: 'funk', label: 'Funk' },
+  { id: 'hiphop-music', label: 'Hip-hop' },
+  { id: 'disco', label: 'Disco' },
+  { id: 'house-music', label: 'House' },
+  { id: 'reggae-dancehall', label: 'Dancehall' },
+  { id: 'bachata-music', label: 'Bachata' },
+];
 
 const ERA_BOOKMARKS: Array<{ label: string; year: number | null; mode: TimeMode }> = [
   { label: '全部', year: null, mode: 'all' },
@@ -129,6 +158,42 @@ const DEFAULT_ENABLED_EDGE_KINDS: EdgeKind[] = [
   'contrast',
   'terminology',
 ];
+
+const SEARCH_KIND_META: Record<
+  SearchResultKind,
+  { label: string; bg: string; border: string; color: string }
+> = {
+  city: {
+    label: '城市',
+    bg: 'rgba(232, 176, 75, 0.14)',
+    border: 'rgba(232, 176, 75, 0.36)',
+    color: '#FDE68A',
+  },
+  style: {
+    label: '舞种',
+    bg: 'rgba(96, 165, 250, 0.14)',
+    border: 'rgba(96, 165, 250, 0.36)',
+    color: '#BFDBFE',
+  },
+  pioneer: {
+    label: '人物',
+    bg: 'rgba(52, 211, 153, 0.14)',
+    border: 'rgba(52, 211, 153, 0.36)',
+    color: '#A7F3D0',
+  },
+  music: {
+    label: '音乐',
+    bg: 'rgba(244, 114, 182, 0.14)',
+    border: 'rgba(244, 114, 182, 0.36)',
+    color: '#FBCFE8',
+  },
+  move: {
+    label: '动作基因',
+    bg: 'rgba(192, 132, 252, 0.14)',
+    border: 'rgba(192, 132, 252, 0.36)',
+    color: '#E9D5FF',
+  },
+};
 
 function escapeHtml(text: string): string {
   return text
@@ -205,6 +270,59 @@ function hexToRgba(hex: string, alpha: number): string {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
+function focusEquals(a: GlobeFocus | null, b: GlobeFocus | null): boolean {
+  if (a === b) return true;
+  if (!a || !b || a.type !== b.type) return false;
+  switch (a.type) {
+    case 'city':
+      return b.type === 'city' && a.clusterId === b.clusterId;
+    case 'style':
+      return b.type === 'style' && a.styleId === b.styleId;
+    case 'music':
+      return b.type === 'music' && a.musicId === b.musicId;
+    case 'pioneer':
+      return b.type === 'pioneer' && a.pioneerId === b.pioneerId;
+    case 'move':
+      return b.type === 'move' && a.moveId === b.moveId;
+  }
+}
+
+function computeGeoCentroid(coords: Array<{ lat: number; lng: number }>): { lat: number; lng: number } | null {
+  if (coords.length === 0) return null;
+  if (coords.length === 1) return coords[0];
+  let sumLat = 0;
+  let sumSinLng = 0;
+  let sumCosLng = 0;
+  for (const c of coords) {
+    sumLat += c.lat;
+    const rad = (c.lng * Math.PI) / 180;
+    sumSinLng += Math.sin(rad);
+    sumCosLng += Math.cos(rad);
+  }
+  const avgLat = sumLat / coords.length;
+  const avgLng = (Math.atan2(sumSinLng / coords.length, sumCosLng / coords.length) * 180) / Math.PI;
+  return { lat: avgLat, lng: avgLng };
+}
+
+function labelsPracticallyEqual(a: LabelPlaced[], b: LabelPlaced[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    const la = a[i];
+    const lb = b[i];
+    if (
+      la.id !== lb.id ||
+      la.displaced !== lb.displaced ||
+      Math.abs(la.x - lb.x) > 0.5 ||
+      Math.abs(la.y - lb.y) > 0.5 ||
+      Math.abs(la.anchorX - lb.anchorX) > 0.5 ||
+      Math.abs(la.anchorY - lb.anchorY) > 0.5
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   data,
   selectedStyleId,
@@ -219,19 +337,31 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   const [timeMode, setTimeMode] = useState<TimeMode>('all');
   const [activeYear, setActiveYear] = useState<number | null>(null);
   const [isPlayingTime, setIsPlayingTime] = useState(false);
-  const [selectedClusterId, setSelectedClusterId] = useState<string | null>(null);
   const [activeRegionId, setActiveRegionId] = useState<string>('global');
   const [enabledEdgeKinds, setEnabledEdgeKinds] = useState<Set<EdgeKind>>(
     () => new Set<EdgeKind>(DEFAULT_ENABLED_EDGE_KINDS),
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const [anchorPoint, setAnchorPoint] = useState<AnchorPoint | null>(null);
+
+  // Unified Focus & Detail Sheet state
+  const [focus, setFocus] = useState<GlobeFocus | null>(null);
+  const [focusHistory, setFocusHistory] = useState<GlobeFocus[]>([]);
+  const [detailSheet, setDetailSheet] = useState<{
+    mode: Exclude<DetailSheetMode, null>;
+    styleId: string;
+  } | null>(null);
+
+  // Screen-space label engine state
+  const [placedLabels, setPlacedLabels] = useState<LabelPlaced[]>([]);
+  const [focusAnchor, setFocusAnchor] = useState<{ x: number; y: number } | null>(null);
+  const [hoveredCityId, setHoveredCityId] = useState<string | null>(null);
   const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>(() => ({
     w: typeof window !== 'undefined' ? window.innerWidth : 1280,
     h: typeof window !== 'undefined' ? window.innerHeight : 800,
   }));
 
+  // Lookup maps
   const familyById = useMemo(
     () => new Map(data.families.map((f) => [f.id, f])),
     [data.families],
@@ -240,25 +370,71 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     () => new Map(data.styles.map((s) => [s.id, s])),
     [data.styles],
   );
-  const highlightSet = useMemo(() => new Set(highlightStyleIds ?? []), [highlightStyleIds]);
+  const musicById = useMemo(
+    () => new Map<string, MusicBar>(data.music.map((m) => [m.id, m])),
+    [data.music],
+  );
+  const pioneerById = useMemo(
+    () => new Map<string, PioneerProfile>((data.pioneers ?? []).map((p) => [p.id, p])),
+    [data.pioneers],
+  );
+  const moveById = useMemo(
+    () => new Map<string, MoveDNA>((data.moves ?? []).map((m) => [m.id, m])),
+    [data.moves],
+  );
+  const externalHighlightSet = useMemo(() => new Set(highlightStyleIds ?? []), [highlightStyleIds]);
+
+  const flagshipMusic = useMemo(() => {
+    const out: Array<{ id: string; label: string; music: MusicBar }> = [];
+    for (const cfg of FLAGSHIP_MUSIC_CONFIG) {
+      const m = musicById.get(cfg.id);
+      if (m) out.push({ id: cfg.id, label: cfg.label, music: m });
+    }
+    return out;
+  }, [musicById]);
 
   const stylesWithGeo = useMemo(
-    () => data.styles.filter((s) => Boolean(s.geo && typeof s.geo.lat === 'number' && typeof s.geo.lng === 'number')),
+    () =>
+      data.styles.filter((s) =>
+        Boolean(s.geo && typeof s.geo.lat === 'number' && typeof s.geo.lng === 'number'),
+      ),
     [data.styles],
   );
+
+  // Static map of all city clusters (independent of time filter, used for lookups & centroids)
+  const allCityCoordsById = useMemo(() => {
+    const map = new Map<string, { clusterId: string; city: string; country: string; lat: number; lng: number }>();
+    for (const s of stylesWithGeo) {
+      const geo = s.geo!;
+      if (!map.has(geo.clusterId)) {
+        map.set(geo.clusterId, {
+          clusterId: geo.clusterId,
+          city: geo.city,
+          country: geo.country,
+          lat: geo.lat,
+          lng: geo.lng,
+        });
+      }
+    }
+    return map;
+  }, [stylesWithGeo]);
 
   // Static topojson geometry computed once
   const countryFeatures = useMemo(() => buildCountryFeatures(), []);
   const usStatePaths = useMemo(() => buildUsStatePaths(), []);
 
-  // Keep selectedClusterId in sync when selectedStyleId changes externally
-  useEffect(() => {
-    if (!selectedStyleId) return;
-    const style = styleById.get(selectedStyleId);
-    if (style?.geo?.clusterId) {
-      setSelectedClusterId(style.geo.clusterId);
-    }
-  }, [selectedStyleId, styleById]);
+  // Viewport safe bounds for collision resolver and radial constellation
+  const bounds = useMemo<ViewportBounds>(() => {
+    const isMobile = viewportSize.w < 640;
+    return {
+      width: viewportSize.w,
+      height: viewportSize.h,
+      topPad: isMobile ? 118 : 112,
+      bottomPad: isMobile ? 168 : 146,
+      leftPad: isMobile ? 12 : 16,
+      rightPad: isMobile ? 12 : 16,
+    };
+  }, [viewportSize]);
 
   // Visible styles given time scrubber
   const visibleStyles = useMemo(() => {
@@ -274,12 +450,79 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     [visibleStyles],
   );
 
-  // Effective selected cluster
-  const effectiveSelectedClusterId = useMemo(() => {
-    if (selectedClusterId) return selectedClusterId;
-    if (selectedStyleId) return styleById.get(selectedStyleId)?.geo?.clusterId ?? null;
-    return null;
-  }, [selectedClusterId, selectedStyleId, styleById]);
+  // Helper: get all style IDs associated with a pioneer (forward + reverse lookup)
+  const getPioneerStyleIds = useCallback(
+    (pioneerId: string): string[] => {
+      const p = pioneerById.get(pioneerId);
+      const ids = new Set<string>(p?.styleIds ?? []);
+      for (const s of stylesWithGeo) {
+        if ((s.pioneerIds ?? []).includes(pioneerId)) {
+          ids.add(s.id);
+        }
+      }
+      return Array.from(ids);
+    },
+    [pioneerById, stylesWithGeo],
+  );
+
+  // Compute active matching styleIds & clusterIds dynamically from focus
+  const { activeMatchStyleIds, activeMatchClusterIds, hubClusterId } = useMemo(() => {
+    const styleIds = new Set<string>();
+    const clusterIds = new Set<string>();
+    let hubId: string | null = null;
+
+    if (!focus) {
+      return { activeMatchStyleIds: styleIds, activeMatchClusterIds: clusterIds, hubClusterId: hubId };
+    }
+
+    if (focus.type === 'city') {
+      hubId = focus.clusterId;
+      clusterIds.add(focus.clusterId);
+      for (const s of stylesWithGeo) {
+        if (s.geo?.clusterId === focus.clusterId) {
+          styleIds.add(s.id);
+        }
+      }
+    } else if (focus.type === 'style') {
+      const st = styleById.get(focus.styleId);
+      styleIds.add(focus.styleId);
+      if (st?.geo?.clusterId) {
+        hubId = st.geo.clusterId;
+        clusterIds.add(st.geo.clusterId);
+      }
+    } else if (focus.type === 'music') {
+      for (const s of stylesWithGeo) {
+        if ((s.musicIds ?? []).includes(focus.musicId)) {
+          styleIds.add(s.id);
+          if (s.geo?.clusterId) clusterIds.add(s.geo.clusterId);
+        }
+      }
+    } else if (focus.type === 'pioneer') {
+      const pids = getPioneerStyleIds(focus.pioneerId);
+      for (const sid of pids) {
+        styleIds.add(sid);
+        const st = styleById.get(sid);
+        if (st?.geo?.clusterId) clusterIds.add(st.geo.clusterId);
+      }
+    } else if (focus.type === 'move') {
+      const mv = moveById.get(focus.moveId);
+      for (const sid of mv?.styleIds ?? []) {
+        styleIds.add(sid);
+        const st = styleById.get(sid);
+        if (st?.geo?.clusterId) clusterIds.add(st.geo.clusterId);
+      }
+    }
+
+    return {
+      activeMatchStyleIds: styleIds,
+      activeMatchClusterIds: clusterIds,
+      hubClusterId: hubId,
+    };
+  }, [focus, stylesWithGeo, styleById, getPioneerStyleIds, moveById]);
+
+  const hasReverseFocusDimming = Boolean(
+    focus && (focus.type === 'music' || focus.type === 'pioneer' || focus.type === 'move' || focus.type === 'style'),
+  );
 
   // Aggregate visible styles by clusterId
   const clusters = useMemo<CityCluster[]>(() => {
@@ -291,19 +534,28 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       if (list) list.push(s);
       else map.set(cid, [s]);
     }
+
     const result: CityCluster[] = [];
     for (const [clusterId, styles] of map.entries()) {
       const sorted = [...styles].sort((a, b) => a.year - b.year);
-      const selectedInCluster = selectedStyleId
-        ? sorted.find((s) => s.id === selectedStyleId)
+      const focusedInCluster =
+        focus?.type === 'style' ? sorted.find((s) => s.id === focus.styleId) : undefined;
+      const matchedInCluster = activeMatchStyleIds.size
+        ? sorted.find((s) => activeMatchStyleIds.has(s.id))
         : undefined;
-      const leadStyle = selectedInCluster ?? sorted[0];
+      const leadStyle = focusedInCluster ?? matchedInCluster ?? sorted[0];
       const geo = leadStyle.geo!;
       const color = familyById.get(leadStyle.family)?.color ?? '#E8B04B';
       const hasBirthPulse =
         activeYear !== null &&
         timeMode !== 'all' &&
         sorted.some((s) => Math.abs(s.year - activeYear) <= 5);
+
+      const isSelected = activeMatchClusterIds.has(clusterId);
+      const isHighlighted = sorted.some((s) => externalHighlightSet.has(s.id));
+      const isHub = clusterId === hubClusterId;
+      const isDimmed = hasReverseFocusDimming && !isSelected;
+
       result.push({
         clusterId,
         city: geo.city,
@@ -315,21 +567,39 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         color,
         count: sorted.length,
         hasBirthPulse,
-        isSelected: clusterId === effectiveSelectedClusterId,
-        isHighlighted: sorted.some((s) => highlightSet.has(s.id)),
+        isSelected,
+        isHighlighted,
+        isHub,
+        isDimmed,
       });
     }
     return result;
-  }, [visibleStyles, selectedStyleId, familyById, activeYear, timeMode, effectiveSelectedClusterId, highlightSet]);
+  }, [
+    visibleStyles,
+    focus,
+    activeMatchStyleIds,
+    activeMatchClusterIds,
+    hubClusterId,
+    hasReverseFocusDimming,
+    familyById,
+    activeYear,
+    timeMode,
+    externalHighlightSet,
+  ]);
 
-  // Pulsing rings for selected city OR cities born near activeYear
+  const clusterById = useMemo(
+    () => new Map(clusters.map((c) => [c.clusterId, c])),
+    [clusters],
+  );
+
+  // Pulsing rings for matching cities OR cities born near activeYear
   const rings = useMemo(() => {
     return clusters.filter((c) => c.isSelected || c.isHighlighted || c.hasBirthPulse);
   }, [clusters]);
 
   // Cross-cluster arcs
   const arcs = useMemo<GlobeArcDatum[]>(() => {
-    const hasSelection = Boolean(selectedStyleId || effectiveSelectedClusterId);
+    const hasFocus = Boolean(focus);
     const items: GlobeArcDatum[] = [];
     for (const edge of data.edges ?? []) {
       if (!enabledEdgeKinds.has(edge.kind)) continue;
@@ -339,13 +609,18 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       if (!src?.geo || !tgt?.geo) continue;
       if (src.geo.clusterId === tgt.geo.clusterId) continue;
 
-      const isActive = Boolean(
-        (selectedStyleId && (edge.source === selectedStyleId || edge.target === selectedStyleId)) ||
-          (effectiveSelectedClusterId &&
-            (src.geo.clusterId === effectiveSelectedClusterId ||
-              tgt.geo.clusterId === effectiveSelectedClusterId)),
-      );
-      const isDimmed = hasSelection && !isActive;
+      let isActive = false;
+      if (focus?.type === 'style') {
+        isActive = edge.source === focus.styleId || edge.target === focus.styleId;
+      } else if (focus?.type === 'city') {
+        isActive =
+          src.geo.clusterId === focus.clusterId || tgt.geo.clusterId === focus.clusterId;
+      } else if (focus) {
+        isActive =
+          activeMatchStyleIds.has(edge.source) || activeMatchStyleIds.has(edge.target);
+      }
+
+      const isDimmed = hasFocus && !isActive;
       const baseColor = EDGE_COLOR_MAP[edge.kind] ?? '#60A5FA';
 
       items.push({
@@ -355,136 +630,140 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         startLng: src.geo.lng,
         endLat: tgt.geo.lat,
         endLng: tgt.geo.lng,
-        color: isDimmed ? hexToRgba(baseColor, 0.16) : isActive ? baseColor : hexToRgba(baseColor, 0.72),
+        color: isDimmed
+          ? hexToRgba(baseColor, 0.14)
+          : isActive
+            ? baseColor
+            : hexToRgba(baseColor, 0.68),
         label: `${src.geo.city} (${src.title}) → ${tgt.geo.city} (${tgt.title})`,
         isActive,
         isDimmed,
-        stroke: isActive ? 0.95 : isDimmed ? 0.25 : 0.48,
+        stroke: isActive ? 0.98 : isDimmed ? 0.22 : 0.46,
       });
     }
     return items;
-  }, [
-    data.edges,
-    enabledEdgeKinds,
-    visibleStyleIdSet,
-    styleById,
-    selectedStyleId,
-    effectiveSelectedClusterId,
-  ]);
+  }, [data.edges, enabledEdgeKinds, visibleStyleIdSet, styleById, focus, activeMatchStyleIds]);
 
-  // Search results (cities, styles, CN/EN names, AND pioneers)
-  const searchResults = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return [];
-    const pioneersById = new Map<string, PioneerProfile>(
-      (data.pioneers ?? []).map((p) => [p.id, p]),
-    );
-    const hits: Array<{
-      style: StyleNode;
-      matchedPioneer?: string;
-      score: number;
-    }> = [];
-
-    for (const s of stylesWithGeo) {
-      let score = 0;
-      let matchedPioneer: string | undefined;
-      const title = s.title.toLowerCase();
-      const subtitle = (s.subtitle ?? '').toLowerCase();
-      const city = (s.geo?.city ?? '').toLowerCase();
-      const country = (s.geo?.country ?? '').toLowerCase();
-      const venue = (s.geo?.venue ?? '').toLowerCase();
-
-      if (title.includes(q)) score += 6;
-      if (city.includes(q)) score += 5;
-      if (subtitle.includes(q)) score += 3;
-      if (country.includes(q) || venue.includes(q)) score += 2;
-
-      for (const pname of s.pioneers ?? []) {
-        if (pname.toLowerCase().includes(q)) {
-          score += 5;
-          matchedPioneer = pname;
-          break;
-        }
-      }
-      if (!matchedPioneer) {
-        for (const pid of s.pioneerIds ?? []) {
-          const p = pioneersById.get(pid);
-          if (
-            p &&
-            (p.name.toLowerCase().includes(q) || (p.cnName ?? '').toLowerCase().includes(q))
-          ) {
-            score += 6;
-            matchedPioneer = p.cnName ? `${p.name}（${p.cnName}）` : p.name;
-            break;
-          }
-        }
-      }
-      if (!matchedPioneer) {
-        const rev = (data.pioneers ?? []).find(
-          (p) =>
-            (p.styleIds ?? []).includes(s.id) &&
-            (p.name.toLowerCase().includes(q) || (p.cnName ?? '').toLowerCase().includes(q)),
-        );
-        if (rev) {
-          score += 6;
-          matchedPioneer = rev.cnName ? `${rev.name}（${rev.cnName}）` : rev.name;
-        }
-      }
-
-      if (score > 0) hits.push({ style: s, matchedPioneer, score });
+  // Anchor coordinates for GlobeRadialConstellation
+  const focusAnchorCoords = useMemo<{ lat: number; lng: number } | null>(() => {
+    if (!focus) return null;
+    if (focus.type === 'city') {
+      const c = clusterById.get(focus.clusterId) ?? allCityCoordsById.get(focus.clusterId);
+      return c ? { lat: c.lat, lng: c.lng } : null;
     }
+    if (focus.type === 'style') {
+      const st = styleById.get(focus.styleId);
+      return st?.geo ? { lat: st.geo.lat, lng: st.geo.lng } : null;
+    }
+    if (focus.type === 'pioneer') {
+      const pids = getPioneerStyleIds(focus.pioneerId);
+      const firstVisible = pids.find((id) => visibleStyleIdSet.has(id) && styleById.get(id)?.geo);
+      const fallback = pids.find((id) => styleById.get(id)?.geo);
+      const chosen = styleById.get(firstVisible ?? fallback ?? '');
+      return chosen?.geo ? { lat: chosen.geo.lat, lng: chosen.geo.lng } : null;
+    }
+    // music & move dock cleanly at top-center
+    return null;
+  }, [focus, clusterById, allCityCoordsById, styleById, getPioneerStyleIds, visibleStyleIdSet]);
 
-    return hits
-      .sort((a, b) => b.score - a.score || a.style.year - b.style.year)
-      .slice(0, 10);
-  }, [searchQuery, stylesWithGeo, data.pioneers]);
-
-  // Ref-bridged selection handler so Globe listeners never hold stale closures
+  // Refs bridging live state into Globe & rAF listeners
+  const clustersRef = useRef(clusters);
+  clustersRef.current = clusters;
+  const boundsRef = useRef(bounds);
+  boundsRef.current = bounds;
+  const hubClusterIdRef = useRef(hubClusterId);
+  hubClusterIdRef.current = hubClusterId;
+  const focusAnchorCoordsRef = useRef(focusAnchorCoords);
+  focusAnchorCoordsRef.current = focusAnchorCoords;
+  const focusRef = useRef(focus);
+  focusRef.current = focus;
+  const detailSheetRef = useRef(detailSheet);
+  detailSheetRef.current = detailSheet;
   const styleByIdRef = useRef(styleById);
   styleByIdRef.current = styleById;
-  const flyAndSelectStyleRef = useRef<(style: StyleNode, altitude?: number) => void>(() => {});
-  const selectClusterRef = useRef<(cluster: CityCluster) => void>(() => {});
-  const activeClusterCoordsRef = useRef<{ lat: number; lng: number; clusterId: string } | null>(null);
+  const lastNotifiedStyleIdRef = useRef<string | null>(selectedStyleId);
+
   const syncRafRef = useRef<number | null>(null);
   const flyAnimRafRef = useRef<number | null>(null);
 
-  const selectedClusterCoords = useMemo(() => {
-    if (!effectiveSelectedClusterId) return null;
-    const active = clusters.find((c) => c.clusterId === effectiveSelectedClusterId);
-    if (active) {
-      return { lat: active.lat, lng: active.lng, clusterId: active.clusterId };
-    }
-    const fallback = stylesWithGeo.find((s) => s.geo?.clusterId === effectiveSelectedClusterId);
-    if (fallback?.geo) {
-      return {
-        lat: fallback.geo.lat,
-        lng: fallback.geo.lng,
-        clusterId: fallback.geo.clusterId,
-      };
-    }
-    return null;
-  }, [effectiveSelectedClusterId, clusters, stylesWithGeo]);
-
-  activeClusterCoordsRef.current = selectedClusterCoords;
-
-  const syncAnchorRef = useRef<() => void>(() => {});
-  syncAnchorRef.current = () => {
+  // Core zero-overlap projection + collision sync
+  const syncOverlayRef = useRef<() => void>(() => {});
+  syncOverlayRef.current = () => {
     const globe = globeRef.current;
-    const target = activeClusterCoordsRef.current;
-    if (!globe || !target) {
-      setAnchorPoint((prev) => (prev === null ? prev : null));
-      return;
-    }
-    const coords = globe.getScreenCoords(target.lat, target.lng, 0.025);
-    if (!coords || !Number.isFinite(coords.x) || !Number.isFinite(coords.y)) {
-      return;
-    }
-    setAnchorPoint((prev) => {
-      if (prev && Math.abs(prev.x - coords.x) <= 0.5 && Math.abs(prev.y - coords.y) <= 0.5) {
-        return prev;
+    if (!globe) return;
+
+    const pov = globe.pointOfView();
+    if (!pov || !Number.isFinite(pov.lat) || !Number.isFinite(pov.lng)) return;
+
+    const curBounds = boundsRef.current;
+    const curClusters = clustersRef.current;
+    const curHubId = hubClusterIdRef.current;
+
+    const inputs: LabelInput[] = [];
+    for (const c of curClusters) {
+      if (!isPointVisibleOnGlobe(c.lat, c.lng, pov.lat, pov.lng, 0.14)) {
+        continue;
       }
-      return { x: coords.x, y: coords.y };
+      const coords = globe.getScreenCoords(c.lat, c.lng, 0.02);
+      if (!coords || !Number.isFinite(coords.x) || !Number.isFinite(coords.y)) {
+        continue;
+      }
+      if (
+        coords.x < -80 ||
+        coords.x > curBounds.width + 80 ||
+        coords.y < -80 ||
+        coords.y > curBounds.height + 80
+      ) {
+        continue;
+      }
+      const { cn, en } = parseCityLabel(c.city);
+      const width = Math.max(cn.length * 11, en.length * 6.2) + (c.count > 1 ? 36 : 20);
+      const height = 30;
+      const isHub = c.clusterId === curHubId;
+      const priority =
+        isHub || c.isSelected || c.isHighlighted
+          ? 100
+          : c.count > 1
+            ? 10 + c.count
+            : 5;
+
+      inputs.push({
+        id: c.clusterId,
+        anchorX: coords.x,
+        anchorY: coords.y,
+        width,
+        height,
+        priority,
+        pinned: isHub,
+      });
+    }
+
+    const nextPlaced = resolveLabelCollisions(inputs, curBounds, {
+      padX: 8,
+      padY: 6,
+      iterations: 22,
     });
+    setPlacedLabels((prev) => (labelsPracticallyEqual(prev, nextPlaced) ? prev : nextPlaced));
+
+    // Compute live screen anchor for GlobeRadialConstellation
+    const targetCoords = focusAnchorCoordsRef.current;
+    if (!targetCoords) {
+      setFocusAnchor((prev) => (prev === null ? prev : null));
+    } else if (!isPointVisibleOnGlobe(targetCoords.lat, targetCoords.lng, pov.lat, pov.lng, 0.06)) {
+      setFocusAnchor((prev) => (prev === null ? prev : null));
+    } else {
+      const anchor = globe.getScreenCoords(targetCoords.lat, targetCoords.lng, 0.025);
+      if (!anchor || !Number.isFinite(anchor.x) || !Number.isFinite(anchor.y)) {
+        setFocusAnchor((prev) => (prev === null ? prev : null));
+      } else {
+        setFocusAnchor((prev) => {
+          if (prev && Math.abs(prev.x - anchor.x) <= 0.5 && Math.abs(prev.y - anchor.y) <= 0.5) {
+            return prev;
+          }
+          return { x: anchor.x, y: anchor.y };
+        });
+      }
+    }
   };
 
   const scheduleSyncRef = useRef<() => void>(() => {});
@@ -492,12 +771,39 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     if (syncRafRef.current !== null) return;
     syncRafRef.current = window.requestAnimationFrame(() => {
       syncRafRef.current = null;
-      syncAnchorRef.current();
+      syncOverlayRef.current();
     });
   };
 
-  flyAndSelectStyleRef.current = (style: StyleNode, altitude = 0.85) => {
-    if (style.geo) {
+  const startFollowLoop = useCallback((durationMs: number) => {
+    if (flyAnimRafRef.current !== null) {
+      window.cancelAnimationFrame(flyAnimRafRef.current);
+      flyAnimRafRef.current = null;
+    }
+    const start = performance.now();
+    const total = Math.max(200, durationMs + 120);
+    const tick = (now: number) => {
+      syncOverlayRef.current();
+      if (now - start < total) {
+        flyAnimRafRef.current = window.requestAnimationFrame(tick);
+      } else {
+        flyAnimRafRef.current = null;
+      }
+    };
+    flyAnimRafRef.current = window.requestAnimationFrame(tick);
+  }, []);
+
+  const flyToPov = useCallback(
+    (pov: { lat: number; lng: number; altitude: number }, durationMs: number) => {
+      globeRef.current?.pointOfView(pov, durationMs);
+      startFollowLoop(durationMs);
+    },
+    [startFollowLoop],
+  );
+
+  // Ensure a style's year is visible under current time scrubber
+  const ensureStyleYearVisible = useCallback(
+    (style: StyleNode) => {
       if (timeMode === 'cumulative' && activeYear !== null && style.year > activeYear) {
         setActiveYear(style.year);
       } else if (
@@ -508,44 +814,279 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         setTimeMode('all');
         setActiveYear(null);
       }
-      setSelectedClusterId(style.geo.clusterId);
-      globeRef.current?.pointOfView(
-        { lat: style.geo.lat, lng: style.geo.lng, altitude },
-        900,
-      );
-    }
-    onSelectStyle(style.id);
-  };
+    },
+    [timeMode, activeYear],
+  );
 
-  selectClusterRef.current = (cluster: CityCluster) => {
-    setSelectedClusterId(cluster.clusterId);
-    onSelectStyle(cluster.leadStyle.id);
-    globeRef.current?.pointOfView(
-      { lat: cluster.lat, lng: cluster.lng, altitude: 0.85 },
-      900,
-    );
-  };
+  // Unified bidirectional focus navigation
+  const navigateFocus = useCallback(
+    (next: GlobeFocus, pushHistory = true) => {
+      const prev = focusRef.current;
 
-  const handleSelectStyleFromPanel = (styleId: string) => {
-    const st = styleById.get(styleId);
-    if (st?.geo?.clusterId && st.geo.clusterId === effectiveSelectedClusterId) {
-      onSelectStyle(styleId);
+      if (pushHistory && prev && !focusEquals(prev, next)) {
+        setFocusHistory((hist) => [...hist.slice(-5), prev]);
+      }
+
+      setFocus(next);
+      setDetailSheet(null);
+
+      // Compute current clusterId (if focused on city or style) so we avoid redundant camera flights
+      let prevClusterId: string | null = null;
+      if (prev?.type === 'city') prevClusterId = prev.clusterId;
+      else if (prev?.type === 'style') {
+        prevClusterId = styleById.get(prev.styleId)?.geo?.clusterId ?? null;
+      }
+
+      if (next.type === 'city') {
+        const c = clusterById.get(next.clusterId) ?? allCityCoordsById.get(next.clusterId);
+        if (c) {
+          flyToPov({ lat: c.lat, lng: c.lng, altitude: 0.72 }, 850);
+        }
+        return;
+      }
+
+      if (next.type === 'style') {
+        const st = styleById.get(next.styleId);
+        if (st) ensureStyleYearVisible(st);
+        lastNotifiedStyleIdRef.current = next.styleId;
+        onSelectStyle(next.styleId);
+
+        const nextClusterId = st?.geo?.clusterId ?? null;
+        if (st?.geo && nextClusterId !== prevClusterId) {
+          flyToPov({ lat: st.geo.lat, lng: st.geo.lng, altitude: 0.78 }, 850);
+        } else {
+          scheduleSyncRef.current();
+        }
+        return;
+      }
+
+      if (next.type === 'pioneer') {
+        const pids = getPioneerStyleIds(next.pioneerId);
+        const firstVisible = pids.find((id) => visibleStyleIdSet.has(id) && styleById.get(id)?.geo);
+        const fallback = pids.find((id) => styleById.get(id)?.geo);
+        const chosen = styleById.get(firstVisible ?? fallback ?? '');
+        if (chosen?.geo) {
+          ensureStyleYearVisible(chosen);
+          flyToPov({ lat: chosen.geo.lat, lng: chosen.geo.lng, altitude: 0.85 }, 850);
+        }
+        return;
+      }
+
+      if (next.type === 'music') {
+        const pts: Array<{ lat: number; lng: number }> = [];
+        const seen = new Set<string>();
+        for (const s of stylesWithGeo) {
+          if ((s.musicIds ?? []).includes(next.musicId) && s.geo && !seen.has(s.geo.clusterId)) {
+            seen.add(s.geo.clusterId);
+            pts.push({ lat: s.geo.lat, lng: s.geo.lng });
+          }
+        }
+        const center = computeGeoCentroid(pts);
+        if (center) {
+          flyToPov({ lat: center.lat, lng: center.lng, altitude: 1.55 }, 900);
+        }
+        return;
+      }
+
+      if (next.type === 'move') {
+        const mv = moveById.get(next.moveId);
+        const pts: Array<{ lat: number; lng: number }> = [];
+        const seen = new Set<string>();
+        for (const sid of mv?.styleIds ?? []) {
+          const st = styleById.get(sid);
+          if (st?.geo && !seen.has(st.geo.clusterId)) {
+            seen.add(st.geo.clusterId);
+            pts.push({ lat: st.geo.lat, lng: st.geo.lng });
+          }
+        }
+        const center = computeGeoCentroid(pts);
+        if (center) {
+          flyToPov({ lat: center.lat, lng: center.lng, altitude: 1.55 }, 900);
+        }
+      }
+    },
+    [
+      allCityCoordsById,
+      clusterById,
+      ensureStyleYearVisible,
+      flyToPov,
+      getPioneerStyleIds,
+      moveById,
+      onSelectStyle,
+      styleById,
+      stylesWithGeo,
+      visibleStyleIdSet,
+    ],
+  );
+
+  const handleClearFocus = useCallback(() => {
+    setDetailSheet(null);
+    setFocus(null);
+    setFocusHistory([]);
+    setFocusAnchor(null);
+    lastNotifiedStyleIdRef.current = null;
+    onSelectStyle(null);
+  }, [onSelectStyle]);
+
+  const handleGoBackFocus = useCallback(() => {
+    setFocusHistory((hist) => {
+      if (hist.length === 0) {
+        setDetailSheet(null);
+        setFocus(null);
+        lastNotifiedStyleIdRef.current = null;
+        onSelectStyle(null);
+        return [];
+      }
+      const prev = hist[hist.length - 1];
+      navigateFocus(prev, false);
+      return hist.slice(0, -1);
+    });
+  }, [navigateFocus, onSelectStyle]);
+
+  const navigateFocusRef = useRef(navigateFocus);
+  navigateFocusRef.current = navigateFocus;
+  const handleClearFocusRef = useRef(handleClearFocus);
+  handleClearFocusRef.current = handleClearFocus;
+
+  // Sync external selectedStyleId prop cleanly (e.g. jumping from Move Lab or Trails)
+  useEffect(() => {
+    if (!selectedStyleId) {
+      lastNotifiedStyleIdRef.current = null;
       return;
     }
+    if (selectedStyleId === lastNotifiedStyleIdRef.current) return;
+    lastNotifiedStyleIdRef.current = selectedStyleId;
+
+    const currentFocus = focusRef.current;
+    if (currentFocus?.type === 'style' && currentFocus.styleId === selectedStyleId) return;
+
+    const st = styleById.get(selectedStyleId);
     if (st) {
-      flyAndSelectStyleRef.current(st, 0.85);
-    } else {
-      onSelectStyle(styleId);
+      navigateFocus({ type: 'style', styleId: selectedStyleId }, true);
     }
-  };
+  }, [selectedStyleId, styleById, navigateFocus]);
 
-  const handleClosePanel = () => {
-    setSelectedClusterId(null);
-    setAnchorPoint(null);
-    onSelectStyle(null);
-  };
+  // Multi-Entity Search (all 5 types: city / style / pioneer / music / move)
+  const searchResults = useMemo<SearchResultItem[]>(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    const hits: SearchResultItem[] = [];
 
-  // Mount Globe ONCE
+    // 1. Cities
+    const seenCities = new Set<string>();
+    for (const c of allCityCoordsById.values()) {
+      if (seenCities.has(c.clusterId)) continue;
+      seenCities.add(c.clusterId);
+      const cityLower = c.city.toLowerCase();
+      const countryLower = c.country.toLowerCase();
+      let score = 0;
+      if (cityLower.includes(q)) score += 7;
+      if (countryLower.includes(q)) score += 3;
+      if (score > 0) {
+        const count = stylesWithGeo.filter((s) => s.geo?.clusterId === c.clusterId).length;
+        hits.push({
+          key: `city:${c.clusterId}`,
+          kind: 'city',
+          title: c.city,
+          subtitle: `${c.country} · ${count} 种舞种`,
+          accentColor: '#E8B04B',
+          focus: { type: 'city', clusterId: c.clusterId },
+          score,
+        });
+      }
+    }
+
+    // 2. Styles
+    for (const s of stylesWithGeo) {
+      const titleLower = s.title.toLowerCase();
+      const subtitleLower = (s.subtitle ?? '').toLowerCase();
+      const venueLower = (s.geo?.venue ?? '').toLowerCase();
+      let score = 0;
+      if (titleLower.includes(q)) score += 8;
+      if (subtitleLower.includes(q)) score += 4;
+      if (venueLower.includes(q)) score += 2;
+      if (score > 0) {
+        hits.push({
+          key: `style:${s.id}`,
+          kind: 'style',
+          title: s.title,
+          subtitle: `${s.year} · ${s.geo?.city ?? '未知城市'}`,
+          accentColor: familyById.get(s.family)?.color ?? '#60A5FA',
+          focus: { type: 'style', styleId: s.id },
+          score,
+        });
+      }
+    }
+
+    // 3. Pioneers
+    for (const p of data.pioneers ?? []) {
+      const nameLower = p.name.toLowerCase();
+      const cnLower = (p.cnName ?? '').toLowerCase();
+      const roleLower = (p.role ?? '').toLowerCase();
+      const cityLower = (p.city ?? '').toLowerCase();
+      let score = 0;
+      if (nameLower.includes(q) || cnLower.includes(q)) score += 9;
+      if (roleLower.includes(q) || cityLower.includes(q)) score += 2;
+      if (score > 0) {
+        hits.push({
+          key: `pioneer:${p.id}`,
+          kind: 'pioneer',
+          title: p.cnName ? `${p.name}（${p.cnName}）` : p.name,
+          subtitle: `${p.era} · ${p.city}`,
+          accentColor: '#34D399',
+          focus: { type: 'pioneer', pioneerId: p.id },
+          score,
+        });
+      }
+    }
+
+    // 4. Music
+    for (const m of data.music ?? []) {
+      const titleLower = m.title.toLowerCase();
+      const sigLower = (m.rhythmSignature ?? '').toLowerCase();
+      const descLower = (m.description ?? '').toLowerCase();
+      let score = 0;
+      if (titleLower.includes(q)) score += 8;
+      if (sigLower.includes(q)) score += 4;
+      if (descLower.includes(q)) score += 1;
+      if (score > 0) {
+        hits.push({
+          key: `music:${m.id}`,
+          kind: 'music',
+          title: m.title,
+          subtitle: `${m.bpmRange[0]}–${m.bpmRange[1]} BPM · ${m.rhythmSignature}`,
+          accentColor: m.color || '#F472B6',
+          focus: { type: 'music', musicId: m.id },
+          score,
+        });
+      }
+    }
+
+    // 5. Move DNA
+    for (const mv of data.moves ?? []) {
+      const titleLower = mv.title.toLowerCase();
+      const enLower = (mv.enTitle ?? '').toLowerCase();
+      const tagLower = (mv.tagline ?? '').toLowerCase();
+      let score = 0;
+      if (titleLower.includes(q) || enLower.includes(q)) score += 8;
+      if (tagLower.includes(q)) score += 3;
+      if (score > 0) {
+        hits.push({
+          key: `move:${mv.id}`,
+          kind: 'move',
+          title: `${mv.title} · ${mv.enTitle}`,
+          subtitle: `${mv.styleIds.length} 种舞种对比 · ${mv.tagline}`,
+          accentColor: '#C084FC',
+          focus: { type: 'move', moveId: mv.id },
+          score,
+        });
+      }
+    }
+
+    return hits.sort((a, b) => b.score - a.score).slice(0, 12);
+  }, [searchQuery, allCityCoordsById, stylesWithGeo, familyById, data.pioneers, data.music, data.moves]);
+
+  // Mount Globe ONCE (no htmlElementsData!)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -588,41 +1129,55 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       .pointLng('lng')
       .pointAltitude((d) => {
         const c = d as CityCluster;
-        return Math.min(0.055, 0.016 + c.count * 0.004 + (c.isSelected ? 0.014 : 0));
+        const boost = c.isHub ? 0.018 : c.isSelected ? 0.014 : 0;
+        return Math.min(0.06, 0.016 + c.count * 0.004 + boost);
       })
       .pointRadius((d) => {
         const c = d as CityCluster;
-        return c.isSelected ? 0.58 : Math.min(0.5, 0.28 + c.count * 0.045);
+        if (c.isHub) return 0.62;
+        if (c.isSelected) return 0.56;
+        if (c.isDimmed) return Math.min(0.32, 0.2 + c.count * 0.025);
+        return Math.min(0.48, 0.28 + c.count * 0.042);
       })
       .pointColor((d) => {
         const c = d as CityCluster;
-        return c.isSelected ? '#E8B04B' : c.color;
+        if (c.isHub || c.isSelected) return '#E8B04B';
+        if (c.isDimmed) return hexToRgba(c.color, 0.28);
+        return c.color;
       })
       .pointLabel((d) => {
         const c = d as CityCluster;
-        return `<div style="padding:6px 10px;border-radius:10px;background:rgba(10,14,24,0.92);border:1px solid rgba(255,255,255,0.16);color:#f4f1ea;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,0.45);"><strong>${escapeHtml(c.city)}</strong> · ${c.count} 种舞种<div style="font-size:10.5px;color:#9aa0ae;margin-top:2px;">${escapeHtml(c.leadStyle.title)} (${c.leadStyle.year})</div></div>`;
+        return `<div style="padding:6px 10px;border-radius:10px;background:rgba(10,14,24,0.92);border:1px solid rgba(255,255,255,0.16);color:#f4f1ea;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,0.45);"><strong>${escapeHtml(c.city)}</strong> · ${c.count} 种舞种<div style="font-size:10.5px;color:#9aa0ae;margin-top:2px;">点击展开同城星图</div></div>`;
       })
       .onPointClick((d) => {
-        selectClusterRef.current(d as CityCluster);
+        const c = d as CityCluster;
+        navigateFocusRef.current({ type: 'city', clusterId: c.clusterId });
+      })
+      .onGlobeClick(() => {
+        if (detailSheetRef.current) {
+          setDetailSheet(null);
+        } else if (focusRef.current) {
+          handleClearFocusRef.current();
+        }
       })
       .ringLat('lat')
       .ringLng('lng')
       .ringColor((d: object) => {
         const c = d as CityCluster;
-        const base = c.isSelected ? '#E8B04B' : c.color;
+        const base = c.isSelected || c.isHub ? '#E8B04B' : c.color;
         return (t: number) => hexToRgba(base, Math.max(0, 1 - t));
       })
       .ringMaxRadius((d) => {
         const c = d as CityCluster;
-        return c.isSelected ? 4.4 : 3.0;
+        return c.isHub ? 4.8 : c.isSelected ? 4.2 : 3.0;
       })
       .ringPropagationSpeed((d) => {
         const c = d as CityCluster;
-        return c.isSelected ? 1.8 : 1.3;
+        return c.isHub || c.isSelected ? 1.85 : 1.3;
       })
       .ringRepeatPeriod((d) => {
         const c = d as CityCluster;
-        return c.isSelected ? 950 : 1400;
+        return c.isHub || c.isSelected ? 920 : 1400;
       })
       .arcStartLat('startLat')
       .arcStartLng('startLng')
@@ -631,163 +1186,20 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       .arcColor('color')
       .arcStroke('stroke')
       .arcAltitudeAutoScale(0.36)
-      .arcDashLength((d) => ((d as GlobeArcDatum).isActive ? 0.52 : 0.35))
-      .arcDashGap((d) => ((d as GlobeArcDatum).isActive ? 0.18 : 0.42))
+      .arcDashLength((d) => ((d as GlobeArcDatum).isActive ? 0.54 : 0.34))
+      .arcDashGap((d) => ((d as GlobeArcDatum).isActive ? 0.16 : 0.44))
       .arcDashInitialGap(() => Math.random())
-      .arcDashAnimateTime((d) => ((d as GlobeArcDatum).isActive ? 1600 : 2800))
+      .arcDashAnimateTime((d) => ((d as GlobeArcDatum).isActive ? 1500 : 2800))
       .arcLabel((d) => {
         const a = d as GlobeArcDatum;
         return `<div style="padding:5px 9px;border-radius:8px;background:rgba(10,14,24,0.92);border:1px solid rgba(255,255,255,0.14);color:#f4f1ea;font-size:11px;">${escapeHtml(a.label)}</div>`;
       })
       .onArcClick((d) => {
         const a = d as GlobeArcDatum;
-        const tgt = styleByIdRef.current.get(a.edge.target);
-        if (tgt) flyAndSelectStyleRef.current(tgt, 0.88);
+        navigateFocusRef.current({ type: 'style', styleId: a.edge.target });
       })
-      .htmlLat('lat')
-      .htmlLng('lng')
-      .htmlAltitude((d) => {
-        const c = d as CityCluster;
-        return c.isSelected ? 0.046 : 0.026;
-      })
-      .htmlElement((d) => {
-        const c = d as CityCluster;
-        const LABEL_OFFSETS: Record<string, [number, number]> = {
-          oakland: [-58, -24],
-          fresno: [46, -4],
-          'los-angeles': [44, 24],
-          chicago: [-50, -18],
-          detroit: [44, -24],
-          memphis: [-42, 16],
-          'new-orleans': [-18, 28],
-          'jackson-atlanta': [48, 16],
-          'nyc-bronx': [34, -42],
-          'nyc-harlem': [-54, -18],
-          'nyc-manhattan': [-58, 12],
-          'nyc-brooklyn': [46, 22],
-          havana: [-42, -22],
-          matanzas: [44, 14],
-          kingston: [-32, 22],
-          'santo-domingo': [38, -16],
-          london: [-28, -22],
-          'germany-udc': [44, 10],
-          yorubaland: [26, -32],
-          lagos: [2, 24],
-          accra: [-46, 10],
-        };
-        const [ox, oy] = LABEL_OFFSETS[c.clusterId] ?? [0, -16];
-        const { cn, en } = parseCityLabel(c.city);
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.title = c.count > 1 ? `${c.city} · ${c.count} 种舞` : `${c.city} · ${c.leadStyle.title}`;
-        btn.style.pointerEvents = 'auto';
-        btn.style.cursor = 'pointer';
-        btn.style.display = 'inline-flex';
-        btn.style.alignItems = 'center';
-        btn.style.gap = '5px';
-        btn.style.padding = c.isSelected ? '4px 8px' : '3px 7px';
-        btn.style.borderRadius = '10px';
-        btn.style.whiteSpace = 'nowrap';
-        const baseTransform = `translate(calc(-50% + ${ox}px), calc(-50% + ${oy}px))`;
-        btn.style.transform = baseTransform;
-        btn.style.backdropFilter = 'blur(8px)';
-        btn.style.transition =
-          'transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background 160ms ease';
-        btn.style.background = c.isSelected
-          ? 'rgba(18, 24, 39, 0.96)'
-          : 'rgba(9, 13, 24, 0.82)';
-        btn.style.border = c.isSelected
-          ? '1px solid rgba(232, 176, 75, 0.88)'
-          : `1px solid ${hexToRgba(c.color, 0.44)}`;
-        btn.style.boxShadow = c.isSelected
-          ? '0 0 20px rgba(232, 176, 75, 0.45), 0 6px 18px rgba(0, 0, 0, 0.55)'
-          : '0 4px 12px rgba(0, 0, 0, 0.45)';
-        btn.style.zIndex = c.isSelected ? '12' : '1';
-        btn.style.textAlign = 'left';
-
-        const dot = document.createElement('span');
-        dot.style.width = c.isSelected ? '6.5px' : '5.5px';
-        dot.style.height = c.isSelected ? '6.5px' : '5.5px';
-        dot.style.borderRadius = '9999px';
-        dot.style.background = c.isSelected ? '#E8B04B' : c.color;
-        dot.style.boxShadow = c.isSelected ? '0 0 8px rgba(232, 176, 75, 0.8)' : 'none';
-        dot.style.flexShrink = '0';
-
-        const labelStack = document.createElement('span');
-        labelStack.style.display = 'flex';
-        labelStack.style.flexDirection = 'column';
-        labelStack.style.alignItems = 'flex-start';
-        labelStack.style.lineHeight = '1';
-        labelStack.style.gap = '1.5px';
-
-        const cnLine = document.createElement('span');
-        cnLine.textContent = cn;
-        cnLine.style.fontSize = '10px';
-        cnLine.style.fontWeight = '600';
-        cnLine.style.color = c.isSelected ? '#FBF5E6' : '#F4F1EA';
-        cnLine.style.lineHeight = '1.15';
-
-        const enLine = document.createElement('span');
-        enLine.textContent = en;
-        enLine.style.fontSize = '8px';
-        enLine.style.fontWeight = '500';
-        enLine.style.color = c.isSelected ? '#E8D7B0' : '#94A3B8';
-        enLine.style.lineHeight = '1.1';
-        enLine.style.letterSpacing = '0.015em';
-
-        labelStack.appendChild(cnLine);
-        if (en) {
-          labelStack.appendChild(enLine);
-        }
-
-        btn.appendChild(dot);
-        btn.appendChild(labelStack);
-
-        if (c.count > 1) {
-          const badge = document.createElement('span');
-          badge.textContent = String(c.count);
-          badge.style.display = 'inline-flex';
-          badge.style.alignItems = 'center';
-          badge.style.justifyContent = 'center';
-          badge.style.minWidth = '16px';
-          badge.style.height = '16px';
-          badge.style.padding = '0 4px';
-          badge.style.marginLeft = '1px';
-          badge.style.borderRadius = '9999px';
-          badge.style.fontSize = '8.5px';
-          badge.style.fontWeight = '700';
-          badge.style.lineHeight = '1';
-          badge.style.fontVariantNumeric = 'tabular-nums';
-          badge.style.flexShrink = '0';
-          badge.style.background = c.isSelected ? '#E8B04B' : hexToRgba(c.color, 0.25);
-          badge.style.color = c.isSelected ? '#0B0F1A' : '#F4F1EA';
-          badge.style.border = c.isSelected
-            ? '1px solid #FDE68A'
-            : `1px solid ${hexToRgba(c.color, 0.55)}`;
-          btn.appendChild(badge);
-        }
-
-        btn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          selectClusterRef.current(c);
-        });
-        btn.addEventListener('mouseenter', () => {
-          btn.style.transform = `${baseTransform} scale(1.07)`;
-          btn.style.zIndex = '24';
-          btn.style.borderColor = c.isSelected
-            ? 'rgba(253, 230, 138, 0.95)'
-            : hexToRgba(c.color, 0.85);
-        });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform = baseTransform;
-          btn.style.zIndex = c.isSelected ? '12' : '1';
-          btn.style.borderColor = c.isSelected
-            ? 'rgba(232, 176, 75, 0.88)'
-            : hexToRgba(c.color, 0.44);
-        });
-
-        return btn;
+      .onZoom(() => {
+        scheduleSyncRef.current();
       });
 
     const controls = globe.controls();
@@ -803,6 +1215,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     controls.addEventListener('change', handleControlChange);
 
     globe.pointOfView(INITIAL_POV, 0);
+    setViewportSize({ w: width, h: height });
 
     const handleWindowResize = () => {
       scheduleSyncRef.current();
@@ -820,7 +1233,13 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     });
     resizeObserver.observe(el);
 
+    // Initial projection after canvas settles
+    const initRaf = window.requestAnimationFrame(() => {
+      syncOverlayRef.current();
+    });
+
     return () => {
+      window.cancelAnimationFrame(initRaf);
       controls.removeEventListener('change', handleControlChange);
       window.removeEventListener('resize', handleWindowResize);
       resizeObserver.disconnect();
@@ -839,12 +1258,12 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Reactive updates: points, rings, HTML labels, arcs
+  // Reactive updates: points, rings, arcs, and screen-space label layout
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe) return;
     globe.pointsData(clusters);
-    globe.htmlElementsData(clusters);
+    scheduleSyncRef.current();
   }, [clusters]);
 
   useEffect(() => {
@@ -859,35 +1278,9 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     globe.arcsData(arcs);
   }, [arcs]);
 
-  // Keep anchored callout position & leader line synced during fly-to animation
   useEffect(() => {
-    if (flyAnimRafRef.current !== null) {
-      window.cancelAnimationFrame(flyAnimRafRef.current);
-      flyAnimRafRef.current = null;
-    }
-    if (!selectedClusterCoords) {
-      setAnchorPoint(null);
-      return;
-    }
-    syncAnchorRef.current();
-    const start = performance.now();
-    const duration = 960;
-    const tick = (now: number) => {
-      syncAnchorRef.current();
-      if (now - start < duration) {
-        flyAnimRafRef.current = window.requestAnimationFrame(tick);
-      } else {
-        flyAnimRafRef.current = null;
-      }
-    };
-    flyAnimRafRef.current = window.requestAnimationFrame(tick);
-    return () => {
-      if (flyAnimRafRef.current !== null) {
-        window.cancelAnimationFrame(flyAnimRafRef.current);
-        flyAnimRafRef.current = null;
-      }
-    };
-  }, [selectedClusterCoords?.clusterId, selectedClusterCoords?.lat, selectedClusterCoords?.lng]);
+    scheduleSyncRef.current();
+  }, [focus, viewportSize, hubClusterId]);
 
   // Time-lapse playback timer
   useEffect(() => {
@@ -907,12 +1300,12 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
 
   const handleRegionJump = (preset: (typeof REGION_PRESETS)[number]) => {
     setActiveRegionId(preset.id);
-    globeRef.current?.pointOfView(preset.pov, 950);
+    flyToPov(preset.pov, 950);
   };
 
   const handleResetView = () => {
     setActiveRegionId('global');
-    globeRef.current?.pointOfView(INITIAL_POV, 950);
+    flyToPov(INITIAL_POV, 950);
   };
 
   const handleTogglePlayTime = () => {
@@ -947,97 +1340,186 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     });
   };
 
-  const hasSpotlightOpen = Boolean(selectedStyleId || effectiveSelectedClusterId);
-  const isDesktop = viewportSize.w >= 768;
-
-  const calloutPlacement = useMemo<CalloutPlacement | null>(() => {
-    if (!hasSpotlightOpen || !isDesktop) return null;
-    const bottomSafe = Math.max(CALLOUT_TOP_SAFE + 260, viewportSize.h - CALLOUT_BOTTOM_CLEARANCE);
-    const maxHeight = Math.max(260, bottomSafe - CALLOUT_TOP_SAFE);
-    const height = Math.min(maxHeight, 560);
-
-    const effectiveAnchor = anchorPoint ?? {
-      x: viewportSize.w * 0.42,
-      y: CALLOUT_TOP_SAFE + height * 0.5,
-    };
-
-    const isRight = effectiveAnchor.x < viewportSize.w * 0.5;
-    const rawLeft = isRight
-      ? effectiveAnchor.x + CALLOUT_GAP
-      : effectiveAnchor.x - CALLOUT_GAP - CALLOUT_WIDTH;
-    const left = Math.max(
-      CALLOUT_MARGIN,
-      Math.min(viewportSize.w - CALLOUT_WIDTH - CALLOUT_MARGIN, rawLeft),
-    );
-    const rawTop = effectiveAnchor.y - height / 2;
-    const top = Math.max(
-      CALLOUT_TOP_SAFE,
-      Math.min(Math.max(CALLOUT_TOP_SAFE, bottomSafe - height), rawTop),
-    );
-
-    const cardEdgeX = isRight ? left : left + CALLOUT_WIDTH;
-    const cardEdgeY = Math.min(Math.max(top + 32, effectiveAnchor.y), top + height - 32);
-
-    return {
-      left,
-      top,
-      width: CALLOUT_WIDTH,
-      maxHeight,
-      height,
-      isRight,
-      cardEdgeX,
-      cardEdgeY,
-    };
-  }, [hasSpotlightOpen, isDesktop, anchorPoint, viewportSize]);
-
-  const showLeaderLine = Boolean(
-    hasSpotlightOpen &&
-      isDesktop &&
-      anchorPoint &&
-      calloutPlacement &&
-      anchorPoint.x >= -40 &&
-      anchorPoint.x <= viewportSize.w + 40 &&
-      anchorPoint.y >= -40 &&
-      anchorPoint.y <= viewportSize.h + 40,
+  // Breadcrumb label helper
+  const getFocusChipLabel = useCallback(
+    (item: GlobeFocus): { prefix: string; text: string; color: string } => {
+      if (item.type === 'city') {
+        const c = clusterById.get(item.clusterId) ?? allCityCoordsById.get(item.clusterId);
+        return {
+          prefix: '',
+          text: c ? parseCityLabel(c.city).cn : item.clusterId,
+          color: '#E8B04B',
+        };
+      }
+      if (item.type === 'style') {
+        const st = styleById.get(item.styleId);
+        return {
+          prefix: '',
+          text: st?.title ?? item.styleId,
+          color: st ? (familyById.get(st.family)?.color ?? '#60A5FA') : '#60A5FA',
+        };
+      }
+      if (item.type === 'music') {
+        const m = musicById.get(item.musicId);
+        return {
+          prefix: '音乐: ',
+          text: m?.title ?? item.musicId,
+          color: m?.color ?? '#F472B6',
+        };
+      }
+      if (item.type === 'pioneer') {
+        const p = pioneerById.get(item.pioneerId);
+        return {
+          prefix: '人物: ',
+          text: p ? (p.cnName ? `${p.name} (${p.cnName})` : p.name) : item.pioneerId,
+          color: '#34D399',
+        };
+      }
+      const mv = moveById.get(item.moveId);
+      return {
+        prefix: '动作: ',
+        text: mv?.title ?? item.moveId,
+        color: '#C084FC',
+      };
+    },
+    [allCityCoordsById, clusterById, familyById, moveById, musicById, pioneerById, styleById],
   );
 
-  const selectedAccentColor = useMemo(() => {
-    const c = clusters.find((item) => item.clusterId === effectiveSelectedClusterId);
-    return c?.color ?? '#E8B04B';
-  }, [clusters, effectiveSelectedClusterId]);
-
-  const leaderPathD = useMemo(() => {
-    if (!showLeaderLine || !anchorPoint || !calloutPlacement) return '';
-    const x1 = anchorPoint.x;
-    const y1 = anchorPoint.y;
-    const x2 = calloutPlacement.cardEdgeX;
-    const y2 = calloutPlacement.cardEdgeY;
-    const midX = (x1 + x2) / 2;
-    return `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${midX.toFixed(1)} ${y1.toFixed(1)}, ${midX.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
-  }, [showLeaderLine, anchorPoint, calloutPlacement]);
+  const breadcrumbs = useMemo(() => {
+    if (!focus) return [] as GlobeFocus[];
+    return [...focusHistory, focus];
+  }, [focusHistory, focus]);
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#060911] select-none">
-      <style>{`
-        @keyframes anchorRingPulse {
-          0%, 100% { transform: scale(1); opacity: 0.9; }
-          50% { transform: scale(1.65); opacity: 0.25; }
-        }
-        @keyframes calloutPopIn {
-          0% { opacity: 0; transform: scale(0.92) translateY(6px); }
-          100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-      `}</style>
       {/* Globe WebGL Canvas Container */}
       <div ref={containerRef} className="absolute inset-0 h-full w-full" />
 
       {/* Subtle radial vignette for depth */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_58%,rgba(3,5,10,0.58)_100%)]" />
 
+      {/* Zero-Overlap Screen-Space SVG Leader Ticks Layer */}
+      <svg
+        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+        aria-hidden="true"
+      >
+        {placedLabels.map((p) => {
+          if (!p.displaced) return null;
+          const c = clusterById.get(p.id);
+          if (!c || c.clusterId === hubClusterId) return null;
+          const isActive = c.isSelected || c.isHighlighted;
+          const stroke = isActive ? '#E8B04B' : c.color;
+          const opacity = c.isDimmed && hoveredCityId !== c.clusterId ? 0.24 : 0.72;
+          return (
+            <g key={p.id} opacity={opacity}>
+              <line
+                x1={p.anchorX}
+                y1={p.anchorY}
+                x2={p.x}
+                y2={p.y}
+                stroke={stroke}
+                strokeWidth="1"
+                strokeLinecap="round"
+              />
+              <circle cx={p.anchorX} cy={p.anchorY} r="2.5" fill={stroke} />
+            </g>
+          );
+        })}
+      </svg>
+
+      {/* Zero-Overlap Screen-Space Bilingual City Pills Layer */}
+      <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+        {placedLabels.map((p) => {
+          const c = clusterById.get(p.id);
+          if (!c) return null;
+          // Hide duplicate label when this exact city is the active hub rendered by GlobeRadialConstellation
+          if (c.clusterId === hubClusterId) return null;
+
+          const { cn, en } = parseCityLabel(c.city);
+          const isHovered = hoveredCityId === c.clusterId;
+          const isHighlighted = c.isSelected || c.isHighlighted;
+          const opacity = c.isDimmed && !isHovered ? 0.32 : 1;
+
+          return (
+            <button
+              key={c.clusterId}
+              type="button"
+              title={c.count > 1 ? `${c.city} · ${c.count} 种舞种` : `${c.city} · ${c.leadStyle.title}`}
+              onClick={(ev) => {
+                ev.stopPropagation();
+                navigateFocus({ type: 'city', clusterId: c.clusterId });
+              }}
+              onMouseEnter={() => setHoveredCityId(c.clusterId)}
+              onMouseLeave={() =>
+                setHoveredCityId((prev) => (prev === c.clusterId ? null : prev))
+              }
+              className="pointer-events-auto absolute inline-flex items-center gap-1.5 rounded-[10px] text-left whitespace-nowrap backdrop-blur-md transition-[opacity,border-color,box-shadow,background-color] duration-150 cursor-pointer"
+              style={{
+                left: `${p.x}px`,
+                top: `${p.y}px`,
+                transform: `translate(-50%, -50%) scale(${isHovered ? 1.07 : 1})`,
+                padding: isHighlighted ? '4px 8px' : '3px 7px',
+                background: isHighlighted
+                  ? 'rgba(18, 24, 39, 0.95)'
+                  : 'rgba(9, 13, 24, 0.82)',
+                border: isHighlighted
+                  ? '1px solid rgba(232, 176, 75, 0.88)'
+                  : `1px solid ${hexToRgba(c.color, isHovered ? 0.88 : 0.44)}`,
+                boxShadow: isHighlighted
+                  ? '0 0 18px rgba(232, 176, 75, 0.4), 0 6px 16px rgba(0, 0, 0, 0.5)'
+                  : '0 4px 12px rgba(0, 0, 0, 0.42)',
+                opacity,
+                zIndex: isHovered ? 24 : isHighlighted ? 14 : 2,
+              }}
+            >
+              <span
+                className="shrink-0 rounded-full"
+                style={{
+                  width: isHighlighted ? '6.5px' : '5.5px',
+                  height: isHighlighted ? '6.5px' : '5.5px',
+                  background: isHighlighted ? '#E8B04B' : c.color,
+                  boxShadow: isHighlighted ? '0 0 8px rgba(232, 176, 75, 0.8)' : 'none',
+                }}
+              />
+              <span className="flex flex-col items-start leading-none gap-[1.5px]">
+                <span
+                  className="text-[10px] font-semibold leading-[1.15]"
+                  style={{ color: isHighlighted ? '#FBF5E6' : '#F4F1EA' }}
+                >
+                  {cn}
+                </span>
+                {en && (
+                  <span
+                    className="text-[8px] font-medium leading-[1.1] tracking-[0.015em]"
+                    style={{ color: isHighlighted ? '#E8D7B0' : '#94A3B8' }}
+                  >
+                    {en}
+                  </span>
+                )}
+              </span>
+              {c.count > 1 && (
+                <span
+                  className="ml-0.5 inline-flex h-4 min-w-[16px] shrink-0 items-center justify-center rounded-full px-1 text-[8.5px] font-bold leading-none tabular-nums"
+                  style={{
+                    background: isHighlighted ? '#E8B04B' : hexToRgba(c.color, 0.25),
+                    color: isHighlighted ? '#0B0F1A' : '#F4F1EA',
+                    border: isHighlighted
+                      ? '1px solid #FDE68A'
+                      : `1px solid ${hexToRgba(c.color, 0.55)}`,
+                  }}
+                >
+                  {c.count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Top-Left Floating Glass Controls */}
-      <div className="pointer-events-none absolute top-3 left-3 right-3 z-20 flex flex-col gap-2 md:top-4 md:left-4 md:right-auto md:max-w-[540px]">
+      <div className="pointer-events-none absolute top-3 left-3 right-3 z-20 flex flex-col gap-1.5 md:top-4 md:left-4 md:right-auto md:max-w-[700px]">
         {/* Region Focus Pills + Reset */}
-        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#0b101d]/75 p-1.5 backdrop-blur-xl shadow-lg">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#0b101d]/75 p-1.5 backdrop-blur-xl shadow-lg w-fit max-w-full">
           <span className="hidden sm:inline-flex items-center gap-1 px-2 text-[10.5px] font-medium text-amber-200/85">
             <GlobeIcon className="h-3.5 w-3.5 text-amber-300" />
             <span>视角</span>
@@ -1079,7 +1561,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
               onFocus={() => setIsSearchFocused(true)}
               onBlur={() => window.setTimeout(() => setIsSearchFocused(false), 160)}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="搜城市 / 舞种 / 人物（Boogaloo Sam）"
+              placeholder="搜城市 / 舞种 / 人物 / 音乐 / 动作"
               className="w-full rounded-xl border border-white/12 bg-[#0b101d]/82 py-1.5 pl-8 pr-7 text-xs text-museum-ink placeholder:text-museum-muted/75 backdrop-blur-xl focus:border-amber-300/50 focus:outline-none"
             />
             {searchQuery && (
@@ -1093,46 +1575,59 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
               </button>
             )}
 
-            {/* Search Dropdown */}
+            {/* Multi-Entity Search Dropdown */}
             {isSearchFocused && searchQuery.trim().length > 0 && (
-              <div className="absolute left-0 top-[calc(100%+6px)] z-50 max-h-72 w-80 overflow-y-auto rounded-xl border border-white/14 bg-[#0b101d]/96 p-1.5 shadow-2xl backdrop-blur-xl">
+              <div className="absolute left-0 top-[calc(100%+6px)] z-50 max-h-80 w-[330px] max-w-[92vw] overflow-y-auto rounded-xl border border-white/14 bg-[#0b101d]/96 p-1.5 shadow-2xl backdrop-blur-xl">
                 {searchResults.length === 0 ? (
-                  <p className="px-3 py-2 text-xs text-museum-muted">未找到匹配的城市、舞种或人物</p>
+                  <p className="px-3 py-2 text-xs text-museum-muted">
+                    未找到匹配的城市、舞种、人物、音乐或动作基因
+                  </p>
                 ) : (
-                  searchResults.map(({ style, matchedPioneer }) => {
-                    const color = familyById.get(style.family)?.color ?? '#E8B04B';
+                  searchResults.map((item) => {
+                    const meta = SEARCH_KIND_META[item.kind];
                     return (
                       <button
-                        key={style.id}
+                        key={item.key}
                         type="button"
                         onMouseDown={(e) => {
                           e.preventDefault();
-                          flyAndSelectStyleRef.current(style, 0.85);
+                          navigateFocus(item.focus);
                           setSearchQuery('');
                           setIsSearchFocused(false);
                         }}
                         className="flex w-full items-start justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-white/[0.08] cursor-pointer"
                       >
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
                             <span
                               className="h-2 w-2 shrink-0 rounded-full"
-                              style={{ backgroundColor: color }}
+                              style={{ backgroundColor: item.accentColor }}
                             />
-                            <span className="text-xs font-medium text-museum-ink truncate">
-                              {style.title}
+                            <span className="truncate text-xs font-medium text-museum-ink">
+                              {item.title}
                             </span>
-                            <span className="font-mono text-[10px] text-museum-muted">
-                              {style.year}
+                            <span
+                              className="shrink-0 rounded-full border px-1.5 py-0.5 text-[9.5px] font-medium leading-none"
+                              style={{
+                                backgroundColor: meta.bg,
+                                borderColor: meta.border,
+                                color: meta.color,
+                              }}
+                            >
+                              {meta.label}
                             </span>
                           </div>
-                          <p className="mt-0.5 text-[10.5px] text-museum-muted truncate">
-                            {style.geo?.city ?? '未知城市'}
-                            {style.geo?.country ? ` · ${style.geo.country}` : ''}
-                            {matchedPioneer ? ` · 人物：${matchedPioneer}` : ''}
+                          <p className="mt-0.5 truncate text-[10.5px] text-museum-muted">
+                            {item.subtitle}
                           </p>
                         </div>
-                        <Compass className="h-3.5 w-3.5 shrink-0 text-amber-300/70 mt-0.5" />
+                        <span className="mt-0.5 shrink-0 text-amber-300/70">
+                          {item.kind === 'city' && <MapPin className="h-3.5 w-3.5" />}
+                          {item.kind === 'style' && <Compass className="h-3.5 w-3.5" />}
+                          {item.kind === 'pioneer' && <User className="h-3.5 w-3.5" />}
+                          {item.kind === 'music' && <Music className="h-3.5 w-3.5" />}
+                          {item.kind === 'move' && <Layers className="h-3.5 w-3.5" />}
+                        </span>
                       </button>
                     );
                   })
@@ -1142,7 +1637,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           </div>
 
           {/* Edge Kind Filter Pills */}
-          <div className="flex shrink-0 flex-nowrap items-center gap-1 rounded-xl border border-white/10 bg-[#0b101d]/72 px-1.5 py-1 backdrop-blur-xl">
+          <div className="flex shrink-0 flex-nowrap items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-[#0b101d]/72 px-1.5 py-1 backdrop-blur-xl">
             {EDGE_FILTER_ITEMS.map(({ kind, label }) => {
               const enabled = enabledEdgeKinds.has(kind);
               const color = EDGE_COLOR_MAP[kind];
@@ -1168,6 +1663,109 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
             })}
           </div>
         </div>
+
+        {/* Music Dimension Ribbon */}
+        {flagshipMusic.length > 0 && (
+          <div className="pointer-events-auto flex items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-[#0b101d]/72 px-2 py-1 backdrop-blur-xl w-fit max-w-full">
+            <span className="inline-flex shrink-0 items-center gap-1 pr-1 text-[10px] font-medium text-pink-200/85">
+              <Music className="h-3 w-3 text-pink-300" />
+              <span>按音乐反查</span>
+            </span>
+            {flagshipMusic.map(({ id, label, music }) => {
+              const active = focus?.type === 'music' && focus.musicId === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => {
+                    if (active) handleClearFocus();
+                    else navigateFocus({ type: 'music', musicId: id });
+                  }}
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] transition-all cursor-pointer"
+                  style={
+                    active
+                      ? {
+                          backgroundColor: hexToRgba(music.color, 0.24),
+                          borderColor: hexToRgba(music.color, 0.85),
+                          color: '#FBF5E6',
+                          boxShadow: `0 0 12px ${hexToRgba(music.color, 0.35)}`,
+                        }
+                      : {
+                          backgroundColor: 'rgba(255,255,255,0.03)',
+                          borderColor: 'rgba(255,255,255,0.09)',
+                          color: '#B8C0D0',
+                        }
+                  }
+                >
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: music.color }}
+                  />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Focus History Breadcrumb Bar */}
+        {focus && (
+          <div className="pointer-events-auto flex flex-wrap items-center gap-1 rounded-xl border border-amber-300/28 bg-[#0b101d]/84 px-2 py-1 backdrop-blur-xl w-fit max-w-full shadow-lg">
+            {focusHistory.length > 0 && (
+              <button
+                type="button"
+                onClick={handleGoBackFocus}
+                className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2 py-0.5 text-[10px] text-museum-ink hover:bg-white/[0.12] transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="h-3 w-3" />
+                <span>返回</span>
+              </button>
+            )}
+            <div className="flex flex-wrap items-center gap-0.5">
+              {breadcrumbs.map((item, idx) => {
+                const chip = getFocusChipLabel(item);
+                const isLast = idx === breadcrumbs.length - 1;
+                return (
+                  <React.Fragment key={`${item.type}-${idx}`}>
+                    {idx > 0 && (
+                      <ChevronRight className="h-3 w-3 shrink-0 text-museum-muted/60" />
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (isLast) return;
+                        setFocusHistory((hist) => hist.slice(0, idx));
+                        navigateFocus(item, false);
+                      }}
+                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] transition-colors ${
+                        isLast
+                          ? 'bg-amber-400/18 text-amber-100 font-medium border border-amber-300/40'
+                          : 'text-museum-muted hover:text-museum-ink hover:bg-white/[0.06] cursor-pointer'
+                      }`}
+                    >
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: chip.color }}
+                      />
+                      <span className="truncate max-w-[140px]">
+                        {chip.prefix}
+                        {chip.text}
+                      </span>
+                    </button>
+                  </React.Fragment>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={handleClearFocus}
+              className="ml-1 inline-flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-museum-muted hover:text-museum-ink hover:border-white/25 transition-colors cursor-pointer"
+            >
+              <X className="h-2.5 w-2.5" />
+              <span>清除聚焦</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Subtle empty-geo guard if data isn't ready yet */}
@@ -1179,89 +1777,51 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         </div>
       )}
 
-      {/* Dynamic SVG Leader Line & Pulsing City Anchor Ring (Desktop) */}
-      {showLeaderLine && anchorPoint && calloutPlacement && (
-        <svg
-          className="pointer-events-none absolute inset-0 z-20 hidden h-full w-full md:block"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="atlas-leader-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor={selectedAccentColor} stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#E8B04B" stopOpacity="0.7" />
-            </linearGradient>
-            <filter id="atlas-leader-glow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="2.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          {/* Soft glow path */}
-          <path
-            d={leaderPathD}
-            fill="none"
-            stroke="rgba(232, 176, 75, 0.25)"
-            strokeWidth="4"
-            strokeLinecap="round"
-            filter="url(#atlas-leader-glow)"
-          />
-          {/* Crisp dashed leader path */}
-          <path
-            d={leaderPathD}
-            fill="none"
-            stroke="url(#atlas-leader-grad)"
-            strokeWidth="1.5"
-            strokeDasharray="5 4"
-            strokeLinecap="round"
-          />
-          {/* Card edge connector dot */}
-          <circle
-            cx={calloutPlacement.cardEdgeX}
-            cy={calloutPlacement.cardEdgeY}
-            r="3.5"
-            fill="#E8B04B"
-            stroke="#0b0f1a"
-            strokeWidth="1.5"
-          />
-          {/* Pulsing city anchor ring */}
-          <g transform={`translate(${anchorPoint.x}, ${anchorPoint.y})`}>
-            <circle
-              r="11"
-              fill="none"
-              stroke={selectedAccentColor}
-              strokeWidth="1.5"
-              style={{
-                transformOrigin: '0px 0px',
-                animation: 'anchorRingPulse 1.8s ease-in-out infinite',
-              }}
-            />
-            <circle
-              r="6"
-              fill="rgba(232, 176, 75, 0.22)"
-              stroke="#FDE68A"
-              strokeWidth="1.5"
-            />
-            <circle r="2.5" fill="#FBF5E6" />
-          </g>
-        </svg>
-      )}
+      {/* Radial Bloom Constellation Overlay */}
+      <GlobeRadialConstellation
+        data={data}
+        focus={focus}
+        anchor={focusAnchor}
+        bounds={bounds}
+        visibleStyleIds={visibleStyleIdSet}
+        onNavigateFocus={(next) => navigateFocus(next)}
+        onOpenDetailSheet={(mode, styleId) => setDetailSheet({ mode, styleId })}
+        onOpenMoveLab={onOpenMove}
+        onCloseFocus={handleClearFocus}
+        groovePlayer={groovePlayer}
+      />
 
-      {/* Anchored Floating Spotlight Callout Panel */}
-      {hasSpotlightOpen && (
+      {/* On-Demand Detail Sheet (Video Theater / Encyclopedia) */}
+      {detailSheet !== null && (
         <GlobeSpotlightPanel
           data={data}
-          selectedStyleId={selectedStyleId}
-          selectedClusterId={effectiveSelectedClusterId}
-          activeYear={activeYear}
-          calloutKey={effectiveSelectedClusterId ?? selectedStyleId ?? 'callout'}
-          anchorPoint={anchorPoint}
-          viewportSize={viewportSize}
-          desktopPlacement={calloutPlacement}
-          onClose={handleClosePanel}
-          onSelectStyle={handleSelectStyleFromPanel}
-          onOpenMove={onOpenMove}
+          styleId={detailSheet.styleId}
+          mode={detailSheet.mode}
+          onSwitchMode={(nextMode) =>
+            setDetailSheet((prev) => (prev ? { ...prev, mode: nextMode } : null))
+          }
+          onClose={() => setDetailSheet(null)}
+          onFocusCity={(clusterId) => {
+            setDetailSheet(null);
+            navigateFocus({ type: 'city', clusterId });
+          }}
+          onFocusStyle={(styleId) => {
+            setDetailSheet(null);
+            navigateFocus({ type: 'style', styleId });
+          }}
+          onFocusMusic={(musicId) => {
+            setDetailSheet(null);
+            navigateFocus({ type: 'music', musicId });
+          }}
+          onFocusPioneer={(pioneerId) => {
+            setDetailSheet(null);
+            navigateFocus({ type: 'pioneer', pioneerId });
+          }}
+          onFocusMove={(moveId) => {
+            setDetailSheet(null);
+            navigateFocus({ type: 'move', moveId });
+          }}
+          onOpenMoveLab={onOpenMove}
           groovePlayer={groovePlayer}
         />
       )}
@@ -1366,7 +1926,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
             })}
           </div>
           <span className="hidden lg:inline text-[10px] text-museum-muted/80">
-            拖拽旋转 · 滚轮缩放 · 点击发光城市查看人物与视频
+            拖拽旋转 · 滚轮缩放 · 点击城市展开星图 · 顶部按音乐反查全球
           </span>
         </div>
       </div>
