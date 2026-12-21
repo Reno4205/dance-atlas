@@ -45,6 +45,44 @@ export type DanceSetting =
   | "competition"
   | "industry";
 
+export type GeoRegion =
+  | "north-america"
+  | "caribbean"
+  | "south-america"
+  | "africa"
+  | "europe"
+  | "east-asia";
+
+export interface StyleGeo {
+  lat: number;
+  lng: number;
+  city: string;
+  country: string;
+  region: GeoRegion;
+  venue?: string;
+  clusterId: string;
+}
+
+export interface PioneerProfile {
+  id: string;
+  name: string;
+  cnName?: string;
+  era: string;
+  city: string;
+  role: string;
+  bio: string;
+  styleIds: string[];
+  signatureNote?: string;
+}
+
+export interface StyleVideoSet {
+  bilibili?: VideoClipBili;
+  youtube?: VideoClipYt;
+  searchQueryBili: string;
+  searchQueryYt: string;
+  caption?: string;
+}
+
 export interface StyleNode {
   id: string;
   lane: string;
@@ -59,6 +97,9 @@ export interface StyleNode {
   summary: string;
   deepDive?: string;
   pioneers?: string[];
+  pioneerIds?: string[];
+  geo?: StyleGeo;
+  videos?: StyleVideoSet;
   musicIds: string[];
   sourceIds?: string[];
   controversy?: string;
@@ -182,5 +223,6 @@ export interface AtlasData {
   moves: MoveDNA[];
   trails: Trail[];
   sources: SourceRef[];
+  pioneers: PioneerProfile[];
   generatedAt: string;
 }

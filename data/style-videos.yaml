@@ -1,0 +1,275 @@
+- styleId: popping
+  videos:
+    bilibili:
+      bvid: "BV1gp411d7G3"
+      title: "【Electric Boogaloos】珍藏级别的popping老视频"
+      status: "candidate"
+    youtube:
+      videoId: "FauOsBt_IFA"
+      title: "History of the moves in ELECTRIC BOOGALOO"
+      status: "candidate"
+    searchQueryBili: "Boogaloo Sam Electric Boogaloos Popping"
+    searchQueryYt: "Boogaloo Sam Electric Boogaloos popping history"
+    caption: "Electric Boogaloos 珍贵早期影像，回顾 Boogaloo Sam 与元老们如何塑造 Popping 基础动作。"
+
+- styleId: locking
+  videos:
+    bilibili:
+      bvid: "BV1Xt4y1Y7R6"
+      title: "纪录片：The Lockers的故事——专访Don Campbell和Slim the Robot"
+      status: "candidate"
+    youtube:
+      videoId: "NqVhYKynIIo"
+      title: "The Lockers Dance Routine (1975) Hip-Hop (Breakdance)"
+      status: "candidate"
+    searchQueryBili: "Don Campbell The Lockers Soul Train Locking"
+    searchQueryYt: "Don Campbell The Lockers Soul Train locking 1975"
+    caption: "锁舞创始人 Don Campbell 与 The Lockers 1975 年经典编舞及专访纪录片段。"
+
+- styleId: breaking
+  videos:
+    bilibili:
+      bvid: "BV1aJ411W7P1"
+      title: "最早的bboy团体之一--Rock Steady Crew"
+      status: "candidate"
+    youtube:
+      videoId: "txtO00C3DMk"
+      title: "Wild Style - Double Trouble - Rock Steady Crew"
+      status: "candidate"
+    searchQueryBili: "Rock Steady Crew Breaking 历史"
+    searchQueryYt: "Rock Steady Crew Wild Style breaking 1983"
+    caption: "1983 年经典电影《Wild Style》中 Rock Steady Crew 的早期 Breaking 现场。"
+
+- styleId: lindy
+  videos:
+    bilibili:
+      bvid: "BV1tJ411L7aF"
+      title: "Hellzapoppin' in full color Colorized with DeOldify"
+      status: "candidate"
+    youtube:
+      videoId: "YFpU5ypLrKQ"
+      title: "Hellzapoppin (Lindy Hop, Featuring Frankie Manning 1941 Gatti's Cut)"
+      status: "candidate"
+    searchQueryBili: "Frankie Manning Lindy Hop Hellzapoppin"
+    searchQueryYt: "Frankie Manning Lindy Hop Hellzapoppin 1941"
+    caption: "1941 年电影《Hellzapoppin'》中 Frankie Manning 与 Whitey's Lindy Hoppers 的传世林迪舞片段。"
+
+- styleId: houseny
+  videos:
+    bilibili:
+      bvid: "BV1fM4y1a7vG"
+      title: "house考古，两个master ：Ejoe Wilson and Brian green"
+      status: "candidate"
+    youtube:
+      videoId: "wlEKXUzUZr0"
+      title: "FOUNDATIONS | HOUSE | EJOE"
+      status: "candidate"
+    searchQueryBili: "Ejoe Wilson Brian Green House Dance NYC"
+    searchQueryYt: "Ejoe Wilson Brian Footwork Green House Dance NYC"
+    caption: "纽约 House Dance 先锋 Ejoe Wilson 与 Brian Green 的经典律动与脚法演示。"
+
+- styleId: jack
+  videos:
+    bilibili:
+      bvid: "BV1ZQvpBUEQN"
+      title: "House Dance基础 Jacking的应用 groove"
+      status: "candidate"
+    youtube:
+      videoId: "jIpFqoXaet4"
+      title: "Best of Frankie Knuckles Dj Live@Warehouse, Chicago 1979.4"
+      status: "candidate"
+    searchQueryBili: "Chicago House Jacking 芝加哥 House 律动"
+    searchQueryYt: "Frankie Knuckles Warehouse Chicago house jacking"
+    caption: "芝加哥 The Warehouse 现场 Frankie Knuckles 早期混音与 Jacking 核心律动解析。"
+
+- styleId: footwork
+  videos:
+    bilibili:
+      bvid: "BV1fbQqYuEd9"
+      title: "King Charles： Chicago Footwork Worldwide #27"
+      status: "candidate"
+    youtube:
+      videoId: "JpHY8BiLcQs"
+      title: "Making Tracks: Chicago Footwork"
+      status: "candidate"
+    searchQueryBili: "Chicago Footwork 芝加哥脚步舞 RP Boo"
+    searchQueryYt: "Chicago Footwork RP Boo Teklife Making Tracks"
+    caption: "芝加哥南区 Footwork 文化纪实与高速脚法斗舞现场。"
+
+- styleId: waacking
+  videos:
+    bilibili:
+      bvid: "BV1nZ4y1W7cv"
+      title: "泪崩！重温Waacking之父Tyrone Proctor的舞蹈观和人生观"
+      status: "candidate"
+    youtube:
+      videoId: "ZGw6qv2OJBA"
+      title: "Tyrone Proctor & Princess Lockerooo | Ginger NY"
+      status: "candidate"
+    searchQueryBili: "Tyrone Proctor Princess Lockerooo Waacking"
+    searchQueryYt: "Tyrone Proctor Princess Lockerooo Waacking"
+    caption: "Waacking 先驱 Tyrone Proctor 与 Princess Lockerooo 讲述甩手舞的起源与精神。"
+
+- styleId: krump
+  videos:
+    bilibili:
+      bvid: "BV1SZ4y1g7N5"
+      title: "Krump创始人日常Session（Beast, Bad Newz, Slayer, Tight Eyez）"
+      status: "candidate"
+    youtube:
+      videoId: "d66P9wOLLu8"
+      title: "TIGHT EYEZ 🔥🔥 (BATTLE KRUMP) RIZE FILM"
+      status: "candidate"
+    searchQueryBili: "Tight Eyez Krump RIZE 狂派舞"
+    searchQueryYt: "Tight Eyez Krump RIZE battle"
+    caption: "纪录片《RIZE》与日常 Session 中 Krump 创始人 Tight Eyez 的原始爆发力。"
+
+- styleId: jookin
+  videos:
+    bilibili:
+      bvid: "BV1cW411V7Sc"
+      title: "Lil Buck：世界顶级街舞舞者"
+      status: "candidate"
+    youtube:
+      videoId: "nJT-HHlyN4k"
+      title: "This Performance of “The Swan” with Yo-Yo Ma Went Viral for a Reason"
+      status: "candidate"
+    searchQueryBili: "Lil Buck 马友友 The Swan Memphis Jookin"
+    searchQueryYt: "Lil Buck Yo-Yo Ma The Swan Memphis Jookin"
+    caption: "Lil Buck 与大提琴家马友友跨界合作《天鹅》，展现孟菲斯 Jookin 的极致控制。"
+
+- styleId: cuban-rumba
+  videos:
+    bilibili:
+      bvid: "BV1Ej411i7K2"
+      title: "古巴非遗舞蹈La Rumba | 古巴国家民间舞团团长、艺术总监Leivan Garcia Valle"
+      status: "candidate"
+    youtube:
+      videoId: "TPqWwldJHI0"
+      title: "Guaguancó: Los Muñequitos de Matanzas"
+      status: "candidate"
+    searchQueryBili: "Los Munequitos de Matanzas Guaguanco 古巴伦巴"
+    searchQueryYt: "Los Munequitos de Matanzas Guaguanco rumba"
+    caption: "古巴国宝乐团 Los Muñequitos de Matanzas 演绎传统非遗 Guaguancó 伦巴。"
+
+- styleId: orishas
+  videos:
+    youtube:
+      videoId: "2yFUouzE7Yk"
+      title: "Orisha Oshun Dance from Cuba"
+      status: "candidate"
+    searchQueryBili: "Afro Cuban Orishas Oshun Yemaya 古巴奥里沙"
+    searchQueryYt: "Afro Cuban Orishas dance Oshun Yemaya Eleggua"
+    caption: "源自古巴约鲁巴传统的 Orisha 神祇舞，以流动的手臂与裙摆演绎爱神 Oshún。"
+
+- styleId: salsa
+  videos:
+    bilibili:
+      bvid: "BV1fS421K7fe"
+      title: "Workshop Cha-Cha - Eddie torres & Eddie Torres Jr & Shani Talmor"
+      status: "candidate"
+    youtube:
+      videoId: "scSrAHbHH8M"
+      title: "Eddie Torres - The King of Mambo / Salsa on 2, in New York"
+      status: "candidate"
+    searchQueryBili: "Eddie Torres Salsa On2 Mambo 纽约曼波"
+    searchQueryYt: "Eddie Torres Salsa On2 Mambo shines New York"
+    caption: "“曼波之王” Eddie Torres 展示纽约 Salsa On2 律动与经典工作坊教学。"
+
+- styleId: salsa-calena
+  videos:
+    bilibili:
+      bvid: "BV1Rz4y187An"
+      title: "哥伦比亚拉丁舞串烧：Cumbia，Salsa，Bachata，Merengue，Vallenato，Mambo"
+      status: "candidate"
+    youtube:
+      videoId: "LEWeIJ1PbTc"
+      title: "SALSA CALEÑA FOOTWORK - COLUMBIAN STYLE"
+      status: "candidate"
+    searchQueryBili: "Salsa Calena 哥伦比亚卡利萨尔萨"
+    searchQueryYt: "Salsa Calena Cali Colombia footwork dance"
+    caption: "哥伦比亚卡利式 Salsa Caleña 标志性的高速碎步与踢脚技巧。"
+
+- styleId: capoeira
+  videos:
+    bilibili:
+      bvid: "BV1Xt4y1871C"
+      title: "巴西战舞卡波耶拉教学视频: Entrada恩特拉达套路 S1E6"
+      status: "candidate"
+    youtube:
+      videoId: "w-IfuLdwDm8"
+      title: "RODA MESTRE BIMBA e ALUNOS NA CAPOEIRA"
+      status: "candidate"
+    searchQueryBili: "Mestre Bimba Capoeira 巴西战舞 卡波耶拉"
+    searchQueryYt: "Mestre Bimba Capoeira Salvador Bahia roda"
+    caption: "现代卡波耶拉宗师 Mestre Bimba 与门生在萨尔瓦多的珍贵 Roda 对弈影像。"
+
+- styleId: samba-rio
+  videos:
+    bilibili:
+      bvid: "BV1GS4y1M7Y8"
+      title: "［巴西 里约］现场直击全世界最性感的舞蹈——桑巴！"
+      status: "candidate"
+    youtube:
+      videoId: "sGulERSg0Gc"
+      title: "The Magic of Samba 💃 | Rio Carnival Dancers in Action (Highlights)"
+      status: "candidate"
+    searchQueryBili: "Rio Samba no Pe 巴西里约狂欢节桑巴"
+    searchQueryYt: "Rio de Janeiro Samba no Pe carnival dance"
+    caption: "里约热内卢狂欢节现场直击，感受奔放高速的 Samba no Pé 桑巴脚法。"
+
+- styleId: dhall
+  videos:
+    bilibili:
+      bvid: "BV1kup96LEwX"
+      title: "Dancehall- Bogle challenge！来自牙买加近期热门舞蹈挑战"
+      status: "candidate"
+    youtube:
+      videoId: "VKcNxkjKvb4"
+      title: "JAMAICAN DANCER REMEMBER BOGLE'S DANCE MOVES"
+      status: "candidate"
+    searchQueryBili: "Dancehall Bogle Willie Bounce 牙买加"
+    searchQueryYt: "Jamaican Dancehall Bogle Willie Bounce history"
+    caption: "牙买加舞者致敬 Dancehall 传奇人物 Bogle 的标志性舞步与 Willie Bounce。"
+
+- styleId: afrobeats
+  videos:
+    bilibili:
+      bvid: "BV1i54y1U7M1"
+      title: "非洲舞蹈  尼日利亚舞蹈"
+      status: "candidate"
+    youtube:
+      videoId: "Vszpnz4XYws"
+      title: "How To Legwork & Poco Dance (Dance Tutorial) | Chop Daily"
+      status: "candidate"
+    searchQueryBili: "Afrobeats Lagos 尼日利亚舞蹈 Afro Dance"
+    searchQueryYt: "Lagos Afrobeats dance choreography Legwork Poco"
+    caption: "源自拉各斯街头的 Afrobeats 律动，拆解 Legwork 与 Poco Dance 等标志性舞步。"
+
+- styleId: bachata-sensual
+  videos:
+    bilibili:
+      bvid: "BV1ao4y1t7qh"
+      title: "风情Bachata★Korke y Judith"
+      status: "candidate"
+    youtube:
+      videoId: "F96pHGjy2kQ"
+      title: "KORKE & JUDITH ⭐ DEMO ⭐ SENSUAL BACHATA FESTIVAL 3rd Edition"
+      status: "candidate"
+    searchQueryBili: "Korke Judith Bachata Sensual 巴恰塔"
+    searchQueryYt: "Korke Judith Sensual Bachata demo"
+    caption: "Sensual Bachata 创始人 Korke 与 Judith 的双人波浪与身体导引示范。"
+
+- styleId: intl-rumba
+  videos:
+    bilibili:
+      bvid: "BV1f4411R7R3"
+      title: "Blackpool Dance Festival 拉丁舞赛场合辑"
+      status: "candidate"
+    youtube:
+      videoId: "2KsHmOvfSaY"
+      title: "SEMI-FINAL | WDSF International Open Latin | Blackpool 2026 | Winter Gardens"
+      status: "candidate"
+    searchQueryBili: "黑池舞蹈节 国标伦巴 Blackpool Rumba"
+    searchQueryYt: "International Rumba Blackpool Dance Festival WDSF"
+    caption: "黑池舞蹈节 Winter Gardens 国际公开赛拉丁组伦巴竞技现场。"

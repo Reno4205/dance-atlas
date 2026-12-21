@@ -14,6 +14,13 @@
   pioneers:
     - "Alex Moore"
     - "ISTD Latin Committee"
+  geo:
+    lat: 51.5072
+    lng: -0.1276
+    city: "伦敦 · London"
+    country: "英国"
+    region: "europe"
+    clusterId: "london"
   musicIds:
     - "blues-rnb"
   sourceIds:
@@ -36,6 +43,15 @@
     - "Pierre Lavelle"
     - "Doris Lavelle"
     - "Walter Laird"
+  pioneerIds:
+    - "pierre-lavelle"
+  geo:
+    lat: 51.5072
+    lng: -0.1276
+    city: "伦敦 · London"
+    country: "英国"
+    region: "europe"
+    clusterId: "london"
   musicIds:
     - "clave-son-salsa"
   sourceIds:
@@ -58,6 +74,15 @@
   pioneers:
     - "Pierre Lavelle"
     - "Walter Laird"
+  pioneerIds:
+    - "pierre-lavelle"
+  geo:
+    lat: 51.5072
+    lng: -0.1276
+    city: "伦敦 · London"
+    country: "英国"
+    region: "europe"
+    clusterId: "london"
   musicIds:
     - "clave-son-salsa"
   sourceIds:
@@ -81,6 +106,13 @@
     - "Danny Rampling"
     - "Paul Oakenfold"
     - "Shoom Club"
+  geo:
+    lat: 51.5072
+    lng: -0.1276
+    city: "伦敦 · London"
+    country: "英国"
+    region: "europe"
+    clusterId: "london"
   musicIds:
     - "house-music"
     - "techno"
@@ -103,6 +135,13 @@
     - "Seo Taiji and Boys"
     - "SM / JYP / YG Entertainment"
     - "H.O.T."
+  geo:
+    lat: 37.5665
+    lng: 126.9780
+    city: "首尔 · Seoul"
+    country: "韩国"
+    region: "east-asia"
+    clusterId: "seoul"
   musicIds:
     - "kpop-music"
     - "hiphop-music"
@@ -123,6 +162,13 @@
   deepDive: "UDC 代表了 YouTube 时代舞蹈传播的转折点：过去只能靠 VHS 录像带和跨国巡回习得的编舞语汇，开始通过高清多机位课程录像瞬间覆盖全球舞室。"
   pioneers:
     - "Urban Dance Camp (Germany)"
+  geo:
+    lat: 48.3400
+    lng: 7.8700
+    city: "德国 · Wangen / UDC"
+    country: "德国"
+    region: "europe"
+    clusterId: "germany-udc"
   musicIds:
     - "rnb-pop"
     - "hiphop-music"
@@ -145,6 +191,15 @@
   pioneers:
     - "1MILLION Dance Studio"
     - "Lia Kim"
+  pioneerIds:
+    - "lia-kim"
+  geo:
+    lat: 37.5665
+    lng: 126.9780
+    city: "首尔 · Seoul"
+    country: "韩国"
+    region: "east-asia"
+    clusterId: "seoul"
   musicIds:
     - "kpop-music"
     - "rnb-pop"
@@ -165,6 +220,13 @@
   deepDive: "这场术语更替不只是换个标签，而是提醒每一位舞者与爱好者：在把不同动作剪进同一支编舞之前，先认清它们各自来自哪个城市、哪种社群与哪段历史。"
   pioneers:
     - "全球街舞与编舞社群反思"
+  geo:
+    lat: 37.5665
+    lng: 126.9780
+    city: "首尔 · Seoul"
+    country: "韩国"
+    region: "east-asia"
+    clusterId: "seoul"
   musicIds:
     - "rnb-pop"
     - "hiphop-music"

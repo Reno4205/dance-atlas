@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   Compass,
+  Globe2,
   Layers,
   Map as MapIcon,
   Pause,
@@ -11,6 +12,7 @@ import {
 import rawAtlasData from './generated/atlas-data.json';
 import type { AtlasData } from './types/atlas';
 import { GROOVE_PRESETS, useGroovePlayer } from './audio/grooveEngine';
+import { GlobeAtlas } from './components/GlobeAtlas';
 import { AtlasCanvas } from './components/AtlasCanvas';
 import { NodeDrawer } from './components/NodeDrawer';
 import { MoveLabView } from './components/MoveLabView';
@@ -18,7 +20,7 @@ import { TrailGuideView } from './components/TrailGuideView';
 import { PassportModal } from './components/PassportModal';
 import { MobileExplorer } from './components/MobileExplorer';
 
-type ViewTab = 'atlas' | 'moves' | 'trails';
+type ViewTab = 'globe' | 'moves' | 'trails' | 'atlas';
 
 const STORAGE_KEY = 'dance-atlas-stamps-v1';
 const atlasData = rawAtlasData as unknown as AtlasData;
@@ -77,7 +79,10 @@ function readInitialHash(): {
   if (route === 'trails') {
     return { tab: 'trails', styleId, moveId };
   }
-  return { tab: 'atlas', styleId, moveId };
+  if (route === 'atlas') {
+    return { tab: 'atlas', styleId, moveId };
+  }
+  return { tab: 'globe', styleId, moveId };
 }
 
 function AppContent() {
@@ -123,7 +128,7 @@ function AppContent() {
 
   useEffect(() => {
     const params = new URLSearchParams();
-    if (activeTab === 'atlas' && selectedStyleId) {
+    if ((activeTab === 'globe' || activeTab === 'atlas') && selectedStyleId) {
       params.set('style', selectedStyleId);
     }
     if (activeTab === 'moves' && activeMoveId) {
@@ -147,8 +152,7 @@ function AppContent() {
     if (styleIds.length > 0) {
       setSelectedStyleId(styleIds[0]);
     }
-    setActiveTab('atlas');
-    setMobileShowFullAtlas(true);
+    setActiveTab('globe');
   }, []);
 
   const handleOpenMove = useCallback((moveId: string) => {
@@ -174,22 +178,22 @@ function AppContent() {
     shortLabel: string;
     icon: React.ComponentType<{ className?: string }>;
   }> = [
-    { id: 'atlas', label: '谱系展厅', shortLabel: '谱系', icon: MapIcon },
+    { id: 'globe', label: '全球地球仪', shortLabel: '地球', icon: Globe2 },
     { id: 'moves', label: '动作对照台', shortLabel: '对照', icon: Layers },
     { id: 'trails', label: '主题导览', shortLabel: '导览', icon: Compass },
+    { id: 'atlas', label: '谱系长卷', shortLabel: '长卷', icon: MapIcon },
   ];
 
   const showMobileLanding = isMobile && activeTab === 'atlas' && !mobileShowFullAtlas;
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#0B0D13] text-[#F4F1EA]">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#060911] text-[#F4F1EA]">
       {/* Museum Header Nav */}
-      <header className="z-30 flex flex-none items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0B0D13]/95 px-3.5 py-2.5 backdrop-blur-md md:px-5 md:py-3">
+      <header className="z-40 flex flex-none items-center justify-between gap-2 border-b border-white/[0.08] bg-[#090C14]/95 px-3 py-2 backdrop-blur-md md:gap-3 md:px-5 md:py-2.5">
         <button
           type="button"
           onClick={() => {
-            setActiveTab('atlas');
-            if (isMobile) setMobileShowFullAtlas(false);
+            setActiveTab('globe');
           }}
           className="flex min-w-0 items-center gap-2.5 text-left"
         >
@@ -201,13 +205,13 @@ function AppContent() {
               <h1 className="font-editorial truncate text-base font-semibold tracking-wide text-[#F4F1EA] md:text-lg">
                 Dance Atlas
               </h1>
-              <span className="hidden text-[10px] tracking-[0.2em] text-[#7E88A0] uppercase lg:inline">
-                街头 · 俱乐部 · 非洲古巴与拉丁
+              <span className="hidden text-[10px] tracking-[0.2em] text-[#7E88A0] uppercase xl:inline">
+                Global Street, Club &amp; Afro-Latin
               </span>
             </div>
             <p className="hidden truncate text-[11px] text-[#8D96AA] sm:block">
-              {atlasData.styles.length} 舞种 · {atlasData.edges.length} 脉络 ·{' '}
-              {atlasData.moves.length} 动作对照 · 开源数字博物馆
+              {atlasData.styles.length} 舞种 · {atlasData.pioneers.length} 位先驱 ·{' '}
+              {atlasData.edges.length} 跨洋脉络 · 开源数字博物馆
             </p>
           </div>
         </button>
@@ -215,7 +219,7 @@ function AppContent() {
         {/* Primary Tabs */}
         <nav
           aria-label="主导航"
-          className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1"
+          className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] p-1 md:gap-1"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -230,7 +234,7 @@ function AppContent() {
                     setMobileShowFullAtlas(false);
                   }
                 }}
-                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                className={`flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium transition md:px-3 ${
                   active
                     ? 'bg-[#F4F1EA] text-[#0B0D13] shadow-sm'
                     : 'text-[#AEB6C8] hover:bg-white/[0.06] hover:text-[#F4F1EA]'
@@ -248,7 +252,7 @@ function AppContent() {
         <button
           type="button"
           onClick={() => setIsPassportOpen(true)}
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-300/20"
+          className="flex shrink-0 items-center gap-1.5 rounded-full border border-amber-300/25 bg-amber-300/10 px-2.5 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-300/20 md:px-3"
           title="查看时空舞池通行证"
         >
           <Stamp className="h-3.5 w-3.5" />
@@ -261,6 +265,19 @@ function AppContent() {
 
       {/* Main Content Stage */}
       <main className="relative min-h-0 flex-1 overflow-hidden">
+        {activeTab === 'globe' && (
+          <div className="relative h-full w-full">
+            <GlobeAtlas
+              data={atlasData}
+              selectedStyleId={selectedStyleId}
+              highlightStyleIds={highlightStyleIds}
+              onSelectStyle={handleSelectStyle}
+              onOpenMove={handleOpenMove}
+              groovePlayer={groovePlayer}
+            />
+          </div>
+        )}
+
         {activeTab === 'atlas' &&
           (showMobileLanding ? (
             <div className="h-full overflow-y-auto">
@@ -339,20 +356,22 @@ function AppContent() {
           </div>
         )}
 
-        {/* Style Detail Drawer (overlay across atlas / mobile cards) */}
-        <NodeDrawer
-          data={atlasData}
-          styleId={selectedStyleId}
-          onClose={() => setSelectedStyleId(null)}
-          onSelectStyle={(styleId) => setSelectedStyleId(styleId)}
-          onOpenMove={handleOpenMove}
-          groovePlayer={groovePlayer}
-        />
+        {/* Style Detail Drawer ONLY for 2D/2.5D Atlas & Mobile Explorer (Globe has its own Spotlight Panel) */}
+        {activeTab === 'atlas' && (
+          <NodeDrawer
+            data={atlasData}
+            styleId={selectedStyleId}
+            onClose={() => setSelectedStyleId(null)}
+            onSelectStyle={(styleId) => setSelectedStyleId(styleId)}
+            onOpenMove={handleOpenMove}
+            groovePlayer={groovePlayer}
+          />
+        )}
       </main>
 
       {/* Subtle Floating Groove Status Bar when playing */}
       {groovePlayer.isPlaying && activePresetMeta && (
-        <div className="fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-full border border-white/15 bg-[#121622]/95 px-4 py-2 text-xs shadow-2xl backdrop-blur-md">
+        <div className="fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-full border border-white/15 bg-[#121622]/95 px-4 py-2 text-xs shadow-2xl backdrop-blur-md">
           <Volume2
             className="h-4 w-4 animate-pulse"
             style={{ color: activePresetMeta.color }}

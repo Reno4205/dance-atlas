@@ -1,4 +1,31 @@
 # ===== L9 非洲根源 · 古巴与拉丁 (afro-latin) =====
+- id: yoruba-roots
+  lane: afro-latin
+  family: green
+  track: 0
+  year: 1895
+  yearLabel: "19世纪以前–当代"
+  title: "西非约鲁巴与复节奏传统 · West African Roots"
+  subtitle: "西非 · 约鲁巴圣鼓与复节奏母体"
+  soloOrPartner: "group"
+  setting: "sacred-folk"
+  summary: "植根于西非约鲁巴地区的复节奏鼓乐、呼应吟唱（call-and-response）与接地舞蹈传统。通过跨大西洋奴隶贸易，这一身体语言演化为古巴 Orishas、巴西 Capoeira 与桑巴、以及北美非裔社交舞与当代 Afrobeats 的共同源头。"
+  deepDive: "其核心身体密码包括低重心微屈膝的接地弹性、骨盆与胸肩的分层隔离运动，以及听觉上多条鼓点并行交织的复节奏感。从纽约街区派对到里约狂欢节，都能在数百年的跨海迁徙里认出它的影子。"
+  pioneers:
+    - "约鲁巴传统鼓手与祭祀社群"
+  geo:
+    lat: 7.4905
+    lng: 4.5521
+    city: "伊费 / 拉各斯 · Ile-Ife / Lagos"
+    country: "尼日利亚"
+    region: "africa"
+    venue: "Yoruba Sacred Courtyards"
+    clusterId: "yorubaland"
+  musicIds:
+    - "afro-cuban-percussion"
+  sourceIds:
+    - "cuba-and-its-music"
+
 - id: orishas
   lane: afro-latin
   family: green
@@ -14,6 +41,13 @@
   pioneers:
     - "Yoruba / Lucumí 祭祀社群"
     - "Conjunto Folklórico Nacional de Cuba"
+  geo:
+    lat: 23.1136
+    lng: -82.3666
+    city: "哈瓦那 · Havana"
+    country: "古巴"
+    region: "caribbean"
+    clusterId: "havana"
   musicIds:
     - "afro-cuban-percussion"
   sourceIds:
@@ -36,6 +70,16 @@
     - "Los Muñequitos de Matanzas"
     - "Yoruba Andabo"
     - "Chano Pozo"
+  pioneerIds:
+    - "los-munequitos"
+  geo:
+    lat: 23.0411
+    lng: -81.5775
+    city: "马坦萨斯 · Matanzas"
+    country: "古巴"
+    region: "caribbean"
+    venue: "Matanzas Solares"
+    clusterId: "matanzas"
   musicIds:
     - "afro-cuban-percussion"
   sourceIds:
@@ -58,10 +102,47 @@
   pioneers:
     - "Mestre Bimba"
     - "Mestre Pastinha"
+  pioneerIds:
+    - "mestre-bimba"
+  geo:
+    lat: -12.9714
+    lng: -38.5014
+    city: "萨尔瓦多 · Salvador, Bahia"
+    country: "巴西"
+    region: "south-america"
+    clusterId: "salvador"
   musicIds:
     - "afro-cuban-percussion"
   sourceIds:
     - "red-bull-dance"
+    - "wikipedia-ref"
+
+- id: samba-rio
+  lane: afro-latin
+  family: green
+  track: 2
+  year: 1917
+  yearLabel: "1910s–当代"
+  title: "巴西桑巴 · Samba no Pé"
+  subtitle: "里约热内卢 · 狂欢节与桑巴学校"
+  soloOrPartner: "both"
+  setting: "social"
+  summary: "诞生于巴西里约热内卢非裔社区（如 Praça Onze 的院落）的律动与社交舞传统。标志性的 Samba no Pé 以高速微步、灵巧的胯部摆动与极具弹性的重心交替为核心，成为全球最著名的集体狂欢身体语言。"
+  deepDive: "桑巴既包含街头单人即兴的 Samba no Pé，也涵盖双人社交的 Samba de Gafieira。其源自西非的打击乐切分与连绵起伏的骨盆动态，在每年里约狂欢节的桑巴学校方阵中释放出震撼全城的群体能量。"
+  pioneers:
+    - "Tia Ciata"
+    - "Escolas de Samba"
+  geo:
+    lat: -22.9068
+    lng: -43.1729
+    city: "里约热内卢 · Rio de Janeiro"
+    country: "巴西"
+    region: "south-america"
+    venue: "Praça Onze / Escolas de Samba"
+    clusterId: "rio"
+  musicIds:
+    - "afro-cuban-percussion"
+  sourceIds:
     - "wikipedia-ref"
 
 - id: cuban-son
@@ -80,6 +161,15 @@
     - "Sexteto Habanero"
     - "Trío Matamoros"
     - "Arsenio Rodríguez"
+  pioneerIds:
+    - "arsenio-rodriguez"
+  geo:
+    lat: 23.1136
+    lng: -82.3666
+    city: "哈瓦那 · Havana"
+    country: "古巴"
+    region: "caribbean"
+    clusterId: "havana"
   musicIds:
     - "clave-son-salsa"
     - "afro-cuban-percussion"
@@ -104,6 +194,16 @@
     - "Machito"
     - "Cuban Pete"
     - "Millie Donay"
+  pioneerIds:
+    - "tito-puente"
+  geo:
+    lat: 40.7420
+    lng: -73.9920
+    city: "曼哈顿 · Manhattan, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "Palladium Ballroom"
+    clusterId: "nyc-manhattan"
   musicIds:
     - "clave-son-salsa"
   sourceIds:
@@ -125,6 +225,13 @@
   pioneers:
     - "Enrique Jorrín"
     - "Orquesta Aragón"
+  geo:
+    lat: 23.1136
+    lng: -82.3666
+    city: "哈瓦那 · Havana"
+    country: "古巴"
+    region: "caribbean"
+    clusterId: "havana"
   musicIds:
     - "clave-son-salsa"
   sourceIds:
@@ -147,6 +254,13 @@
     - "José Manuel Calderón"
     - "Juan Luis Guerra"
     - "Aventura"
+  geo:
+    lat: 18.4861
+    lng: -69.9312
+    city: "圣多明各 · Santo Domingo"
+    country: "多米尼加"
+    region: "caribbean"
+    clusterId: "santo-domingo"
   musicIds:
     - "bachata-music"
   sourceIds:
@@ -168,6 +282,16 @@
     - "Joe Cuba Sextet"
     - "Pete Rodríguez"
     - "Johnny Colón"
+  pioneerIds:
+    - "joe-cuba"
+  geo:
+    lat: 40.8116
+    lng: -73.9465
+    city: "哈莱姆 · Harlem, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "Spanish Harlem"
+    clusterId: "nyc-harlem"
   musicIds:
     - "clave-son-salsa"
     - "soul"
@@ -193,11 +317,49 @@
     - "Eddie Torres"
     - "Celia Cruz"
     - "Johnny Pacheco"
+  pioneerIds:
+    - "johnny-pacheco"
+  geo:
+    lat: 40.7420
+    lng: -73.9920
+    city: "曼哈顿 · Manhattan, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "Fania / Cheetah Club"
+    clusterId: "nyc-manhattan"
   musicIds:
     - "clave-son-salsa"
   sourceIds:
     - "cuba-and-its-music"
     - "rumba-cuba-daniel"
+
+- id: salsa-calena
+  lane: afro-latin
+  family: gold
+  track: 1
+  year: 1978
+  yearLabel: "1970s末–当代"
+  title: "卡利萨尔萨 · Salsa Caleña"
+  subtitle: "哥伦比亚卡利 · 极速脚步与杂技托举"
+  soloOrPartner: "partner"
+  setting: "social"
+  summary: "哥伦比亚卡利被誉为“世界萨尔萨之都”。当地舞者把纽约传入的 Salsa 黑胶唱片加速播放，在高速节拍里发展出炫目至极的脚尖点踢、碎步切换与杂技式双人抛接，形成与纽约 On2 截然不同的拉美狂热分支。"
+  deepDive: "Salsa Caleña 极具辨识度：舞者上身保持相对直立稳定，双腿与双脚在极快节奏下如同打字机般高频交替（如 el pique、el brinco），成为卡利狂欢节（Feria de Cali）与国际竞技舞台上的标志性风景。"
+  pioneers:
+    - "Swing Latino"
+    - "卡利当地舞厅社群"
+  geo:
+    lat: 3.4516
+    lng: -76.5320
+    city: "卡利 · Cali"
+    country: "哥伦比亚"
+    region: "south-america"
+    venue: "Juanchito / Feria de Cali"
+    clusterId: "cali"
+  musicIds:
+    - "clave-son-salsa"
+  sourceIds:
+    - "cuba-and-its-music"
 
 - id: bachata-sensual
   lane: afro-latin
@@ -214,6 +376,15 @@
   pioneers:
     - "Korke Escalona"
     - "Judith Cordero"
+  pioneerIds:
+    - "korke-judith"
+  geo:
+    lat: 36.5271
+    lng: -6.2886
+    city: "加的斯 · Cádiz"
+    country: "西班牙"
+    region: "europe"
+    clusterId: "cadiz"
   musicIds:
     - "bachata-music"
     - "rnb-pop"
@@ -238,6 +409,15 @@
     - "King Tubby"
     - "Shabba Ranks"
     - "Buju Banton"
+  pioneerIds:
+    - "kool-herc"
+  geo:
+    lat: 17.9712
+    lng: -76.7936
+    city: "金斯敦 · Kingston"
+    country: "牙买加"
+    region: "caribbean"
+    clusterId: "kingston"
   musicIds:
     - "reggae-dancehall"
   sourceIds:
@@ -260,6 +440,15 @@
     - "Bogle (Gerald Levy)"
     - "Elephant Man"
     - "Ding Dong"
+  pioneerIds:
+    - "bogle"
+  geo:
+    lat: 17.9712
+    lng: -76.7936
+    city: "金斯敦 · Kingston"
+    country: "牙买加"
+    region: "caribbean"
+    clusterId: "kingston"
   musicIds:
     - "reggae-dancehall"
   sourceIds:
@@ -282,6 +471,13 @@
     - "Fuse ODG"
     - "Sarkodie"
     - "Tiffany"
+  geo:
+    lat: 5.6037
+    lng: -0.1870
+    city: "阿克拉 · Accra"
+    country: "加纳"
+    region: "africa"
+    clusterId: "accra"
   musicIds:
     - "afrobeats-music"
   sourceIds:
@@ -305,6 +501,13 @@
     - "Wizkid"
     - "Davido"
     - "Incredible Zigi"
+  geo:
+    lat: 6.5244
+    lng: 3.3792
+    city: "拉各斯 · Lagos"
+    country: "尼日利亚"
+    region: "africa"
+    clusterId: "lagos"
   musicIds:
     - "afrobeats-music"
   sourceIds:

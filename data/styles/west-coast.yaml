@@ -16,6 +16,16 @@
     - "The Lockers"
     - "Toni Basil"
     - "Greg Campbellock Jr."
+  pioneerIds:
+    - "don-campbell"
+  geo:
+    lat: 34.0522
+    lng: -118.2437
+    city: "洛杉矶 · Los Angeles, CA"
+    country: "美国"
+    region: "north-america"
+    venue: "Soul Train / Watts"
+    clusterId: "los-angeles"
   musicIds:
     - "funk"
     - "soul"
@@ -40,6 +50,16 @@
     - "Jeffrey Daniel"
     - "Shabba-Doo"
     - "Arthur Goff"
+  pioneerIds:
+    - "tyrone-proctor"
+  geo:
+    lat: 34.0522
+    lng: -118.2437
+    city: "洛杉矶 · Los Angeles, CA"
+    country: "美国"
+    region: "north-america"
+    venue: "Gino's / Paradise Ballroom"
+    clusterId: "los-angeles"
   musicIds:
     - "disco"
     - "funk"
@@ -62,6 +82,16 @@
   deepDive: "Clowning 把高速胸击、滑稽模仿、翻滚与社区集会融为一体，在帮派暴力频发的南洛杉矶建立了数十支少年舞团（Hip-Hop Clowns），为后续 Krump 的爆发储备了整整一代舞者。"
   pioneers:
     - "Tommy the Clown"
+  pioneerIds:
+    - "tommy-the-clown"
+  geo:
+    lat: 34.0522
+    lng: -118.2437
+    city: "洛杉矶 · Los Angeles, CA"
+    country: "美国"
+    region: "north-america"
+    venue: "South Central LA"
+    clusterId: "los-angeles"
   musicIds:
     - "hiphop-music"
   sourceIds:
@@ -85,6 +115,16 @@
     - "Big Mijo"
     - "Miss Prissy"
     - "Lil' C"
+  pioneerIds:
+    - "tight-eyez"
+  geo:
+    lat: 34.0522
+    lng: -118.2437
+    city: "洛杉矶 · Los Angeles, CA"
+    country: "美国"
+    region: "north-america"
+    venue: "South Central LA"
+    clusterId: "los-angeles"
   musicIds:
     - "hiphop-music"
   sourceIds:
@@ -108,6 +148,15 @@
     - "Brian 'Footwork' Green"
     - "Kumari Suraj"
     - "Princess Lockerooo"
+  pioneerIds:
+    - "brian-footwork-green"
+  geo:
+    lat: 34.0522
+    lng: -118.2437
+    city: "洛杉矶 · Los Angeles, CA"
+    country: "美国"
+    region: "north-america"
+    clusterId: "los-angeles"
   musicIds:
     - "disco"
     - "house-music"
@@ -132,6 +181,15 @@
     - "Larry Thompson"
     - "Skeeter Rabbit"
     - "Black Messengers"
+  pioneerIds:
+    - "larry-thompson"
+  geo:
+    lat: 37.8044
+    lng: -122.2712
+    city: "奥克兰 · Oakland, CA"
+    country: "美国"
+    region: "north-america"
+    clusterId: "oakland"
   musicIds:
     - "funk"
     - "soul"
@@ -156,6 +214,13 @@
     - "Robert Shields"
     - "The Robot Brothers"
     - "Granny G"
+  geo:
+    lat: 37.8044
+    lng: -122.2712
+    city: "奥克兰 · Oakland, CA"
+    country: "美国"
+    region: "north-america"
+    clusterId: "oakland"
   musicIds:
     - "funk"
     - "electro"
@@ -179,6 +244,16 @@
     - "Boogaloo Sam"
     - "Popin' Pete"
     - "Mr. Wiggles"
+  pioneerIds:
+    - "boogaloo-sam"
+  geo:
+    lat: 36.7378
+    lng: -119.7871
+    city: "弗雷斯诺 · Fresno, CA"
+    country: "美国"
+    region: "north-america"
+    venue: "West Side / Fresno"
+    clusterId: "fresno"
   musicIds:
     - "funk"
     - "electro"
@@ -204,6 +279,15 @@
     - "Popin' Pete"
     - "Skeeter Rabbit"
     - "Suga Pop"
+  pioneerIds:
+    - "boogaloo-sam"
+  geo:
+    lat: 36.7378
+    lng: -119.7871
+    city: "弗雷斯诺 · Fresno, CA"
+    country: "美国"
+    region: "north-america"
+    clusterId: "fresno"
   musicIds:
     - "funk"
     - "electro"
@@ -227,6 +311,13 @@
     - "Mr. Wiggles"
     - "Suga Pop"
     - "Boogaloo Shrimp"
+  geo:
+    lat: 34.0522
+    lng: -118.2437
+    city: "洛杉矶 · Los Angeles, CA"
+    country: "美国"
+    region: "north-america"
+    clusterId: "los-angeles"
   musicIds:
     - "electro"
     - "funk"
@@ -250,6 +341,13 @@
     - "Jeriel Bey"
     - "The Architeckz"
     - "Turf Feinz"
+  geo:
+    lat: 37.8044
+    lng: -122.2712
+    city: "奥克兰 · Oakland, CA"
+    country: "美国"
+    region: "north-america"
+    clusterId: "oakland"
   musicIds:
     - "hiphop-music"
   sourceIds:

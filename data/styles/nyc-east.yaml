@@ -15,6 +15,16 @@
     - "Nicholas Brothers"
     - "Bill 'Bojangles' Robinson"
     - "John Bubbles"
+  pioneerIds:
+    - "nicholas-brothers"
+  geo:
+    lat: 40.8116
+    lng: -73.9465
+    city: "哈莱姆 · Harlem, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "Cotton Club / Apollo"
+    clusterId: "nyc-harlem"
   musicIds:
     - "blues-rnb"
   sourceIds:
@@ -37,6 +47,16 @@
     - "Frankie Manning"
     - "Whitey's Lindy Hoppers"
     - "George 'Shorty' Snowden"
+  pioneerIds:
+    - "frankie-manning"
+  geo:
+    lat: 40.8116
+    lng: -73.9465
+    city: "哈莱姆 · Harlem, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "Savoy Ballroom"
+    clusterId: "nyc-harlem"
   musicIds:
     - "blues-rnb"
   sourceIds:
@@ -59,6 +79,16 @@
     - "Crystal LaBeija"
     - "Paris Dupree"
     - "Willi Ninja"
+  pioneerIds:
+    - "crystal-labeija"
+  geo:
+    lat: 40.8116
+    lng: -73.9465
+    city: "哈莱姆 · Harlem, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "Harlem Drag Balls"
+    clusterId: "nyc-harlem"
   musicIds:
     - "disco"
     - "house-music"
@@ -83,6 +113,13 @@
     - "Willi Ninja"
     - "Jose Xtravaganza"
     - "Avis Pendavis"
+  geo:
+    lat: 40.8116
+    lng: -73.9465
+    city: "哈莱姆 · Harlem, NYC"
+    country: "美国"
+    region: "north-america"
+    clusterId: "nyc-harlem"
   musicIds:
     - "house-music"
   sourceIds:
@@ -105,6 +142,13 @@
     - "Tiny LaBeija"
     - "Leiomy Maldonado"
     - "Dashaun Wesley"
+  geo:
+    lat: 40.8116
+    lng: -73.9465
+    city: "哈莱姆 · Harlem, NYC"
+    country: "美国"
+    region: "north-america"
+    clusterId: "nyc-harlem"
   musicIds:
     - "house-music"
   sourceIds:
@@ -128,6 +172,14 @@
     - "Jack Cole"
     - "Bob Fosse"
     - "Jerome Robbins"
+  geo:
+    lat: 40.7420
+    lng: -73.9920
+    city: "曼哈顿 · Manhattan, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "Broadway"
+    clusterId: "nyc-manhattan"
   musicIds:
     - "blues-rnb"
   sourceIds:
@@ -150,6 +202,13 @@
     - "Paula Abdul"
     - "Brian Friedman"
     - "Bobby Newberry"
+  geo:
+    lat: 34.0522
+    lng: -118.2437
+    city: "洛杉矶 · Los Angeles, CA"
+    country: "美国"
+    region: "north-america"
+    clusterId: "los-angeles"
   musicIds:
     - "funk"
     - "rnb-pop"
@@ -173,6 +232,13 @@
     - "Marty Kudelka"
     - "Shaun Evaristo"
     - "Keone & Mari"
+  geo:
+    lat: 34.0522
+    lng: -118.2437
+    city: "洛杉矶 · Los Angeles, CA"
+    country: "美国"
+    region: "north-america"
+    clusterId: "los-angeles"
   musicIds:
     - "hiphop-music"
     - "rnb-pop"
@@ -199,6 +265,16 @@
     - "Rock Steady Crew"
     - "Crazy Legs"
     - "Frosty Freeze"
+  pioneerIds:
+    - "kool-herc"
+  geo:
+    lat: 40.8448
+    lng: -73.8648
+    city: "布朗克斯 · Bronx, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "1520 Sedgwick Ave"
+    clusterId: "nyc-bronx"
   musicIds:
     - "hiphop-music"
     - "funk"
@@ -224,6 +300,13 @@
     - "Buddha Stretch"
     - "Mop Top Crew"
     - "Henry Link"
+  geo:
+    lat: 40.8448
+    lng: -73.8648
+    city: "布朗克斯 · Bronx, NYC"
+    country: "美国"
+    region: "north-america"
+    clusterId: "nyc-bronx"
   musicIds:
     - "hiphop-music"
   sourceIds:
@@ -247,6 +330,14 @@
     - "Ringmasters"
     - "StoryBoard P"
     - "JayDonn"
+  geo:
+    lat: 40.6782
+    lng: -73.9442
+    city: "布鲁克林 · Brooklyn, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "Bed-Stuy"
+    clusterId: "nyc-brooklyn"
   musicIds:
     - "hiphop-music"
     - "reggae-dancehall"
@@ -270,6 +361,13 @@
     - "Chrybaby Cozie"
     - "Mr. YouTube"
     - "Waffle Crew"
+  geo:
+    lat: 40.8116
+    lng: -73.9465
+    city: "哈莱姆 · Harlem, NYC"
+    country: "美国"
+    region: "north-america"
+    clusterId: "nyc-harlem"
   musicIds:
     - "hiphop-music"
   sourceIds:
@@ -293,6 +391,16 @@
     - "David Mancuso"
     - "Larry Levan"
     - "Nicky Siano"
+  pioneerIds:
+    - "larry-levan"
+  geo:
+    lat: 40.7420
+    lng: -73.9920
+    city: "曼哈顿 · Manhattan, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "The Loft / Paradise Garage"
+    clusterId: "nyc-manhattan"
   musicIds:
     - "disco"
     - "soul"
@@ -317,6 +425,16 @@
     - "Ejoe Wilson"
     - "Caleaf Sellers"
     - "Tony McGregor"
+  pioneerIds:
+    - "brian-footwork-green"
+  geo:
+    lat: 40.7420
+    lng: -73.9920
+    city: "曼哈顿 · Manhattan, NYC"
+    country: "美国"
+    region: "north-america"
+    venue: "Sound Factory / Shelter"
+    clusterId: "nyc-manhattan"
   musicIds:
     - "house-music"
     - "disco"
@@ -341,6 +459,13 @@
     - "Madonna"
     - "Jose Gutierez Xtravaganza"
     - "Luis Camacho Xtravaganza"
+  geo:
+    lat: 40.7420
+    lng: -73.9920
+    city: "曼哈顿 · Manhattan, NYC"
+    country: "美国"
+    region: "north-america"
+    clusterId: "nyc-manhattan"
   musicIds:
     - "house-music"
     - "disco"

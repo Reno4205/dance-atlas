@@ -49,6 +49,37 @@ const MusicBarSchema = z.object({
   description: z.string().min(1),
 });
 
+const GeoRegionSchema = z.enum([
+  'north-america',
+  'caribbean',
+  'south-america',
+  'africa',
+  'europe',
+  'east-asia',
+]);
+
+const StyleGeoSchema = z.object({
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+  city: z.string().min(1),
+  country: z.string().min(1),
+  region: GeoRegionSchema,
+  venue: z.string().optional(),
+  clusterId: z.string().min(1),
+});
+
+const PioneerProfileSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  cnName: z.string().optional(),
+  era: z.string().min(1),
+  city: z.string().min(1),
+  role: z.string().min(1),
+  bio: z.string().min(1),
+  styleIds: z.array(z.string()),
+  signatureNote: z.string().optional(),
+});
+
 const StyleNodeSchema = z.object({
   id: z.string().min(1),
   lane: z.string().min(1),
@@ -71,6 +102,8 @@ const StyleNodeSchema = z.object({
   summary: z.string().min(1),
   deepDive: z.string().optional(),
   pioneers: z.array(z.string()).optional(),
+  pioneerIds: z.array(z.string()).optional(),
+  geo: StyleGeoSchema,
   musicIds: z.array(z.string()),
   sourceIds: z.array(z.string()).optional(),
   controversy: z.string().optional(),
@@ -105,6 +138,19 @@ const VideoClipYtSchema = z.object({
   startSec: z.number().min(0).optional(),
   endSec: z.number().min(0).optional(),
   status: z.enum(['candidate', 'verified']),
+});
+
+const StyleVideoSetSchema = z.object({
+  bilibili: VideoClipBiliSchema.optional(),
+  youtube: VideoClipYtSchema.optional(),
+  searchQueryBili: z.string().min(1),
+  searchQueryYt: z.string().min(1),
+  caption: z.string().optional(),
+});
+
+const StyleVideoEntrySchema = z.object({
+  styleId: z.string().min(1),
+  videos: StyleVideoSetSchema,
 });
 
 const MoveComparisonSchema = z.object({
@@ -308,6 +354,16 @@ function main(): void {
     EdgeSchema,
     errors,
   );
+  const pioneers = parseArrayFile(
+    path.join(DATA_DIR, 'pioneers.yaml'),
+    PioneerProfileSchema,
+    errors,
+  );
+  const styleVideoEntries = parseArrayFile(
+    path.join(DATA_DIR, 'style-videos.yaml'),
+    StyleVideoEntrySchema,
+    errors,
+  );
 
   // Styles: merge arrays from all data/styles/*.yaml
   const styles: z.infer<typeof StyleNodeSchema>[] = [];
@@ -343,6 +399,23 @@ function main(): void {
   const moveIds = checkUniqueIds('move', moves, errors);
   checkUniqueIds('trail', trails, errors);
   const sourceIds = checkUniqueIds('source', sources, errors);
+  const pioneerIds = checkUniqueIds('pioneer', pioneers, errors);
+
+  // Merge style-videos onto matching styles
+  const styleVideoMap = new Map<string, z.infer<typeof StyleVideoSetSchema>>();
+  for (const entry of styleVideoEntries) {
+    if (!styleIds.has(entry.styleId)) {
+      errors.push(`[ref] style-videos references unknown styleId "${entry.styleId}"`);
+    }
+    if (styleVideoMap.has(entry.styleId)) {
+      errors.push(`[duplicate-id] Duplicate style-videos styleId: "${entry.styleId}"`);
+    }
+    styleVideoMap.set(entry.styleId, entry.videos);
+  }
+  const mergedStyles = styles.map((s) => {
+    const videos = styleVideoMap.get(s.id);
+    return videos ? { ...s, videos } : s;
+  });
 
   // Referential integrity checks
   for (const s of styles) {
@@ -360,6 +433,19 @@ function main(): void {
     for (const sid of s.sourceIds ?? []) {
       if (!sourceIds.has(sid)) {
         errors.push(`[ref] Style "${s.id}" references unknown sourceId "${sid}"`);
+      }
+    }
+    for (const pid of s.pioneerIds ?? []) {
+      if (!pioneerIds.has(pid)) {
+        errors.push(`[ref] Style "${s.id}" references unknown pioneerId "${pid}"`);
+      }
+    }
+  }
+
+  for (const p of pioneers) {
+    for (const sid of p.styleIds) {
+      if (!styleIds.has(sid)) {
+        errors.push(`[ref] Pioneer "${p.id}" references unknown styleId "${sid}"`);
       }
     }
   }
@@ -437,11 +523,12 @@ function main(): void {
     families,
     lanes: [...lanes].sort((a, b) => a.order - b.order),
     music,
-    styles,
+    styles: mergedStyles,
     edges,
     moves,
     trails,
     sources,
+    pioneers,
     generatedAt: new Date().toISOString(),
   };
 
@@ -453,7 +540,7 @@ function main(): void {
     `   families: ${families.length} | lanes: ${lanes.length} | music: ${music.length} | styles: ${styles.length}`,
   );
   console.log(
-    `   edges: ${edges.length} | moves: ${moves.length} | trails: ${trails.length} | sources: ${sources.length}`,
+    `   edges: ${edges.length} | moves: ${moves.length} | trails: ${trails.length} | sources: ${sources.length} | pioneers: ${pioneers.length} | style-videos: ${styleVideoEntries.length}`,
   );
   console.log(`   wrote -> ${path.relative(ROOT_DIR, OUT_FILE)}`);
 }

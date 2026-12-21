@@ -461,3 +461,53 @@
   kind: venue_overlap
   note: "早期布朗克斯街区派对上，同一群年轻人既在圈内跳 Breaking，也集体跟跳社交派对舞。"
   sourceIds: ["cant-stop-wont-stop", "how-to-dance-hiphop"]
+
+# ================= 新增 7 条跨大西洋根源与南美传播边 =================
+- id: e-yoruba-roots-orishas
+  source: yoruba-roots
+  target: orishas
+  kind: lineage
+  note: "跨大西洋奴隶贸易将西非约鲁巴复节奏鼓乐与神祇祭祀舞带到古巴，演化出 Lucumí / Orishas 体系。"
+  sourceIds: ["cuba-and-its-music"]
+
+- id: e-yoruba-roots-capoeira
+  source: yoruba-roots
+  target: capoeira
+  kind: influence
+  note: "西非低重心重心转换、复节奏击拍与圆圈集体呼应（call-and-response）深植于巴西 Capoeira 的 roda 传统。"
+  sourceIds: ["cuba-and-its-music", "wikipedia-ref"]
+
+- id: e-yoruba-roots-lindy
+  source: yoruba-roots
+  target: lindy
+  kind: influence
+  note: "非裔社群的切分重音、接地弹性（bounce）与个人即兴对话穿越数百年，在哈莱姆摇摆舞中再次焕发活力。"
+  sourceIds: ["african-american-social-dance"]
+
+- id: e-yoruba-roots-samba-rio
+  source: yoruba-roots
+  target: samba-rio
+  kind: influence
+  note: "西非多部位隔离律动与打击乐轮唱在里约热内卢的非裔社群院落里生根，融合成充满弹性的巴西桑巴。"
+  sourceIds: ["wikipedia-ref"]
+
+- id: e-yoruba-roots-afrobeats
+  source: yoruba-roots
+  target: afrobeats
+  kind: lineage
+  note: "当代拉各斯与阿克拉的 Afrobeats 依然延续着西非本土的复节奏底鼓与松弛接地律动。"
+  sourceIds: ["red-bull-dance", "wikipedia-ref"]
+
+- id: e-salsa-salsa-calena
+  source: salsa
+  target: salsa-calena
+  kind: lineage
+  note: "1970 年代纽约 Salsa 唱片传入哥伦比亚卡利后，当地舞者将唱片加速播放并叠加极速碎步与杂技动作，形成独特的 Salsa Caleña。"
+  sourceIds: ["cuba-and-its-music"]
+
+- id: e-capoeira-samba-rio
+  source: capoeira
+  target: samba-rio
+  kind: venue_overlap
+  note: "两者共享巴西非裔社群的圆圈聚会（roda）与街头打击乐生态，在敏捷的脚下闪转与重心切换上彼此呼应。"
+  sourceIds: ["wikipedia-ref"]

@@ -14,6 +14,16 @@
   pioneers:
     - "Frankie Knuckles"
     - "Ron Hardy"
+  pioneerIds:
+    - "frankie-knuckles"
+  geo:
+    lat: 41.8781
+    lng: -87.6298
+    city: "芝加哥 · Chicago, IL"
+    country: "美国"
+    region: "north-america"
+    venue: "The Warehouse"
+    clusterId: "chicago"
   musicIds:
     - "house-music"
     - "disco"
@@ -38,6 +48,16 @@
     - "RP Boo"
     - "DJ Rashad"
     - "Teklife"
+  pioneerIds:
+    - "rp-boo"
+  geo:
+    lat: 41.8781
+    lng: -87.6298
+    city: "芝加哥 · Chicago, IL"
+    country: "美国"
+    region: "north-america"
+    venue: "Battlegrounds / South Side"
+    clusterId: "chicago"
   musicIds:
     - "house-music"
   sourceIds:
@@ -60,6 +80,13 @@
   pioneers:
     - "The Jitterbugs"
     - "Mike 'Mr. Jit' McCoy"
+  geo:
+    lat: 42.3314
+    lng: -83.0458
+    city: "底特律 · Detroit, MI"
+    country: "美国"
+    region: "north-america"
+    clusterId: "detroit"
   musicIds:
     - "techno"
     - "electro"
@@ -84,6 +111,13 @@
     - "Big Freedia"
     - "DJ Jubilee"
     - "Katey Red"
+  geo:
+    lat: 29.9511
+    lng: -90.0715
+    city: "新奥尔良 · New Orleans, LA"
+    country: "美国"
+    region: "north-america"
+    clusterId: "new-orleans"
   musicIds:
     - "hiphop-music"
   sourceIds:
@@ -106,6 +140,16 @@
     - "DJ Spanish Fly"
     - "G-Nerd"
     - "Lil Buck"
+  pioneerIds:
+    - "lil-buck"
+  geo:
+    lat: 35.1495
+    lng: -90.0490
+    city: "孟菲斯 · Memphis, TN"
+    country: "美国"
+    region: "north-america"
+    venue: "Crystal Palace Skating Rink"
+    clusterId: "memphis"
   musicIds:
     - "hiphop-music"
   sourceIds:
@@ -127,6 +171,14 @@
   pioneers:
     - "Prancing J-Settes"
     - "Shirley Middleton"
+  geo:
+    lat: 33.7490
+    lng: -84.3880
+    city: "亚特兰大 · Atlanta / Jackson"
+    country: "美国"
+    region: "north-america"
+    venue: "Jackson State → Atlanta Clubs"
+    clusterId: "jackson-atlanta"
   musicIds:
     - "rnb-pop"
     - "hiphop-music"

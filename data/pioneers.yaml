@@ -1,0 +1,250 @@
+# Dance Atlas · 关键先驱与推动者档案（25 位）
+- id: boogaloo-sam
+  name: "Sam 'Boogaloo Sam' Solomon"
+  cnName: "布加卢·萨姆"
+  era: "1975–当代"
+  city: "弗雷斯诺 · Fresno, CA"
+  role: "Popping / Boogaloo 奠基人 · Electric Boogaloos 创始人"
+  bio: "Sam Solomon 在加州弗雷斯诺把奥克兰的 Boogaloo 摆动与肌肉瞬间收缩的 Pop 融合成一整套身体控制体系，并于 1977 年组建 Electric Boogaloos（早期称 Electric Boogaloo Lockers）。他从 James Brown 的唱片与叔叔的口头禅中获得灵感，将波浪、震点、机械感与律动整理成可跨地域传播的教学语汇，让全球街舞界得以追根溯源。"
+  styleIds: ["popping", "ebs"]
+  signatureNote: "艺名与舞名源自叔叔常挂在嘴边的那句“Boy, do that boogaloo!”。"
+
+- id: don-campbell
+  name: "Don Campbell"
+  cnName: "唐·坎贝尔"
+  era: "1969–2020"
+  city: "洛杉矶 · Los Angeles, CA"
+  role: "Locking (Campbellock) 创始人 · The Lockers 领队"
+  bio: "1969 年，Don Campbell 在洛杉矶尝试跳当时流行的 Funky Chicken 却因卡壳停顿，意外发明了突然“锁住”身体并配合夸张指人与喜剧表情的动作，随后演变成 Campbellock（后简称 Locking）。1973 年他组建 The Lockers 并登上电视节目《Soul Train》，成为最早进入全球大众视野的西海岸街舞宗师。"
+  styleIds: ["locking"]
+  signatureNote: "一次忘动作的即兴定格，开启了延续半个世纪的西海岸 Funk Styles。"
+
+- id: larry-thompson
+  name: "Larry Thompson"
+  cnName: "拉里·汤普森"
+  era: "1966–1970s"
+  city: "奥克兰 · Oakland, CA"
+  role: "Oakland Boogaloo 先驱"
+  bio: "1966 年前后，Larry Thompson 吸收当时风靡全美的 boogaloo 社交舞、James Brown 与 Fred Astaire 的优雅脚步，在加州奥克兰创造出极具肩颈主导感与重心顿挫的西海岸 Boogaloo 风格。这一分支与同年纽约的拉丁 Boogaloo 同名异实，却是后来整个 Popping / Boogaloo 体系最直接的身体母体。"
+  styleIds: ["oakboog"]
+  signatureNote: "确立了“波浪式重心转移 + 顿点换边”的奥克兰独舞审美。"
+
+- id: kool-herc
+  name: "DJ Kool Herc"
+  cnName: "库尔·赫克"
+  era: "1973–当代"
+  city: "布朗克斯 · Bronx, NYC"
+  role: "嘻哈之父 · Breaking 诞生地派对缔造者"
+  bio: "来自牙买加的 Clive Campbell（DJ Kool Herc）将加勒比 Sound System 重低音音响与街区派对带到纽约布朗克斯。1973 年 8 月，他在 1520 Sedgwick Ave 用两只唱机循环延长唱片最炸裂的鼓点段落（break），让年轻人在被拉长的高潮里轮番冲进圆圈，直接孕育了 b-boying / Breaking 文化。"
+  styleIds: ["breaking", "reggae"]
+  signatureNote: "发明“Merry-Go-Round”双唱机延长 break 技巧，点亮嘻哈诞生之夜。"
+
+- id: frankie-manning
+  name: "Frankie Manning"
+  cnName: "弗兰基·曼宁"
+  era: "1930s–2009"
+  city: "哈莱姆 · Harlem, NYC"
+  role: "Lindy Hop 大使 · Whitey's Lindy Hoppers 核心"
+  bio: "在哈莱姆 Savoy 舞厅的黄金时代，Frankie Manning 与搭档首创了 Lindy Hop 著名的空中抛接动作（air steps），把摇摆舞推向极具视觉震撼的集体狂欢。晚年他不遗余力地在全球复教摇摆舞，将这项诞生于非裔社区的社交舞重新连接回世界各地的年轻舞者。"
+  styleIds: ["lindy"]
+  signatureNote: "1935 年在 Savoy 舞厅跳出公认历史上第一个摇摆舞空中抛接动作。"
+
+- id: nicholas-brothers
+  name: "Nicholas Brothers"
+  cnName: "尼古拉斯兄弟"
+  era: "1930s–1990s"
+  city: "哈莱姆 · Harlem, NYC"
+  role: "杂技式爵士踢踏宗师"
+  bio: "Fayard 与 Harold Nicholas 兄弟是哈莱姆 Cotton Club 与好莱坞黄金时代最耀眼的踢踏舞双人组，以惊人的节奏清晰度、芭蕾般轻盈的体态与“跃过彼此头顶后稳稳落入劈叉”的高难度杂技动作震慑影坛。他们的节奏感与身体弹性深刻影响了后来的百老汇爵士、MJ 与街舞地板动作。"
+  styleIds: ["tap"]
+  signatureNote: "电影《Stormy Weather》中的楼梯跳劈叉段落被 Fred Astaire 誉为影史最伟大的舞蹈镜头。"
+
+- id: crystal-labeija
+  name: "Crystal LaBeija"
+  cnName: "克里斯托·拉贝哈"
+  era: "1960s–1982"
+  city: "哈莱姆 · Harlem, NYC"
+  role: "现代 Ballroom House 制度奠基人"
+  bio: "面对 1960 年代末传统变装选美中普遍存在的种族偏见，黑人跨性别舞者与选美皇后 Crystal LaBeija 公开抗议并创办了历史上第一个真正由黑人与拉丁裔酷儿主导的家族——House of LaBeija。她不仅奠定了“House”作为互助家庭与竞技团队的双重结构，也为 Vogue 与 Ballroom 文化立下了尊严与审美的根基。"
+  styleIds: ["ballroom"]
+  signatureNote: "1972 年创立 House of LaBeija，彻底重塑哈莱姆舞厅的家族体系。"
+
+- id: tyrone-proctor
+  name: "Tyrone Proctor"
+  cnName: "泰伦·普罗克托"
+  era: "1970s–2020"
+  city: "洛杉矶 · Los Angeles, CA"
+  role: "Waacking / Punking 核心先驱与导师"
+  bio: "作为 1970 年代洛杉矶地下同志俱乐部与电视节目《Soul Train》的传奇舞者，Tyrone Proctor 以凌厉精准的甩臂、极具故事感的银幕 pose 与澎湃的情感张力塑造了 Waacking / Punking 的美学标准。在 1980–90 年代社群遭受重创后，他坚持传承与教学，亲手帮助新一代舞者复兴了这门舞种。"
+  styleIds: ["waacking"]
+  signatureNote: "他反复强调：Waacking 不只是快速甩臂，而是把内心情绪演成一场电影。"
+
+- id: frankie-knuckles
+  name: "Frankie Knuckles"
+  cnName: "弗兰基·纳克尔斯"
+  era: "1977–2014"
+  city: "芝加哥 · Chicago, IL"
+  role: "House 音乐教父 · The Warehouse 驻场 DJ"
+  bio: "来自纽约的 Frankie Knuckles 于 1977 年成为芝加哥传奇俱乐部 The Warehouse 的驻场 DJ，他用开盘磁带与鼓机把 disco、灵魂乐与欧洲电子节拍重新剪辑成令人欲罢不能的四拍脉冲。舞者在他的音乐中发明了躯干波浪式的 Jacking，而“House”这个改变全球舞池的名字正是 The Warehouse 的简称。"
+  styleIds: ["jack"]
+  signatureNote: "芝加哥市政府曾将 The Warehouse 所在街段正式命名为 Frankie Knuckles Way。"
+
+- id: brian-footwork-green
+  name: "Brian 'Footwork' Green"
+  cnName: "布莱恩·格林"
+  era: "1990s–当代"
+  city: "曼哈顿 · Manhattan, NYC"
+  role: "纽约 House Dance 体系化导师 · Waacking 复兴推手"
+  bio: "Brian 'Footwork' Green 是 1990 年代纽约俱乐部核心舞者，以轻盈灵动、极富音乐性的 House 脚步闻名，并积极参与将 jacking、footwork 与 lofting 归纳为全球可学的教学框架。2000 年代他还在纽约重启 Waacking 课程并号召老一辈先驱重返舞台，直接点燃了 Waacking 的全球复兴。"
+  styleIds: ["houseny", "waackrev"]
+  signatureNote: "横跨 House 与 Waacking 两大俱乐部文化，是连接地下黄金时代与当代教学的关键桥梁。"
+
+- id: larry-levan
+  name: "Larry Levan"
+  cnName: "拉里·莱文"
+  era: "1977–1992"
+  city: "曼哈顿 · Manhattan, NYC"
+  role: "Paradise Garage 驻场 DJ · 现代俱乐部文化灵魂"
+  bio: "Larry Levan 在纽约传奇夜店 Paradise Garage 主持了十年的混音台，他将音响工程、灯光情绪与跨越灵魂、放克、拉丁和电子乐的选曲化作一场持续整夜的集体仪式。Paradise Garage 无需固定舞伴的自由舞池，为后来的 House Dance 与全球当代俱乐部独舞确立了精神蓝图。"
+  styleIds: ["disco"]
+  signatureNote: "他亲自参与调校的 Garage 音响系统，被誉为现代俱乐部声学设计的圣殿。"
+
+- id: tommy-the-clown
+  name: "Tommy the Clown"
+  cnName: "小丑汤米"
+  era: "1992–当代"
+  city: "洛杉矶 · South Central LA"
+  role: "Clowning 创始人 · 社区舞团领袖"
+  bio: "1992 年洛杉矶暴动后，Thomas Johnson 涂白脸庞、戴上彩色假发，以“Tommy the Clown”的形象走进南洛杉矶社区生日派对与街头跳舞。他把高速胸击、滑稽模仿与群体聚会结合成 Clowning，建立了数十支少年舞团，在帮派暴力阴影下为当地年轻人开辟了一片安全而炽热的释放舞台。"
+  styleIds: ["clowning"]
+  signatureNote: "用快乐与社区归属感，为日后震撼世界的 Krump 培育了第一代舞者。"
+
+- id: tight-eyez
+  name: "Tight Eyez"
+  cnName: "泰特·艾兹"
+  era: "2000–当代"
+  city: "洛杉矶 · South Central LA"
+  role: "Krump 联合创始人"
+  bio: "Ceasare 'Tight Eyez' Willis 早年在 Tommy the Clown 的体系中崭露头角，随后与 Big Mijo 一同剥离出喜剧装扮，创造出更原始、更锋利、直击内心的 Krump。他以爆发力惊人的 stomp、jab、chest pop 与极富戏剧张力的表情，将街头的压抑与愤怒转化为极具精神力量感的身体宣言。"
+  styleIds: ["krump"]
+  signatureNote: "2005 年纪录片《RIZE》让他与 Krump 的原始张力震撼全球。"
+
+- id: rp-boo
+  name: "RP Boo"
+  cnName: "RP 布"
+  era: "1990s–当代"
+  city: "芝加哥 · Chicago, IL"
+  role: "Chicago Footwork 音乐与舞步开创者"
+  bio: "作为芝加哥南城舞池与制作界的先驱，RP Boo 是将 ghetto house 推向极速 160 BPM、以切分碎拍驱动双脚闪电切换的关键人物。他既是 DJ/制作人也是舞者，奠定了 Footwork 冷静放松的上身与狂暴精准的脚下反差美学，并为后来的 Teklife 团队指明了方向。"
+  styleIds: ["footwork"]
+  signatureNote: "公认塑造了“芝加哥 Footwork 声音模板”的第一代建筑师。"
+
+- id: lil-buck
+  name: "Lil Buck"
+  cnName: "小巴克"
+  era: "2000s–当代"
+  city: "孟菲斯 · Memphis, TN"
+  role: "Memphis Jookin 全球代表舞者"
+  bio: "Charles 'Lil Buck' Riley 成长于孟菲斯街头与 Crystal Palace 旱冰场，把源自 Gangsta Walk 的连续滑步、脚尖站立（toe stand）与脚踝极限转向打磨得如丝绸般顺滑。2011 年他伴随大提琴家马友友演奏《天鹅》的即兴视频在网络爆红，让街头 Jookin 优雅地走进了全球古典音乐厅。"
+  styleIds: ["jookin"]
+  signatureNote: "一曲《天鹅》让世界看见街头舞者用运动鞋跳出的芭蕾级脚尖控制。"
+
+- id: los-munequitos
+  name: "Los Muñequitos de Matanzas"
+  cnName: "马坦萨斯小木偶乐团"
+  era: "1952–当代"
+  city: "马坦萨斯 · Matanzas, Cuba"
+  role: "古巴民间 Rumba 活化石级团体"
+  bio: "1952 年成立于古巴马坦萨斯的 Los Muñequitos de Matanzas 是全球最具影响力的非裔古巴 Rumba 团体。他们坚守院落（solares）口耳相传的 Yambú、Guaguancó 与 Columbia 打击乐与舞蹈传统，用三面康加鼓、Clave 与呼应吟唱守护着古巴本土 Rumba 的纯粹灵魂。"
+  styleIds: ["cuban-rumba"]
+  signatureNote: "曾获格莱美提名，七十余年来始终是区分“古巴真 Rumba”与国标伦巴的权威灯塔。"
+
+- id: arsenio-rodriguez
+  name: "Arsenio Rodríguez"
+  cnName: "阿尔塞尼奥·罗德里格斯"
+  era: "1930s–1970"
+  city: "哈瓦那 · Havana, Cuba"
+  role: "Cuban Son 革新者 · Mambo 与 Salsa 精神祖父"
+  bio: "盲人 tres 吉他大师兼作曲家 Arsenio Rodríguez 在古巴 Son 的传统编制中加入康加鼓、钢琴与双小号，并强化了充满推动力的 montuno 循环段落。正是他的这一系列大胆编曲革新，直接铺就了 1940–50 年代 Mambo 大乐队与 1970 年代纽约 Salsa 的声响地基。"
+  styleIds: ["cuban-son"]
+  signatureNote: "被拉丁音乐史公认为将康加鼓正式确立为现代古巴舞曲核心引擎的先行者。"
+
+- id: tito-puente
+  name: "Tito Puente"
+  cnName: "蒂托·普恩特"
+  era: "1940s–2000"
+  city: "曼哈顿 · Manhattan, NYC"
+  role: "Mambo 之王 · Palladium 舞厅灵魂人物"
+  bio: "生于纽约东哈莱姆波多黎各裔家庭的打击乐巨匠 Tito Puente，以令人眩目的 timbales 独奏与炽热的大乐队编排统治了 1950 年代 Palladium 舞厅。他将古巴节奏与纽约爵士能量推向沸点，陪伴并点燃了整整一代 Mambo 与后来 Salsa 舞者的黄金岁月。"
+  styleIds: ["mambo"]
+  signatureNote: "一生录制超过一百张专辑，名曲《Oye Como Va》成为跨世代拉丁节奏象征。"
+
+- id: johnny-pacheco
+  name: "Johnny Pacheco"
+  cnName: "强尼·帕切科"
+  era: "1964–2021"
+  city: "曼哈顿 · Manhattan, NYC"
+  role: "Fania 唱片联合创始人 · Fania All-Stars 乐团指挥"
+  bio: "多米尼加裔长笛演奏家兼制作人 Johnny Pacheco 于 1964 年在纽约联合创立 Fania 唱片，并率先用“Salsa（酱汁）”这一通俗响亮的名字统称融合了古巴 Son、Mambo、波多黎各节拍与纽约灵魂乐的拉丁舞曲。他组建的 Fania All-Stars 将这股声音与双人社交舞风暴推向全世界。"
+  styleIds: ["salsa"]
+  signatureNote: "将纽约拉丁音乐社群凝聚成全球级文化运动的幕后总舵手。"
+
+- id: joe-cuba
+  name: "Joe Cuba"
+  cnName: "乔·库巴"
+  era: "1960s–2009"
+  city: "哈莱姆 · Spanish Harlem, NYC"
+  role: "Latin Boogaloo 教父 · Joe Cuba Sextet 领队"
+  bio: "被称为“拉丁布加卢之父”的 Joe Cuba 带领其六重奏乐团在纽约西班牙哈莱姆把 mambo 打击乐、R&B 律动与双语英文喊唱大胆杂交。1966 年那首引爆舞池的《Bang Bang》成为 Latin Boogaloo 时代的最高标志，也让纽约第二代拉丁青年的街头派对声音冲上了全美流行榜单。"
+  styleIds: ["latboog"]
+  signatureNote: "《Bang Bang》卖出逾百万张，是 1966 年纽约“拉丁 Boogaloo”风暴的代名词。"
+
+- id: korke-judith
+  name: "Korke & Judith"
+  cnName: "科克与朱迪丝"
+  era: "2008–当代"
+  city: "加的斯 · Cádiz, Spain"
+  role: "Bachata Sensual 联合创始人"
+  bio: "西班牙加的斯搭档 Korke Escalona 与 Judith Cordero 在保留多米尼加 Bachata 八拍四步拍点骨架的基础上，系统融入了身体波浪（body waves）、头部滚转与胸廓隔离技巧。他们通过高度清晰的引带力学教学法，在十余年间将 Bachata Sensual 推向全球拉丁社交舞池与国际艺术节。"
+  styleIds: ["bachata-sensual"]
+  signatureNote: "把现代舞与街舞的波浪控制，重新封装进双人引带的呼吸与物理张力中。"
+
+- id: pierre-lavelle
+  name: "Pierre Lavelle"
+  cnName: "皮埃尔·拉维尔"
+  era: "1940s–1950s"
+  city: "伦敦 · London, UK"
+  role: "英国 ISTD 国际拉丁舞标准化核心推手"
+  bio: "英国舞蹈教师 Pierre Lavelle 在 1950 年代亲赴古巴哈瓦那考察当地社交舞，回国后与 ISTD 同僚系统梳理并规范了国际标准拉丁舞大纲。他主导确立了 International Rumba（实源于古巴 Son/Bolero）与 International Cha-cha 的竞技脚步与直膝发力规则，深刻影响了此后全球国标赛场的审美。"
+  styleIds: ["intl-rumba", "intl-chacha"]
+  signatureNote: "一场古巴之行，无意中造就了“古巴街头舞”与“英国竞技拉丁”的双生对照。"
+
+- id: bogle
+  name: "Bogle (Gerald Levy)"
+  cnName: "博格尔"
+  era: "1990s–2005"
+  city: "金斯敦 · Kingston, Jamaica"
+  role: "现代 Dancehall 舞步传奇开创者"
+  bio: "绰号“Mr. Wacky”的牙买加舞王 Bogle 是 1990 年代金斯敦 Dancehall 舞池最具灵魂的创造者。从经典的 Bogle 律动到 Willie Bounce、Wacky Dip，他以极致的幽默感、弹性与街头气场把舞池变成命名舞步的狂欢场，其影响力从加勒比一直延伸到美国 Krump、Jookin 与当代 Afrobeats。"
+  styleIds: ["dhall"]
+  signatureNote: "他是 Dancehall 文化中“动作属于舞者姓名与社区记忆”最伟大的象征。"
+
+- id: mestre-bimba
+  name: "Mestre Bimba"
+  cnName: "宾巴大师"
+  era: "1930s–1974"
+  city: "萨尔瓦多 · Salvador, Bahia, Brazil"
+  role: "现代 Capoeira Regional 创始人"
+  bio: "Manoel dos Reis Machado（Mestre Bimba）在巴西巴伊亚萨尔瓦多将非裔战舞 Capoeira 整理出系统训练体系，融合其他搏击动作创立了速度更快、攻防凌厉的 Capoeira Regional。他在 1930 年代开设了巴西历史上第一所获得官方合法许可的 Capoeira 学院，使这项一度被禁的传统得以重见天日并传遍世界。"
+  styleIds: ["capoeira"]
+  signatureNote: "他让 Capoeira 从街头禁忌走进学院与全球圆圈（roda），并间接启发了 Breaking 地板动作。"
+
+- id: lia-kim
+  name: "Lia Kim"
+  cnName: "莉亚·金"
+  era: "2014–当代"
+  city: "首尔 · Seoul, South Korea"
+  role: "1MILLION 联合创始人 · 当代编舞可视化代表"
+  bio: "早年以 Popping 与 Locking 舞者身份活跃的 Lia Kim，随后联合创办首尔传奇舞室 1MILLION Dance Studio，并为 TWICE、宣美等众多 K-pop 艺人打造了标志性的副歌编舞。她擅长用高机位长镜头与极富层次的练习室视频呈现编舞，让“跟着视频学一支舞”成为全球短视频时代的日常景观。"
+  styleIds: ["million"]
+  signatureNote: "带领 1MILLION 频道突破两千万订阅，把首尔打造成洛杉矶之外最大的商业编舞输出中心。"
