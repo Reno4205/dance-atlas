@@ -1,0 +1,135 @@
+# ===== L6 芝加哥 · 浩室与足功 (chicago) =====
+- id: jack
+  lane: chicago
+  family: violet
+  track: 0
+  year: 1981
+  yearLabel: "1980s"
+  title: "Jacking"
+  subtitle: "1980s · 芝加哥 Warehouse · Frankie Knuckles"
+  soloOrPartner: "solo"
+  setting: "club"
+  summary: "芝加哥 Warehouse（1977–82）里，驻场 DJ Frankie Knuckles 用盘带与鼓机重剪 disco、费城灵魂与欧洲电子乐；舞者跟着 116–120 BPM 的四拍底鼓让躯干像波浪一样起伏，这就是 jack。唱片店把这种音乐叫作 house music，house 一词由此而来。"
+  deepDive: "Jacking 的核心动作并不在脚，而在骨盆—脊柱—胸腔之间随着四拍底鼓前后摇荡的波浪（the Jack）。它为后来的纽约 House Dance 和芝加哥 Footwork 提供了最基础的躯干韵律引擎。"
+  pioneers:
+    - "Frankie Knuckles"
+    - "Ron Hardy"
+  musicIds:
+    - "house-music"
+    - "disco"
+  sourceIds:
+    - "love-saves-the-day"
+    - "check-your-body"
+    - "kqed-cities"
+
+- id: footwork
+  lane: chicago
+  family: violet
+  track: 1
+  year: 1995
+  yearLabel: "1990s"
+  title: "Footwork / Juke"
+  subtitle: "1990s · RP Boo / DJ Rashad / Teklife"
+  soloOrPartner: "solo"
+  setting: "club"
+  summary: "芝加哥的 ghetto house 与 juke 一路加速到 160 BPM，舞者双脚像鼓点一样高速切分，上身却保持轻飘放松。RP Boo、DJ Rashad 与 Teklife 团体把它带到欧洲与日本，2010 年代成为 Juste Debout 等比赛的正式项目。"
+  deepDive: "Chicago Footwork 把“用脚写鼓点”推向极限：舞者在圆圈中央用极快的交叉、点地、滑步与瞬间换向制造近乎失重的错觉，形成与纽约 House 完全不同气质的冷峻加速美学。"
+  pioneers:
+    - "RP Boo"
+    - "DJ Rashad"
+    - "Teklife"
+  musicIds:
+    - "house-music"
+  sourceIds:
+    - "kqed-cities"
+    - "red-bull-dance"
+
+# ===== L7 底特律 · Jit (detroit) =====
+- id: jit
+  lane: detroit
+  family: teal
+  track: 0
+  year: 1978
+  yearLabel: "1970s–80s"
+  title: "Detroit Jit"
+  subtitle: "1970s–80s · 底特律 · 跳在 techno 上"
+  soloOrPartner: "solo"
+  setting: "club"
+  summary: "1970 年代底特律青少年把 Jitterbug / Lindy 简化、加速，加上碎步与突然的停顿；1980 年代他们开始跳本城诞生的 techno 与 electro。Jit 与芝加哥 footwork、孟菲斯 jookin 并列为中西部三大本土脚步。"
+  deepDive: "Jit 的名称源自 Jitterbug 的缩写，但在底特律的社区舞厅与仓库里，它甩开了双人框架，变成融合高速 drop、滑步与急停锁定的单人竞技脚步。"
+  pioneers:
+    - "The Jitterbugs"
+    - "Mike 'Mr. Jit' McCoy"
+  musicIds:
+    - "techno"
+    - "electro"
+  sourceIds:
+    - "kqed-cities"
+    - "red-bull-dance"
+
+# ===== L8 南方 · 孟菲斯 / 新奥尔良 (south) =====
+- id: bounce
+  lane: south
+  family: teal
+  track: 0
+  year: 1987
+  yearLabel: "1980s–90s"
+  title: "New Orleans Bounce"
+  subtitle: "1980s–90s · 新奥尔良"
+  soloOrPartner: "group"
+  setting: "club"
+  summary: "新奥尔良的 bounce 音乐（以“Triggerman”节拍为底）催生的派对舞：大量臀部弹跳、甩动与镜子前的对跳。Big Freedia 等把它推向全球，也影响了 Beyoncé《Formation》一类作品的编舞。"
+  deepDive: "New Orleans Bounce 拥有极其强烈的骨盆隔离控制与呼应口号文化，同时与黑人酷儿社群（Sissy Bounce）紧密相连，成为美国南方最具感染力的派对身体语言。"
+  pioneers:
+    - "Big Freedia"
+    - "DJ Jubilee"
+    - "Katey Red"
+  musicIds:
+    - "hiphop-music"
+  sourceIds:
+    - "kqed-cities"
+    - "wikipedia-ref"
+
+- id: jookin
+  lane: south
+  family: teal
+  track: 1
+  year: 1992
+  yearLabel: "1980s–90s"
+  title: "Memphis Jookin"
+  subtitle: "1980s–90s · 孟菲斯 · 从 Gangsta Walk 而来"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "1980 年代孟菲斯的 Gangsta Walk（DJ Spanish Fly 命名）吸收新奥尔良 buck jump 的摆臂与重踏，1990 年代在 Crystal Palace 旱冰场被磨成更顺滑的 jookin：连续滑步、脚尖站立、急停与脚踝折断般的转向。Lil Buck 2011 年与马友友的合作视频让它被古典音乐厅看见。"
+  deepDive: "Memphis Jookin 的标志性动作是脚尖立起（toe stand）与看似违背物理规律的脚踝外翻滑步，加上旱冰场培育出的丝滑转向感，使其天然适配古典弦乐与当代嘻哈。"
+  pioneers:
+    - "DJ Spanish Fly"
+    - "G-Nerd"
+    - "Lil Buck"
+  musicIds:
+    - "hiphop-music"
+  sourceIds:
+    - "kqed-cities"
+    - "red-bull-dance"
+
+- id: jsetting
+  lane: south
+  family: violet
+  track: 0
+  year: 2001
+  yearLabel: "1990s–2000s"
+  title: "J-Setting"
+  subtitle: "1990s–2000s · 杰克逊州立 → 亚特兰大"
+  soloOrPartner: "group"
+  setting: "club"
+  summary: "源自杰克逊州立大学军乐队旗队 Prancing J-Settes 的队列舞（1970 年代成形）：刀锋般的同步、定格与队形；1990 年代被南方黑人同志社群带进俱乐部与舞会，成为亚特兰大地下 battle 文化。2008 年 Beyoncé《Single Ladies》把这种风格带给全球。"
+  deepDive: "J-Setting 的独特美学是“列队领舞—模仿跟随”（lead-and-follow）的集体同步对抗：领舞者甩出极具爆发力的踢腿、甩头与胯部定格，整支队伍必须在一拍内分毫不差地复刻。"
+  pioneers:
+    - "Prancing J-Settes"
+    - "Shirley Middleton"
+  musicIds:
+    - "rnb-pop"
+    - "hiphop-music"
+  sourceIds:
+    - "wikipedia-ref"
+    - "red-bull-dance"

@@ -1,0 +1,173 @@
+# ===== L11 国际标准舞 · 同名对照 (ballroom-intl) =====
+- id: intl-jive
+  lane: ballroom-intl
+  family: bronze
+  track: 0
+  year: 1944
+  yearLabel: "1940s"
+  title: "International Jive"
+  subtitle: "1940s · 英国竞技化摇摆舞"
+  soloOrPartner: "partner"
+  setting: "competition"
+  summary: "二战期间美国士兵把 Lindy Hop 与 Jitterbug 带到欧洲后，经英国舞蹈教师协会（ISTD）等机构按竞技标准规范化而成。它保留了 6 拍弹跳摇摆结构，但大幅收紧了躯干框架、踢腿线条与裁判评分标准。"
+  deepDive: "与自由即兴、低重心摇摆的哈莱姆 Lindy Hop 不同，International Jive 的速度通常高达约 176 BPM，追求极致的脚踝弹性、上身直立与统一可比的赛场视觉。"
+  pioneers:
+    - "Alex Moore"
+    - "ISTD Latin Committee"
+  musicIds:
+    - "blues-rnb"
+  sourceIds:
+    - "ballroom-istd"
+    - "wikipedia-ref"
+
+- id: intl-rumba
+  lane: ballroom-intl
+  family: bronze
+  track: 1
+  year: 1947
+  yearLabel: "1940s–50s"
+  title: "国标伦巴 · International Rumba"
+  subtitle: "1940s–50s · 英国 ISTD 标准化（源于 Son/Bolero）"
+  soloOrPartner: "partner"
+  setting: "competition"
+  summary: "英国与国际赛场上的“伦巴”，实际是由古巴 Son 与慢速 Bolero 经欧洲舞蹈教师高度规范化后定型的竞技双人舞——它并非古巴马坦萨斯的街头打击乐 Rumba（Yambú / Guaguancó / Columbia）。"
+  deepDive: "International Rumba 强调慢速戏剧张力、腿部绷直拉伸与精确的“古巴动作”（Cuban Motion）骨盆 8 字轨迹，重拍落在第 4 拍的延展上；这与古巴民间 Rumba 松膝、贴地、以鼓乐即兴调情为核心的身体逻辑完全不同。"
+  pioneers:
+    - "Pierre Lavelle"
+    - "Doris Lavelle"
+    - "Walter Laird"
+  musicIds:
+    - "clave-son-salsa"
+  sourceIds:
+    - "ballroom-istd"
+    - "rumba-cuba-daniel"
+  controversy: "“同名不同物”的经典案例：沿用了 Rumba 的名称，但技术根源实际上来自古巴 Son 与 Bolero。"
+
+- id: intl-chacha
+  lane: ballroom-intl
+  family: bronze
+  track: 0
+  year: 1958
+  yearLabel: "late 1950s"
+  title: "International Cha-cha"
+  subtitle: "1950s 末 · 竞技拉丁版恰恰"
+  soloOrPartner: "partner"
+  setting: "competition"
+  summary: "英国教师 Pierre Lavelle 赴古巴考察后将当地新兴的 Cha-cha-chá 带回欧洲并写入 ISTD 国际拉丁大纲。相比古巴社交版的松弛轻快，竞技版发展出高度锐利的锁步（lock step）、直膝发力与强烈表演线条。"
+  deepDive: "International Cha-cha 与古巴本土社交版最直观的差异在于膝部张力与步幅控制：前者为大舞台与评审视角服务，动作快进急停、极具雕塑感；后者则为狭小舞池和连续音乐服务，强调轻松弹跳与眼神幽默。"
+  pioneers:
+    - "Pierre Lavelle"
+    - "Walter Laird"
+  musicIds:
+    - "clave-son-salsa"
+  sourceIds:
+    - "ballroom-istd"
+    - "wikipedia-ref"
+
+# ===== L12 东亚与欧洲 (east-asia-europe) =====
+- id: rave
+  lane: east-asia-europe
+  family: violet
+  track: 1
+  year: 1988
+  yearLabel: "1988"
+  title: "Acid House / Rave"
+  subtitle: "1988 · 英国 · 第二次爱之夏"
+  soloOrPartner: "group"
+  setting: "club"
+  summary: "House 与 Techno 传入英国后，1988 年的 Second Summer of Love 把 acid house 变成仓库派对与露天 rave。舞不再发生在固定舞厅，而是几万人跟着同一套电子节拍自由身体——欧洲的俱乐部舞蹈由此和北美街头分道。"
+  deepDive: "英国 Rave 文化把芝加哥 House 的亲密夜店氛围放大为万人规模的临时自治空间，催生了更具弥散感、自由即兴与集体共振特征的欧洲电子舞池传统。"
+  pioneers:
+    - "Danny Rampling"
+    - "Paul Oakenfold"
+    - "Shoom Club"
+  musicIds:
+    - "house-music"
+    - "techno"
+  sourceIds:
+    - "wikipedia-ref"
+
+- id: kpop
+  lane: east-asia-europe
+  family: sky
+  track: 0
+  year: 1992
+  yearLabel: "1992"
+  title: "K-pop 编舞"
+  subtitle: "1992 · Seo Taiji and Boys"
+  soloOrPartner: "group"
+  setting: "stage"
+  summary: "1992 年 Seo Taiji and Boys 在电视上把美式 hip-hop、rock 与同步舞蹈带进韩国；SM（1995）、JYP（1997）、YG（1998）建立起练习生制度，H.O.T.、S.E.S. 等把“刀群舞”变成 K-pop 的视觉核心。"
+  deepDive: "K-pop 将欧美商业编舞高度工业化：副歌前后的 point dance 必须兼顾镜头直拍、记忆点与群体可模仿性，使全球粉丝无需进入舞厅即可通过练习室视频参与再生产。"
+  pioneers:
+    - "Seo Taiji and Boys"
+    - "SM / JYP / YG Entertainment"
+    - "H.O.T."
+  musicIds:
+    - "kpop-music"
+    - "hiphop-music"
+  sourceIds:
+    - "wikipedia-ref"
+
+- id: udc
+  lane: east-asia-europe
+  family: grey
+  track: 1
+  year: 2005
+  yearLabel: "2000s"
+  title: "Urban Dance Camp"
+  subtitle: "2000s · 德国训练营"
+  soloOrPartner: "group"
+  setting: "industry"
+  summary: "这个在德国举办的夏季训练营把全球最红的编舞师请来教课，课程录像在网上疯传；亚洲舞室照搬课表时，把 Urban 当成了一个舞种的名字。它其实是 choreography（编舞）的误读，却深刻塑造了 2000–2010 年代全球商业舞蹈教育。"
+  deepDive: "UDC 代表了 YouTube 时代舞蹈传播的转折点：过去只能靠 VHS 录像带和跨国巡回习得的编舞语汇，开始通过高清多机位课程录像瞬间覆盖全球舞室。"
+  pioneers:
+    - "Urban Dance Camp (Germany)"
+  musicIds:
+    - "rnb-pop"
+    - "hiphop-music"
+  sourceIds:
+    - "wikipedia-ref"
+  controversy: "在亚洲舞室课表普及中意外放大了“Urban 是一种独立舞种”的误解。"
+
+- id: million
+  lane: east-asia-europe
+  family: grey
+  track: 0
+  year: 2014
+  yearLabel: "2010s"
+  title: "1MILLION / 翻跳文化"
+  subtitle: "2010s · 首尔 · 练习室视频"
+  soloOrPartner: "group"
+  setting: "industry"
+  summary: "首尔的 1MILLION 等舞室用高机位、长镜头拍摄编舞与练习室视频，让“学一支舞”变成可以线上完成的事；K-pop 的 point dance、cover 团与 TikTok 挑战把这种模式推向全球，也让首尔成为洛杉矶之外最大的商业编舞输出地。"
+  deepDive: "练习室视频把舞室变成了电影片场：灯光、运镜、小组收尾（showcase groups）与干净的白底空间共同确立了当代短视频时代“编舞可视化”的审美标准。"
+  pioneers:
+    - "1MILLION Dance Studio"
+    - "Lia Kim"
+  musicIds:
+    - "kpop-music"
+    - "rnb-pop"
+  sourceIds:
+    - "wikipedia-ref"
+
+- id: term
+  lane: east-asia-europe
+  family: grey
+  track: 2
+  year: 2016
+  yearLabel: "2010s–20s"
+  title: "Urban → Choreography"
+  subtitle: "2010s–20s · 术语的退场"
+  soloOrPartner: "group"
+  setting: "industry"
+  summary: "2020 年 George Floyd 事件后，欧美与韩国舞圈大量弃用 urban——批评者认为它把黑人创造的文化抹平成商业形容词。课程与比赛改称 choreography、street dance、commercial choreography；Urban Dance 这个说法几乎在几年内消失。它从来不是舞种，而是一个产业分类。"
+  deepDive: "这场术语更替不只是换个标签，而是提醒每一位舞者与爱好者：在把不同动作剪进同一支编舞之前，先认清它们各自来自哪个城市、哪种社群与哪段历史。"
+  pioneers:
+    - "全球街舞与编舞社群反思"
+  musicIds:
+    - "rnb-pop"
+    - "hiphop-music"
+  sourceIds:
+    - "wikipedia-ref"
+  controversy: "围绕“urban”一词是否构成对黑人原创文化命名的抹平与商业洗白，舞圈经历了广泛的公开讨论与课程改名。"

@@ -1,0 +1,258 @@
+# ===== L4 洛杉矶 · 放克与商业 (la) =====
+- id: locking
+  lane: la
+  family: orange
+  track: 0
+  year: 1969
+  yearLabel: "1969"
+  title: "Locking"
+  subtitle: "1969 · 洛杉矶 · Don Campbell"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "Don Campbell 把 1960 年代流行舞 boogaloo 与突然定格（lock）、指人、夸张表情结合，1973 年成团 The Lockers 并登上 Soul Train。它是最早进入电视的西海岸街舞，名字来自“锁住”动作。"
+  deepDive: "Locking 原名 Campbellock，源于 Don Campbell 尝试模仿当时流行的 Funky Chicken 时忘动作而停顿定格。它以极强的喜剧表演性、腕部旋转（twirl）、指点（point）、击掌（give yourself five）与与观众的眼神互动著称。"
+  pioneers:
+    - "Don Campbell"
+    - "The Lockers"
+    - "Toni Basil"
+    - "Greg Campbellock Jr."
+  musicIds:
+    - "funk"
+    - "soul"
+  sourceIds:
+    - "red-bull-dance"
+    - "wikipedia-ref"
+
+- id: waacking
+  lane: la
+  family: violet
+  track: 1
+  year: 1971
+  yearLabel: "1970s"
+  title: "Waacking / Punking"
+  subtitle: "1970s · 洛杉矶同志俱乐部"
+  soloOrPartner: "solo"
+  setting: "club"
+  summary: "诞生于洛杉矶黑人、拉丁裔与亚裔 LGBTQ 地下夜店（Gino’s、Paradise Ballroom 等）：用甩臂、手部旋转与戏剧化 pose 演绎 disco 和黑白电影女星（Garbo、Dietrich、Monroe）。原名 punking；Tyrone Proctor 说 waack 本是描述手臂动作的词，Jeffrey Daniel 建议写成两个 a，以免和 wack 相混。80–90 年代因 HIV/AIDS 几乎断代，2000 年代由后辈重新接续。"
+  deepDive: "Waacking 的身体核心是围绕肩关节高速挥甩的双臂与极富张力的胸腔开启，但真正让它区别于纯粹甩手的是“表演故事”——每个定格 pose 都像黑白胶片里被聚光灯锁定的银幕角色。"
+  pioneers:
+    - "Tyrone Proctor"
+    - "Jeffrey Daniel"
+    - "Shabba-Doo"
+    - "Arthur Goff"
+  musicIds:
+    - "disco"
+    - "funk"
+  sourceIds:
+    - "red-bull-dance"
+    - "wikipedia-ref"
+  controversy: "早年曾与 Locking、Whacking 等名称混用，部分先驱强调 Punking 才是涵盖叙事表演的完整原名，而 Waacking 最初仅指甩臂动作。"
+
+- id: clowning
+  lane: la
+  family: rose
+  track: 0
+  year: 1992
+  yearLabel: "1992"
+  title: "Clowning"
+  subtitle: "1992 · 南洛杉矶 · Tommy the Clown"
+  soloOrPartner: "group"
+  setting: "street"
+  summary: "1992 年洛杉矶暴动后，Tommy the Clown 用涂白面孔、戴假发的小丑装扮在生日派对和街头跳舞，把孩子们从帮派生活里拉出来。明亮的表演是 Krump 之前的一步：先让人笑，再让人看见愤怒。"
+  deepDive: "Clowning 把高速胸击、滑稽模仿、翻滚与社区集会融为一体，在帮派暴力频发的南洛杉矶建立了数十支少年舞团（Hip-Hop Clowns），为后续 Krump 的爆发储备了整整一代舞者。"
+  pioneers:
+    - "Tommy the Clown"
+  musicIds:
+    - "hiphop-music"
+  sourceIds:
+    - "rize"
+    - "wikipedia-ref"
+
+- id: krump
+  lane: la
+  family: rose
+  track: 1
+  year: 2000
+  yearLabel: "late 1990s–2000s"
+  title: "Krump"
+  subtitle: "late 1990s–2000s · Tight Eyez & Big Mijo"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "Tight Eyez 与 Big Mijo 从 Clowning 里分裂出来，用重拍音乐、胸击（chest pop）、跺脚与夸张的面部表情把压抑和创伤直接“打”出来。2005 年纪录片《RIZE》让它进入主流视野；Krump 常被解释为 Kingdom Radically Uplifted Mighty Praise 的缩写。"
+  deepDive: "Krump 以 stomps（跺脚）、jabs（刺拳）、chest pops（胸击）与 arm swings（甩臂）为四大基础，并发展出“labbing / session”集体围圈释放生态。它追求的是高度情感化的“真实感”，而非优雅线条。"
+  pioneers:
+    - "Tight Eyez"
+    - "Big Mijo"
+    - "Miss Prissy"
+    - "Lil' C"
+  musicIds:
+    - "hiphop-music"
+  sourceIds:
+    - "rize"
+    - "red-bull-dance"
+    - "wikipedia-ref"
+
+- id: waackrev
+  lane: la
+  family: violet
+  track: 2
+  year: 2005
+  yearLabel: "2000s–2010s"
+  title: "Waacking 复兴"
+  subtitle: "2000s–2010s · 全球课程与 battle"
+  soloOrPartner: "solo"
+  setting: "club"
+  summary: "Brian “Footwork” Green 在纽约重新开课并催促前辈出山，Kumari Suraj、Princess Lockerooo 等把它带回比赛与电视（So You Think You Can Dance、Juste Debout）。今天 Waacking 已是全球通用的独立项目，但它和 Vogue 共享同一片酷儿夜店土壤。"
+  deepDive: "复兴后的 Waacking 不仅重新连接了 1970 年代仅存的先驱，也通过亚洲、欧洲的年轻女性与酷儿舞者扩展出更具速度感、音乐性与戏剧张力的当代赛场表达。"
+  pioneers:
+    - "Brian 'Footwork' Green"
+    - "Kumari Suraj"
+    - "Princess Lockerooo"
+  musicIds:
+    - "disco"
+    - "house-music"
+  sourceIds:
+    - "red-bull-dance"
+    - "wikipedia-ref"
+
+# ===== L5 湾区 · 奥克兰 / 弗雷斯诺 (bay-area) =====
+- id: oakboog
+  lane: bay-area
+  family: orange
+  track: 0
+  year: 1966
+  yearLabel: "1966"
+  title: "Oakland Boogaloo"
+  subtitle: "1966 · 奥克兰 · Larry Thompson"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "Larry Thompson 以 1965–66 年的 boogaloo 社交舞、James Brown 与 Fred Astaire 为灵感，做出奥克兰版本：身体左右摆动、肩颈与头主导、节奏“顿”一下再换边。奥克兰 Boogaloo 不是拉丁 boogaloo 的分支，而是同一场舞潮在西海岸的变体——它才是后来 popping 世界里的那个 boogaloo。"
+  deepDive: "理解 1966 年的“两个 Boogaloo”至关重要：纽约西班牙哈莱姆的 Latin Boogaloo 是拉丁双人音乐/舞潮，而加州奥克兰的 Oakland Boogaloo 是以波浪式重心转移、颈胸滚动与膝部弹性为核心的西海岸 Funk 独舞前身。"
+  pioneers:
+    - "Larry Thompson"
+    - "Skeeter Rabbit"
+    - "Black Messengers"
+  musicIds:
+    - "funk"
+    - "soul"
+  sourceIds:
+    - "eb-archive"
+    - "kqed-cities"
+  controversy: "常与同年纽约的 Latin Boogaloo 混淆；两者实为同名异实，各自独立发展。"
+
+- id: robot
+  lane: bay-area
+  family: orange
+  track: 1
+  year: 1972
+  yearLabel: "1970s"
+  title: "Robotting / Strutting"
+  subtitle: "1970s · 同一支舞的湾区名字"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "同一类强调机械感、停顿与律动的舞，在湾区各地叫法不同：里士满叫 robottin’，旧金山与圣何塞叫 strutting，萨克拉门托叫 strikin’，洛杉矶叫 pop-locking。名字的碎片化，正是它在街头口耳相传、尚未被产业命名的证据。"
+  deepDive: "Robotting 借鉴默剧（mime）、木偶戏与机器人的关节启停感，把“匀速移动 + 突然锁死”变成肉眼可见的错觉艺术，后来被全面吸收进 Popping 技法家族。"
+  pioneers:
+    - "Robert Shields"
+    - "The Robot Brothers"
+    - "Granny G"
+  musicIds:
+    - "funk"
+    - "electro"
+  sourceIds:
+    - "eb-archive"
+    - "kqed-cities"
+
+- id: popping
+  lane: bay-area
+  family: orange
+  track: 0
+  year: 1976
+  yearLabel: "1975–77"
+  title: "Popping / Boogaloo"
+  subtitle: "1975–77 · 弗雷斯诺 · Boogaloo Sam"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "Sam Solomon（Boogaloo Sam）在弗雷斯诺把奥克兰 boogaloo 与肌肉瞬间收紧的 pop 合成一套体系：pop、hit、wave、roll、tut、animation。他的艺名与舞名来自 James Brown 的 boogaloo 歌曲和叔叔一句“Boy, do that boogaloo!”。严格说，popping 并非一人一天发明，但 Electric Boogaloos 是把它整理成教程、带向世界的人。"
+  deepDive: "Popping 的身体控制语言（波浪 passing wave、胸肩滚动 roll、蛇行 snake）与古巴 Orishas 神祇舞中的胸廓/脊柱波动、以及当代 Bachata Sensual 的 side wave 形成了跨越百年的“身体几何远亲”。"
+  pioneers:
+    - "Boogaloo Sam"
+    - "Popin' Pete"
+    - "Mr. Wiggles"
+  musicIds:
+    - "funk"
+    - "electro"
+  sourceIds:
+    - "eb-archive"
+    - "red-bull-dance"
+  controversy: "严格来说“Popping”这一总称由后期媒体与舞圈普及，Electric Boogaloos 强调 Popping 与 Boogaloo 是并列且互补的两套技术。"
+
+- id: ebs
+  lane: bay-area
+  family: orange
+  track: 2
+  year: 1978
+  yearLabel: "1977–78"
+  title: "Electric Boogaloos"
+  subtitle: "1977–78 · 从 Lockers 到全球体系"
+  soloOrPartner: "group"
+  setting: "street"
+  summary: "1977 年 Boogaloo Sam 与 Nate “Slide” Johnson、Joe “Slim” Thomas 组成 Electric Boogaloo Lockers，次年去掉 Lockers 改称 Electric Boogaloos。1980 年代经 Soul Train、演唱会与电影传播；1990 年代以“funk styles”为旗号区别于 breakdance。今天几乎所有 popping 教程都追溯到他们。"
+  deepDive: "Electric Boogaloos 将分散在西海岸各城的 boogaloo、robot、pop 与 tick 整合为清晰可教的动作谱系，并通过 Michael Jackson 等流行巨星的合作把这些错觉技巧刻进了全球流行视觉记忆。"
+  pioneers:
+    - "Boogaloo Sam"
+    - "Popin' Pete"
+    - "Skeeter Rabbit"
+    - "Suga Pop"
+  musicIds:
+    - "funk"
+    - "electro"
+  sourceIds:
+    - "eb-archive"
+    - "wikipedia-ref"
+
+- id: tech
+  lane: bay-area
+  family: orange
+  track: 0
+  year: 1986
+  yearLabel: "1980s"
+  title: "Popping 技法分化"
+  subtitle: "1980s · wave / tut / animation"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "Popping 很快分出一整套可单独训练的技术：wave（逐节传递的波）、tutting（埃及手式的直角造型）、animation（动画 / 木偶般的错觉）、gliding 与 robot。1980 年代的电视与电影让这些“身体特效”变成一代人的模仿对象。"
+  deepDive: "这种模块化分化让 Popping 成为街舞中最接近“运动控制科学”的支系之一：舞者甚至可以只专攻 Finger Tutting、Dime Stop 或 Snake Wave，就能发展出完整的个人语言。"
+  pioneers:
+    - "Mr. Wiggles"
+    - "Suga Pop"
+    - "Boogaloo Shrimp"
+  musicIds:
+    - "electro"
+    - "funk"
+  sourceIds:
+    - "eb-archive"
+    - "red-bull-dance"
+
+- id: turf
+  lane: bay-area
+  family: orange
+  track: 1
+  year: 1999
+  yearLabel: "1990s"
+  title: "Turfing"
+  subtitle: "1990s · 奥克兰 · Taking Up Room on the Floor"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "奥克兰年轻人把 Boogaloo、popping、locking 与哑剧式叙事结合，配合 hyphy 音乐讲自己街区的故事；Jeriel Bey 把名字解释为 Taking Up Room on the Floor，2002 年成立团队 The Architeckz。它与洛杉矶的 Krump 隔着 600 公里互相叫阵，也让湾区街舞在 2000 年代重新被看见。"
+  deepDive: "Turfing 极具城市地理叙事性：舞者常以滑步（gliding）、脚跟转向、反关节折臂与哑剧对话来重演街区记忆或悼念逝者，在 BART 地铁车厢与奥克兰街角广泛流传。"
+  pioneers:
+    - "Jeriel Bey"
+    - "The Architeckz"
+    - "Turf Feinz"
+  musicIds:
+    - "hiphop-music"
+  sourceIds:
+    - "kqed-cities"
+    - "red-bull-dance"
+    - "wikipedia-ref"

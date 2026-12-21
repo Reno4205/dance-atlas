@@ -1,0 +1,175 @@
+- id: blues-rnb
+  track: 0
+  from: 1920
+  to: 1958
+  title: "Blues / R&B / Jump Blues"
+  color: "#7C8FB3"
+  bpmRange: [95, 185]
+  rhythmSignature: "4/4 · Shuffle / Swing"
+  groovePreset: "swing-lindy"
+  description: "爵士与摇摆舞厅的音乐底盘，反拍切分与摇摆律动催生了 Lindy Hop、早期踢踏与战后 R&B 派对舞。"
+
+- id: funk
+  track: 0
+  from: 1965
+  to: 1992
+  title: "Funk"
+  color: "#E0763C"
+  bpmRange: [95, 120]
+  rhythmSignature: "4/4 · On the One"
+  groovePreset: "funk-one"
+  description: "James Brown 把重音钉死在第一拍（The One），极强的切分低音线直接孕育了 Locking、Popping 与西海岸 Funk styles。"
+
+- id: kpop-music
+  track: 0
+  from: 1993
+  to: 2026
+  title: "K-pop"
+  color: "#5FAFE0"
+  bpmRange: [100, 140]
+  rhythmSignature: "4/4 · Hybrid Pop / Hip-Hop"
+  groovePreset: "hiphop-boombap"
+  description: "融合美式嘻哈、R&B、EDM 与强烈副歌记忆点的工业流行乐，以同步“刀群舞”与 point dance 驱动全球传播。"
+
+- id: soul
+  track: 1
+  from: 1955
+  to: 1976
+  title: "Soul"
+  color: "#D99A3A"
+  bpmRange: [90, 130]
+  rhythmSignature: "4/4 · Backbeat 2 & 4"
+  groovePreset: "funk-one"
+  description: "将福音的情感张力与 R&B 节奏结合，推动了《Soul Train》电视文化与 1960–70 年代的 boogaloo 社交舞潮。"
+
+- id: techno
+  track: 1
+  from: 1985
+  to: 1996
+  title: "Techno"
+  color: "#8F7BE8"
+  bpmRange: [125, 140]
+  rhythmSignature: "4/4 · Four-on-the-Floor Synth"
+  groovePreset: "house-4floor"
+  description: "诞生于底特律的工业电子舞曲，与 Detroit Jit 的急停碎步及英国仓库 rave 生态紧密相连。"
+
+- id: disco
+  track: 2
+  from: 1973
+  to: 1981
+  title: "Disco"
+  color: "#D766A8"
+  bpmRange: [115, 130]
+  rhythmSignature: "4/4 · Steady Kick & Open Hat"
+  groovePreset: "house-4floor"
+  description: "四拍稳定底鼓与连绵弦乐让纽约夜店无需固定舞伴，奠定了 Waacking、Ballroom 与所有俱乐部独舞的节奏土壤。"
+
+- id: house-music
+  track: 2
+  from: 1982
+  to: 2000
+  title: "House"
+  color: "#A986F2"
+  bpmRange: [118, 130]
+  rhythmSignature: "4/4 · 120 BPM Jacking Pulse"
+  groovePreset: "house-4floor"
+  description: "得名于芝加哥 Warehouse 俱乐部，以温暖而富有弹性的四拍底鼓支撑起 Jacking、纽约 House Dance 与后来的 Juke/Footwork。"
+
+- id: hiphop-music
+  track: 3
+  from: 1973
+  to: 2026
+  title: "Hip-hop 音乐"
+  color: "#E65A82"
+  bpmRange: [82, 115]
+  rhythmSignature: "4/4 · Breakbeat / Boom-Bap"
+  groovePreset: "hiphop-boombap"
+  description: "从 Kool Herc 延长唱片的 drum break 起步，历经黄金年代 Boom-Bap、南派 Trap 到当代流行，持续为街头与商业编舞供血。"
+
+- id: clave-son-salsa
+  track: 4
+  from: 1940
+  to: 1985
+  title: "Son · Mambo · Latin Soul · Salsa"
+  color: "#E8B04B"
+  bpmRange: [155, 220]
+  rhythmSignature: "4/4 · 2-3 / 3-2 Son Clave"
+  groovePreset: "salsa-clave"
+  description: "以古巴 Clave 响棒为时间骨架，串联起 Son、Palladium Mambo、Cha-cha、Latin Boogaloo 与纽约 Fania 时代的 Salsa。"
+
+- id: rnb-pop
+  track: 4
+  from: 1996
+  to: 2026
+  title: "Contemporary R&B / Pop"
+  color: "#D98FA8"
+  bpmRange: [80, 125]
+  rhythmSignature: "4/4 · Syncopated Vocal Groove"
+  groovePreset: "hiphop-boombap"
+  description: "20 世纪末至当代的主流流行与节奏布鲁斯，成为 Jazz Funk、LA Style 与 1MILLION 等商业编舞的主要配乐载体。"
+
+- id: reggae-dancehall
+  track: 5
+  from: 1968
+  to: 2002
+  title: "Reggae / Dancehall"
+  color: "#63C08A"
+  bpmRange: [70, 110]
+  rhythmSignature: "4/4 · One Drop / Dem Bow"
+  groovePreset: "hiphop-boombap"
+  description: "牙买加 sound system 的低音文化与数字节奏（Sleng Teng 之后），直接塑造了以舞步命名的 Dancehall 社群。"
+
+- id: afrobeats-music
+  track: 5
+  from: 2010
+  to: 2026
+  title: "Afrobeats"
+  color: "#63C08A"
+  bpmRange: [95, 120]
+  rhythmSignature: "4/4 · Polyrhythmic Tresillo"
+  groovePreset: "salsa-clave"
+  description: "2010 年代起席卷全球的尼日利亚与加纳流行舞曲（区别于 1970 年代 Fela Kuti 的 Afrobeat），常以短视频舞步挑战驱动扩散。"
+
+- id: gospel
+  track: 6
+  from: 1930
+  to: 1968
+  title: "Gospel 福音"
+  color: "#C9A35B"
+  bpmRange: [75, 135]
+  rhythmSignature: "4/4 · Call & Response"
+  groovePreset: "swing-lindy"
+  description: "非裔教会中的呼应演唱与拍手律动，为日后的 Soul、Disco 俱乐部狂喜氛围及 Krump 的精神张力埋下伏笔。"
+
+- id: electro
+  track: 6
+  from: 1982
+  to: 1990
+  title: "Electro"
+  color: "#58C0D6"
+  bpmRange: [115, 132]
+  rhythmSignature: "4/4 · TR-808 Robotic Beat"
+  groovePreset: "funk-one"
+  description: "合成器与 TR-808 鼓机塑造的冷峻机械节拍，成为 1980 年代 Popping、Robotting 与早期 Breaking 的标志性音色。"
+
+- id: afro-cuban-percussion
+  track: 7
+  from: 1900
+  to: 2026
+  title: "Afro-Cuban Percussion (Batá / Congas)"
+  color: "#58B37C"
+  bpmRange: [88, 138]
+  rhythmSignature: "6/8 & 4/4 · Rumba Clave / Polyrhythm"
+  groovePreset: "rumba-guaguanco"
+  description: "约鲁巴 Batá 圣鼓与古巴康加鼓（Tumbadora）构成了非裔古巴身体律动、胸廓波浪与 Guaguancó 呼应关系的百年根基。"
+
+- id: bachata-music
+  track: 8
+  from: 1962
+  to: 2026
+  title: "Bachata"
+  color: "#D99F4A"
+  bpmRange: [115, 145]
+  rhythmSignature: "4/4 · Requinto & Bongó Syncopation"
+  groovePreset: "salsa-clave"
+  description: "源自多米尼加共和国市井吉他歌谣，经过 1990 年代电吉他化与 2000 年代欧洲流行混音，衍生出 Bachata Sensual 的身体波浪空间。"

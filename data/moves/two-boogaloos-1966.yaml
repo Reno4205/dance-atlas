@@ -1,0 +1,68 @@
+id: "two-boogaloos-1966"
+title: "1966 双城同名谜案：Latin Boogaloo × Oakland Boogaloo"
+enTitle: "1966 Two Cities, One Name: Latin Boogaloo × Oakland Boogaloo"
+category: "history-contrast"
+tagline: "1966 年前后，纽约西班牙语哈莱姆和加州奥克兰几乎同时唱红了「Boogaloo」——它们共享一个名字，却长出了两套身体密码。"
+beginnerSummary: "很多人查舞蹈史时会被「Boogaloo」彻底绕晕：一边是 1966 年纽约波多黎各青年在 Salsa 前夜跳的拉丁灵魂热舞，一边是西海岸奥克兰黑人社区发明、后来被 Fresno 的 Boogaloo Sam 推演成 Popping 的流体滚动。它们并不是「谁抄谁」，而是在同一年民权运动与唱片浪潮里各自爆发的同名双生子。"
+veteranInsight: "理解这场「双城同名谜案」，能瞬间打通 20 世纪美国流行舞的隐秘地图：东海岸 Latin Boogaloo 把 Mambo 的切分脚步与 R&B/Soul 的击掌合唱塞进同一首歌；西海岸 Oakland Boogaloo 则用极度放松的膝盖、脚踝扭转（twist）和骨盆滚转（roll）制造流体错觉。直到 1970 年代后期，Electric Boogaloos 把「波浪流体 + 肌肉急停 pop」焊在一起，世界才把 Boogaloo 误认成 Popping 的单一子项。"
+styleIds:
+  - "latboog"
+  - "oakboog"
+  - "popping"
+groovePresets:
+  - "salsa-clave"
+  - "funk-one"
+sourceIds:
+  - "cuba-and-its-music"
+  - "kqed-cities"
+  - "red-bull-dance"
+  - "wikipedia-ref"
+comparisons:
+  - styleId: "latboog"
+    styleLabel: "Latin Boogaloo（纽约东海岸 1966）"
+    accentCue: "Mambo / Cha-cha 的双拍拉丁律动里突然切入 R&B 的重拍拍手与英文呐喊。"
+    bodyMechanics: "脚下保留古巴/纽约拉丁舞的轻松踏步、扭脚与社交对舞框架，上身带有美式 Soul 舞的摆肩与自由派对感。"
+    musicality: "代表作如 Joe Cuba Sextet《Bang! Bang!》、Pete Rodríguez《I Like It Like That》：钢琴 Montuno 与贝斯 Tumbao 上叠加街头合唱与 R&B 铜管。"
+    videos:
+      bilibili:
+        bvid: "BV1rs41177uX"
+        title: "【Boogaloo科普向】什么是Boogaloo? Boogaloo & Popping 的历史"
+        status: "candidate"
+      youtube:
+        videoId: "Wz9ca3hMtNk"
+        title: "Joe Cuba Sextet - Bang! Bang! (Official Visualizer, 1966)"
+        status: "candidate"
+      searchQueryBili: "Latin Boogaloo 拉丁布加鲁 1966 纽约 历史"
+      searchQueryYt: "latin boogaloo 1966 dance Joe Cuba Pete Rodriguez"
+  - styleId: "oakboog"
+    styleLabel: "Oakland Boogaloo（加州湾区 1960s–70s）"
+    accentCue: "跟着 Funk 贝斯的弹跳与切分低音线，全身像浸在慢速水波里滑动与滚转。"
+    bodyMechanics: "极度松弛而连续的脚踝与膝盖旋转（twist / slot / glide）、肩胸与胯部的大幅度连贯圆周滚转（boogaloo roll），讲究「无骨般的流畅」而非僵硬停顿。"
+    musicality: "扎根湾区的 Funk / Soul 派对文化与街头竞技（如 The Black Messengers 等早期团体），强调个人风采（character）与松弛耍帅。"
+    videos:
+      bilibili:
+        bvid: "BV1vZ4y1K7ss"
+        title: "Oakland Boogaloo 奥克兰布加鲁溯源与动作演示"
+        status: "candidate"
+      youtube:
+        videoId: "aZu6nwhntHg"
+        title: "Oakland Boogaloo 101 (Breaking down the movements with Boogaloo Dan)"
+        status: "candidate"
+      searchQueryBili: "Oakland Boogaloo 奥克兰 布加鲁 教学 历史"
+      searchQueryYt: "oakland boogaloo dance history tutorial"
+  - styleId: "popping"
+    styleLabel: "Popping / Electric Boogaloo（后期融合）"
+    accentCue: "在连续滚动（roll）的节点上叠加干脆利落的肌肉骤紧收缩（pop / hit）。"
+    bodyMechanics: "Boogaloo Sam 从湾区汲取流畅滚转灵感并加入 Fresno 本土的 pop 击打感，形成「流（boogaloo）+ 炸（pop）」的双引擎视觉语言。"
+    musicality: "紧扣 70–80 年代 P-Funk 与早期 Electro 鼓机（808）的冷峻机械节拍，把人体改造成可视化波形。"
+    videos:
+      bilibili:
+        bvid: "BV1H14y1B7nG"
+        title: "Popping 基础 Boogaloo Roll 滚转教学"
+        status: "candidate"
+      youtube:
+        videoId: "si_13rEP59c"
+        title: "How to BOOGALOO TUTORIAL (Popping 101)"
+        status: "candidate"
+      searchQueryBili: "Popping Boogaloo Roll 教学"
+      searchQueryYt: "how to boogaloo roll popping tutorial"

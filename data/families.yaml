@@ -1,0 +1,53 @@
+- id: gold
+  name: "社交舞 / 拉丁"
+  en: "Social & Latin"
+  color: "#E8B04B"
+  description: "以双人引带、拍子对话与社交舞池为核心的摇摆舞、古巴与拉丁舞脉络。"
+
+- id: orange
+  name: "西海岸 Funk styles"
+  en: "West Coast Funk Styles"
+  color: "#F07A45"
+  description: "源自加州奥克兰、弗雷斯诺与洛杉矶的放克时代街舞体系，强调定格、肌肉收紧与波浪控制。"
+
+- id: rose
+  name: "嘻哈 / 街头"
+  en: "Hip-Hop & Street"
+  color: "#E65A82"
+  description: "从布朗克斯街区派对、南洛杉矶与布鲁克林街头生长出的竞技、社交与表达性舞种。"
+
+- id: violet
+  name: "俱乐部 / 舞厅"
+  en: "Club & Ballroom Culture"
+  color: "#AA8CF5"
+  description: "扎根于哈莱姆酷儿舞厅、纽约与芝加哥地下夜店的即兴、身份表达与 DJ 文化舞蹈。"
+
+- id: sky
+  name: "舞台 / 商业编舞"
+  en: "Stage & Commercial Choreography"
+  color: "#5FAFE0"
+  description: "面向剧场、百老汇、MV、演唱会与教学产业的系统化舞台语汇与商业编舞工作方式。"
+
+- id: green
+  name: "加勒比 / 非洲根源"
+  en: "Afro-Caribbean & Roots"
+  color: "#63C08A"
+  description: "西非祭祀传统、加勒比 sound system 与当代非洲流行舞步构成的多中心节律源头。"
+
+- id: teal
+  name: "南方 / 本地风格"
+  en: "Southern & Regional"
+  color: "#3FBFB0"
+  description: "在美国底特律、孟菲斯与新奥尔良本地社区中独立成长、极富地域辨识度的脚步与律动风格。"
+
+- id: bronze
+  name: "国际标准舞 · 对照"
+  en: "International Ballroom Contrast"
+  color: "#C98E5B"
+  description: "20 世纪中期经英国 ISTD 等机构标准化与竞技化的拉丁/摇摆舞，用于与民间/社交原型做同名对照。"
+
+- id: grey
+  name: "术语 / 产业概念"
+  en: "Terminology & Industry"
+  color: "#A9B4C6"
+  description: "并非独立舞种，而是记录培训营、练习室视频生态与课程分类术语演变的关键产业节点。"

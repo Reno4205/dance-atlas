@@ -1,0 +1,351 @@
+# ===== L0 哈莱姆 · 舞厅与社交 (harlem) =====
+- id: tap
+  lane: harlem
+  family: sky
+  track: 0
+  year: 1930
+  yearLabel: "1930s"
+  title: "Tap · 哈莱姆"
+  subtitle: "1930s · Nicholas Brothers"
+  soloOrPartner: "solo"
+  setting: "stage"
+  summary: "美式踢踏的根在 19 世纪，但它在哈莱姆的爵士时代长成“有脚的鼓”：Nicholas Brothers 把杂技式踢踏带进好莱坞，也把那种清脆的节奏感留给了后来的剧场爵士与商业编舞。"
+  deepDive: "哈莱姆踢踏把非洲切分打击乐与爱尔兰、英国木底鞋步法融为一体，舞者同时是打击乐手。其重心弹跳、脚掌滚击与听觉即兴逻辑，数十年后仍回响在纽约 House Footwork 与爵士舞的脚下切分里。"
+  pioneers:
+    - "Nicholas Brothers"
+    - "Bill 'Bojangles' Robinson"
+    - "John Bubbles"
+  musicIds:
+    - "blues-rnb"
+  sourceIds:
+    - "african-american-social-dance"
+    - "wikipedia-ref"
+
+- id: lindy
+  lane: harlem
+  family: gold
+  track: 1
+  year: 1927
+  yearLabel: "1927"
+  title: "Lindy Hop"
+  subtitle: "1927 · 哈莱姆 Savoy 舞厅"
+  soloOrPartner: "partner"
+  setting: "social"
+  summary: "摇摆时代哈莱姆 Savoy 舞厅的双人舞。Frankie Manning 等把抛接、空中步和即兴对话跳成集体狂欢；它是美国黑人社交舞第一次被全世界模仿，也是后来几乎所有摇摆舞的母体。"
+  deepDive: "Lindy Hop 的核心在于 8 拍与 6 拍循环中的弹性连接（breakaway / swingout），既保留双人引带，又允许舞者随时拉开进行单人即兴（shine）。这一“合—分—即兴”结构与拉丁舞的 shine 及街舞 cypher 精神高度相通。"
+  pioneers:
+    - "Frankie Manning"
+    - "Whitey's Lindy Hoppers"
+    - "George 'Shorty' Snowden"
+  musicIds:
+    - "blues-rnb"
+  sourceIds:
+    - "african-american-social-dance"
+    - "wikipedia-ref"
+
+- id: ballroom
+  lane: harlem
+  family: violet
+  track: 1
+  year: 1962
+  yearLabel: "1960s"
+  title: "Ballroom / Vogue"
+  subtitle: "1960s · 哈莱姆变装舞会"
+  soloOrPartner: "solo"
+  setting: "club"
+  summary: "哈莱姆的黑人与拉丁裔酷儿社群把变装选美（drag ball）变成对抗性的走台与摆姿势比赛。最初的 posing / performance 以《Vogue》杂志的模特大片为模板；Paris Dupree、Crystal LaBeija 是早期核心人物。"
+  deepDive: "Ballroom 不仅是一种舞蹈，更是一套由 House（家族）组织的社会支持系统与竞赛场域。舞者通过 runway、face、realness 与 performance 等类目争夺荣誉，将日常被边缘化的身份转化为舞台上的绝对掌控。"
+  pioneers:
+    - "Crystal LaBeija"
+    - "Paris Dupree"
+    - "Willi Ninja"
+  musicIds:
+    - "disco"
+    - "house-music"
+  sourceIds:
+    - "paris-is-burning"
+    - "vogue-ballroom-oral"
+    - "wikipedia-ref"
+
+- id: vogenew
+  lane: harlem
+  family: violet
+  track: 0
+  year: 1988
+  yearLabel: "1980s–90s"
+  title: "Old Way → New Way"
+  subtitle: "1980s–90s · 从线条到流动性"
+  soloOrPartner: "solo"
+  setting: "club"
+  summary: "Old Way 讲究硬朗的折角、对称的几何线条与定格；1990 年前后 New Way 引入更流畅的律动、duckwalk、catwalk、spin 与戏剧性的“跌地”。两代风格通常以 1990 年为界。"
+  deepDive: "Old Way 曾大量吸收埃及壁画姿势、武术线条与军事队列感，强调两人同台时的“斗阵”（battle）精准度；New Way 则加入肩关节极度柔韧的 arms control 与更具弹性与速度感的空间位移。"
+  pioneers:
+    - "Willi Ninja"
+    - "Jose Xtravaganza"
+    - "Avis Pendavis"
+  musicIds:
+    - "house-music"
+  sourceIds:
+    - "paris-is-burning"
+    - "vogue-ballroom-oral"
+
+- id: voguefem
+  lane: harlem
+  family: violet
+  track: 1
+  year: 1995
+  yearLabel: "1990s"
+  title: "Vogue Fem"
+  subtitle: "1990s · 五元素 · 高跟鞋与自创特效"
+  soloOrPartner: "solo"
+  setting: "club"
+  summary: "由 Tiny LaBeija 等推动，融合 hands、catwalk、duckwalk、spin / dip 与 floor performance 五大元素，强调极致女性化的表演与自创的“特效”动作；它是今天全球 vogue 场景和 ballroom 比赛的主流项目。"
+  deepDive: "Vogue Fem 通常细分为 Soft & Cunt（柔美流畅）与 Dramatics（爆发力、高速旋转与冲击力极强的 dip/death drop）。所有动作都在与 DJ 鼓点（cunt/ha crash）精准卡拍的前提下展现个人故事感。"
+  pioneers:
+    - "Tiny LaBeija"
+    - "Leiomy Maldonado"
+    - "Dashaun Wesley"
+  musicIds:
+    - "house-music"
+  sourceIds:
+    - "vogue-ballroom-oral"
+    - "wikipedia-ref"
+
+# ===== L1 百老汇 · 剧场爵士 (broadway) =====
+- id: jazz
+  lane: broadway
+  family: sky
+  track: 0
+  year: 1943
+  yearLabel: "1940s"
+  title: "剧场爵士"
+  subtitle: "1940s · Jack Cole"
+  soloOrPartner: "both"
+  setting: "stage"
+  summary: "Jack Cole 把 Lindy、哈莱姆舞厅的动律、印度舞的手势与芭蕾的“隔离”技术整理成可教的舞台语汇，被称为“剧场爵士舞之父”。Bob Fosse、Jerome Robbins 都从他这里出发；爵士舞并不是一种纯粹的民间舞，而是被剧场化的产物。"
+  deepDive: "剧场爵士第一次把身体不同部位的独立控制（isolation）写进西方舞台训练体系，使其能够同时承受芭蕾的线条要求与黑人社交舞的骨盆、肩胸切分节奏。"
+  pioneers:
+    - "Jack Cole"
+    - "Bob Fosse"
+    - "Jerome Robbins"
+  musicIds:
+    - "blues-rnb"
+  sourceIds:
+    - "wikipedia-ref"
+    - "african-american-social-dance"
+
+- id: jazzfunk
+  lane: broadway
+  family: sky
+  track: 1
+  year: 1980
+  yearLabel: "1980s"
+  title: "Jazz Funk"
+  subtitle: "1980s · MTV、演唱会与广告"
+  soloOrPartner: "group"
+  setting: "stage"
+  summary: "爵士舞撞上电视与流行音乐工业后的商业分支：更强调线条、爆发、镜头感与表演性。今天舞室里的 Jazz / Jazz Funk 多半指这一支，名字与 1970 年代的音乐流派 jazz-funk 并不是一回事。"
+  deepDive: "MTV 时代的短镜头剪辑改变了编舞重心：动作不再只服务剧场后排观众的远距离阅读，而是强化近景姿态、表情管理、肩胸重拍卡点与极具记忆点的副歌造型。"
+  pioneers:
+    - "Paula Abdul"
+    - "Brian Friedman"
+    - "Bobby Newberry"
+  musicIds:
+    - "funk"
+    - "rnb-pop"
+  sourceIds:
+    - "wikipedia-ref"
+  controversy: "舞室里的 Jazz Funk 属于商业舞蹈术语，与 1970 年代 Herbie Hancock 等代表的 jazz-funk 音乐流派无直接历史对应关系。"
+
+- id: commercial
+  lane: broadway
+  family: sky
+  track: 2
+  year: 1992
+  yearLabel: "1990s–2000s"
+  title: "Commercial / Urban 编舞"
+  subtitle: "1990s–2000s · 洛杉矶 → 首尔"
+  soloOrPartner: "group"
+  setting: "stage"
+  summary: "为 MV、演唱会和广告服务的混合编舞：把 hip-hop、popping、house、jazz 拆成素材重新编排。1990 年代在洛杉矶成形（曾叫 LA Style）；2000 年代经比赛、训练营和网络视频变成“Urban Dance”这个课程类目——它是一种工作方式，不是舞种。"
+  deepDive: "商业编舞的核心能力是“视觉翻译音乐”：在同一首歌里根据人声、鼓点与音效自由切换不同街舞语汇，并用队形变化、镜头调度与层次感制造整体张力。"
+  pioneers:
+    - "Marty Kudelka"
+    - "Shaun Evaristo"
+    - "Keone & Mari"
+  musicIds:
+    - "hiphop-music"
+    - "rnb-pop"
+  sourceIds:
+    - "red-bull-dance"
+    - "wikipedia-ref"
+  controversy: "由于常被初学者误解为一个独立舞种（Urban Dance），2020 年后越来越多舞室改称 Choreography 或 Commercial。"
+
+# ===== L2 布朗克斯 · 街头嘻哈 (bronx) =====
+- id: breaking
+  lane: bronx
+  family: rose
+  track: 0
+  year: 1973
+  yearLabel: "1973"
+  title: "Breaking / B-boying"
+  subtitle: "1973 · 布朗克斯 · Kool Herc 派对"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "DJ Kool Herc 用两只唱机反复播放唱片最疯的 break 段落，b-boy、b-girl 就在被延长的高潮里跳。最早的形态是站立的 toprock（源自 James Brown 的“Get on the Good Foot”），后来吸收武术、体操与 capoeira 才下到地面。1984 年电影《Breakin’》把它带给世界，也留下了“breakdance”这个外号。"
+  deepDive: "完整的 Breaking 回合通常包含四大结构：Toprock（站立开场与节奏对话）、Downrock / Footwork（贴地支撑与脚步切分）、Power Moves（离心旋转与腾空技巧）与 Freeze（静止收尾的姿态定格）。许多早期布朗克斯舞者具有波多黎各背景，Salsa 的交叉步与节律自然流入了 Toprock。"
+  pioneers:
+    - "DJ Kool Herc"
+    - "Rock Steady Crew"
+    - "Crazy Legs"
+    - "Frosty Freeze"
+  musicIds:
+    - "hiphop-music"
+    - "funk"
+  sourceIds:
+    - "cant-stop-wont-stop"
+    - "how-to-dance-hiphop"
+    - "red-bull-dance"
+  controversy: "社群内部通常坚持使用 Breaking / B-boying / B-girling，认为主流媒体发明的“Breakdance”弱化了其街区派对与嘻哈文化根源。"
+
+- id: hipparty
+  lane: bronx
+  family: rose
+  track: 1
+  year: 1978
+  yearLabel: "1970s–80s"
+  title: "Hip-hop 社交舞"
+  subtitle: "1970s–80s · 街区派对成套舞步"
+  soloOrPartner: "group"
+  setting: "street"
+  summary: "布朗克斯与哈莱姆的街区派对里，MC 与 DJ 会带动人群跳成套舞步（“Apache”“Rob Base”等）；80 年代经音乐录影带和 Soul Train 扩散，成了每个人都得学会的“当时挑战舞”。短视频时代的 Renegade、Savage 是它的直系后代。"
+  deepDive: "Hip-hop 社交舞（Party Dances）构成 Hip-hop 舞种的真正地基：如 Running Man、Roger Rabbit、Cabbage Patch、Bart Simpson 等动作以低重心弹性律动（bounce/rock）为核心，强调群体共振而非高难度技巧。"
+  pioneers:
+    - "Buddha Stretch"
+    - "Mop Top Crew"
+    - "Henry Link"
+  musicIds:
+    - "hiphop-music"
+  sourceIds:
+    - "cant-stop-wont-stop"
+    - "how-to-dance-hiphop"
+    - "red-bull-dance"
+
+- id: flexing
+  lane: bronx
+  family: rose
+  track: 0
+  year: 1990
+  yearLabel: "1990s"
+  title: "Flexing / Bone Breaking"
+  subtitle: "1990s · 布鲁克林"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "布鲁克林 Bed-Stuy 一带的街头风格：手臂与躯干以反关节的角度折来折去（bone breaking），配合快速节奏与夹角度定格。它与 Harlem Shake、Litefeet 同处纽约街头生态，2010 年代经舞团与网络被世界看见。"
+  deepDive: "Flexing 受牙买加 Dancehall 音乐与电视节目《Flex》影响极深，包含 Bone Breaking（肩肘反向翻转）、Pausing（抽帧定格）、Gliding 与 Connecting（叙事性画面拼接）等子元素。"
+  pioneers:
+    - "Ringmasters"
+    - "StoryBoard P"
+    - "JayDonn"
+  musicIds:
+    - "hiphop-music"
+    - "reggae-dancehall"
+  sourceIds:
+    - "red-bull-dance"
+    - "wikipedia-ref"
+
+- id: litefeet
+  lane: bronx
+  family: rose
+  track: 1
+  year: 2006
+  yearLabel: "2006"
+  title: "Litefeet / Get Lite"
+  subtitle: "2006 · 哈莱姆 · 地铁 Showtime"
+  soloOrPartner: "group"
+  setting: "street"
+  summary: "哈莱姆与布朗克斯的年轻人把 Harlem Shake、Chicken Noodle Soup、Tone Wop 等社交舞合成“脚下很轻”的即兴；最著名的舞台是纽约地铁车厢里的 Showtime 表演（也因此屡遭警察驱赶）。2010 年代经 YouTube 与电视成为全球课程。"
+  deepDive: "Litefeet 常以 100–110 BPM 的轻快鼓点搭配“帽子戏法”（hat tricks）、“鞋戏”（shoe tricks）与车厢扶杆杂技，是纽约新一代社交派对舞向街头表演艺术演化的活样本。"
+  pioneers:
+    - "Chrybaby Cozie"
+    - "Mr. YouTube"
+    - "Waffle Crew"
+  musicIds:
+    - "hiphop-music"
+  sourceIds:
+    - "red-bull-dance"
+    - "wikipedia-ref"
+
+# ===== L3 纽约 · 夜店与俱乐部 (nyc-club) =====
+- id: disco
+  lane: nyc-club
+  family: violet
+  track: 0
+  year: 1973
+  yearLabel: "1973–79"
+  title: "Disco 舞池"
+  subtitle: "1973–79 · The Loft / Paradise Garage"
+  soloOrPartner: "solo"
+  setting: "club"
+  summary: "1970 年代纽约的 DJ 派对文化（David Mancuso 的 The Loft、Larry Levan 的 Paradise Garage）把双人舞变成各自即兴、彼此共振。身体不再需要固定舞伴，而是跟着 DJ 的连续混音走——这是后来所有俱乐部独舞的起点。"
+  deepDive: "Disco 舞池是一场社交革命：黑人、拉丁裔、酷儿与意大利裔年轻人挤在同一块木地板上，DJ 取代乐队成为舞池情绪的指挥家。这一无舞伴约束、以音乐为唯一中心的空间，直接孕育了 House Dance 与当代 Club Culture。"
+  pioneers:
+    - "David Mancuso"
+    - "Larry Levan"
+    - "Nicky Siano"
+  musicIds:
+    - "disco"
+    - "soul"
+  sourceIds:
+    - "love-saves-the-day"
+    - "check-your-body"
+
+- id: houseny
+  lane: nyc-club
+  family: violet
+  track: 1
+  year: 1988
+  yearLabel: "1980s–90s"
+  title: "House Dance"
+  subtitle: "1980s–90s · 纽约俱乐部"
+  soloOrPartner: "solo"
+  setting: "club"
+  summary: "芝加哥的 jack 与纽约俱乐部文化（Paradise Garage、Sound Factory、Shelter）融合而成；Brian “Footwork” Green、Ejoe Wilson、Caleaf Sellers 等把它归纳成 jacking、footwork、lofting 三大元素。House 舞者大量吸收 hip-hop、tap、jazz、salsa、非洲与 capoeira 的脚步。"
+  deepDive: "与注重重拍向下撞击的 Hip-hop 不同，House Dance 强调脊柱与胸廓持续的流体波浪（jack）和轻盈贴地的交叉脚步（pas de bourrée、loose legs、cross step）。许多 Salsa 舞者在 House 脚步里一眼就能认出熟悉的切分与转体。"
+  pioneers:
+    - "Brian 'Footwork' Green"
+    - "Ejoe Wilson"
+    - "Caleaf Sellers"
+    - "Tony McGregor"
+  musicIds:
+    - "house-music"
+    - "disco"
+  sourceIds:
+    - "check-your-body"
+    - "love-saves-the-day"
+    - "red-bull-dance"
+
+- id: madonna
+  lane: nyc-club
+  family: violet
+  track: 0
+  year: 1990
+  yearLabel: "1990"
+  title: "Madonna《Vogue》"
+  subtitle: "1990 · 舞厅文化进入主流"
+  soloOrPartner: "group"
+  setting: "stage"
+  summary: "歌曲与黑白 MV 把 ballroom 的 pose、hands 和走台步带进全球流行文化，也第一次让大众看见哈莱姆酷儿社群的存在。它在商业上大获成功，却也引发了“谁拥有 vogue”的长期争论。"
+  deepDive: "MV 由 David Fincher 执导，编舞邀请了 House of Xtravaganza 的 Jose Gutierez 与 Luis Camacho。这一事件成为亚文化被主流工业吸收的教科书级案例：带来全球可见度的同时，也凸显了创作者归属与收益分配的失衡。"
+  pioneers:
+    - "Madonna"
+    - "Jose Gutierez Xtravaganza"
+    - "Luis Camacho Xtravaganza"
+  musicIds:
+    - "house-music"
+    - "disco"
+  sourceIds:
+    - "vogue-ballroom-oral"
+    - "paris-is-burning"
+    - "wikipedia-ref"
+  controversy: "长期引发关于文化挪用、主流署名权以及黑人/拉丁裔酷儿原创社群未获得对等经济回报的争论。"

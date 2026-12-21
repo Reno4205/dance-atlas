@@ -1,0 +1,88 @@
+id: "four-grooves-accent"
+title: "脚下的音乐史：四种截然不同的重拍哲学"
+enTitle: "Music History Underfoot: Four Distinct Accent Philosophies"
+category: "groove-rhythm"
+tagline: "同样是 4/4 拍，Salsa 追着非对称的 Clave，Funk 砸在第一拍，Hip-Hop 沉在 2 & 4 军鼓，House 悬浮在 120 BPM 四拍底鼓上。"
+beginnerSummary: "很多人学第二支舞总觉得「身体怪怪的、怎么都跳不对味」，其实不是动作没记住，而是身体还卡在上一支舞的重拍习惯里。这四套最经典的重拍哲学，只要放在同一段 8 拍时间轴上对比，你一秒就能听懂四种完全不同的「身体引力」。"
+veteranInsight: "真正的跨舞种高手，切换舞种时切换的不是「招式菜单」，而是「重力落点与预期系统」：Salsa 的重心永远在不对称的 2-3 / 3-2 张力中循环；Locking 在 James Brown 式的 On the One 上炸开并立刻悬停；Hip-Hop Party Bounce 把下沉重心钉死在 2 & 4 军鼓上；House 则利用 120 BPM 均等底鼓消除生硬断点，让身体像波浪般持续浮在节拍上方。"
+styleIds:
+  - "salsa"
+  - "locking"
+  - "hipparty"
+  - "houseny"
+groovePresets:
+  - "salsa-clave"
+  - "funk-one"
+  - "hiphop-boombap"
+  - "house-4floor"
+sourceIds:
+  - "cuba-and-its-music"
+  - "how-to-dance-hiphop"
+  - "cant-stop-wont-stop"
+  - "love-saves-the-day"
+  - "african-american-social-dance"
+comparisons:
+  - styleId: "salsa"
+    styleLabel: "Salsa（非对称 Clave 2-3 / 3-2）"
+    accentCue: "不把力气平均砸在每一拍上，而是顺着两小节循环的非对称 Clave 骨架做「收紧—释放」。"
+    bodyMechanics: "前掌贴地、步幅紧凑，第 4 拍和第 8 拍是呼吸与重心延迟点（pause / transfer），骨盆横向圆融滚动以缓冲持续前进感。"
+    musicality: "与非洲裔加勒比多节奏结构（Clave + Conga + Piano Montuno）深度绑定，重拍感带有「永不对称的向前推动力」。"
+    videos:
+      bilibili:
+        bvid: "BV15z421B7wr"
+        title: "2/3 SON CLAVE 拉丁节奏型分享"
+        status: "candidate"
+      youtube:
+        videoId: "zd-Swz5oaKM"
+        title: "How to Dance Salsa: Learning How to Listen to the Clave"
+        status: "candidate"
+      searchQueryBili: "Salsa Clave 2-3 3-2 节奏 教学"
+      searchQueryYt: "salsa clave 2-3 3-2 basic rhythm dance tutorial"
+  - styleId: "locking"
+    styleLabel: "Locking（Funk「On the One」）"
+    accentCue: "所有张力向小节的绝对重拍「1」集中爆发（The One），随即伴随清晰的锁住（lock）与反拍回弹。"
+    bodyMechanics: "膝盖弹性极大，动作线条外放、戏剧化且富有喜剧张力：快速的甩腕（roll）、急停锁定（lock）、指点（point）与高高弹起的律动交替出现。"
+    musicality: "直接诞生于 James Brown 等人奠定的 Funk「On the One」革命——不管前面切分多花哨，第 1 拍一定重重落地归位。"
+    videos:
+      bilibili:
+        bvid: "BV1sx411s7G9"
+        title: "Locking 基础律动 Groove 教学"
+        status: "candidate"
+      youtube:
+        videoId: "fAK3o_fO6BU"
+        title: "How to GROOVE in Locking (Locking Dance Basics)"
+        status: "candidate"
+      searchQueryBili: "Locking 律动 Groove On the One 教学"
+      searchQueryYt: "locking dance on the one funk groove tutorial"
+  - styleId: "hipparty"
+    styleLabel: "Hip-Hop Party（2 & 4 军鼓下沉 Bounce）"
+    accentCue: "身体跟随 Boom-Bap / Rap 鼓组的 Snare（第 2 与第 4 拍）沉稳下蹲（down bounce）或弹性上抬。"
+    bodyMechanics: "松弛的脊柱与颈椎前倾点头（nod），双膝与骨盆协同垂直吸震，强调「不慌不忙、重量压进地板」的派对放松感。"
+    musicality: "相比 Funk 对 1 的极致强调，Golden Era Hip-Hop 把最肥厚的鼓点空间留给 2 & 4 反拍的点头与社交呼应。"
+    videos:
+      bilibili:
+        bvid: "BV1YR4y1f7fV"
+        title: "Hiphop 基础律动 Bounce 讲解与练习"
+        status: "candidate"
+      youtube:
+        videoId: "Aj34T435FAg"
+        title: "Dance Tutorial Basics: Hip Hop Bounce"
+        status: "candidate"
+      searchQueryBili: "Hip hop Bounce 律动 2 4 拍 基础 教学"
+      searchQueryYt: "hip hop bounce snare 2 and 4 party dance tutorial"
+  - styleId: "houseny"
+    styleLabel: "NY House（120 BPM Four-on-the-Floor Jack）"
+    accentCue: "每一拍（1-2-3-4）都有均匀推进的底鼓，身体不再硬砸单拍，而是在每一拍之间用波浪持续「Jack」。"
+    bodyMechanics: "从核心/胸椎发起的前后波浪（jacking），膝盖柔和微屈、脚跟极少死压地面，像漂浮在持续电流上一样准备随时切出脚下花步。"
+    musicality: "源自芝加哥/纽约地下俱乐部与迪斯科传统，追求长时间、无缝隙、忘我的群体共振与流淌感。"
+    videos:
+      bilibili:
+        bvid: "BV1e3HXzGEb2"
+        title: "【基础House教学】Jacking 律动"
+        status: "candidate"
+      youtube:
+        videoId: "UPZVAe8pKhI"
+        title: "House Dance Tutorial: Basic Jack"
+        status: "candidate"
+      searchQueryBili: "House Dance Jacking 律动 教学"
+      searchQueryYt: "house dance jack groove tutorial 120 bpm"

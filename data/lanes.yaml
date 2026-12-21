@@ -1,0 +1,90 @@
+- id: harlem
+  order: 0
+  cn: "哈莱姆 · 舞厅与社交"
+  en: "HARLEM · BALLROOM & SOCIAL DANCE"
+  region: "纽约 · 哈莱姆"
+  description: "Savoy 舞厅摇摆时代、踢踏鼓点与哈莱姆黑人/拉丁裔酷儿舞厅文化的发源地。"
+
+- id: broadway
+  order: 1
+  cn: "百老汇 · 剧场爵士"
+  en: "BROADWAY · THEATRICAL JAZZ"
+  region: "纽约 · 百老汇"
+  description: "民间与黑人社交动律被系统剧场化、电视化与商业编舞化的舞台通道。"
+
+- id: bronx
+  order: 2
+  cn: "布朗克斯 · 街头嘻哈"
+  en: "BRONX & HARLEM · STREET"
+  region: "纽约 · 布朗克斯 / 布鲁克林"
+  description: "从 DJ Kool Herc 街区派对到地铁 Showtime 的纽约街头嘻哈生态。"
+
+- id: nyc-club
+  order: 3
+  cn: "纽约 · 夜店与俱乐部"
+  en: "NYC · NIGHTCLUBS"
+  region: "纽约 · 地下夜店"
+  description: "The Loft、Paradise Garage 与 Sound Factory 催生的连续混音独舞与俱乐部社群。"
+
+- id: la
+  order: 4
+  cn: "洛杉矶 · 放克与商业"
+  en: "LOS ANGELES · FUNK & COMMERCIAL"
+  region: "加州 · 洛杉矶"
+  description: "Locking、Waacking、Clowning、Krump 与好莱坞电视文化交汇的西海岸重镇。"
+
+- id: bay-area
+  order: 5
+  cn: "湾区 · 奥克兰 / 弗雷斯诺"
+  en: "BAY AREA · OAKLAND / FRESNO"
+  region: "加州 · 湾区与中央谷地"
+  description: "Oakland Boogaloo、Robotting、Popping、Electric Boogaloos 与 Turfing 的摇篮。"
+
+- id: chicago
+  order: 6
+  cn: "芝加哥 · 浩室与足功"
+  en: "CHICAGO · HOUSE & FOOTWORK"
+  region: "伊利诺伊 · 芝加哥"
+  description: "Warehouse 俱乐部与 juke/footwork 高速切分脚步的诞生地。"
+
+- id: detroit
+  order: 7
+  cn: "底特律 · Jit"
+  en: "DETROIT · JIT"
+  region: "密歇根 · 底特律"
+  description: "把 Jitterbug/Lindy 加速并嫁接本地 techno 与 electro 的中西部脚步风格。"
+
+- id: south
+  order: 8
+  cn: "南方 · 孟菲斯 / 新奥尔良"
+  en: "THE SOUTH · MEMPHIS / NEW ORLEANS"
+  region: "美国南方"
+  description: "Bounce、Memphis Jookin 与 J-Setting 等极具社区叙事与身体弹性的南方风格。"
+
+- id: afro-latin
+  order: 9
+  cn: "非洲根源 · 古巴与拉丁"
+  en: "AFRO-CUBAN & LATIN ROOTS"
+  region: "古巴 / 巴西 / 多米尼加 / 纽约拉丁社群"
+  description: "约鲁巴神祇舞、古巴伦巴、Son、Mambo、Cha-cha、Salsa、Bachata 与 Capoeira 构成的身体韵律底盘。"
+
+- id: caribbean-africa
+  order: 10
+  cn: "加勒比与现代非洲"
+  en: "CARIBBEAN & MODERN AFRICA"
+  region: "牙买加 / 加纳 / 尼日利亚"
+  description: "从牙买加 sound system 到西非 Azonto 与全球 Afrobeats 挑战舞的当代扩散带。"
+
+- id: ballroom-intl
+  order: 11
+  cn: "国际标准舞 · 同名对照"
+  en: "INTERNATIONAL BALLROOM · CONTRAST"
+  region: "英国 / 国际赛场"
+  description: "为避免“同名不同物”混淆而单设的对照泳道：展现 ISTD/WDSF 竞技标准舞与街舞/民间原型的差异。"
+
+- id: east-asia-europe
+  order: 12
+  cn: "东亚与欧洲"
+  en: "EAST ASIA & EUROPE"
+  region: "英国 / 德国 / 韩国"
+  description: "Acid House / Rave、德国 Urban Dance Camp、韩国 K-pop 练习室生态与全球术语退场。"

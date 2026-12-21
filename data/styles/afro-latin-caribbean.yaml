@@ -1,0 +1,313 @@
+# ===== L9 非洲根源 · 古巴与拉丁 (afro-latin) =====
+- id: orishas
+  lane: afro-latin
+  family: green
+  track: 0
+  year: 1905
+  yearLabel: "19th c.–early 1900s"
+  title: "Orishas 神祇舞"
+  subtitle: "约鲁巴 / Lucumí · 古巴圣鼓传统"
+  soloOrPartner: "group"
+  setting: "sacred-folk"
+  summary: "随跨大西洋奴隶贸易传入古巴的约鲁巴（Yoruba / Lucumí）祭祀舞蹈体系，在 Batá 圣鼓与呼应吟唱中描绘各神祇的性格与自然力量：Oshún（河流与爱）、Yemayá（海洋）、Eleguá（道路与门扉）、Ogún（铁与劳动）、Changó（雷电与火焰）。"
+  deepDive: "从身体力学看，Orishas 是整个非裔拉丁与街头舞蹈胸廓/脊柱波浪的深层母库：Oshún 的柔和胸肩滚转、Yemayá 的浪涌式起伏、Changó 的爆裂下沉重拍，都能在现代 Cuban Rumba、Salsa Shines 乃至 Popping 的 chest roll / shoulder roll 中找到清晰的运动学远亲。"
+  pioneers:
+    - "Yoruba / Lucumí 祭祀社群"
+    - "Conjunto Folklórico Nacional de Cuba"
+  musicIds:
+    - "afro-cuban-percussion"
+  sourceIds:
+    - "cuba-and-its-music"
+    - "rumba-cuba-daniel"
+
+- id: cuban-rumba
+  lane: afro-latin
+  family: gold
+  track: 1
+  year: 1910
+  yearLabel: "late 19th c.–1910s"
+  title: "古巴伦巴 · Cuban Rumba"
+  subtitle: "古巴马坦萨斯 / 哈瓦那 · Yambú / Guaguancó / Columbia"
+  soloOrPartner: "both"
+  setting: "sacred-folk"
+  summary: "诞生于古巴马坦萨斯与哈瓦那工人阶层院落（solares）的打击乐与社交/民间舞蹈，包含三种核心形态：缓慢端庄的 Yambú、男女调情博弈（vacunao）的 Guaguancó，以及男性竞技独舞 Columbia。它与国际标准舞里的 Ballroom Rumba 完全不是一回事。"
+  deepDive: "Guaguancó 的节奏骨架由木质 Clave、康加鼓（Tumbadora）与 Quinto 即兴领奏构成，舞者通过肩胸波浪与重心晃动在“进攻与遮蔽”间对话。它直接注入了现代 Salsa 的身体弹性（body movement）与即兴 solo 语汇。"
+  pioneers:
+    - "Los Muñequitos de Matanzas"
+    - "Yoruba Andabo"
+    - "Chano Pozo"
+  musicIds:
+    - "afro-cuban-percussion"
+  sourceIds:
+    - "rumba-cuba-daniel"
+    - "cuba-and-its-music"
+  controversy: "极易与国际标准舞的 International Ballroom Rumba 混淆：后者源于 1930–40 年代英国标准化改造的古巴 Son/Bolero，而真正的古巴 Rumba 是以打击乐与 vacunao 为核心的民间/街头传统。"
+
+- id: capoeira
+  lane: afro-latin
+  family: green
+  track: 2
+  year: 1912
+  yearLabel: "19th c.–1930s"
+  title: "Capoeira"
+  subtitle: "巴西 · 格斗、音乐与圆圈对话"
+  soloOrPartner: "both"
+  setting: "social"
+  summary: "在巴西非裔社群中发展起来的武术、舞蹈与音乐融合体。在 Berimbau 单弦弓的节奏下，两名舞者在圆圈（roda）内以摇摆步 ginga 为基础，用倒立、扫腿、闪避与腾空踢展开即兴对话。"
+  deepDive: "Capoeira 对现代街头舞的跨界影响尤为显著：它低重心、双手撑地的流动轨迹直接启发了早期 Breaking 的 floorwork 与 freeze，也被许多纽约 House 舞者吸收进 lofting 与地板动作中。"
+  pioneers:
+    - "Mestre Bimba"
+    - "Mestre Pastinha"
+  musicIds:
+    - "afro-cuban-percussion"
+  sourceIds:
+    - "red-bull-dance"
+    - "wikipedia-ref"
+
+- id: cuban-son
+  lane: afro-latin
+  family: gold
+  track: 0
+  year: 1920
+  yearLabel: "1920s"
+  title: "Cuban Son"
+  subtitle: "1920s · 古巴东方省 → 哈瓦那"
+  soloOrPartner: "partner"
+  setting: "social"
+  summary: "融合非洲节奏（Clave 与 Bongó）与西班牙吉他/歌谣传统的古巴国宝级双人社交舞。舞者在闭式与半开式握持间踩着“长—短—短”的切分重心步，是后来 Mambo、Cha-cha 与 Salsa 的直接祖辈。"
+  deepDive: "Son 在音乐上确立了 Clave 对旋律和低音的统领地位，在舞蹈上则把“踩在切分拍、用胯部随支撑腿自然摆动”写进了拉丁双人舞的底层基因。英国人后来标准化国际拉丁 Rumba 时，借用的核心节奏其实也是慢速 Son/Bolero。"
+  pioneers:
+    - "Sexteto Habanero"
+    - "Trío Matamoros"
+    - "Arsenio Rodríguez"
+  musicIds:
+    - "clave-son-salsa"
+    - "afro-cuban-percussion"
+  sourceIds:
+    - "cuba-and-its-music"
+    - "rumba-cuba-daniel"
+
+- id: mambo
+  lane: afro-latin
+  family: gold
+  track: 1
+  year: 1947
+  yearLabel: "1947–54"
+  title: "Mambo · Palladium"
+  subtitle: "1947–54 · 纽约 / 古巴"
+  soloOrPartner: "partner"
+  setting: "social"
+  summary: "古巴 son 与爵士在 1940 年代变成 mambo；1947 年纽约 Palladium 舞厅成为“mambo 宫殿”，波多黎各与黑人青年把双人舞跳成竞技。1950 年代 mambo craze 席卷美国，并直接催生了后来的 cha-cha 与 salsa。"
+  deepDive: "Palladium 舞厅是跨族裔身体对话的熔炉：非裔美国人、波多黎各裔与犹太裔舞者同台竞技，把踩在第二拍（On2）的延迟律动和炫目的单人拆步（shines）推向极致，为纽约 Salsa 的诞生铺平了道路。"
+  pioneers:
+    - "Tito Puente"
+    - "Machito"
+    - "Cuban Pete"
+    - "Millie Donay"
+  musicIds:
+    - "clave-son-salsa"
+  sourceIds:
+    - "cuba-and-its-music"
+    - "wikipedia-ref"
+
+- id: chachacha
+  lane: afro-latin
+  family: gold
+  track: 0
+  year: 1953
+  yearLabel: "1953"
+  title: "Cha-cha-chá"
+  subtitle: "1953 · 古巴哈瓦那 · Enrique Jorrín"
+  soloOrPartner: "partner"
+  setting: "social"
+  summary: "1953 年古巴小提琴家 Enrique Jorrín 在慢速 Mambo / Danzón 的切分节奏里，听到舞者鞋底摩擦地板发出“cha-cha-chá”的声响，由此命名这一轻快、幽默且易于上手的双人社交舞。"
+  deepDive: "古巴本土社交版 Cha-cha-chá 强调松弛的膝部弹性、俏皮的脚步切分与贴地感；而数十年后在欧美赛场定型的 International Cha-cha 则大幅拉直膝盖、强化旋转锐度与表演张力。"
+  pioneers:
+    - "Enrique Jorrín"
+    - "Orquesta Aragón"
+  musicIds:
+    - "clave-son-salsa"
+  sourceIds:
+    - "cuba-and-its-music"
+    - "ballroom-istd"
+
+- id: bachata
+  lane: afro-latin
+  family: gold
+  track: 2
+  year: 1962
+  yearLabel: "1962"
+  title: "Bachata"
+  subtitle: "1962 · 多米尼加共和国 · 市井吉他歌谣"
+  soloOrPartner: "partner"
+  setting: "social"
+  summary: "起源于多米尼加共和国街头酒馆与底层社区的吉他歌谣与双人舞，以八拍四步（侧并侧点拍 tap）与细腻的胯部摆动为核心。早期曾被精英阶层污名化为“底层音乐”，1990 年代电吉他化后走向全球。"
+  deepDive: "传统多米尼加 Bachata（Dominican Bachata）的脚步其实极其灵巧轻快：舞者会在吉他切分段落加入大量即兴碎步（footwork），同时保持柔和的上半身贴合与呼吸感。"
+  pioneers:
+    - "José Manuel Calderón"
+    - "Juan Luis Guerra"
+    - "Aventura"
+  musicIds:
+    - "bachata-music"
+  sourceIds:
+    - "wikipedia-ref"
+
+- id: latboog
+  lane: afro-latin
+  family: gold
+  track: 1
+  year: 1966
+  yearLabel: "1966"
+  title: "Latin Boogaloo"
+  subtitle: "1966 · 纽约西班牙哈莱姆"
+  soloOrPartner: "partner"
+  setting: "social"
+  summary: "波多黎各与古巴裔少年把 mambo、son 与 R&B、soul 混在一起：Joe Cuba Sextet《Bang Bang》、Pete Rodríguez《I Like It Like That》是标志。它和同年加州的 Oakland Boogaloo 同名异实、互不相干，只是共享同一场 1965–66 年的美国 boogaloo 舞潮。"
+  deepDive: "Latin Boogaloo 是纽约第二代拉丁裔青年双语身份的声响宣言：英文喊叫与拉丁打击乐同场共振，虽然商业风潮仅持续几年，却直接促成了 1970 年代 Fania 唱片整合出 Salsa。"
+  pioneers:
+    - "Joe Cuba Sextet"
+    - "Pete Rodríguez"
+    - "Johnny Colón"
+  musicIds:
+    - "clave-son-salsa"
+    - "soul"
+  sourceIds:
+    - "cuba-and-its-music"
+    - "wikipedia-ref"
+  controversy: "与同年加州奥克兰的 Oakland Boogaloo 同名异实；前者是纽约拉丁灵魂派对舞潮，后者是西海岸 Popping 的直系前身。"
+
+- id: salsa
+  lane: afro-latin
+  family: gold
+  track: 0
+  year: 1971
+  yearLabel: "1970s"
+  title: "Salsa"
+  subtitle: "1970s · 纽约 · Fania 唱片"
+  soloOrPartner: "partner"
+  setting: "social"
+  summary: "1960 年代末，Fania 唱片把古巴 son、mambo、boogaloo 与纽约拉丁社群的声音整合成 salsa（酱汁，混合之意）。1970 年代它成为跨国的拉丁舞总称，并吸收 boogaloo 的切分进入双人舞。"
+  deepDive: "Salsa 的交叉步、转体节奏与单人拆步（shines）和街头舞生态有着千丝万缕的联系：在 1970–80 年代纽约，同一批拉丁青年既跳 Salsa，也跳 Breaking（Toprock）与 House，让交叉步与节律基因在俱乐部与街头之间自然串流。"
+  pioneers:
+    - "Fania All-Stars"
+    - "Eddie Torres"
+    - "Celia Cruz"
+    - "Johnny Pacheco"
+  musicIds:
+    - "clave-son-salsa"
+  sourceIds:
+    - "cuba-and-its-music"
+    - "rumba-cuba-daniel"
+
+- id: bachata-sensual
+  lane: afro-latin
+  family: gold
+  track: 2
+  year: 2008
+  yearLabel: "2008"
+  title: "Bachata Sensual"
+  subtitle: "2008 · 西班牙加的斯 · Korke & Judith"
+  soloOrPartner: "partner"
+  setting: "social"
+  summary: "由西班牙加的斯的 Korke Escalona 与 Judith Cordero 创立的现代双人分支：在保留 Bachata 基础拍点框架的前提下，大幅引入身体波浪（body waves）、头部滚转（head rolls）与胸廓隔离，强调跟随流行慢歌旋律的呼吸感。"
+  deepDive: "Bachata Sensual 的身体控制显然借鉴了现代舞、Hip-hop 以及 Popping 的隔离与波浪原理（例如 Side Wave 与 Popping 的 Snake Wave 在脊柱逐节传递机制上高度相似），但把它重新封装进双人引带的物理张力里。"
+  pioneers:
+    - "Korke Escalona"
+    - "Judith Cordero"
+  musicIds:
+    - "bachata-music"
+    - "rnb-pop"
+  sourceIds:
+    - "wikipedia-ref"
+  controversy: "部分多米尼加传统舞者认为其大幅削弱了原生态脚下切分与地域文化语境，更像是一种“贴着 Bachata 音乐跳的现代双人融合舞”。"
+
+# ===== L10 加勒比与现代非洲 (caribbean-africa) =====
+- id: reggae
+  lane: caribbean-africa
+  family: green
+  track: 1
+  year: 1978
+  yearLabel: "1970s–80s"
+  title: "Reggae / Dancehall"
+  subtitle: "1970s–80s · 牙买加"
+  soloOrPartner: "group"
+  setting: "street"
+  summary: "牙买加的 sound system 文化里，reggae 的慢拍与 DJ 的说唱（toasting）演变成 dancehall；舞池里的舞步由 DJ、舞者与观众共同发明，一个动作被记住就能迅速传遍全岛。"
+  deepDive: "牙买加 Sound System 也是 DJ Kool Herc 把“重低音音响 + 街区派对 + 即兴喊麦”带进布朗克斯的直接灵感来源，它与纽约早期 Breaking 共享同一套派对组织方式。"
+  pioneers:
+    - "King Tubby"
+    - "Shabba Ranks"
+    - "Buju Banton"
+  musicIds:
+    - "reggae-dancehall"
+  sourceIds:
+    - "cant-stop-wont-stop"
+    - "wikipedia-ref"
+
+- id: dhall
+  lane: caribbean-africa
+  family: green
+  track: 0
+  year: 1993
+  yearLabel: "1990s"
+  title: "Dancehall 舞步"
+  subtitle: "1990s · Bogle / Elephant Man"
+  soloOrPartner: "group"
+  setting: "street"
+  summary: "数字节奏（Sleng Teng 之后）让 dancehall 更硬更快；Bogle、Elephant Man 等舞者把 battle 变成一套套命名的舞步：Willie Bounce、Dutty Wine、Tek Weh Yuhself 经录像带与 YouTube 传遍世界，并直接影响 Krump、Jookin 与今天的 Afrobeats。"
+  deepDive: "Dancehall 舞步高度强调“命名权”与社群故事：几乎每一个标准动作都对应具体舞者与创作年代，跳对了动作并保留其态度（attitude）才是对文化最基本的尊重。"
+  pioneers:
+    - "Bogle (Gerald Levy)"
+    - "Elephant Man"
+    - "Ding Dong"
+  musicIds:
+    - "reggae-dancehall"
+  sourceIds:
+    - "red-bull-dance"
+    - "wikipedia-ref"
+
+- id: azonto
+  lane: caribbean-africa
+  family: green
+  track: 0
+  year: 2011
+  yearLabel: "2010–11"
+  title: "Azonto"
+  subtitle: "2010–11 · 加纳"
+  soloOrPartner: "solo"
+  setting: "street"
+  summary: "加纳 hiplife / azonto 音乐配上的手势舞：日常动作（熨衣、开车、打电话）被编成短短几拍，配上表情与胯部律动。它经 YouTube 和手机传遍西非，把“舞蹈挑战”变成流行音乐的标准宣发方式。"
+  deepDive: "Azonto 的魅力在于“人人都能把生活动作编进节拍”：极低的模仿门槛与高度的即兴幽默感，使它成为移动互联网时代最早实现全球病毒式扩散的非洲街头舞步。"
+  pioneers:
+    - "Fuse ODG"
+    - "Sarkodie"
+    - "Tiffany"
+  musicIds:
+    - "afrobeats-music"
+  sourceIds:
+    - "red-bull-dance"
+    - "wikipedia-ref"
+
+- id: afrobeats
+  lane: caribbean-africa
+  family: green
+  track: 1
+  year: 2014
+  yearLabel: "2010s"
+  title: "Afrobeats"
+  subtitle: "2010s · 尼日利亚 / 加纳"
+  soloOrPartner: "group"
+  setting: "street"
+  summary: "注意与 Fela Kuti 1970 年代的 Afrobeat 区分：Afrobeats 是 2010 年代国际产业对尼日利亚、加纳流行舞曲的统称。Burna Boy、Wizkid、Davido 与 TikTok 上的舞步挑战一起，让它成为“动作先于专辑”的全球化音乐。"
+  deepDive: "在舞蹈层面，当代 Afrobeats（或称 Afro Dance）汇聚了加纳的 Azonto/Alkayida、尼日利亚的 Shaku Shaku/Zanku、南非的 Amapiano 与欧美街舞节奏，形成极具弹性和接地感的多中心当代律动。"
+  pioneers:
+    - "Burna Boy"
+    - "Wizkid"
+    - "Davido"
+    - "Incredible Zigi"
+  musicIds:
+    - "afrobeats-music"
+  sourceIds:
+    - "red-bull-dance"
+    - "wikipedia-ref"
+  controversy: "必须与 Fela Kuti 1970 年代充满政治反抗精神的爵士放克曲风 Afrobeat（单数）区分。"

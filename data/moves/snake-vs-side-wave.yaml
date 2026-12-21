@@ -1,0 +1,64 @@
+id: "snake-vs-side-wave"
+title: "横向隔离波浪：Popping Snake × Bachata Side Wave"
+enTitle: "Lateral Isolation Waves: Popping Snake × Bachata Side Wave"
+category: "isolation-wave"
+tagline: "同样是从头颈到骨盆的横向 S 曲线，一个是冷峻的街头单人错觉，一个是欧洲夜店双人贴身的张力传导。"
+beginnerSummary: "很多学完 Bachata Sensual 的舞者第一次看 Popping 的 Snake（眼镜蛇/侧波浪），都会惊呼「这不就是 Side Wave 吗？」。其实现代 Sensual Bachata 的确大量吸收了街头隔离（Isolation）与现代舞的脊柱技术，但它和多米尼加传统 Bachata 脚下扎根的社交律动已经分叉出两条完全不同的身体路径。"
+veteranInsight: "判断你是「街头 Snake」还是「Sensual Side Wave」，只需看两个指标：第一，重心是否保持可随时被伴侣引带（frame tension）；第二，波浪峰值是「切出视觉断点」还是「无缝滑进下一拍的胯部」。多米尼加传统 Bachata 则提醒我们：在没有大幅胸腰波浪的时代，Bachata 的灵魂其实在 4 拍重音的接地感与脚下细碎的 syncopation。"
+styleIds:
+  - "popping"
+  - "bachata-sensual"
+  - "bachata"
+groovePresets:
+  - "funk-one"
+  - "salsa-clave"
+sourceIds:
+  - "red-bull-dance"
+  - "kqed-cities"
+  - "eb-archive"
+  - "wikipedia-ref"
+comparisons:
+  - styleId: "popping"
+    styleLabel: "Popping（Snake / King Cobra）"
+    accentCue: "强调横向位移的清晰端点与突然换向，经常在波浪中途叠加细微的 hit 或停顿。"
+    bodyMechanics: "头颈先水平滑移，随后胸腔（ribcage）水平顶出并带起肩线反向倾斜，最后由骨盆与膝盖完成闭合。讲究每个部位的极度孤立，几乎没有双人框架束缚。"
+    musicality: "跟着 Funk 合成器旋律线或贝斯的滑音（glide）游走，波浪本身就是「看得见的音高曲线」。"
+    videos:
+      bilibili:
+        bvid: "BV1TN411C7u5"
+        title: "POPPING 元素 Snake / King Cobra 教学"
+        status: "candidate"
+      youtube:
+        videoId: "Uhmmqo_jR6E"
+        title: "ABM: Popping Basics (Snaking) Funktion"
+        status: "candidate"
+      searchQueryBili: "Popping Snake King Cobra 侧波浪 教学"
+      searchQueryYt: "popping snake wave tutorial"
+  - styleId: "bachata-sensual"
+    styleLabel: "Bachata Sensual（Side Wave）"
+    accentCue: "由领舞者通过手臂与胸前框架给出连续、可预测的张力信号，在慢速乐句或 breakdown 处展开。"
+    bodyMechanics: "轨迹与 Popping Snake 高度相似（头→肩胸→肋骨→胯部横向递进），但发力必须保持呼吸感与顺滑阻尼，重心稳定切换至单侧脚以承接双人平衡。"
+    musicality: "多用来放大现代流行版 / Remix 版 Bachata 中人声拖音、钢琴或吉他长音的抒情张力，常打破基础 1-2-3-4 脚步密度。"
+    videos:
+      bilibili:
+        bvid: "BV1Zv4y1p7Tq"
+        title: "Bachata Sensual Side Wave 侧向波浪教学"
+        status: "candidate"
+      youtube:
+        videoId: "SsHPhm-0JMg"
+        title: "Sensual Bachata SIDE WAVE Tutorial (Roberto & Magdalena)"
+        status: "candidate"
+      searchQueryBili: "Bachata Sensual Side Wave 侧wave 教学"
+      searchQueryYt: "sensual bachata side wave body wave tutorial"
+  - styleId: "bachata"
+    styleLabel: "Dominican Bachata（传统多米尼加对照）"
+    accentCue: "重音牢牢钉在第 4 拍的踏步/点地（tap）与骨盆回弹，而非上半身的大幅侧波浪。"
+    bodyMechanics: "脊柱相对直立放松，重心低而稳，动作精华集中在脚底细碎切分（footwork）、微屈膝盖带动的自然骨盆摆动，以及极松弛的日常贴身呼吸。"
+    musicality: "紧贴 Requinto 主音吉他、Güira 刮瓜与 Bongo（特别是第 4 拍重音/马丁尼鼓型），上半身很少抢走脚下节奏的戏份。"
+    videos:
+      youtube:
+        videoId: "csvyhfrLv74"
+        title: "Dominican Bachata Basic Footwork (Follow Along)"
+        status: "candidate"
+      searchQueryBili: "多米尼加 传统 Bachata 基础脚步 胯部律动 教学"
+      searchQueryYt: "traditional Dominican bachata basic footwork hip movement"

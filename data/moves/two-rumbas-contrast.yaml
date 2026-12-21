@@ -1,0 +1,64 @@
+id: "two-rumbas-contrast"
+title: "同名异枝：古巴 Matanzas Rumba × 国标 Rumba"
+enTitle: "Same Name, Different Roots: Cuban Rumba × International Rumba"
+category: "history-contrast"
+tagline: "国标拉丁舞里慢情歌般的「伦巴」，真正的直系祖先其实是古巴 Son 与 Bolero，而不是街头的 Guaguancó。"
+beginnerSummary: "几乎每个第一次来古巴或看 Afro-Cuban 舞的人都会懵圈：「这满地拍鼓、男女追逐闪躲的 Cuban Rumba，怎么跟我小时候学的比赛伦巴完全不是一个东西？」答案非常干脆：20 世纪上半叶欧美把所有古巴音乐统称为 Rumba，国标舞老师当年在哈瓦那学回欧洲的，主要是慢速、抒情、走方步的 Son / Bolero，却沿用了「Rumba」这个好卖的名字。"
+veteranInsight: "这不仅是命名错位，更是身体美学的彻底反转。Matanzas 街头的 Cuban Rumba（Yambú / Guaguancó / Columbia）根植于非洲裔打鼓社群，膝盖微屈贴地、肩胸松弛敏捷、节奏由 Rumba Clave 与 Conga 即兴驱动；而 ISTD 体系规范化的 International Rumba 把它重塑成「4-1 重心延迟 + 极致拉长伸直支撑腿 + 雕塑化舞台张力」，服务的是竞技场评委的视觉评分表。"
+styleIds:
+  - "cuban-rumba"
+  - "cuban-son"
+  - "intl-rumba"
+groovePresets:
+  - "rumba-guaguanco"
+  - "salsa-clave"
+sourceIds:
+  - "cuba-and-its-music"
+  - "rumba-cuba-daniel"
+  - "ballroom-istd"
+  - "wikipedia-ref"
+comparisons:
+  - styleId: "cuban-rumba"
+    styleLabel: "Cuban Rumba（Matanzas 街头 Guaguancó）"
+    accentCue: "以 Rumba Clave（与 Son Clave 不同，第 3 拍常延后半拍）和鼓手 Quinto 的即兴重击为灵魂。"
+    bodyMechanics: "双膝微屈接地、骨盆自由摆动、上半身前倾机敏；核心互动是男性寻找破绽的 Vacunao（求爱/点刺手势）与女性迅速用裙摆或手掩护（Botao）的戏剧追逐。"
+    musicality: "极高密度的打击乐对话（Conga、Cata、Claves）与领唱/合唱呼应（Call & Response），没有吉他也没有钢琴。"
+    videos:
+      youtube:
+        videoId: "2FESL7iePec"
+        title: "BASICS OF GUAGUANCO | Cuban Rumba"
+        status: "candidate"
+      searchQueryBili: "古巴 Rumba Guaguanco 基础 教学"
+      searchQueryYt: "Cuban rumba guaguanco Matanzas tutorial"
+  - styleId: "cuban-son"
+    styleLabel: "Cuban Son（国标 Rumba 真正的近亲）"
+    accentCue: "经典的 contratiempo 反拍起步（常避开重拍 1，在拍子 4 或 2 踏出并保持 slow 滑行）。"
+    bodyMechanics: "优雅直立的闭式双人拥抱、克制平稳的重心转移与柔和的古巴式胯部摆动（Cuban motion），没有街头追逐的剧烈幅度，讲究男女步伐像钟表齿轮一样咬合。"
+    musicality: "吉他 Tres、Bongo、低音贝斯（Tumbao）与 Son Clave 编织出的抒情旋律与摇曳感——这正是后来被欧洲老师改造为国标慢伦巴的底本。"
+    videos:
+      bilibili:
+        bvid: "BV1B84y1E7dh"
+        title: "古巴 Son / Salsa 基础与律动教学"
+        status: "candidate"
+      youtube:
+        videoId: "ybB6HpnxMMU"
+        title: "Son Cubano Timing & Basic Steps"
+        status: "candidate"
+      searchQueryBili: "古巴 Son 基本步 Contratiempo 教学"
+      searchQueryYt: "cuban son basic step contratiempo tutorial"
+  - styleId: "intl-rumba"
+    styleLabel: "International Rumba（ISTD 国标伦巴）"
+    accentCue: "严格的 4/4 拍「Slow (4-1 延迟蓄力), Quick (2), Quick (3)」计数，重在落拍后的拉长与挤压。"
+    bodyMechanics: "高度规范化的竞技技术：支撑腿在换重心时完全绷直（straight leg action）、骨盆画严格的 8 字（figure-8）、脊椎极度拔高延伸、手臂线条舞台化。"
+    musicality: "配乐多为慢速抒情流行/拉丁情歌（约 25–27 小节/分钟），通过慢板中的张力拉伸与静止制造戏剧爱情故事感。"
+    videos:
+      bilibili:
+        bvid: "BV1a24y1w7CC"
+        title: "国标小学堂拉丁舞步篇：伦巴基本步与重心运用"
+        status: "candidate"
+      youtube:
+        videoId: "uK5tqvhEL70"
+        title: "International Rumba Basic Steps (International Latin Syllabus)"
+        status: "candidate"
+      searchQueryBili: "国标 伦巴 基本步 ISTD 教学"
+      searchQueryYt: "international rumba basic step tutorial ballroom"

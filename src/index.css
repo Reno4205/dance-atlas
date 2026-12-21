@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-museum-bg: #0b0d13;
+  --color-museum-surface: #121621;
+  --color-museum-elevated: #181d2b;
+  --color-museum-border: #252b3b;
+  --color-museum-ink: #f4f1ea;
+  --color-museum-muted: #9aa0ae;
+  --font-serif-editorial: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Georgia", "Times New Roman", serif;
+  --font-sans-editorial: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-museum-bg);
+    color: var(--color-museum-ink);
+    font-family: var(--font-sans-editorial);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-museum-bg);
+    color: var(--color-museum-ink);
+    min-height: 100vh;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+/* Custom museum scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0d13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3244;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d465e;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b3244 #0b0d13;
+}

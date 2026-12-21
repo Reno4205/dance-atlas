@@ -1,0 +1,31 @@
+{
+  "name": "dance-atlas",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Dance Atlas · 街头、俱乐部与拉丁舞蹈谱系博物馆",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run validate && vite",
+    "validate": "tsx scripts/build-data.ts",
+    "build": "npm run validate && tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "yaml": "^2.7.1",
+    "zod": "^3.25.28"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.5",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.0",
+    "tailwindcss": "^4.1.7",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

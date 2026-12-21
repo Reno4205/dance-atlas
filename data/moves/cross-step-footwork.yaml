@@ -1,0 +1,69 @@
+id: "cross-step-footwork"
+title: "交叉脚步的三种人生：Salsa × Toprock × House"
+enTitle: "Three Lives of the Cross-Step: Salsa × Toprock × House"
+category: "footwork"
+tagline: "同样是「前交叉、换重心、侧撤开」，在三种鼓组下长出了完全不同的膝盖高度、躯干倾角和呼吸节奏。"
+beginnerSummary: "如果只把「交叉步」拍成俯视脚印图，Salsa 的 Suzy Q、Breaking 的 Toprock Cross Step 和 House 的 Pas de Bourrée 看起来简直像是同一个动作。但只要放回音乐里看膝盖和重心的落点，你会立刻明白：脚步形状只是外壳，鼓点哲学才是灵魂。"
+veteranInsight: "交叉步是检验舞者「是否真懂舞种」的试金石。Salsa 把交叉拧转变成围绕骨盆轴线的连续摩擦（球前掌转轴 + Clave 切分）；Toprock 用 2 & 4 军鼓把交叉变成对抗性展示的「起势蓄力」；House 则把芭蕾的 Pas de Bourrée 解压成四拍落地（four-on-the-floor）上的轻盈飘浮，重心几乎一直在脚尖与空气之间。"
+styleIds:
+  - "salsa"
+  - "breaking"
+  - "houseny"
+groovePresets:
+  - "salsa-clave"
+  - "hiphop-boombap"
+  - "house-4floor"
+sourceIds:
+  - "how-to-dance-hiphop"
+  - "cant-stop-wont-stop"
+  - "love-saves-the-day"
+  - "cuba-and-its-music"
+comparisons:
+  - styleId: "salsa"
+    styleLabel: "Salsa（Suzy Q / Crossover Shines）"
+    accentCue: "围绕 8 拍乐句里的 1-2-3 / 5-6-7（或 On2）踩步，交叉那一拍前脚掌压实地面并伴随胯部拧转。"
+    bodyMechanics: "双腿间距收窄、膝盖柔和贴近，上身保持优雅直立与轻微对抗旋转；脚步是「踩-转-撤」的贴地滑行，几乎不起跳。"
+    musicality: "服从 Clave（2-3 / 3-2）与 Conga Slap（2/6 拍），常在独舞（Shines）段落里用速度变化和切分强调乐器加花。"
+    videos:
+      bilibili:
+        bvid: "BV1Ny4y1W7Xq"
+        title: "周宁舞蹈 SALSA Suzy Q 脚步干货教学"
+        status: "candidate"
+      youtube:
+        videoId: "PZI5hsGhAEI"
+        title: "How to Do the Suzy Q Dance Step (Salsa Dancing)"
+        status: "candidate"
+      searchQueryBili: "Salsa Suzy Q 交叉脚步 教学"
+      searchQueryYt: "salsa footwork cross step crossover susie q tutorial"
+  - styleId: "breaking"
+    styleLabel: "Breaking Toprock（Cross Step / Indian Step）"
+    accentCue: "交叉踏出时胸腔后仰打开或微俯压低，精准砸在 Boom-Bap 的底鼓/军鼓（Breakbeat）上。"
+    bodyMechanics: "站姿宽大、膝盖有明显弹性屈伸（bounce），双臂配合交叉步大开大合，既像拳击手的试探步又带有帮派气场与街头空间占有欲。"
+    musicality: "为即将进入地面（Drop / Footwork）造势，重拍上常带出停顿、甩头或手指指向对手（burn / battle attitude）。"
+    videos:
+      bilibili:
+        bvid: "BV1pQ4y1P7t4"
+        title: "【breaking教学第一期】交叉步 toprock"
+        status: "candidate"
+      youtube:
+        videoId: "l1XFiuu2nB4"
+        title: "How To Breakdance - Toprock - Crossover Step"
+        status: "candidate"
+      searchQueryBili: "Breaking Toprock Cross Step 交叉步 教学"
+      searchQueryYt: "breaking toprock cross step tutorial"
+  - styleId: "houseny"
+    styleLabel: "NY House（Pas de Bourrée）"
+    accentCue: "轻快的三步快速换脚（back-side-front），落点踩在 120 BPM 四拍底鼓的缝隙与正拍之间。"
+    bodyMechanics: "脚踝高度活跃，重心保持微浮与前倾，上身维持 House 核心的 Jack 波浪起伏；绝不把体重死死「跺」进地板，而是像弹簧一样弹起。"
+    musicality: "与 four-on-the-floor 的持续推进共振，追求的是连续数小时不停歇的流畅、松弛与空间穿梭感（loft / club vibe）。"
+    videos:
+      bilibili:
+        bvid: "BV1EhTFe3EKh"
+        title: "零基础街舞教学 House 初级 Pas De Bourree"
+        status: "candidate"
+      youtube:
+        videoId: "nVCtwnNPSA0"
+        title: "How to PAS DE BOURREE | House Dance Basics"
+        status: "candidate"
+      searchQueryBili: "House Dance Pas de Bourree 基础脚步 教学"
+      searchQueryYt: "house dance pas de bourree tutorial footwork"

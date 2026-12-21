@@ -1,0 +1,60 @@
+id: "rolls-orishas-popping"
+title: "身体滚转与脊柱波浪：Orishas × Popping"
+enTitle: "Torso Rolls & Spinal Waves: Orishas × Popping"
+category: "isolation-wave"
+tagline: "同样的胸腔与肩胛滚转，在祭仪里是呼唤神灵的叙事，在街头则变成电流穿过关节的视觉错觉。"
+beginnerSummary: "很多人第一次看 Popping 的 Body Wave 或胸腔滚转，会以为这是纯现代街舞发明的「机器人动作」。其实把目光拉回古巴的约鲁巴 Orishas 祭仪舞和街头 Rumba，你会发现脊柱逐节波浪、胸腔独立画圈、肩膀高频抖动早就存在于非洲裔离散身体语法中——只是各自服务的目的完全不同。"
+veteranInsight: "核心分化不在「能不能拆开胸腔」，而在发力收尾的质感与能量流向：Orishas 的滚转必须下沉接地（earth-bound），通过膝盖缓冲让波浪回归大地与 Batá 鼓对话；Cuban Rumba 把胸肩滚转收束为社交调情与重心悬停；而 Popping 用肌肉等长收缩（hit / pop）与关节隔离把同一条脊柱链条切出「非生物机械错觉」，能量向外投射给观众的眼睛。"
+styleIds:
+  - "orishas"
+  - "popping"
+  - "cuban-rumba"
+groovePresets:
+  - "rumba-guaguanco"
+  - "funk-one"
+sourceIds:
+  - "cuba-and-its-music"
+  - "rumba-cuba-daniel"
+  - "african-american-social-dance"
+  - "red-bull-dance"
+comparisons:
+  - styleId: "orishas"
+    styleLabel: "Orishas（古巴约鲁巴神祇舞）"
+    accentCue: "随 Batá 鼓的复合节奏推进，胸椎起伏与下肢沉稳压地同步发生。"
+    bodyMechanics: "脊柱呈柔和的前后/波浪滚动，肩带放松并带出大振幅的胸腔开合；骨盆微前倾、膝盖持续微屈，重心始终贴近地面。"
+    musicality: "动作不是炫技，而是对应特定神祇的性格与自然意象（如 Yemayá 的海浪翻涌、Obbatalá 的庄严沉稳、Oshún 的柔和涟漪）。"
+    videos:
+      youtube:
+        videoId: "2yFUouzE7Yk"
+        title: "Orishas Afro-Cuban Dance Performance & Deity Movement"
+        status: "candidate"
+      searchQueryBili: "Orisha 古巴 约鲁巴 舞蹈 胸腔 律动 教学"
+      searchQueryYt: "Orishas Afro Cuban dance tutorial torso shoulder movement"
+  - styleId: "popping"
+    styleLabel: "Popping（胸腔波浪 / Body Wave）"
+    accentCue: "把原本连续的脊柱滚动拆成「点位传递」，并在重拍上用肌肉骤紧（hit）定格。"
+    bodyMechanics: "严格的关节隔离（isolation）：下颌→胸骨→上腹→骨盆依次独立位移，除当前传导节点外其余部位尽量保持绝对静止，制造「电流通过」的错觉。"
+    musicality: "紧扣 Funk / Electro 合成器鼓点与贝斯重音，波浪速度随节拍切分突然加速、顿停或反向抽回。"
+    videos:
+      bilibili:
+        bvid: "BV1yq4y167PA"
+        title: "POPPING WAVE 详解教学"
+        status: "candidate"
+      youtube:
+        videoId: "ikX6ADtpZQo"
+        title: "Learn How To Body Roll in 4 Minutes (STEEZY)"
+        status: "candidate"
+      searchQueryBili: "Popping Body Wave 胸腔 滚转 教学"
+      searchQueryYt: "popping body wave chest roll tutorial"
+  - styleId: "cuban-rumba"
+    styleLabel: "Cuban Rumba（Guaguancó 肩胸律动）"
+    accentCue: "重音落在骨盆与膝盖的微小交替下沉，肩膀和胸腔像浮在水面上的布一样滞后跟随。"
+    bodyMechanics: "保留 Orishas 的脊柱柔性，但大幅缩小振幅：躯干微微前倾保持警觉，肩部做连续、松弛的滚转与小幅抖动，服务于「防守与试探（Vacunao）」。"
+    musicality: "对话对象是 Rumba Clave 与 Conga（Tumba / Tres Dos / Quinto）的切分鼓声，在慢与快的微妙拉扯中体现街头游刃有余。"
+    videos:
+      youtube:
+        videoId: "kJFlqvpuYQE"
+        title: "Body Movement for Rumba Guaguanco"
+        status: "candidate"
+      searchQueryBili: "古巴 Rumba Guaguanco 身体律动 肩膀 教学"
+      searchQueryYt: "Cuban rumba guaguanco tutorial shoulders torso"

@@ -1,0 +1,106 @@
+- id: how-to-dance-hiphop
+  title: "How to Dance Hip Hop"
+  author: "Canadian university instructional reference (varied editions/authors)"
+  year: 2010
+  kind: "book"
+  note: "加拿大高校通识街舞教材常引用的基础入门参考；各版本编者与出版年份略有差异，此处不虚构 ISBN。"
+
+- id: cant-stop-wont-stop
+  title: "Can't Stop Won't Stop: A History of the Hip-Hop Generation"
+  author: "Jeff Chang"
+  year: 2005
+  kind: "book"
+  note: "记录布朗克斯街区派对、DJ Kool Herc 与嘻哈世代诞生的经典社会史著作。"
+
+- id: love-saves-the-day
+  title: "Love Saves the Day: A History of American Dance Music Culture, 1970–1979"
+  author: "Tim Lawrence"
+  year: 2003
+  kind: "book"
+  note: "详述 The Loft、Paradise Garage 与纽约 disco/俱乐部 DJ 文化如何重塑舞池社交结构。"
+
+- id: check-your-body
+  title: "Check Your Body at the Door"
+  author: "Sally Sommer"
+  year: 2011
+  kind: "documentary"
+  note: "记录纽约地下 House 舞池社群与代表舞者（Brian Green、Ejoe Wilson、Caleaf Sellers 等）的口述影像。"
+
+- id: rize
+  title: "RIZE"
+  author: "David LaChapelle"
+  year: 2005
+  kind: "documentary"
+  note: "把南洛杉矶 Clowning 与 Krump（Tommy the Clown、Tight Eyez、Big Mijo）带入全球视野的纪录片。"
+
+- id: paris-is-burning
+  title: "Paris Is Burning"
+  author: "Jennie Livingston"
+  year: 1990
+  kind: "documentary"
+  note: "1980 年代末纽约哈莱姆黑人与拉丁裔酷儿 ballroom 文化的里程碑纪录片。"
+
+- id: cuba-and-its-music
+  title: "Cuba and Its Music: From the First Drums to the Mambo"
+  author: "Ned Sublette"
+  year: 2004
+  kind: "book"
+  note: "梳理非洲鼓乐、古巴宗教律动、Son 到 Mambo 跨大西洋音乐史的权威专著。"
+
+- id: rumba-cuba-daniel
+  title: "Rumba: Dance and Social Change in Contemporary Cuba"
+  author: "Yvonne Daniel"
+  year: 1995
+  kind: "book"
+  note: "人类学视角研究古巴马坦萨斯与哈瓦那 Rumba（Yambú、Guaguancó、Columbia）及其与国际标准舞的根本区隔。"
+
+- id: african-american-social-dance
+  title: "Jookin': The Rise of Social Dance Formations in African-American Culture"
+  author: "Katrina Hazzard-Gordon"
+  year: 1990
+  kind: "book"
+  note: "梳理非裔美国人 jook joints 与社交舞场所如何孕育摇摆、派对与街舞传统。"
+
+- id: red-bull-dance
+  title: "Red Bull Dance Archives & Dancer Interviews"
+  author: "Red Bull Dance"
+  year: 2022
+  kind: "oral-history"
+  url: "https://www.redbull.com/int-en/dance"
+  note: "收录全球街舞先驱与当代 battle 舞者的口述访谈与风格梳理。"
+
+- id: kqed-cities
+  title: "If Cities Could Dance"
+  author: "KQED Arts"
+  year: 2019
+  kind: "documentary"
+  url: "https://www.kqed.org/arts/programs/if-cities-could-dance"
+  note: "聚焦美国各城市本土舞种（Oakland Turfing、Detroit Jit、Memphis Jookin、Chicago Footwork、New Orleans Bounce 等）的短纪录片系列。"
+
+- id: vogue-ballroom-oral
+  title: "Vogue Ballroom Oral History"
+  author: "Vogue Magazine"
+  year: 2023
+  kind: "oral-history"
+  note: "汇总 ballroom 社群多位资深成员对 Old Way、New Way、Vogue Fem 与主流化争议的口述回忆。"
+
+- id: eb-archive
+  title: "Electric Boogaloos Official Archive"
+  author: "Electric Boogaloos"
+  year: 2020
+  kind: "article"
+  note: "Popping、Boogaloo 与 funk styles 命名脉络及成员历史的一手整理资料。"
+
+- id: wikipedia-ref
+  title: "Wikipedia Dance Genealogy Entries"
+  author: "Wikipedia Contributors"
+  year: 2025
+  kind: "article"
+  note: "用于交叉核对 Vogue、House dance、Waacking、Turfing、J-Setting、Litefeet、Krump、K-pop 等词条的常见年代与拼写。"
+
+- id: ballroom-istd
+  title: "ISTD / WDSF International Latin Syllabus"
+  author: "Imperial Society of Teachers of Dancing / WDSF"
+  year: 2023
+  kind: "article"
+  note: "国际标准舞拉丁舞系（Rumba、Cha-cha-cha、Jive 等）的技术大纲与历史标准化脉络。"
