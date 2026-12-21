@@ -4,7 +4,7 @@
   family: green
   track: 0
   year: 1895
-  yearLabel: "19世纪以前–当代"
+  yearLabel: "古代西非（千年传统）–当代"
   title: "西非约鲁巴与复节奏传统 · West African Roots"
   subtitle: "西非 · 约鲁巴圣鼓与复节奏母体"
   soloOrPartner: "group"
@@ -16,8 +16,8 @@
   geo:
     lat: 7.4905
     lng: 4.5521
-    city: "伊费 / 拉各斯 · Ile-Ife / Lagos"
-    country: "尼日利亚"
+    city: "伊费 / 奥约 · Ile-Ife / Oyo"
+    country: "尼日利亚 / 贝宁（西非）"
     region: "africa"
     venue: "Yoruba Sacred Courtyards"
     clusterId: "yorubaland"
@@ -31,25 +31,26 @@
 - id: orishas
   lane: afro-latin
   family: green
-  track: 0
-  year: 1905
-  yearLabel: "19th c.–early 1900s"
+  track: 1
+  year: 1896
+  yearLabel: "古代西非起源（19世纪传入古巴）–当代"
   title: "Orishas 神祇舞"
-  subtitle: "约鲁巴 / Lucumí · 古巴圣鼓传统"
+  subtitle: "西非约鲁巴古代祭祀舞 · 19世纪随 Lucumí 传入古巴"
   soloOrPartner: "group"
   setting: "sacred-folk"
-  summary: "随跨大西洋奴隶贸易传入古巴的约鲁巴（Yoruba / Lucumí）祭祀舞蹈体系，在 Batá 圣鼓与呼应吟唱中描绘各神祇的性格与自然力量：Oshún（河流与爱）、Yemayá（海洋）、Eleguá（道路与门扉）、Ogún（铁与劳动）、Changó（雷电与火焰）。"
-  deepDive: "Orishas 的身体词汇深植于约鲁巴 / Lucumí 宇宙观、Batá 圣鼓对话与自然意象（Sublette 2004；Daniel 1995；Thompson 1974）：Oshún 的柔和胸肩波动如溪流涟漪，Yemayá 的起伏如海洋浪涌，Changó 的爆发性下沉呼应雷电重拍，Eleguá 的灵巧转折则象征道路与门扉的开启。这套神圣躯干表达构成了古巴 Rumba 与现代 Salsa 身体律动的深层源泉。"
+  summary: "起源于数百年乃至上千年前西非约鲁巴腹地（Ilé-Ifẹ̀ 与 Ọ̀yọ́ 王朝，今尼日利亚西南部与贝宁一带）的古代神祇祭祀舞蹈与鼓乐传统。19 世纪初奥约帝国瓦解后，大批约鲁巴人（古巴称 Lucumí）随跨大西洋奴隶贸易将这一体系带入古巴，在 Batá 圣鼓与呼应吟唱中延续 Oshún（河流与爱）、Yemayá（海洋）、Eleguá（道路与十字路口）、Ogún（铁与劳动）、Changó（雷电与火焰）等神祇的身体叙事。"
+  deepDive: "据 Ned Sublette《Cuba and Its Music》（2004）、Yvonne Daniel（1995）与 Robert Farris Thompson（1974）梳理，Orishas（Òrìṣà）并非近代古巴原创，而是植根于古代西非约鲁巴宇宙观与 Batá 语音圣鼓礼仪的千年活态传统。1810–1830 年代奥约帝国动荡促使大量 Lucumí 先民被贩运至古巴，在互助社（cabildos）与 Regla de Ocha 宗教中得以保存（包括与非裔大师 Añabí、Atandá 相关的 1830 年代古巴 añá 圣鼓祝圣传承）。Oshún 的柔和胸肩波浪如溪流涟漪，Yemayá 的起伏如海浪翻涌，Changó 的爆发下沉呼应雷电重拍，Eleguá 的灵巧转折象征十字路口；这套神圣躯干语汇深刻滋养了古巴 Rumba、Son 与现代 Salsa 的律动底层。"
   pioneers:
     - "Yoruba / Lucumí 祭祀社群"
     - "Conjunto Folklórico Nacional de Cuba"
   geo:
-    lat: 23.1136
-    lng: -82.3666
-    city: "哈瓦那 · Havana"
-    country: "古巴"
-    region: "caribbean"
-    clusterId: "havana"
+    lat: 7.4905
+    lng: 4.5521
+    city: "伊费 / 奥约 · Ile-Ife / Oyo"
+    country: "尼日利亚 / 贝宁（西非）"
+    region: "africa"
+    venue: "Yorubaland (Ilé-Ifẹ̀ / Ọ̀yọ́) → Cuban Cabildos"
+    clusterId: "yorubaland"
   musicIds:
     - "afro-cuban-percussion"
   sourceIds:

@@ -32,6 +32,7 @@ import type {
 import type { GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
+import { formatCompactYear } from '../utils/yearDisplay';
 import {
   isPointVisibleOnGlobe,
   resolveLabelCollisions,
@@ -836,7 +837,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   const ensureStyleYearVisible = useCallback(
     (style: StyleNode) => {
       if (timeMode === 'cumulative' && activeYear !== null && style.year > activeYear) {
-        setActiveYear(style.year);
+        setActiveYear(Math.max(MIN_YEAR, style.year));
       } else if (
         timeMode === 'window' &&
         activeYear !== null &&
@@ -1041,7 +1042,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           key: `style:${s.id}`,
           kind: 'style',
           title: s.title,
-          subtitle: `${s.year} · ${s.geo?.city ?? t('constellation.unknownCity')}`,
+          subtitle: `${formatCompactYear(s.year, isEn)} · ${s.geo?.city ?? t('constellation.unknownCity')}`,
           accentColor: familyById.get(s.family)?.color ?? '#60A5FA',
           focus: { type: 'style', styleId: s.id },
           score,

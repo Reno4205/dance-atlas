@@ -32,6 +32,7 @@ import type {
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage, type Lang } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
+import { formatCompactYear } from '../utils/yearDisplay';
 import type { DetailSheetMode } from './GlobeRadialConstellation';
 
 export interface GlobeSpotlightPanelProps {
@@ -813,7 +814,9 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                       className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle"
                       style={{ backgroundColor: stColor }}
                     />
-                    <span className="font-mono text-[10px] opacity-85 mr-1">{st.year}</span>
+                    <span className="font-mono text-[10px] opacity-85 mr-1">
+                      {formatCompactYear(st.year, isEn)}
+                    </span>
                     <span>{st.title}</span>
                   </button>
                 );
@@ -1180,7 +1183,9 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                         {direction === 'out' ? '→' : '←'}
                       </span>
                       {other.title}{' '}
-                      <span className="font-mono text-[10px] text-museum-muted">({other.year})</span>
+                      <span className="font-mono text-[10px] text-museum-muted">
+                        ({formatCompactYear(other.year, isEn)})
+                      </span>
                     </p>
                     {edge.note && (
                       <p className="mt-0.5 text-[11px] leading-snug text-museum-muted line-clamp-2">

@@ -237,7 +237,7 @@
   target: cuban-rumba
   kind: lineage
   evidenceLevel: documented
-  note: "约鲁巴神祇舞的打击乐呼应结构与胸肩波浪直接流入古巴马坦萨斯与哈瓦那 Rumba。"
+  note: "19 世纪 Lucumí / 约鲁巴跨大西洋迁徙将西非 Orishas 的打击乐呼应结构与胸肩波浪带入古巴，直接滋养马坦萨斯与哈瓦那 Rumba。"
   sourceIds: ["cuba-and-its-music", "rumba-cuba-daniel"]
 
 - id: e-orishas-cuban-son
@@ -245,7 +245,7 @@
   target: cuban-son
   kind: lineage
   evidenceLevel: documented
-  note: "Batá 与非裔古巴复节奏基因支撑起 Cuban Son 的 Clave 底层骨架。"
+  note: "由西非约鲁巴带入古巴的 Batá 圣鼓与非裔古巴复节奏基因，支撑起 Cuban Son 的 Clave 底层骨架。"
   sourceIds: ["cuba-and-its-music"]
 
 - id: e-cuban-rumba-cuban-son
@@ -534,7 +534,7 @@
   target: orishas
   kind: lineage
   evidenceLevel: documented
-  note: "跨大西洋奴隶贸易将西非约鲁巴复节奏鼓乐与神祇祭祀舞带到古巴，演化出 Lucumí / Orishas 体系。"
+  note: "Orishas 神祇祭祀舞与 Batá 圣鼓礼仪早在殖民时期以前数百至上千年便孕育于西非约鲁巴文明（Ilé-Ifẹ̀ 与 Ọ̀yọ́），后在 19 世纪随 Lucumí 族群跨大西洋传至古巴并延续至今。"
   sourceIds: ["cuba-and-its-music", "thompson-african-art"]
 
 - id: e-yoruba-roots-capoeira

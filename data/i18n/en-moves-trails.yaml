@@ -54,11 +54,11 @@ moves:
     title: "Torso Rolls & Spinal Waves: Orishas × Popping"
     tagline: "The same chest and shoulder rolls serve as sacred invocation in ritual dance and as an electric optical illusion in the streets."
     evidenceNote: "Analyzed through the Africanist polycentrism framework (Gottschild 1996; Thompson 1974), both traditions showcase independent ribcage, shoulder, and spinal articulation shaped by distinct cultural contexts."
-    beginnerSummary: "Both Orishas ritual dance and modern Popping isolate the ribcage, shoulders, and spine with remarkable precision. Viewing them side by side through the Africanist polycentrism framework (Gottschild 1996; Thompson 1974) illuminates how two distinct traditions—one rooted in sacred Yoruba/Lucumí drum dialogue, the other in West Coast funk and optical illusion—channel independent torso articulation toward very different artistic ends."
+    beginnerSummary: "Both Orishas ritual dance—originating centuries ago in ancient West Africa's Yorubaland and carried to Cuba—and modern Popping isolate the ribcage, shoulders, and spine with remarkable precision. Viewing them side by side through the Africanist polycentrism framework (Gottschild 1996; Thompson 1974) illuminates how two distinct traditions—one rooted in sacred Yoruba/Lucumí drum dialogue, the other in West Coast funk and optical illusion—channel independent torso articulation toward very different artistic ends."
     veteranInsight: "The clearest contrast sits in finish and intent. Orishas rolls stay earth-bound, funneling waves down through soft knees to converse with sacred batá drums. Cuban Rumba scales those rolls down into playful social tension. Popping—forged from Oakland Boogaloo, funk, mime, and animation illusions—uses crisp isometric contractions (hits/pops) and strict joint isolation to slice the spinal chain into an electric illusion projected outward to the viewer."
     comparisons:
       orishas:
-        styleLabel: "Orishas (Afro-Cuban Yoruba Deity Dance)"
+        styleLabel: "Orishas (Ancient West African Yoruba → Cuba)"
         accentCue: "Thoracic undulations and grounded lower-body weight drops move in sync with the polyrhythms of the batá drums."
         bodyMechanics: "Supple front-to-back spinal rolls with relaxed shoulders opening into full chest arcs; pelvis slightly tilted forward, knees continuously bent, center of gravity low to the earth."
         musicality: "Movement isn't flashy display—it embodies specific deity temperaments and elements of nature, from Yemayá's rolling ocean waves to Obbatalá's calm majesty and Oshún's gentle ripples."
@@ -201,10 +201,10 @@ trails:
   salsa-to-street:
     title: "After 10 Years of Salsa, I Recognized Old Friends in Street Dance"
     stampTitle: "Crossover Body Decoder"
-    intro: "Plenty of Latin partner dancers walk into their first street class feeling like total strangers. Rewind the clock back to 1905 Cuba, though, and a surprising web snaps into focus: chest rolls, lateral waves, cross-steps, and 'same name, different dance' traps connect both worlds all along."
+    intro: "Plenty of Latin partner dancers walk into their first street class feeling like total strangers. Trace the transatlantic thread back to ancient West African Yoruba drumming and Cuban drum circles, though, and a surprising web snaps into focus: chest rolls, lateral waves, cross-steps, and 'same name, different dance' traps connect both worlds all along."
     stops:
       - title: "Stop 1: Polycentric Torso Articulation: Orishas × Popping"
-        narrative: "Start with sacred batá drums and congas. Examined through Brenda Dixon Gottschild's (1996) Africanist polycentrism framework and Robert Farris Thompson's (1974) diaspora studies, both Afro-Cuban Orishas and Fresno Popping cultivate refined, independent articulation across the ribcage, shoulders, and spine—each channeling that control toward its own aesthetic world."
+        narrative: "Start with sacred batá drums and congas. Examined through Brenda Dixon Gottschild's (1996) Africanist polycentrism framework and Robert Farris Thompson's (1974) diaspora studies, both Orishas—originating in ancient West African Yorubaland and preserved in Cuba—and Fresno Popping cultivate refined, independent articulation across the ribcage, shoulders, and spine, each channeling that control toward its own aesthetic world."
         miniChallenge:
           question: "Which scholarly framework illuminates the shared torso articulation in Orishas and Popping?"
           options:
@@ -281,7 +281,7 @@ sources:
   vogue-ballroom-oral:
     note: "Oral histories from veteran ballroom members reflecting on Old Way, New Way, Vogue Fem, and debates around mainstreaming."
   cuba-and-its-music:
-    note: "Authoritative monograph tracing the transatlantic music history from African drums and Afro-Cuban sacred rhythms through Son to Mambo."
+    note: "Authoritative monograph tracing West African Yoruba (Ilé-Ifẹ̀ / Ọ̀yọ́) Orisha and batá sacred traditions through 19th-century Lucumí migration to Cuba, Rumba, Son, and Mambo."
   rumba-cuba-daniel:
     note: "Anthropological study of Rumba in Matanzas and Havana (Yambú, Guaguancó, Columbia) and its fundamental split from International Ballroom."
   pacini-bachata:

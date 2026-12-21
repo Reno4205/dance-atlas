@@ -24,6 +24,7 @@ import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
 import { computeRadialSatellites, type ViewportBounds } from '../utils/labelLayout';
+import { formatCompactYear } from '../utils/yearDisplay';
 
 const PIONEER_CAT_META: Record<PioneerCategory, { labelKey: UiKey; className: string }> = {
   dancer: {
@@ -366,7 +367,9 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                     className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1.5 text-[11.5px] text-museum-ink cursor-pointer"
                   >
                     <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
-                    <span className="font-mono text-[10px] text-museum-muted">{st.year}</span>
+                    <span className="font-mono text-[10px] text-museum-muted">
+                      {formatCompactYear(st.year, isEn)}
+                    </span>
                     <span>{st.title}</span>
                   </button>
                 );
@@ -378,7 +381,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
     }
 
     const inputs = cityStyles.map((st) => {
-      const labelText = `${st.year} ${truncateText(st.title, 22)}`;
+      const labelText = `${formatCompactYear(st.year, isEn)} ${truncateText(st.title, 22)}`;
       const w = Math.round(Math.min(220, Math.max(142, estimateTextWidth(labelText) + 40)));
       return { id: st.id, width: w, height: 34 };
     });
@@ -482,13 +485,18 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 animation: `satPopIn 320ms cubic-bezier(0.16, 1, 0.3, 1) ${idx * 32}ms both`,
               }}
               className="pointer-events-auto group absolute flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0c111d]/90 px-2.5 text-left shadow-[0_8px_24px_rgba(0,0,0,0.52)] backdrop-blur-md transition-colors hover:border-amber-300/60 hover:bg-[#141b2e]/95 cursor-pointer"
-              title={t('constellation.styleTitleHint', { year: st.year, title: st.title })}
+              title={t('constellation.styleTitleHint', {
+                year: formatCompactYear(st.year, isEn),
+                title: st.title,
+              })}
             >
               <span
                 className="h-2 w-2 shrink-0 rounded-full shadow-sm"
                 style={{ backgroundColor: color, boxShadow: `0 0 8px ${color}99` }}
               />
-              <span className="shrink-0 font-mono text-[10px] text-amber-200/80">{st.year}</span>
+              <span className="shrink-0 font-mono text-[10px] text-amber-200/80">
+                {formatCompactYear(st.year, isEn)}
+              </span>
               <span className="truncate text-[11px] font-medium text-museum-ink group-hover:text-white">
                 {st.title}
               </span>
@@ -674,7 +682,9 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                     className="h-2 w-2 rounded-full"
                     style={{ backgroundColor: accentColor }}
                   />
-                  <span className="font-mono text-[10px] text-amber-200/85">{style.year}</span>
+                  <span className="font-mono text-[10px] text-amber-200/85">
+                    {formatCompactYear(style.year, isEn)}
+                  </span>
                   <span className="truncate text-sm font-semibold text-museum-ink">
                     {style.title}
                   </span>
@@ -906,7 +916,9 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                   className="h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: accentColor }}
                 />
-                <span className="font-mono text-[10px] text-amber-200/85">{style.year}</span>
+                <span className="font-mono text-[10px] text-amber-200/85">
+                  {formatCompactYear(style.year, isEn)}
+                </span>
                 <span className="truncate text-[12.5px] font-semibold text-museum-ink">
                   {style.title}
                 </span>

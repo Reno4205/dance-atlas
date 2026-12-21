@@ -97,23 +97,24 @@ styles:
   yoruba-roots:
     title: "West African Yoruba & Polyrhythmic Roots"
     subtitle: "West Africa · Yoruba Sacred Drumming & Polyrhythmic Matrix"
-    yearLabel: "Pre-19th c.–Present"
+    yearLabel: "Ancient West Africa (millennia)–Present"
     summary: "Rooted in West African Yoruba polyrhythmic drumming, call-and-response singing, and grounded movement traditions. Carried across the Atlantic by the slave trade, this physical language formed a major cultural matrix informing Cuban Orishas, Brazilian Capoeira and Samba, North American Black social dance, and contemporary Afrobeats."
     deepDive: "Its core somatic codes include a low, softly bent-knee grounded bounce, layered isolations of pelvis, ribs, and shoulders, and an ear attuned to interlocking drum lines. From Bronx block parties to Rio Carnival, its echo remains unmistakable centuries later."
-    city: "Ile-Ife / Lagos"
-    country: "Nigeria"
+    city: "Ile-Ife / Oyo (Yorubaland)"
+    country: "Nigeria / Benin (West Africa)"
     venue: "Yoruba Sacred Courtyards"
     videoCaption: "Field footage of living Nigerian Yoruba Bàtá drumming and traditional dance, showing drum-dance dialogue and Orisha cultural roots."
 
   orishas:
     title: "Orishas"
-    subtitle: "Yoruba / Lucumí · Cuban Sacred Drum Tradition"
-    yearLabel: "19th c.–early 1900s"
-    summary: "A Yoruba / Lucumí sacred dance system carried to Cuba through the transatlantic slave trade. To the sound of Batá drums and call-and-response chants, dancers embody deities and forces of nature: Oshún (rivers and love), Yemayá (the ocean), Eleguá (roads and crossroads), Ogún (iron and labor), and Changó (thunder and fire)."
-    deepDive: "Grounded in Yoruba and Lucumí ritual aesthetics (Sublette 2004; Daniel 1995; Thompson 1974), Orishas give physical form to deities and elemental forces through sacred batá drum dialogues and grounded polycentrism—from Oshún's flowing torso arcs and Yemayá's surging ocean swells to Changó's decisive thunderbolt drops and Eleguá's agile crossroads play. This living movement vocabulary anchors the rhythmic and expressive bedrock of Cuban Rumba and Salsa."
-    city: "Havana"
-    country: "Cuba"
-    videoCaption: "Afro-Cuban Orisha dance rooted in Yoruba tradition, portraying the goddess Oshún through flowing arms and sweeping skirt work."
+    subtitle: "Ancient West African Yoruba Sacred Dance · Carried to Cuba in the 19th c."
+    yearLabel: "Ancient West Africa (19th c. in Cuba)–Present"
+    summary: "An ancient sacred deity dance and drumming tradition originating centuries to over a millennium ago in West Africa's Yorubaland (Ilé-Ifẹ̀ and the Ọ̀yọ́ Empire, modern-day southwestern Nigeria and Benin). Following the early 19th-century collapse of Ọ̀yọ́, waves of Yoruba captives (called Lucumí in Cuba) carried this system across the Atlantic, sustaining Oshún (rivers and love), Yemayá (the ocean), Eleguá (roads and crossroads), Ogún (iron and labor), and Changó (thunder and fire) through sacred batá drums and call-and-response chants."
+    deepDive: "As chronicled in Ned Sublette's Cuba and Its Music (2004), Yvonne Daniel (1995), and Robert Farris Thompson (1974), Orishas (Òrìṣà) are not a modern Cuban invention but an ancient West African liturgical tradition rooted in Yoruba cosmology and talking batá drums. During the 1810s–1830s collapse of Ọ̀yọ́, massive Lucumí arrivals preserved the tradition inside Cuban cabildos and Regla de Ocha (including the 1830s consecration of Cuban añá batá drums linked to African-born masters Añabí and Atandá). From Oshún's flowing torso arcs and Yemayá's ocean swells to Changó's thunderbolt drops and Eleguá's agile crossroads play, this sacred vocabulary anchors the rhythmic bedrock of Cuban Rumba, Son, and Salsa."
+    city: "Ile-Ife / Oyo (Yorubaland)"
+    country: "Nigeria / Benin (West Africa)"
+    venue: "Yorubaland (Ilé-Ifẹ̀ / Ọ̀yọ́) → Cuban Cabildos"
+    videoCaption: "Orisha dance rooted in ancient West African Yoruba tradition and sustained in Cuban Lucumí communities, portraying Oshún through flowing arms and sweeping skirt work."
 
   cuban-rumba:
     title: "Cuban Rumba"
@@ -757,9 +758,9 @@ edges:
   e-udc-term:
     note: "After UDC went viral, global reflection on the misreading of \"Urban\" ultimately fueled the term's retirement."
   e-orishas-cuban-rumba:
-    note: "Yoruba deity-dance call-and-response drumming and torso waves flowed straight into Matanzas and Havana Rumba."
+    note: "19th-century Lucumí / Yoruba transatlantic migration carried West African Orisha chants, percussion, and torso waves to Cuba, directly nourishing Matanzas and Havana Rumba."
   e-orishas-cuban-son:
-    note: "Batá drums and Afro-Cuban polyrhythm underpinned the clave backbone of Cuban Son."
+    note: "Sacred batá drums and Afro-Cuban polyrhythm carried from Yorubaland anchored the clave backbone of Cuban Son."
   e-cuban-rumba-cuban-son:
     note: "Sharing the Afro-Cuban working-class communities of Matanzas and Havana, both cross-pollinated groove and percussion."
   e-cuban-rumba-salsa:
@@ -831,7 +832,7 @@ edges:
   e-breaking-hipparty:
     note: "At early Bronx block parties, the same youth battled Breaking in the cypher and danced collective party grooves side by side."
   e-yoruba-roots-orishas:
-    note: "The transatlantic slave trade carried West African Yoruba polyrhythms and sacred dances to Cuba, blooming into Lucumí / Orishas."
+    note: "Orisha sacred dance and batá liturgy developed within ancient West African Yoruba civilization (Ilé-Ifẹ̀ and Ọ̀yọ́) centuries before colonial contact, then crossed the Atlantic to Cuba via the 19th-century Lucumí diaspora."
   e-yoruba-roots-capoeira:
     note: "Broad West and Central African diaspora aesthetics—low-center shifts, polyrhythms, and call-and-response circles—informed Brazil's Capoeira roda tradition."
   e-yoruba-roots-lindy:

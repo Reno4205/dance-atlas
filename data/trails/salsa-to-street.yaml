@@ -4,13 +4,13 @@ audience: crossover
 durationMin: 6
 stampTitle: "跨界身体解码者"
 stampCode: "ATLAS-CROSS-01"
-intro: "很多跳拉丁双人舞的人第一次走进街舞课，会觉得一切陌生；但当你把时间轴拉回 1905 年的古巴鼓声，你会惊讶地发现：胸肩滚转、侧向波浪、交叉碎步和“同名不同物”的陷阱，早就把两边连成了一张网。"
+intro: "很多跳拉丁双人舞的人第一次走进街舞课，会觉得一切陌生；但当你沿着跨大西洋脉络一路回溯到西非约鲁巴千年鼓声与古巴鼓圈，你会惊讶地发现：胸肩滚转、侧向波浪、交叉碎步和“同名不同物”的陷阱，早就把两边连成了一张网。"
 stops:
   - title: "胸肩滚转的跨时空美学呼应：Orishas ↔ Popping"
     focusStyleIds: ["orishas", "popping"]
     focusMoveId: "rolls-orishas-popping"
     groovePreset: "rumba-guaguanco"
-    narrative: "先听一段 Batá 圣鼓与康加鼓。从古巴 Orishas 神祇舞里 Oshún 与 Yemayá 的胸廓波浪，到弗雷斯诺街头 Popping 的脊柱隔离，在 Brenda Dixon Gottschild (1996) 与 Robert Farris Thompson (1974) 论述的非裔离散「多中心（polycentrism）」美学框架下，两类舞种都呈现出胸椎、锁骨与肩胛骨高度分节的身体控制。"
+    narrative: "先听一段 Batá 圣鼓与康加鼓。从源自西非约鲁巴古代传统、后传至古巴的 Orishas 神祇舞里 Oshún 与 Yemayá 的胸廓波浪，到弗雷斯诺街头 Popping 的脊柱隔离，在 Brenda Dixon Gottschild (1996) 与 Robert Farris Thompson (1974) 论述的非裔离散「多中心（polycentrism）」美学框架下，两类舞种都呈现出胸椎、锁骨与肩胛骨高度分节的身体控制。"
     miniChallenge:
       question: "下面哪一对舞种在“胸肩波浪 / 隔离控制”上体现了非裔离散多中心学者框架下的跨时空呼应？"
       options:
