@@ -16,6 +16,7 @@ import {
   Play,
   RotateCcw,
   Search,
+  SlidersHorizontal,
   User,
   X,
 } from 'lucide-react';
@@ -29,6 +30,8 @@ import type {
   StyleNode,
 } from '../types/atlas';
 import type { GroovePlayerState } from '../audio/grooveEngine';
+import { useLanguage } from '../i18n/LanguageContext';
+import type { UiKey } from '../i18n/ui';
 import {
   isPointVisibleOnGlobe,
   resolveLabelCollisions,
@@ -105,13 +108,17 @@ const MIN_YEAR = 1900;
 const MAX_YEAR = 2025;
 const INITIAL_POV = { lat: 24, lng: -76, altitude: 1.75 };
 
-const REGION_PRESETS = [
-  { id: 'global', label: '全球全景', pov: { lat: 24, lng: -58, altitude: 2.15 } },
-  { id: 'north-america', label: '北美 / 美国', pov: { lat: 37.5, lng: -95, altitude: 1.05 } },
-  { id: 'caribbean', label: '古巴与加勒比', pov: { lat: 20.5, lng: -76, altitude: 0.72 } },
-  { id: 'africa-sa', label: '非洲与南美', pov: { lat: 0, lng: -24, altitude: 1.75 } },
-  { id: 'eurasia', label: '东亚与欧洲', pov: { lat: 43, lng: 60, altitude: 1.85 } },
-] as const;
+const REGION_PRESETS: ReadonlyArray<{
+  id: string;
+  labelKey: UiKey;
+  pov: { lat: number; lng: number; altitude: number };
+}> = [
+  { id: 'global', labelKey: 'region.global', pov: { lat: 24, lng: -58, altitude: 2.15 } },
+  { id: 'north-america', labelKey: 'region.northAmerica', pov: { lat: 37.5, lng: -95, altitude: 1.05 } },
+  { id: 'caribbean', labelKey: 'region.caribbean', pov: { lat: 20.5, lng: -76, altitude: 0.72 } },
+  { id: 'africa-sa', labelKey: 'region.africaSouthAmerica', pov: { lat: 0, lng: -24, altitude: 1.75 } },
+  { id: 'eurasia', labelKey: 'region.europeAsia', pov: { lat: 43, lng: 60, altitude: 1.85 } },
+];
 
 const FLAGSHIP_MUSIC_CONFIG: ReadonlyArray<{ id: string; label: string }> = [
   { id: 'afro-cuban-percussion', label: 'Afro-Cuban' },
@@ -124,13 +131,13 @@ const FLAGSHIP_MUSIC_CONFIG: ReadonlyArray<{ id: string; label: string }> = [
   { id: 'bachata-music', label: 'Bachata' },
 ];
 
-const ERA_BOOKMARKS: Array<{ label: string; year: number | null; mode: TimeMode }> = [
-  { label: '全部', year: null, mode: 'all' },
-  { label: '1910 非洲与古巴', year: 1910, mode: 'cumulative' },
-  { label: '1947 舞厅时代', year: 1947, mode: 'cumulative' },
-  { label: '1973 街头爆发', year: 1973, mode: 'cumulative' },
-  { label: '1976 Popping/Funk', year: 1976, mode: 'cumulative' },
-  { label: '1988 俱乐部浪潮', year: 1988, mode: 'cumulative' },
+const ERA_BOOKMARKS: Array<{ labelKey: UiKey; year: number | null; mode: TimeMode }> = [
+  { labelKey: 'globe.eraAll', year: null, mode: 'all' },
+  { labelKey: 'globe.era1910', year: 1910, mode: 'cumulative' },
+  { labelKey: 'globe.era1947', year: 1947, mode: 'cumulative' },
+  { labelKey: 'globe.era1973', year: 1973, mode: 'cumulative' },
+  { labelKey: 'globe.era1976', year: 1976, mode: 'cumulative' },
+  { labelKey: 'globe.era1988', year: 1988, mode: 'cumulative' },
 ];
 
 const EDGE_COLOR_MAP: Record<EdgeKind, string> = {
@@ -142,12 +149,12 @@ const EDGE_COLOR_MAP: Record<EdgeKind, string> = {
   terminology: '#94A3B8',
 };
 
-const EDGE_FILTER_ITEMS: Array<{ kind: EdgeKind; label: string }> = [
-  { kind: 'lineage', label: '师承' },
-  { kind: 'influence', label: '影响' },
-  { kind: 'move_dna', label: '动作基因' },
-  { kind: 'venue_overlap', label: '同场' },
-  { kind: 'contrast', label: '同名辨析' },
+const EDGE_FILTER_ITEMS: Array<{ kind: EdgeKind; labelKey: UiKey }> = [
+  { kind: 'lineage', labelKey: 'edge.lineageShort' },
+  { kind: 'influence', labelKey: 'edge.influenceShort' },
+  { kind: 'move_dna', labelKey: 'edge.move_dnaShort' },
+  { kind: 'venue_overlap', labelKey: 'edge.venue_overlapShort' },
+  { kind: 'contrast', labelKey: 'edge.contrastShort' },
 ];
 
 const DEFAULT_ENABLED_EDGE_KINDS: EdgeKind[] = [
@@ -161,34 +168,34 @@ const DEFAULT_ENABLED_EDGE_KINDS: EdgeKind[] = [
 
 const SEARCH_KIND_META: Record<
   SearchResultKind,
-  { label: string; bg: string; border: string; color: string }
+  { labelKey: UiKey; bg: string; border: string; color: string }
 > = {
   city: {
-    label: '城市',
+    labelKey: 'globe.typeCity',
     bg: 'rgba(232, 176, 75, 0.14)',
     border: 'rgba(232, 176, 75, 0.36)',
     color: '#FDE68A',
   },
   style: {
-    label: '舞种',
+    labelKey: 'globe.typeStyle',
     bg: 'rgba(96, 165, 250, 0.14)',
     border: 'rgba(96, 165, 250, 0.36)',
     color: '#BFDBFE',
   },
   pioneer: {
-    label: '人物',
+    labelKey: 'globe.typePioneer',
     bg: 'rgba(52, 211, 153, 0.14)',
     border: 'rgba(52, 211, 153, 0.36)',
     color: '#A7F3D0',
   },
   music: {
-    label: '音乐',
+    labelKey: 'globe.typeMusic',
     bg: 'rgba(244, 114, 182, 0.14)',
     border: 'rgba(244, 114, 182, 0.36)',
     color: '#FBCFE8',
   },
   move: {
-    label: '动作基因',
+    labelKey: 'globe.typeMove',
     bg: 'rgba(192, 132, 252, 0.14)',
     border: 'rgba(192, 132, 252, 0.36)',
     color: '#E9D5FF',
@@ -246,19 +253,26 @@ function buildUsStatePaths(): BorderPath[] {
   return paths;
 }
 
-function parseCityLabel(city: string): { cn: string; en: string } {
+function parseCityLabel(city: string, isEn: boolean): { primary: string; secondary: string } {
+  const shorten = (raw: string) =>
+    raw
+      .replace(/,\s*(CA|NYC|IL|MI|LA|TN|Bahia)$/i, '')
+      .replace(/\s*\/\s*UDC$/i, '')
+      .replace(/\s*\/\s*Jackson$/i, '')
+      .replace(/^Los Angeles$/i, 'LA')
+      .replace(/^Rio de Janeiro$/i, 'Rio')
+      .replace(/^Ile-Ife\s*\/\s*Lagos$/i, 'Ile-Ife')
+      .trim();
+
+  if (isEn) {
+    const clean = shorten(city);
+    return { primary: clean || city, secondary: '' };
+  }
+
   const parts = city.split('·').map((s) => s.trim());
   const cn = parts[0] || city;
-  let en = parts[1] ?? '';
-  en = en
-    .replace(/,\s*(CA|NYC|IL|MI|LA|TN|Bahia)$/i, '')
-    .replace(/\s*\/\s*UDC$/i, '')
-    .replace(/\s*\/\s*Jackson$/i, '')
-    .replace(/^Los Angeles$/i, 'LA')
-    .replace(/^Rio de Janeiro$/i, 'Rio')
-    .replace(/^Ile-Ife\s*\/\s*Lagos$/i, 'Ile-Ife')
-    .trim();
-  return { cn, en };
+  const en = shorten(parts[1] ?? '');
+  return { primary: cn, secondary: en };
 }
 
 function hexToRgba(hex: string, alpha: number): string {
@@ -331,6 +345,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   onOpenMove,
   groovePlayer,
 }) => {
+  const { isEn, t } = useLanguage();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const globeRef = useRef<GlobeInstance | null>(null);
 
@@ -343,6 +358,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   // Unified Focus & Detail Sheet state
   const [focus, setFocus] = useState<GlobeFocus | null>(null);
@@ -429,10 +445,10 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     return {
       width: viewportSize.w,
       height: viewportSize.h,
-      topPad: isMobile ? 118 : 112,
-      bottomPad: isMobile ? 168 : 146,
-      leftPad: isMobile ? 12 : 16,
-      rightPad: isMobile ? 12 : 16,
+      topPad: isMobile ? 96 : 112,
+      bottomPad: isMobile ? 64 : 146,
+      leftPad: isMobile ? 10 : 16,
+      rightPad: isMobile ? 10 : 16,
     };
   }, [viewportSize]);
 
@@ -681,6 +697,10 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   detailSheetRef.current = detailSheet;
   const styleByIdRef = useRef(styleById);
   styleByIdRef.current = styleById;
+  const isEnRef = useRef(isEn);
+  isEnRef.current = isEn;
+  const tRef = useRef(t);
+  tRef.current = t;
   const lastNotifiedStyleIdRef = useRef<string | null>(selectedStyleId);
 
   const syncRafRef = useRef<number | null>(null);
@@ -698,6 +718,8 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     const curBounds = boundsRef.current;
     const curClusters = clustersRef.current;
     const curHubId = hubClusterIdRef.current;
+    const curIsEn = isEnRef.current;
+    const isMobileViewport = curBounds.width < 640;
 
     const inputs: LabelInput[] = [];
     for (const c of curClusters) {
@@ -716,9 +738,13 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       ) {
         continue;
       }
-      const { cn, en } = parseCityLabel(c.city);
-      const width = Math.max(cn.length * 11, en.length * 6.2) + (c.count > 1 ? 36 : 20);
-      const height = 30;
+      const { primary, secondary } = parseCityLabel(c.city, curIsEn);
+      const width =
+        Math.max(
+          curIsEn ? primary.length * 6.4 : primary.length * 11,
+          secondary.length * 6.2,
+        ) + (c.count > 1 ? 36 : 20);
+      const height = secondary ? 30 : 22;
       const isHub = c.clusterId === curHubId;
       const priority =
         isHub || c.isSelected || c.isHighlighted
@@ -738,7 +764,12 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       });
     }
 
-    const nextPlaced = resolveLabelCollisions(inputs, curBounds, {
+    // Cap mobile label density to top 12 highest-priority visible cities
+    const finalInputs = isMobileViewport && inputs.length > 12
+      ? [...inputs].sort((a, b) => b.priority - a.priority).slice(0, 12)
+      : inputs;
+
+    const nextPlaced = resolveLabelCollisions(finalInputs, curBounds, {
       padX: 8,
       padY: 6,
       iterations: 22,
@@ -988,7 +1019,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           key: `city:${c.clusterId}`,
           kind: 'city',
           title: c.city,
-          subtitle: `${c.country} · ${count} 种舞种`,
+          subtitle: `${c.country} · ${t('globe.stylesCount', { count })}`,
           accentColor: '#E8B04B',
           focus: { type: 'city', clusterId: c.clusterId },
           score,
@@ -1010,7 +1041,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           key: `style:${s.id}`,
           kind: 'style',
           title: s.title,
-          subtitle: `${s.year} · ${s.geo?.city ?? '未知城市'}`,
+          subtitle: `${s.year} · ${s.geo?.city ?? t('constellation.unknownCity')}`,
           accentColor: familyById.get(s.family)?.color ?? '#60A5FA',
           focus: { type: 'style', styleId: s.id },
           score,
@@ -1031,7 +1062,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         hits.push({
           key: `pioneer:${p.id}`,
           kind: 'pioneer',
-          title: p.cnName ? `${p.name}（${p.cnName}）` : p.name,
+          title: p.cnName && !isEn ? `${p.name} (${p.cnName})` : p.name,
           subtitle: `${p.era} · ${p.city}`,
           accentColor: '#34D399',
           focus: { type: 'pioneer', pioneerId: p.id },
@@ -1074,8 +1105,8 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         hits.push({
           key: `move:${mv.id}`,
           kind: 'move',
-          title: `${mv.title} · ${mv.enTitle}`,
-          subtitle: `${mv.styleIds.length} 种舞种对比 · ${mv.tagline}`,
+          title: mv.enTitle && mv.enTitle !== mv.title ? `${mv.title} · ${mv.enTitle}` : mv.title,
+          subtitle: `${t('globe.stylesCount', { count: mv.styleIds.length })} · ${mv.tagline}`,
           accentColor: '#C084FC',
           focus: { type: 'move', moveId: mv.id },
           score,
@@ -1084,7 +1115,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     }
 
     return hits.sort((a, b) => b.score - a.score).slice(0, 12);
-  }, [searchQuery, allCityCoordsById, stylesWithGeo, familyById, data.pioneers, data.music, data.moves]);
+  }, [searchQuery, allCityCoordsById, stylesWithGeo, familyById, data.pioneers, data.music, data.moves, isEn, t]);
 
   // Mount Globe ONCE (no htmlElementsData!)
   useEffect(() => {
@@ -1147,7 +1178,9 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       })
       .pointLabel((d) => {
         const c = d as CityCluster;
-        return `<div style="padding:6px 10px;border-radius:10px;background:rgba(10,14,24,0.92);border:1px solid rgba(255,255,255,0.16);color:#f4f1ea;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,0.45);"><strong>${escapeHtml(c.city)}</strong> · ${c.count} 种舞种<div style="font-size:10.5px;color:#9aa0ae;margin-top:2px;">点击展开同城星图</div></div>`;
+        const countLabel = tRef.current('globe.stylesCount', { count: c.count });
+        const hint = isEnRef.current ? 'Click to bloom city styles' : '点击展开同城星图';
+        return `<div style="padding:6px 10px;border-radius:10px;background:rgba(10,14,24,0.92);border:1px solid rgba(255,255,255,0.16);color:#f4f1ea;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,0.45);"><strong>${escapeHtml(c.city)}</strong> · ${escapeHtml(countLabel)}<div style="font-size:10.5px;color:#9aa0ae;margin-top:2px;">${escapeHtml(hint)}</div></div>`;
       })
       .onPointClick((d) => {
         const c = d as CityCluster;
@@ -1280,7 +1313,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
 
   useEffect(() => {
     scheduleSyncRef.current();
-  }, [focus, viewportSize, hubClusterId]);
+  }, [focus, viewportSize, hubClusterId, isEn]);
 
   // Time-lapse playback timer
   useEffect(() => {
@@ -1347,7 +1380,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         const c = clusterById.get(item.clusterId) ?? allCityCoordsById.get(item.clusterId);
         return {
           prefix: '',
-          text: c ? parseCityLabel(c.city).cn : item.clusterId,
+          text: c ? parseCityLabel(c.city, isEn).primary : item.clusterId,
           color: '#E8B04B',
         };
       }
@@ -1362,7 +1395,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       if (item.type === 'music') {
         const m = musicById.get(item.musicId);
         return {
-          prefix: '音乐: ',
+          prefix: t('globe.breadcrumbMusicPrefix'),
           text: m?.title ?? item.musicId,
           color: m?.color ?? '#F472B6',
         };
@@ -1370,19 +1403,19 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       if (item.type === 'pioneer') {
         const p = pioneerById.get(item.pioneerId);
         return {
-          prefix: '人物: ',
-          text: p ? (p.cnName ? `${p.name} (${p.cnName})` : p.name) : item.pioneerId,
+          prefix: t('globe.breadcrumbPioneerPrefix'),
+          text: p ? (p.cnName && !isEn ? `${p.name} (${p.cnName})` : p.name) : item.pioneerId,
           color: '#34D399',
         };
       }
       const mv = moveById.get(item.moveId);
       return {
-        prefix: '动作: ',
+        prefix: t('globe.breadcrumbMovePrefix'),
         text: mv?.title ?? item.moveId,
         color: '#C084FC',
       };
     },
-    [allCityCoordsById, clusterById, familyById, moveById, musicById, pioneerById, styleById],
+    [allCityCoordsById, clusterById, familyById, isEn, moveById, musicById, pioneerById, styleById, t],
   );
 
   const breadcrumbs = useMemo(() => {
@@ -1435,7 +1468,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           // Hide duplicate label when this exact city is the active hub rendered by GlobeRadialConstellation
           if (c.clusterId === hubClusterId) return null;
 
-          const { cn, en } = parseCityLabel(c.city);
+          const { primary, secondary } = parseCityLabel(c.city, isEn);
           const isHovered = hoveredCityId === c.clusterId;
           const isHighlighted = c.isSelected || c.isHighlighted;
           const opacity = c.isDimmed && !isHovered ? 0.32 : 1;
@@ -1444,7 +1477,11 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
             <button
               key={c.clusterId}
               type="button"
-              title={c.count > 1 ? `${c.city} · ${c.count} 种舞种` : `${c.city} · ${c.leadStyle.title}`}
+              title={
+                c.count > 1
+                  ? t('globe.cityPillTooltipMulti', { city: c.city, count: c.count })
+                  : t('globe.cityPillTooltipSingle', { city: c.city, title: c.leadStyle.title })
+              }
               onClick={(ev) => {
                 ev.stopPropagation();
                 navigateFocus({ type: 'city', clusterId: c.clusterId });
@@ -1481,19 +1518,19 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                   boxShadow: isHighlighted ? '0 0 8px rgba(232, 176, 75, 0.8)' : 'none',
                 }}
               />
-              <span className="flex flex-col items-start leading-none gap-[1.5px]">
+              <span className="flex flex-col items-start justify-center leading-none gap-[1.5px]">
                 <span
                   className="text-[10px] font-semibold leading-[1.15]"
                   style={{ color: isHighlighted ? '#FBF5E6' : '#F4F1EA' }}
                 >
-                  {cn}
+                  {primary}
                 </span>
-                {en && (
+                {secondary && (
                   <span
                     className="text-[8px] font-medium leading-[1.1] tracking-[0.015em]"
                     style={{ color: isHighlighted ? '#E8D7B0' : '#94A3B8' }}
                   >
-                    {en}
+                    {secondary}
                   </span>
                 )}
               </span>
@@ -1516,13 +1553,253 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         })}
       </div>
 
-      {/* Top-Left Floating Glass Controls */}
-      <div className="pointer-events-none absolute top-3 left-3 right-3 z-20 flex flex-col gap-1.5 md:top-4 md:left-4 md:right-auto md:max-w-[700px]">
+      {/* ==================== MOBILE TOP HUD (< 768px) ==================== */}
+      <div className="pointer-events-none absolute top-2.5 left-2.5 right-2.5 z-20 flex flex-col gap-1.5 md:hidden">
+        {/* Compact single top row: Search + Filter toggle */}
+        <div className="pointer-events-auto relative flex items-center gap-1.5">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-museum-muted" />
+            <input
+              type="text"
+              value={searchQuery}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => window.setTimeout(() => setIsSearchFocused(false), 160)}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t('globe.searchPlaceholder')}
+              className="h-9 w-full rounded-xl border border-white/12 bg-[#0b101d]/84 pl-8 pr-7 text-xs text-museum-ink placeholder:text-museum-muted/75 backdrop-blur-xl focus:border-amber-300/50 focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-museum-muted hover:text-museum-ink cursor-pointer"
+                aria-label={t('globe.clearSearch')}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+
+            {/* Mobile Multi-Entity Search Dropdown */}
+            {isSearchFocused && searchQuery.trim().length > 0 && (
+              <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 max-h-72 overflow-y-auto rounded-xl border border-white/14 bg-[#0b101d]/96 p-1.5 shadow-2xl backdrop-blur-xl">
+                {searchResults.length === 0 ? (
+                  <p className="px-3 py-2 text-xs text-museum-muted">{t('globe.noResults')}</p>
+                ) : (
+                  searchResults.map((item) => {
+                    const meta = SEARCH_KIND_META[item.kind];
+                    return (
+                      <button
+                        key={item.key}
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          navigateFocus(item.focus);
+                          setSearchQuery('');
+                          setIsSearchFocused(false);
+                        }}
+                        className="flex w-full items-start justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-white/[0.08] cursor-pointer"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className="h-2 w-2 shrink-0 rounded-full"
+                              style={{ backgroundColor: item.accentColor }}
+                            />
+                            <span className="truncate text-xs font-medium text-museum-ink">
+                              {item.title}
+                            </span>
+                            <span
+                              className="shrink-0 rounded-full border px-1.5 py-0.5 text-[9.5px] font-medium leading-none"
+                              style={{
+                                backgroundColor: meta.bg,
+                                borderColor: meta.border,
+                                color: meta.color,
+                              }}
+                            >
+                              {t(meta.labelKey)}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 truncate text-[10.5px] text-museum-muted">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsMobileFilterOpen((prev) => !prev)}
+            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium backdrop-blur-xl transition-colors cursor-pointer ${
+              isMobileFilterOpen || focus?.type === 'music'
+                ? 'border-amber-300/60 bg-amber-500/20 text-amber-100'
+                : 'border-white/12 bg-[#0b101d]/84 text-museum-ink'
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 text-amber-300" />
+            <span>{t('globe.filterToggle')}</span>
+          </button>
+
+          {/* Reset view button */}
+          <button
+            type="button"
+            onClick={handleResetView}
+            title={t('region.resetView')}
+            aria-label={t('region.resetView')}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-[#0b101d]/84 text-museum-muted backdrop-blur-xl cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+
+          {/* Sleek Frosted Filter Drawer (Edge Kinds + Music Ribbon) */}
+          {isMobileFilterOpen && (
+            <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 rounded-2xl border border-white/14 bg-[#0b101d]/96 p-3 shadow-2xl backdrop-blur-xl space-y-3">
+              <div className="flex flex-wrap gap-1.5">
+                {EDGE_FILTER_ITEMS.map(({ kind, labelKey }) => {
+                  const enabled = enabledEdgeKinds.has(kind);
+                  const color = EDGE_COLOR_MAP[kind];
+                  return (
+                    <button
+                      key={kind}
+                      type="button"
+                      onClick={() => toggleEdgeKind(kind)}
+                      className={`inline-flex min-h-[32px] items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] transition-all cursor-pointer ${
+                        enabled
+                          ? 'bg-white/[0.09] text-museum-ink'
+                          : 'border-white/8 bg-transparent text-museum-muted/60'
+                      }`}
+                      style={enabled ? { borderColor: hexToRgba(color, 0.55) } : undefined}
+                    >
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: enabled ? color : 'rgba(148,163,184,0.35)' }}
+                      />
+                      <span>{t(labelKey)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {flagshipMusic.length > 0 && (
+                <div className="space-y-1.5 border-t border-white/10 pt-2.5">
+                  <div className="flex items-center gap-1 text-[10.5px] font-medium text-pink-200/85">
+                    <Music className="h-3 w-3 text-pink-300" />
+                    <span>{t('globe.musicRibbonLabel')}</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {flagshipMusic.map(({ id, label, music }) => {
+                      const active = focus?.type === 'music' && focus.musicId === id;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={() => {
+                            if (active) handleClearFocus();
+                            else navigateFocus({ type: 'music', musicId: id });
+                            setIsMobileFilterOpen(false);
+                          }}
+                          className="inline-flex min-h-[32px] items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] transition-all cursor-pointer"
+                          style={
+                            active
+                              ? {
+                                  backgroundColor: hexToRgba(music.color, 0.24),
+                                  borderColor: hexToRgba(music.color, 0.85),
+                                  color: '#FBF5E6',
+                                }
+                              : {
+                                  backgroundColor: 'rgba(255,255,255,0.03)',
+                                  borderColor: 'rgba(255,255,255,0.12)',
+                                  color: '#C5CDDC',
+                                }
+                          }
+                        >
+                          <span
+                            className="h-2 w-2 rounded-full"
+                            style={{ backgroundColor: music.color }}
+                          />
+                          <span>{label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Ultra-sleek horizontal scrollable Region pill strip */}
+        <div className="pointer-events-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+          {REGION_PRESETS.map((preset) => {
+            const active = activeRegionId === preset.id;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => handleRegionJump(preset)}
+                className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] backdrop-blur-xl transition-all cursor-pointer ${
+                  active
+                    ? 'border-amber-300/65 bg-amber-500/22 text-amber-100 shadow-sm'
+                    : 'border-white/10 bg-[#0b101d]/74 text-museum-muted'
+                }`}
+              >
+                {t(preset.labelKey)}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Super compact 1-row Breadcrumb pill when focused */}
+        {focus && (
+          <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-amber-300/30 bg-[#0b101d]/86 px-2 py-1 backdrop-blur-xl w-fit max-w-full shadow-lg">
+            {focusHistory.length > 0 && (
+              <button
+                type="button"
+                onClick={handleGoBackFocus}
+                className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-white/[0.06] px-2 py-0.5 text-[10.5px] text-museum-ink cursor-pointer"
+              >
+                <ArrowLeft className="h-3 w-3" />
+                <span>{t('globe.back')}</span>
+              </button>
+            )}
+            {(() => {
+              const chip = getFocusChipLabel(focus);
+              return (
+                <span className="inline-flex min-w-0 items-center gap-1 px-1 text-[10.5px] font-medium text-amber-100">
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: chip.color }}
+                  />
+                  <span className="truncate max-w-[160px]">
+                    {chip.prefix}
+                    {chip.text}
+                  </span>
+                </span>
+              );
+            })()}
+            <button
+              type="button"
+              onClick={handleClearFocus}
+              className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-museum-muted cursor-pointer"
+              aria-label={t('globe.clearFocus')}
+            >
+              <X className="h-2.5 w-2.5" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* ==================== DESKTOP TOP HUD (>= 768px) ==================== */}
+      <div className="pointer-events-none hidden md:flex md:flex-col md:gap-1.5 absolute top-4 left-4 z-20 max-w-[700px]">
         {/* Region Focus Pills + Reset */}
         <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#0b101d]/75 p-1.5 backdrop-blur-xl shadow-lg w-fit max-w-full">
-          <span className="hidden sm:inline-flex items-center gap-1 px-2 text-[10.5px] font-medium text-amber-200/85">
+          <span className="inline-flex items-center gap-1 px-2 text-[10.5px] font-medium text-amber-200/85">
             <GlobeIcon className="h-3.5 w-3.5 text-amber-300" />
-            <span>视角</span>
+            <span>{t('region.viewLabel')}</span>
           </span>
           {REGION_PRESETS.map((preset) => {
             const active = activeRegionId === preset.id;
@@ -1537,14 +1814,14 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                     : 'border-white/8 bg-white/[0.03] text-museum-muted hover:text-museum-ink hover:bg-white/[0.08]'
                 }`}
               >
-                {preset.label}
+                {t(preset.labelKey)}
               </button>
             );
           })}
           <button
             type="button"
             onClick={handleResetView}
-            title="重置初始视角"
+            title={t('region.resetView')}
             className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-museum-muted hover:text-museum-ink hover:border-white/25 transition-colors cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -1552,8 +1829,8 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         </div>
 
         {/* Search Input + Edge Kind Filters */}
-        <div className="pointer-events-auto flex flex-col gap-1.5 sm:flex-row sm:flex-nowrap sm:items-center">
-          <div className="relative w-full shrink-0 sm:w-[292px]">
+        <div className="pointer-events-auto flex flex-row flex-nowrap items-center gap-1.5">
+          <div className="relative w-[292px] shrink-0">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-museum-muted" />
             <input
               type="text"
@@ -1561,7 +1838,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
               onFocus={() => setIsSearchFocused(true)}
               onBlur={() => window.setTimeout(() => setIsSearchFocused(false), 160)}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="搜城市 / 舞种 / 人物 / 音乐 / 动作"
+              placeholder={t('globe.searchPlaceholder')}
               className="w-full rounded-xl border border-white/12 bg-[#0b101d]/82 py-1.5 pl-8 pr-7 text-xs text-museum-ink placeholder:text-museum-muted/75 backdrop-blur-xl focus:border-amber-300/50 focus:outline-none"
             />
             {searchQuery && (
@@ -1569,7 +1846,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                 type="button"
                 onClick={() => setSearchQuery('')}
                 className="absolute right-2 top-1/2 -translate-y-1/2 text-museum-muted hover:text-museum-ink cursor-pointer"
-                aria-label="清除搜索"
+                aria-label={t('globe.clearSearch')}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -1580,7 +1857,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
               <div className="absolute left-0 top-[calc(100%+6px)] z-50 max-h-80 w-[330px] max-w-[92vw] overflow-y-auto rounded-xl border border-white/14 bg-[#0b101d]/96 p-1.5 shadow-2xl backdrop-blur-xl">
                 {searchResults.length === 0 ? (
                   <p className="px-3 py-2 text-xs text-museum-muted">
-                    未找到匹配的城市、舞种、人物、音乐或动作基因
+                    {t('globe.noResults')}
                   </p>
                 ) : (
                   searchResults.map((item) => {
@@ -1614,7 +1891,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                                 color: meta.color,
                               }}
                             >
-                              {meta.label}
+                              {t(meta.labelKey)}
                             </span>
                           </div>
                           <p className="mt-0.5 truncate text-[10.5px] text-museum-muted">
@@ -1638,7 +1915,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
 
           {/* Edge Kind Filter Pills */}
           <div className="flex shrink-0 flex-nowrap items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-[#0b101d]/72 px-1.5 py-1 backdrop-blur-xl">
-            {EDGE_FILTER_ITEMS.map(({ kind, label }) => {
+            {EDGE_FILTER_ITEMS.map(({ kind, labelKey }) => {
               const enabled = enabledEdgeKinds.has(kind);
               const color = EDGE_COLOR_MAP[kind];
               return (
@@ -1657,7 +1934,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                     className="h-1.5 w-1.5 rounded-full"
                     style={{ backgroundColor: enabled ? color : 'rgba(148,163,184,0.35)' }}
                   />
-                  <span>{label}</span>
+                  <span>{t(labelKey)}</span>
                 </button>
               );
             })}
@@ -1669,7 +1946,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           <div className="pointer-events-auto flex items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-[#0b101d]/72 px-2 py-1 backdrop-blur-xl w-fit max-w-full">
             <span className="inline-flex shrink-0 items-center gap-1 pr-1 text-[10px] font-medium text-pink-200/85">
               <Music className="h-3 w-3 text-pink-300" />
-              <span>按音乐反查</span>
+              <span>{t('globe.musicRibbonLabel')}</span>
             </span>
             {flagshipMusic.map(({ id, label, music }) => {
               const active = focus?.type === 'music' && focus.musicId === id;
@@ -1718,7 +1995,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                 className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2 py-0.5 text-[10px] text-museum-ink hover:bg-white/[0.12] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="h-3 w-3" />
-                <span>返回</span>
+                <span>{t('globe.back')}</span>
               </button>
             )}
             <div className="flex flex-wrap items-center gap-0.5">
@@ -1762,7 +2039,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
               className="ml-1 inline-flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-museum-muted hover:text-museum-ink hover:border-white/25 transition-colors cursor-pointer"
             >
               <X className="h-2.5 w-2.5" />
-              <span>清除聚焦</span>
+              <span>{t('globe.clearFocus')}</span>
             </button>
           </div>
         )}
@@ -1772,7 +2049,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       {stylesWithGeo.length === 0 && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
           <div className="rounded-2xl border border-white/12 bg-[#0b101d]/85 px-5 py-3 text-xs text-museum-muted backdrop-blur-xl">
-            正在等待地理坐标数据加载…
+            {t('globe.waitingGeo')}
           </div>
         </div>
       )}
@@ -1826,15 +2103,56 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         />
       )}
 
-      {/* Bottom Cinematic Time Scrubber Dock */}
-      <div className="pointer-events-auto absolute bottom-3 left-3 right-3 z-20 mx-auto max-w-4xl rounded-2xl border border-white/12 bg-[#0a0f1c]/82 px-3.5 py-2.5 backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.55)] md:bottom-4">
-        <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
+      {/* ==================== MOBILE BOTTOM TIME SCRUBBER (< 768px, ~48px tall) ==================== */}
+      <div className="pointer-events-auto absolute bottom-2.5 left-2.5 right-2.5 z-20 flex h-12 items-center gap-2 rounded-2xl border border-white/12 bg-[#0a0f1c]/86 px-2.5 backdrop-blur-xl shadow-[0_10px_28px_rgba(0,0,0,0.55)] md:hidden">
+        <button
+          type="button"
+          onClick={handleTogglePlayTime}
+          aria-label={isPlayingTime ? t('globe.pauseTimeline') : t('globe.playTimeline')}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-amber-300/45 bg-amber-500/18 text-amber-200 cursor-pointer"
+        >
+          {isPlayingTime ? (
+            <Pause className="h-3.5 w-3.5 fill-current" />
+          ) : (
+            <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
+          )}
+        </button>
+
+        <span className="shrink-0 font-editorial text-sm font-semibold tabular-nums text-museum-ink min-w-[44px] text-center">
+          {timeMode === 'all' || activeYear === null ? t('globe.timeAll') : activeYear}
+        </span>
+
+        <input
+          type="range"
+          min={MIN_YEAR}
+          max={MAX_YEAR}
+          value={activeYear ?? MAX_YEAR}
+          onChange={(e) => handleSliderChange(Number(e.target.value))}
+          className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-white/18 accent-amber-400"
+        />
+
+        <button
+          type="button"
+          onClick={() => handleEraBookmark(null, 'all')}
+          className={`shrink-0 rounded-full border px-2.5 py-1 text-[10.5px] font-medium transition-colors cursor-pointer ${
+            timeMode === 'all'
+              ? 'border-amber-300/50 bg-amber-400/22 text-amber-100'
+              : 'border-white/12 bg-white/[0.04] text-museum-muted'
+          }`}
+        >
+          {t('globe.timeAll')}
+        </button>
+      </div>
+
+      {/* ==================== DESKTOP BOTTOM TIME SCRUBBER (>= 768px) ==================== */}
+      <div className="pointer-events-auto hidden md:block absolute bottom-4 left-3 right-3 z-20 mx-auto max-w-4xl rounded-2xl border border-white/12 bg-[#0a0f1c]/82 px-3.5 py-2.5 backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.55)]">
+        <div className="flex flex-row items-center gap-4">
           {/* Year Readout + Play */}
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={handleTogglePlayTime}
-              aria-label={isPlayingTime ? '暂停年份演进' : '播放年份演进'}
+              aria-label={isPlayingTime ? t('globe.pauseTimeline') : t('globe.playTimeline')}
               className="flex h-8 w-8 items-center justify-center rounded-full border border-amber-300/45 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 transition-colors cursor-pointer"
             >
               {isPlayingTime ? (
@@ -1848,14 +2166,18 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                 {timeMode === 'all' || activeYear === null ? `${MIN_YEAR}–${MAX_YEAR}` : activeYear}
               </div>
               <div className="mt-0.5 text-[10px] text-museum-muted">
-                {visibleStyles.length} 舞种 · {clusters.length} 城市 · {arcs.length} 跨城连线
+                {t('globe.scrubberStats', {
+                  styles: visibleStyles.length,
+                  cities: clusters.length,
+                  arcs: arcs.length,
+                })}
               </div>
             </div>
           </div>
 
           {/* Range Slider */}
           <div className="flex flex-1 items-center gap-2.5">
-            <span className="hidden sm:inline font-mono text-[10px] text-museum-muted">
+            <span className="font-mono text-[10px] text-museum-muted">
               {MIN_YEAR}
             </span>
             <input
@@ -1866,7 +2188,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
               onChange={(e) => handleSliderChange(Number(e.target.value))}
               className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-amber-400"
             />
-            <span className="hidden sm:inline font-mono text-[10px] text-museum-muted">
+            <span className="font-mono text-[10px] text-museum-muted">
               {MAX_YEAR}
             </span>
           </div>
@@ -1875,9 +2197,9 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           <div className="flex items-center gap-1 shrink-0 rounded-full border border-white/10 bg-white/[0.03] p-0.5 text-[10.5px]">
             {(
               [
-                { id: 'cumulative', label: '累计' },
-                { id: 'window', label: '切片 ±8年' },
-                { id: 'all', label: '全部' },
+                { id: 'cumulative', labelKey: 'globe.timeCumulative' },
+                { id: 'window', labelKey: 'globe.timeWindow' },
+                { id: 'all', labelKey: 'globe.timeAll' },
               ] as const
             ).map((m) => (
               <button
@@ -1895,7 +2217,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                     : 'text-museum-muted hover:text-museum-ink border border-transparent'
                 }`}
               >
-                {m.label}
+                {t(m.labelKey)}
               </button>
             ))}
           </div>
@@ -1911,7 +2233,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                   : timeMode !== 'all' && activeYear === era.year;
               return (
                 <button
-                  key={era.label}
+                  key={era.labelKey}
                   type="button"
                   onClick={() => handleEraBookmark(era.year, era.mode)}
                   className={`rounded-full border px-2 py-0.5 text-[10px] transition-colors cursor-pointer ${
@@ -1920,13 +2242,13 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                       : 'border-white/8 bg-white/[0.02] text-museum-muted hover:text-museum-ink hover:bg-white/[0.06]'
                   }`}
                 >
-                  {era.label}
+                  {t(era.labelKey)}
                 </button>
               );
             })}
           </div>
           <span className="hidden lg:inline text-[10px] text-museum-muted/80">
-            拖拽旋转 · 滚轮缩放 · 点击城市展开星图 · 顶部按音乐反查全球
+            {t('globe.dragHint')}
           </span>
         </div>
       </div>

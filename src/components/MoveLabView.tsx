@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   ExternalLink,
@@ -17,6 +17,8 @@ import {
   type GroovePlayerState,
   type GroovePresetId,
 } from '../audio/grooveEngine';
+import { useLanguage, type Lang } from '../i18n/LanguageContext';
+import type { UiKey } from '../i18n/ui';
 
 export interface MoveLabViewProps {
   data: AtlasData;
@@ -26,21 +28,21 @@ export interface MoveLabViewProps {
   groovePlayer: GroovePlayerState;
 }
 
-const CATEGORY_META: Record<MoveCategory, { label: string; badgeClass: string }> = {
+const CATEGORY_META: Record<MoveCategory, { labelKey: UiKey; badgeClass: string }> = {
   footwork: {
-    label: '脚步对照',
+    labelKey: 'moves.catFootwork',
     badgeClass: 'bg-amber-500/12 text-amber-300 border-amber-400/25',
   },
   'isolation-wave': {
-    label: '隔离与波浪',
+    labelKey: 'moves.catIsolation',
     badgeClass: 'bg-cyan-500/12 text-cyan-300 border-cyan-400/25',
   },
   'groove-rhythm': {
-    label: '律动与重拍',
+    labelKey: 'moves.catGroove',
     badgeClass: 'bg-emerald-500/12 text-emerald-300 border-emerald-400/25',
   },
   'history-contrast': {
-    label: '同名辨析',
+    labelKey: 'moves.catContrast',
     badgeClass: 'bg-rose-500/12 text-rose-300 border-rose-400/25',
   },
 };
@@ -52,9 +54,16 @@ const STEP_LABELS = [
   '4', 'e', '&', 'a',
 ];
 
-function getInitialVideoSource(comp: MoveComparison): 'bilibili' | 'youtube' {
-  if (comp.videos.bilibili?.bvid) return 'bilibili';
-  if (comp.videos.youtube?.videoId) return 'youtube';
+function getInitialVideoSource(comp: MoveComparison, lang: Lang): 'bilibili' | 'youtube' {
+  const hasBili = Boolean(comp.videos.bilibili?.bvid);
+  const hasYt = Boolean(comp.videos.youtube?.videoId);
+  if (lang === 'en') {
+    if (hasYt) return 'youtube';
+    if (hasBili) return 'bilibili';
+    return 'youtube';
+  }
+  if (hasBili) return 'bilibili';
+  if (hasYt) return 'youtube';
   return 'bilibili';
 }
 
@@ -66,11 +75,19 @@ interface ComparisonCardProps {
 }
 
 function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: ComparisonCardProps) {
+  const { lang, t } = useLanguage();
   const hasBili = Boolean(comp.videos.bilibili?.bvid);
   const hasYt = Boolean(comp.videos.youtube?.videoId);
 
-  const [source, setSource] = useState<'bilibili' | 'youtube'>(() => getInitialVideoSource(comp));
+  const [source, setSource] = useState<'bilibili' | 'youtube'>(() =>
+    getInitialVideoSource(comp, lang),
+  );
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSource(getInitialVideoSource(comp, lang));
+    setLoadedKey(null);
+  }, [lang, moveId, comp.styleId, hasBili, hasYt]);
 
   const effectiveSource: 'bilibili' | 'youtube' =
     source === 'bilibili' && !hasBili && hasYt
@@ -123,7 +140,7 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
       {/* Top family color bar */}
       <div className="h-1 w-full" style={{ backgroundColor: familyColor }} />
 
-      <div className="flex flex-1 flex-col gap-4 p-5">
+      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
         {/* Card header */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
@@ -149,13 +166,13 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
         <div className="space-y-3 rounded-xl border border-white/[0.06] bg-[#171B25]/80 p-3.5 text-sm">
           <div>
             <div className="mb-1 text-[11px] font-semibold tracking-wider text-white/45 uppercase">
-              身体发力 · Body Mechanics
+              {t('moves.bodyMechanicsLabel')}
             </div>
             <p className="leading-relaxed text-[#E4DFD3]/90">{comp.bodyMechanics}</p>
           </div>
           <div className="border-t border-white/[0.06] pt-3">
             <div className="mb-1 text-[11px] font-semibold tracking-wider text-white/45 uppercase">
-              音乐性 · Musicality
+              {t('moves.musicalityLabel')}
             </div>
             <p className="leading-relaxed text-[#C9CDD6]">{comp.musicality}</p>
           </div>
@@ -163,36 +180,36 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
 
         {/* Video player section */}
         <div className="mt-auto space-y-2.5 pt-1">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex rounded-lg border border-white/10 bg-[#0B0D13] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setSource('bilibili')}
                 disabled={!hasBili && hasYt}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium transition-colors ${
                   effectiveSource === 'bilibili'
                     ? 'bg-white/12 text-[#F4F1EA]'
                     : 'text-white/50 hover:text-white/80 disabled:cursor-not-allowed disabled:opacity-35'
                 }`}
               >
-                B站
+                {t('sheet.biliTab')}
               </button>
               <button
                 type="button"
                 onClick={() => setSource('youtube')}
                 disabled={!hasYt && hasBili}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium transition-colors ${
                   effectiveSource === 'youtube'
                     ? 'bg-white/12 text-[#F4F1EA]'
                     : 'text-white/50 hover:text-white/80 disabled:cursor-not-allowed disabled:opacity-35'
                 }`}
               >
-                YouTube
+                {t('sheet.ytTab')}
               </button>
             </div>
             {activeClipStatus === 'candidate' && hasActiveClip && (
               <span className="rounded-full border border-amber-400/25 bg-amber-500/10 px-2 py-0.5 text-[10px] text-amber-200/90">
-                AI 初筛候选 · 欢迎校准时间戳
+                {t('sheet.videoCandidateFull')}
               </span>
             )}
           </div>
@@ -242,7 +259,9 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
                       {activeClipTitle}
                     </div>
                     <div className="text-[11px] text-white/50">
-                      点击加载 {effectiveSource === 'bilibili' ? 'B站' : 'YouTube'} 播放器
+                      {t('sheet.clickLoadPlayerShort', {
+                        platform: effectiveSource === 'bilibili' ? t('sheet.biliTab') : t('sheet.ytTab'),
+                      })}
                     </div>
                   </div>
                 </button>
@@ -250,23 +269,23 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-4 text-center">
                 <Search className="h-6 w-6 text-white/35" />
-                <p className="text-xs text-white/60">暂无直链视频片段，可直接检索参考演示</p>
+                <p className="text-xs text-white/60">{t('sheet.noDirectVideoShort')}</p>
                 <div className="flex flex-wrap justify-center gap-2">
                   <a
                     href={biliSearchUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#F4F1EA] transition-colors hover:bg-white/10"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#F4F1EA] transition-colors hover:bg-white/10"
                   >
-                    搜 B站 <ExternalLink className="h-3 w-3" />
+                    {t('sheet.searchBili')} <ExternalLink className="h-3 w-3" />
                   </a>
                   <a
                     href={ytSearchUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#F4F1EA] transition-colors hover:bg-white/10"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#F4F1EA] transition-colors hover:bg-white/10"
                   >
-                    搜 YouTube <ExternalLink className="h-3 w-3" />
+                    {t('sheet.searchYt')} <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
               </div>
@@ -283,7 +302,7 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#F4F1EA]"
                 >
-                  去 B站打开 <ExternalLink className="h-3 w-3" />
+                  {t('sheet.openOnBili')} <ExternalLink className="h-3 w-3" />
                 </a>
               ) : (
                 <a
@@ -292,7 +311,7 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#F4F1EA]"
                 >
-                  B站搜索 <Search className="h-3 w-3" />
+                  {t('sheet.searchBiliLink')} <Search className="h-3 w-3" />
                 </a>
               )}
               {hasYt ? (
@@ -302,7 +321,7 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#F4F1EA]"
                 >
-                  去 YouTube 打开 <ExternalLink className="h-3 w-3" />
+                  {t('sheet.openOnYt')} <ExternalLink className="h-3 w-3" />
                 </a>
               ) : (
                 <a
@@ -311,7 +330,7 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#F4F1EA]"
                 >
-                  YouTube 搜索 <Search className="h-3 w-3" />
+                  {t('sheet.searchYtLink')} <Search className="h-3 w-3" />
                 </a>
               )}
             </div>
@@ -329,6 +348,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
   onViewInAtlas,
   groovePlayer,
 }) => {
+  const { isEn, t } = useLanguage();
   const [perspective, setPerspective] = useState<'beginner' | 'veteran'>('beginner');
   const [selectedPresetByMove, setSelectedPresetByMove] = useState<Record<string, GroovePresetId>>({});
 
@@ -356,7 +376,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
   if (!activeMove) {
     return (
       <div className="mx-auto max-w-4xl px-6 py-16 text-center text-white/60">
-        暂无动作对照数据。
+        {t('moves.empty')}
       </div>
     );
   }
@@ -393,23 +413,23 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
   const catMeta = CATEGORY_META[activeMove.category];
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 overflow-x-hidden px-3 py-4 pb-8 md:space-y-8 md:px-6 md:py-8 lg:px-8">
       {/* Gallery Header */}
       <header className="space-y-2">
         <div className="flex items-center gap-2 text-xs tracking-[0.2em] text-amber-300/80 uppercase">
           <Layers className="h-3.5 w-3.5" />
-          Move DNA Lab · 同源动作对照台
+          {t('moves.headerKicker')}
         </div>
         <h1 className="font-editorial text-2xl font-medium tracking-tight text-[#F4F1EA] sm:text-3xl">
-          同一个动作，在不同鼓点下长出不同身体
+          {t('moves.headerTitle')}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-white/60">
-          挑选一组动作基因，切换鼓点节拍器听重拍位置，并排对照不同舞种的发力逻辑、音乐性与教学片段。
+          {t('moves.headerSub')}
         </p>
       </header>
 
       {/* Move Selector Strip */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="-mx-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3 pb-1 md:mx-0 md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
         {data.moves.map((move) => {
           const isSelected = move.id === activeMove.id;
           const meta = CATEGORY_META[move.category];
@@ -418,7 +438,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
               key={move.id}
               type="button"
               onClick={() => onSelectMove(move.id)}
-              className={`group flex flex-col items-start gap-2 rounded-2xl border p-4 text-left transition-all ${
+              className={`group flex w-[78vw] max-w-[290px] shrink-0 snap-start flex-col items-start gap-2 rounded-2xl border p-3.5 text-left transition-all md:w-auto md:max-w-none md:shrink md:p-4 ${
                 isSelected
                   ? 'border-amber-400/45 bg-[#171B25] shadow-[0_0_24px_rgba(232,176,75,0.08)]'
                   : 'border-white/10 bg-[#121622]/80 hover:border-white/25 hover:bg-[#171B25]/70'
@@ -428,10 +448,10 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                 <span
                   className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${meta.badgeClass}`}
                 >
-                  {meta.label}
+                  {t(meta.labelKey)}
                 </span>
                 <span className="text-[11px] text-white/45">
-                  {move.styleIds.length} 舞种
+                  {t('moves.stylesCount', { count: move.styleIds.length })}
                 </span>
               </div>
               <div className="font-editorial text-base font-medium leading-snug text-[#F4F1EA] group-hover:text-amber-100">
@@ -446,19 +466,21 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
       </div>
 
       {/* Active Move Stage */}
-      <section className="space-y-6 rounded-3xl border border-white/10 bg-[#121622]/90 p-5 sm:p-8">
+      <section className="space-y-5 rounded-2xl border border-white/10 bg-[#121622]/90 p-4 sm:space-y-6 sm:rounded-3xl sm:p-8">
         {/* Title & CTA Row */}
-        <div className="flex flex-col gap-4 border-b border-white/10 pb-6 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex flex-col gap-4 border-b border-white/10 pb-5 sm:pb-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${catMeta.badgeClass}`}
               >
-                {catMeta.label}
+                {t(catMeta.labelKey)}
               </span>
-              <span className="text-xs tracking-wide text-white/45">
-                {activeMove.enTitle}
-              </span>
+              {!isEn && (
+                <span className="text-xs tracking-wide text-white/45">
+                  {activeMove.enTitle}
+                </span>
+              )}
             </div>
             <h2 className="font-editorial text-2xl font-medium text-[#F4F1EA] sm:text-3xl">
               {activeMove.title}
@@ -470,44 +492,44 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
           <button
             type="button"
             onClick={() => onViewInAtlas(activeMove.styleIds)}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-amber-400/35 bg-amber-500/12 px-4 py-2.5 text-sm font-medium text-amber-200 transition-colors hover:bg-amber-500/20"
+            className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-amber-400/35 bg-amber-500/12 px-4 py-2.5 text-sm font-medium text-amber-200 transition-colors hover:bg-amber-500/20 sm:w-auto"
           >
             <MapPin className="h-4 w-4" />
-            在谱系图中高亮这些舞种
+            {t('moves.highlightOnGlobe')}
           </button>
         </div>
 
         {/* Beginner / Veteran Toggle Panel */}
-        <div className="space-y-3 rounded-2xl border border-white/10 bg-[#171B25] p-4 sm:p-5">
+        <div className="space-y-3 rounded-2xl border border-white/10 bg-[#171B25] p-3.5 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex rounded-xl border border-white/10 bg-[#0B0D13] p-1">
+            <div className="flex w-full overflow-hidden rounded-xl border border-white/10 bg-[#0B0D13] p-1 sm:inline-flex sm:w-auto">
               <button
                 type="button"
                 onClick={() => setPerspective('beginner')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+                className={`inline-flex min-h-[40px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:flex-none sm:px-3 sm:text-sm ${
                   perspective === 'beginner'
                     ? 'bg-white/12 text-[#F4F1EA]'
                     : 'text-white/50 hover:text-white/80'
                 }`}
               >
-                <Sparkles className="h-3.5 w-3.5" />
-                初学者人话解读
+                <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{t('moves.beginnerTab')}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setPerspective('veteran')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+                className={`inline-flex min-h-[40px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:flex-none sm:px-3 sm:text-sm ${
                   perspective === 'veteran'
                     ? 'bg-amber-500/18 text-amber-200'
                     : 'text-white/50 hover:text-white/80'
                 }`}
               >
-                <BookOpen className="h-3.5 w-3.5" />
-                资深舞者解剖 / 音乐学解析
+                <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{t('moves.veteranTab')}</span>
               </button>
             </div>
             <span className="text-xs text-white/40">
-              {perspective === 'beginner' ? '先抓体感与重拍直觉' : '深入重心轴线、切分与谱系语义'}
+              {perspective === 'beginner' ? t('moves.beginnerHint') : t('moves.veteranHint')}
             </span>
           </div>
           <p className="text-sm leading-7 text-[#EAE5DA]/90 sm:text-[15px]">
@@ -517,11 +539,11 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
 
         {/* Interactive Groove Rhythm Strip */}
         {activePresetMeta && (
-          <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0B0D13]/90 p-4 sm:p-5">
+          <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0B0D13]/90 p-3.5 sm:p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2 text-sm font-medium text-[#F4F1EA]">
                 <Radio className="h-4 w-4 text-amber-300" />
-                互动鼓点对照 · Groove Sequencer
+                {t('moves.grooveStripTitle')}
               </div>
               <div className="flex flex-wrap gap-2">
                 {movePresets.map((presetId) => {
@@ -541,7 +563,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                           groovePlayer.play(presetId, p.defaultBpm);
                         }
                       }}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                      className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                         active
                           ? 'border-white/30 bg-white/12 text-[#F4F1EA]'
                           : 'border-white/10 bg-white/[0.03] text-white/55 hover:border-white/20 hover:text-white/85'
@@ -551,7 +573,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                         className={`h-2 w-2 rounded-full ${playing ? 'animate-pulse' : ''}`}
                         style={{ backgroundColor: p.color }}
                       />
-                      {p.name}
+                      {isEn ? p.enName : p.name}
                     </button>
                   );
                 })}
@@ -566,7 +588,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                   onClick={() => groovePlayer.toggle(activePresetMeta.id, displayBpm)}
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-[#0B0D13] shadow-lg transition-transform hover:scale-105 active:scale-95"
                   style={{ backgroundColor: activePresetMeta.color }}
-                  aria-label={isThisPresetPlaying ? '暂停鼓点' : '播放鼓点'}
+                  aria-label={isThisPresetPlaying ? t('moves.pauseBeat') : t('moves.playBeat')}
                 >
                   {isThisPresetPlaying ? (
                     <Pause className="h-5 w-5 fill-current" />
@@ -576,11 +598,15 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                 </button>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium text-[#F4F1EA]">{activePresetMeta.name}</span>
-                    <span className="text-xs text-white/45">{activePresetMeta.enName}</span>
+                    <span className="font-medium text-[#F4F1EA]">
+                      {isEn ? activePresetMeta.enName : activePresetMeta.name}
+                    </span>
+                    {!isEn && (
+                      <span className="text-xs text-white/45">{activePresetMeta.enName}</span>
+                    )}
                   </div>
                   <p className="text-xs leading-relaxed text-white/60">
-                    {activePresetMeta.description}
+                    {isEn ? activePresetMeta.enDescription : activePresetMeta.description}
                   </p>
                 </div>
               </div>
@@ -588,10 +614,12 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
               <div className="flex flex-wrap items-center gap-3 sm:shrink-0">
                 <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/20 bg-amber-500/10 px-2.5 py-1 text-xs text-amber-200">
                   <Volume2 className="h-3.5 w-3.5" />
-                  {activePresetMeta.accentLabel}
+                  {isEn ? activePresetMeta.enAccentLabel : activePresetMeta.accentLabel}
                 </span>
                 <label className="flex items-center gap-2 text-xs text-white/65">
-                  <span className="font-mono text-[#F4F1EA]">{displayBpm} BPM</span>
+                  <span className="font-mono text-[#F4F1EA]">
+                    {t('moves.bpmLabel', { bpm: displayBpm })}
+                  </span>
                   <input
                     type="range"
                     min={activePresetMeta.bpmRange[0]}
@@ -611,8 +639,8 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
               </div>
             </div>
 
-            {/* 16-Step Animated Beat Visualizer */}
-            <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-16">
+            {/* 16-Step Animated Beat Visualizer (2x8 on mobile, 1x16 on sm+) */}
+            <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-[repeat(16,minmax(0,1fr))]">
               {STEP_LABELS.map((label, idx) => {
                 const isAccent = activePresetMeta.accentSteps.includes(idx);
                 const isDownbeat = idx % 4 === 0;
@@ -621,7 +649,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                 return (
                   <div
                     key={idx}
-                    className={`relative flex flex-col items-center justify-center rounded-lg border py-2.5 transition-all duration-75 ${
+                    className={`relative flex min-h-[42px] flex-col items-center justify-center rounded-lg border py-2 transition-all duration-75 ${
                       isCurrent
                         ? isAccent
                           ? 'scale-[1.04] border-amber-300 bg-amber-400/35 shadow-[0_0_16px_rgba(245,158,11,0.45)]'
@@ -665,9 +693,9 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
         {/* Side-by-Side Comparison Cards */}
         <div className="space-y-3">
           <h3 className="font-editorial text-xl font-medium text-[#F4F1EA]">
-            多舞种并排对照（{activeMove.comparisons.length}）
+            {t('moves.comparisonsTitle', { count: activeMove.comparisons.length })}
           </h3>
-          <div className={`grid gap-5 ${comparisonGridClass}`}>
+          <div className={`grid gap-4 sm:gap-5 ${comparisonGridClass}`}>
             {activeMove.comparisons.map((comp) => {
               const styleNode = styleMap.get(comp.styleId);
               const family = styleNode ? familyMap.get(styleNode.family) : undefined;
@@ -677,7 +705,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                   moveId={activeMove.id}
                   comp={comp}
                   familyColor={family?.color ?? '#E8B04B'}
-                  familyName={family?.name ?? '舞种对照'}
+                  familyName={family?.name ?? t('moves.fallbackFamily')}
                 />
               );
             })}
@@ -688,7 +716,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
         {matchedSources.length > 0 && (
           <footer className="border-t border-white/10 pt-5">
             <div className="mb-2.5 text-xs font-semibold tracking-wider text-white/45 uppercase">
-              参考资料 · Sources
+              {t('moves.sourcesTitle')}
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {matchedSources.map((src) => (
@@ -708,7 +736,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                       target="_blank"
                       rel="noreferrer"
                       className="shrink-0 text-amber-300/80 hover:text-amber-200"
-                      aria-label={`打开 ${src.title}`}
+                      aria-label={t('sheet.openSourceAria', { title: src.title })}
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>

@@ -20,6 +20,7 @@ import type {
   StyleNode,
 } from '../types/atlas';
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
+import { useLanguage } from '../i18n/LanguageContext';
 import { computeRadialSatellites, type ViewportBounds } from '../utils/labelLayout';
 
 export type GlobeFocus =
@@ -108,8 +109,8 @@ function truncateText(text: string, maxLen: number): string {
   return `${text.slice(0, Math.max(1, maxLen - 1))}…`;
 }
 
-function shortCityLabel(city?: string): string {
-  if (!city) return '未知城市';
+function shortCityLabel(city: string | undefined, fallback: string): string {
+  if (!city) return fallback;
   // Keep concise first segment if formatted as "曼哈顿 · Manhattan"
   const parts = city.split('·').map((s) => s.trim()).filter(Boolean);
   return parts[0] ?? city;
@@ -123,7 +124,11 @@ function estimateTextWidth(text: string): number {
   return w;
 }
 
-function getVideoAvailabilityBadge(style: StyleNode, moves: MoveDNA[]): string {
+function getVideoAvailabilityBadge(
+  style: StyleNode,
+  moves: MoveDNA[],
+  labels: { both: string; bili: string; yt: string; missing: string },
+): string {
   let hasBili = Boolean(style.videos?.bilibili?.bvid);
   let hasYt = Boolean(style.videos?.youtube?.videoId);
 
@@ -137,10 +142,10 @@ function getVideoAvailabilityBadge(style: StyleNode, moves: MoveDNA[]): string {
     }
   }
 
-  if (hasBili && hasYt) return 'B站/YT';
-  if (hasBili) return 'B站';
-  if (hasYt) return 'YT';
-  return '搜片';
+  if (hasBili && hasYt) return labels.both;
+  if (hasBili) return labels.bili;
+  if (hasYt) return labels.yt;
+  return labels.missing;
 }
 
 function resolveClusterStyles(
@@ -211,6 +216,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
   onCloseFocus,
   groovePlayer,
 }) => {
+  const { isEn, t } = useLanguage();
   const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
@@ -280,8 +286,8 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       return (
         <img
           src={p.photo}
-          alt={p.cnName ? `${p.name}（${p.cnName}）` : p.name}
-          title={p.photoCredit ? `图片来源：${p.photoCredit}` : p.name}
+          alt={p.cnName && !isEn ? `${p.name} (${p.cnName})` : p.name}
+          title={p.photoCredit ? `${t('constellation.photoCreditPrefix')}${p.photoCredit}` : p.name}
           loading="lazy"
           onError={() => markPhotoFailed(p.photo!)}
           className={`${sizeClass} shrink-0 border border-amber-300/40 object-cover object-top`}
@@ -308,10 +314,10 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
 
     if (isMobile) {
       return (
-        <div className="pointer-events-none absolute inset-0 z-20">
+        <div className="pointer-events-none absolute inset-0 z-40">
           <style>{CONSTELLATION_STYLES}</style>
-          <div className="pointer-events-auto fixed inset-x-2 bottom-2 z-30 max-h-[40vh] overflow-y-auto rounded-2xl border border-white/14 bg-[#0b0f1a]/95 p-3 shadow-2xl backdrop-blur-xl">
-            <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[42vh] overflow-y-auto rounded-t-2xl border-t border-x border-white/14 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
+            <div className="mb-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 min-w-0">
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-300" />
                 <span className="truncate text-xs font-semibold text-museum-ink">{cityName}</span>
@@ -322,10 +328,10 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
               <button
                 type="button"
                 onClick={onCloseFocus}
-                aria-label="关闭聚焦"
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-museum-muted cursor-pointer"
+                aria-label={t('constellation.closeFocus')}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-museum-muted cursor-pointer"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -336,7 +342,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                     key={st.id}
                     type="button"
                     onClick={() => onNavigateFocus({ type: 'style', styleId: st.id })}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-2.5 py-1.5 text-[11px] text-museum-ink cursor-pointer"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1.5 text-[11.5px] text-museum-ink cursor-pointer"
                   >
                     <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
                     <span className="font-mono text-[10px] text-museum-muted">{st.year}</span>
@@ -424,13 +430,13 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
             </span>
             <span className="whitespace-nowrap text-[9.5px] text-museum-muted">
               {countryName ? `${countryName} · ` : ''}
-              {cityStyles.length} 个舞种
+              {t('constellation.stylesCountBadge', { count: cityStyles.length })}
             </span>
           </div>
           <button
             type="button"
             onClick={onCloseFocus}
-            aria-label="收起城市展开"
+            aria-label={t('constellation.collapseCity')}
             className="ml-1 flex h-5 w-5 items-center justify-center rounded-full border border-white/15 bg-white/5 text-museum-muted transition-colors hover:border-white/30 hover:text-museum-ink cursor-pointer"
           >
             <X className="h-3 w-3" />
@@ -455,7 +461,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 animation: `satPopIn 320ms cubic-bezier(0.16, 1, 0.3, 1) ${idx * 32}ms both`,
               }}
               className="pointer-events-auto group absolute flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0c111d]/90 px-2.5 text-left shadow-[0_8px_24px_rgba(0,0,0,0.52)] backdrop-blur-md transition-colors hover:border-amber-300/60 hover:bg-[#141b2e]/95 cursor-pointer"
-              title={`${st.year} ${st.title} — 点击展开舞种维度`}
+              title={t('constellation.styleTitleHint', { year: st.year, title: st.title })}
             >
               <span
                 className="h-2 w-2 shrink-0 rounded-full shadow-sm"
@@ -485,7 +491,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       : 0;
 
     // Build up to 8 categorized dimension satellites
-    const videoBadge = getVideoAvailabilityBadge(style, data.moves ?? []);
+    const videoBadge = getVideoAvailabilityBadge(style, data.moves ?? [], {
+      both: t('constellation.videoReadyBoth'),
+      bili: t('constellation.videoReadyBili'),
+      yt: t('constellation.videoReadyYt'),
+      missing: t('constellation.videoMissing'),
+    });
     const descriptors: SatelliteDescriptor[] = [
       {
         id: 'sat-video',
@@ -493,14 +504,14 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
         width: 158,
         height: 36,
         badge: videoBadge,
-        label: '播放现场视频',
+        label: t('constellation.playVideo'),
       },
       {
         id: 'sat-encyclopedia',
         kind: 'encyclopedia',
         width: 122,
         height: 34,
-        label: '完整词条',
+        label: t('constellation.fullEntry'),
       },
     ];
 
@@ -510,7 +521,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       (p) => pioneerIdSet.has(p.id) || (p.styleIds ?? []).includes(style.id),
     );
     for (const p of matchedPioneers.slice(0, 2)) {
-      const displayName = truncateText(p.cnName || p.name, 12);
+      const displayName = truncateText(isEn ? p.name : p.cnName || p.name, 14);
       const w = Math.round(Math.min(168, Math.max(118, estimateTextWidth(displayName) + 46)));
       descriptors.push({
         id: `sat-pioneer-${p.id}`,
@@ -598,9 +609,11 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
     }
     rawConnections.sort((a, b) => Number(b.crossCity) - Number(a.crossCity));
     const remainingSlots = Math.max(0, 8 - descriptors.length);
+    const unknownCity = t('constellation.unknownCity');
     for (const conn of rawConnections.slice(0, Math.min(2, remainingSlots))) {
       const text = `${conn.direction === 'out' ? '→' : '←'} ${shortCityLabel(
         conn.other.geo?.city,
+        unknownCity,
       )} · ${truncateText(conn.other.title, 10)}`;
       const w = Math.round(Math.min(188, Math.max(132, estimateTextWidth(text) + 28)));
       descriptors.push({
@@ -619,9 +632,9 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
 
     if (isMobile) {
       return (
-        <div className="pointer-events-none absolute inset-0 z-20">
+        <div className="pointer-events-none absolute inset-0 z-40">
           <style>{CONSTELLATION_STYLES}</style>
-          <div className="pointer-events-auto fixed inset-x-2 bottom-2 z-30 max-h-[44vh] overflow-y-auto rounded-2xl border border-white/14 bg-[#0b0f1a]/95 p-3 shadow-2xl backdrop-blur-xl space-y-2.5">
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[42vh] overflow-y-auto rounded-t-2xl border-t border-x border-white/14 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -635,14 +648,14 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                   </span>
                 </div>
                 <div className="mt-0.5 flex items-center gap-2 text-[10.5px] text-museum-muted">
-                  <span>{style.geo?.city ?? '未知城市'}</span>
+                  <span>{style.geo?.city ?? unknownCity}</span>
                   {clusterId && sameCityCount > 1 && (
                     <button
                       type="button"
                       onClick={() => onNavigateFocus({ type: 'city', clusterId })}
                       className="text-amber-300 underline-offset-2 hover:underline cursor-pointer"
                     >
-                      ← 同城 ({sameCityCount})
+                      {t('constellation.sameCityShort', { count: sameCityCount })}
                     </button>
                   )}
                 </div>
@@ -650,10 +663,10 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
               <button
                 type="button"
                 onClick={onCloseFocus}
-                aria-label="关闭舞种聚焦"
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-museum-muted cursor-pointer"
+                aria-label={t('constellation.closeStyleFocus')}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-museum-muted cursor-pointer"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -664,7 +677,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                       key={sat.id}
                       type="button"
                       onClick={() => onOpenDetailSheet('video', style.id)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-500/18 px-3 py-1.5 text-[11px] font-medium text-amber-100 cursor-pointer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-500/18 px-3 py-1.5 text-[11px] font-medium text-amber-100 cursor-pointer"
                     >
                       <Play className="h-3 w-3 fill-current" />
                       <span>{sat.label}</span>
@@ -680,7 +693,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                       key={sat.id}
                       type="button"
                       onClick={() => onOpenDetailSheet('encyclopedia', style.id)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.08] px-3 py-1.5 text-[11px] text-museum-ink cursor-pointer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.08] px-3 py-1.5 text-[11px] text-museum-ink cursor-pointer"
                     >
                       <BookOpen className="h-3 w-3 text-slate-300" />
                       <span>{sat.label}</span>
@@ -695,10 +708,10 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                       onClick={() =>
                         onNavigateFocus({ type: 'pioneer', pioneerId: sat.pioneer.id })
                       }
-                      className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-100 cursor-pointer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-500/10 px-3 py-1 text-[11px] text-amber-100 cursor-pointer"
                     >
                       {renderAvatar(sat.pioneer, 'h-4 w-4 rounded-full', 'text-[8px]')}
-                      <span>{truncateText(sat.pioneer.cnName || sat.pioneer.name, 12)}</span>
+                      <span>{truncateText(isEn ? sat.pioneer.name : sat.pioneer.cnName || sat.pioneer.name, 14)}</span>
                     </button>
                   );
                 }
@@ -711,7 +724,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                   return (
                     <div
                       key={sat.id}
-                      className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-100"
+                      className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] text-emerald-100"
                     >
                       <button
                         type="button"
@@ -719,11 +732,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                         className="inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Music className="h-3 w-3 text-emerald-300" />
-                        <span>{truncateText(sat.music.title, 12)}</span>
+                        <span>{truncateText(sat.music.title, 14)}</span>
                       </button>
                       {hasGroove && (
                         <button
                           type="button"
+                          aria-label={isPlaying ? t('constellation.stopGrooveAria') : t('constellation.previewGrooveAria')}
                           onClick={(e) => {
                             e.stopPropagation();
                             groovePlayer.toggle(
@@ -731,12 +745,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                               GROOVE_PRESETS[sat.music.groovePreset!].defaultBpm,
                             );
                           }}
-                          className="ml-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400/25 text-emerald-100 cursor-pointer"
+                          className="ml-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/25 text-emerald-100 cursor-pointer"
                         >
                           {isPlaying ? (
-                            <Square className="h-2 w-2 fill-current" />
+                            <Square className="h-2.5 w-2.5 fill-current" />
                           ) : (
-                            <Play className="h-2 w-2 fill-current ml-0.5" />
+                            <Play className="h-2.5 w-2.5 fill-current ml-0.5" />
                           )}
                         </button>
                       )}
@@ -749,10 +763,10 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                       key={sat.id}
                       type="button"
                       onClick={() => onNavigateFocus({ type: 'move', moveId: sat.move.id })}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/35 bg-purple-500/12 px-2.5 py-1 text-[11px] text-purple-100 cursor-pointer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-purple-400/35 bg-purple-500/12 px-3 py-1 text-[11px] text-purple-100 cursor-pointer"
                     >
                       <Layers className="h-3 w-3 text-purple-300" />
-                      <span>{truncateText(sat.move.title, 12)}</span>
+                      <span>{truncateText(sat.move.title, 14)}</span>
                     </button>
                   );
                 }
@@ -761,12 +775,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                     key={sat.id}
                     type="button"
                     onClick={() => onNavigateFocus({ type: 'style', styleId: sat.other.id })}
-                    className="inline-flex items-center gap-1 rounded-full border border-sky-400/30 bg-sky-500/10 px-2.5 py-1 text-[11px] text-sky-100 cursor-pointer"
+                    className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-[11px] text-sky-100 cursor-pointer"
                   >
                     <span>{sat.direction === 'out' ? '→' : '←'}</span>
-                    <span>{shortCityLabel(sat.other.geo?.city)}</span>
+                    <span>{shortCityLabel(sat.other.geo?.city, unknownCity)}</span>
                     <span className="opacity-70">·</span>
-                    <span>{truncateText(sat.other.title, 10)}</span>
+                    <span>{truncateText(sat.other.title, 12)}</span>
                   </button>
                 );
               })}
@@ -866,13 +880,13 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 </span>
               </div>
               <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-museum-muted">
-                <span className="truncate">{style.geo?.city ?? '未知城市'}</span>
+                <span className="truncate">{style.geo?.city ?? unknownCity}</span>
               </div>
             </div>
             <button
               type="button"
               onClick={onCloseFocus}
-              aria-label="收起舞种"
+              aria-label={t('constellation.collapseStyle')}
               className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-museum-muted hover:border-white/30 hover:text-museum-ink cursor-pointer"
             >
               <X className="h-3 w-3" />
@@ -885,7 +899,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
               className="mt-1.5 inline-flex items-center gap-1 self-start rounded-full border border-amber-300/25 bg-amber-500/10 px-2 py-0.5 text-[9.5px] text-amber-200 transition-colors hover:border-amber-300/50 hover:bg-amber-500/18 cursor-pointer"
             >
               <ArrowLeft className="h-2.5 w-2.5" />
-              <span>同城其他舞种 ({sameCityCount})</span>
+              <span>{t('constellation.sameCityStyles', { count: sameCityCount })}</span>
             </button>
           )}
         </div>
@@ -944,12 +958,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 type="button"
                 onClick={() => onNavigateFocus({ type: 'pioneer', pioneerId: sat.pioneer.id })}
                 style={animStyle}
-                title={`${sat.pioneer.name} — 点击聚焦人物`}
+                title={t('constellation.pioneerTitleHint', { name: sat.pioneer.name })}
                 className="pointer-events-auto group absolute flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-[#0e121e]/92 pl-1.5 pr-2.5 text-left text-[11px] text-amber-100 shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors hover:border-amber-300/70 hover:bg-[#181f30] cursor-pointer"
               >
                 {renderAvatar(sat.pioneer, 'h-5 w-5 rounded-full', 'text-[8.5px]')}
                 <span className="truncate font-medium">
-                  {sat.pioneer.cnName || sat.pioneer.name}
+                  {isEn ? sat.pioneer.name : sat.pioneer.cnName || sat.pioneer.name}
                 </span>
               </button>
             );
@@ -974,7 +988,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 <button
                   type="button"
                   onClick={() => onNavigateFocus({ type: 'music', musicId: sat.music.id })}
-                  title={`${sat.music.title} — 点击按音乐反查全球城市`}
+                  title={t('constellation.musicTitleHint', { title: sat.music.title })}
                   className="flex min-w-0 flex-1 items-center gap-1.5 text-left cursor-pointer"
                 >
                   <Music className="h-3 w-3 shrink-0 text-emerald-300" />
@@ -986,7 +1000,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 {hasGroove && (
                   <button
                     type="button"
-                    aria-label={isPlaying ? '停止律动' : '试听律动'}
+                    aria-label={isPlaying ? t('constellation.stopGrooveAria') : t('constellation.previewGrooveAria')}
                     onClick={(e) => {
                       e.stopPropagation();
                       groovePlayer.toggle(
@@ -1018,7 +1032,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 type="button"
                 onClick={() => onNavigateFocus({ type: 'move', moveId: sat.move.id })}
                 style={animStyle}
-                title={`动作基因：${sat.move.title}`}
+                title={t('constellation.moveTitleHint', { title: sat.move.title })}
                 className="pointer-events-auto group absolute flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-[#120f21]/92 px-2.5 text-left text-[11px] font-medium text-purple-100 shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors hover:border-purple-300/75 hover:bg-[#1e1736] cursor-pointer"
               >
                 <Layers className="h-3.5 w-3.5 shrink-0 text-purple-300" />
@@ -1041,7 +1055,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 {sat.direction === 'out' ? '→' : '←'}
               </span>
               <span className="shrink-0 text-[10px] text-sky-200/80">
-                {shortCityLabel(sat.other.geo?.city)}
+                {shortCityLabel(sat.other.geo?.city, unknownCity)}
               </span>
               <span className="shrink-0 opacity-50">·</span>
               <span className="truncate font-medium">{sat.other.title}</span>
@@ -1115,12 +1129,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 {isPlaying ? (
                   <>
                     <Square className="h-3 w-3 fill-current" />
-                    <span>停止</span>
+                    <span>{t('constellation.stopGroove')}</span>
                   </>
                 ) : (
                   <>
                     <Play className="h-3 w-3 fill-current" />
-                    <span>试听鼓点</span>
+                    <span>{t('constellation.previewGroove')}</span>
                   </>
                 )}
               </button>
@@ -1128,8 +1142,8 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
             <button
               type="button"
               onClick={onCloseFocus}
-              aria-label="关闭音乐聚焦"
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-museum-muted transition-colors hover:border-white/30 hover:text-museum-ink cursor-pointer"
+              aria-label={t('constellation.closeMusicFocus')}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-museum-muted transition-colors hover:border-white/30 hover:text-museum-ink cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -1139,7 +1153,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
         {/* Linked Styles & Cities strip */}
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-0.5 text-[10px] text-museum-muted">
-            驱动 {linkedStyles.length} 个舞种：
+            {t('constellation.drivenStyles', { count: linkedStyles.length })}
           </span>
           {linkedStyles.map((st) => {
             const stColor = familyById.get(st.family)?.color ?? '#E8B04B';
@@ -1148,10 +1162,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 key={st.id}
                 type="button"
                 onClick={() => onNavigateFocus({ type: 'style', styleId: st.id })}
-                className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[10.5px] text-museum-ink transition-colors hover:border-amber-300/50 hover:bg-white/[0.1] cursor-pointer"
+                className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[10.5px] text-museum-ink transition-colors hover:border-amber-300/50 hover:bg-white/[0.1] sm:min-h-0 cursor-pointer"
               >
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: stColor }} />
-                <span className="text-amber-200/80">{shortCityLabel(st.geo?.city)}</span>
+                <span className="text-amber-200/80">
+                  {shortCityLabel(st.geo?.city, t('constellation.unknownCity'))}
+                </span>
                 <span className="text-museum-muted">·</span>
                 <span>{st.title}</span>
               </button>
@@ -1163,9 +1179,9 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
 
     if (isMobile) {
       return (
-        <div className="pointer-events-none absolute inset-0 z-20">
+        <div className="pointer-events-none absolute inset-0 z-40">
           <style>{CONSTELLATION_STYLES}</style>
-          <div className="pointer-events-auto fixed inset-x-2 bottom-2 z-30 max-h-[42vh] overflow-y-auto rounded-2xl border border-emerald-400/30 bg-[#0b0f1a]/95 p-3 shadow-2xl backdrop-blur-xl">
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[42vh] overflow-y-auto rounded-t-2xl border-t border-x border-emerald-400/30 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
             {dockContent}
           </div>
         </div>
@@ -1209,12 +1225,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 text-[10px] text-amber-200/85">
                 <User className="h-3 w-3" />
-                <span>关键人物 · Pioneer</span>
+                <span>{t('constellation.bioHint')}</span>
               </div>
               <h3 className="mt-0.5 text-sm font-semibold leading-snug text-museum-ink">
                 {pioneer.name}
               </h3>
-              {pioneer.cnName && (
+              {pioneer.cnName && !isEn && (
                 <p className="text-xs text-amber-200/90 leading-tight">{pioneer.cnName}</p>
               )}
               <p className="mt-0.5 text-[10px] text-museum-muted">
@@ -1225,8 +1241,8 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
           <button
             type="button"
             onClick={onCloseFocus}
-            aria-label="关闭人物卡片"
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-museum-muted hover:border-white/30 hover:text-museum-ink cursor-pointer"
+            aria-label={t('constellation.closePioneerCard')}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-museum-muted hover:border-white/30 hover:text-museum-ink cursor-pointer"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -1244,7 +1260,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
 
         {linkedStyles.length > 0 && (
           <div className="space-y-1.5 pt-0.5">
-            <p className="text-[10px] text-museum-muted">影响 / 塑造的舞种与城市：</p>
+            <p className="text-[10px] text-museum-muted">{t('constellation.shapedStyles')}</p>
             <div className="flex flex-wrap gap-1.5">
               {linkedStyles.map((st) => {
                 const stColor = familyById.get(st.family)?.color ?? '#E8B04B';
@@ -1253,13 +1269,15 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                     key={st.id}
                     type="button"
                     onClick={() => onNavigateFocus({ type: 'style', styleId: st.id })}
-                    className="inline-flex items-center gap-1 rounded-full border border-white/14 bg-white/[0.05] px-2.5 py-1 text-[10.5px] text-museum-ink transition-colors hover:border-amber-300/55 hover:bg-white/[0.1] cursor-pointer"
+                    className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-white/14 bg-white/[0.05] px-2.5 py-1 text-[10.5px] text-museum-ink transition-colors hover:border-amber-300/55 hover:bg-white/[0.1] sm:min-h-0 cursor-pointer"
                   >
                     <span
                       className="h-1.5 w-1.5 rounded-full"
                       style={{ backgroundColor: stColor }}
                     />
-                    <span className="text-amber-200/80">{shortCityLabel(st.geo?.city)}</span>
+                    <span className="text-amber-200/80">
+                      {shortCityLabel(st.geo?.city, t('constellation.unknownCity'))}
+                    </span>
                     <span className="text-museum-muted">·</span>
                     <span>{st.title}</span>
                   </button>
@@ -1273,9 +1291,9 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
 
     if (isMobile) {
       return (
-        <div className="pointer-events-none absolute inset-0 z-20">
+        <div className="pointer-events-none absolute inset-0 z-40">
           <style>{CONSTELLATION_STYLES}</style>
-          <div className="pointer-events-auto fixed inset-x-2 bottom-2 z-30 max-h-[48vh] overflow-y-auto rounded-2xl border border-amber-300/35 bg-[#0b0f1a]/95 p-3.5 shadow-2xl backdrop-blur-xl">
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[42vh] overflow-y-auto rounded-t-2xl border-t border-x border-amber-300/35 bg-[#0b0f1a]/96 px-3.5 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
             {cardContent}
           </div>
         </div>
@@ -1387,16 +1405,16 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
             <button
               type="button"
               onClick={() => onOpenMoveLab(move.id)}
-              className="inline-flex items-center gap-1 rounded-full border border-purple-300/45 bg-purple-500/20 px-3 py-1 text-[11px] font-medium text-purple-100 transition-colors hover:border-purple-300/80 hover:bg-purple-500/30 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-purple-300/45 bg-purple-500/20 px-3 py-1 text-[11px] font-medium text-purple-100 transition-colors hover:border-purple-300/80 hover:bg-purple-500/30 cursor-pointer whitespace-nowrap"
             >
-              <span>进入动作对照台对比视频</span>
+              <span>{t('constellation.openMoveLab')}</span>
               <ArrowRight className="h-3 w-3" />
             </button>
             <button
               type="button"
               onClick={onCloseFocus}
-              aria-label="关闭动作基因聚焦"
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-museum-muted hover:border-white/30 hover:text-museum-ink cursor-pointer"
+              aria-label={t('constellation.closeMoveFocus')}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-museum-muted hover:border-white/30 hover:text-museum-ink cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -1404,7 +1422,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-0.5 text-[10px] text-museum-muted">跨城市分布：</span>
+          <span className="mr-0.5 text-[10px] text-museum-muted">{t('constellation.sharedStyles')}</span>
           {linkedStyles.map((st) => {
             const stColor = familyById.get(st.family)?.color ?? '#C084FC';
             return (
@@ -1412,10 +1430,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 key={st.id}
                 type="button"
                 onClick={() => onNavigateFocus({ type: 'style', styleId: st.id })}
-                className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[10.5px] text-museum-ink transition-colors hover:border-purple-300/55 hover:bg-white/[0.1] cursor-pointer"
+                className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[10.5px] text-museum-ink transition-colors hover:border-purple-300/55 hover:bg-white/[0.1] sm:min-h-0 cursor-pointer"
               >
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: stColor }} />
-                <span className="text-purple-200/85">{shortCityLabel(st.geo?.city)}</span>
+                <span className="text-purple-200/85">
+                  {shortCityLabel(st.geo?.city, t('constellation.unknownCity'))}
+                </span>
                 <span className="text-museum-muted">·</span>
                 <span>{st.title}</span>
               </button>
@@ -1427,9 +1447,9 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
 
     if (isMobile) {
       return (
-        <div className="pointer-events-none absolute inset-0 z-20">
+        <div className="pointer-events-none absolute inset-0 z-40">
           <style>{CONSTELLATION_STYLES}</style>
-          <div className="pointer-events-auto fixed inset-x-2 bottom-2 z-30 max-h-[42vh] overflow-y-auto rounded-2xl border border-purple-400/35 bg-[#0b0f1a]/95 p-3 shadow-2xl backdrop-blur-xl">
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[42vh] overflow-y-auto rounded-t-2xl border-t border-x border-purple-400/35 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
             {moveContent}
           </div>
         </div>

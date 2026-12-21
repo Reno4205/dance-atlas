@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { z } from 'zod';
 import type { AtlasData } from '../src/types/atlas.ts';
+import type { AtlasEnOverlay } from '../src/i18n/types.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,6 +12,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const OUT_DIR = path.join(ROOT_DIR, 'src', 'generated');
 const OUT_FILE = path.join(OUT_DIR, 'atlas-data.json');
+const OUT_EN_FILE = path.join(OUT_DIR, 'atlas-i18n-en.json');
 
 const GroovePresetIdSchema = z.enum([
   'salsa-clave',
@@ -545,6 +547,46 @@ function main(): void {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(OUT_FILE, JSON.stringify(atlasData, null, 2), 'utf8');
 
+  // Merge optional English i18n overlay files under data/i18n/en*.yaml
+  const enOverlay: AtlasEnOverlay = {};
+  const i18nDir = path.join(DATA_DIR, 'i18n');
+  let enFiles: string[] = [];
+  if (fs.existsSync(i18nDir)) {
+    enFiles = fs
+      .readdirSync(i18nDir)
+      .filter((f) => /^en.*\.ya?ml$/.test(f))
+      .sort()
+      .map((f) => path.join(i18nDir, f));
+    for (const filePath of enFiles) {
+      const rel = path.relative(ROOT_DIR, filePath);
+      try {
+        const parsed = readYamlFile(filePath) as AtlasEnOverlay | null;
+        if (!parsed || typeof parsed !== 'object') continue;
+        const mergeRecord = <K extends keyof AtlasEnOverlay>(key: K) => {
+          const incoming = parsed[key];
+          if (!incoming || typeof incoming !== 'object') return;
+          enOverlay[key] = {
+            ...(enOverlay[key] ?? {}),
+            ...incoming,
+          } as AtlasEnOverlay[K];
+        };
+        mergeRecord('families');
+        mergeRecord('lanes');
+        mergeRecord('music');
+        mergeRecord('styles');
+        mergeRecord('edges');
+        mergeRecord('pioneers');
+        mergeRecord('moves');
+        mergeRecord('trails');
+        mergeRecord('sources');
+      } catch (e) {
+        console.error(`❌ Failed reading i18n file ${rel}: ${(e as Error).message}`);
+        process.exit(1);
+      }
+    }
+  }
+  fs.writeFileSync(OUT_EN_FILE, JSON.stringify(enOverlay, null, 2), 'utf8');
+
   console.log('✅ Dance Atlas data validation passed!');
   console.log(
     `   families: ${families.length} | lanes: ${lanes.length} | music: ${music.length} | styles: ${styles.length}`,
@@ -552,7 +594,10 @@ function main(): void {
   console.log(
     `   edges: ${edges.length} | moves: ${moves.length} | trails: ${trails.length} | sources: ${sources.length} | pioneers: ${pioneers.length} | style-videos: ${styleVideoEntries.length}`,
   );
-  console.log(`   wrote -> ${path.relative(ROOT_DIR, OUT_FILE)}`);
+  console.log(
+    `   i18n-en files: ${enFiles.length} (styles: ${Object.keys(enOverlay.styles ?? {}).length}, edges: ${Object.keys(enOverlay.edges ?? {}).length}, pioneers: ${Object.keys(enOverlay.pioneers ?? {}).length}, moves: ${Object.keys(enOverlay.moves ?? {}).length})`,
+  );
+  console.log(`   wrote -> ${path.relative(ROOT_DIR, OUT_FILE)} & ${path.relative(ROOT_DIR, OUT_EN_FILE)}`);
 }
 
 main();

@@ -12,7 +12,9 @@ export interface GroovePresetMeta {
   steps: number; // 16
   accentSteps: number[]; // 0-indexed key accents in 16-step bar
   description: string;
+  enDescription: string;
   accentLabel: string;
+  enAccentLabel: string;
   color: string;
 }
 
@@ -26,7 +28,9 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     steps: 16,
     accentSteps: [2, 4, 8, 11, 14],
     description: '经典的 2-3 Son Clave 响木骨架叠合温和的 Conga Tumbao 脉冲，前松后紧的切分呼吸。',
+    enDescription: 'Classic 2-3 Son Clave woodblock spine layered over a warm Conga Tumbao pulse—relaxed up front, tightly syncopated behind.',
     accentLabel: '2-3 响木重拍（Clave）',
+    enAccentLabel: '2-3 Son Clave accents',
     color: '#E8B04B',
   },
   'rumba-guaguanco': {
@@ -38,7 +42,9 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     steps: 16,
     accentSteps: [2, 4, 8, 11, 15],
     description: '非洲古巴伦巴 Clave 叠合木质 Palitos 与开放/拍击 Conga 对话，第 15 步后推带来浓烈拉扯感。',
+    enDescription: 'Afro-Cuban rumba clave interlocking woody palitos with open/slap conga dialogue; the pushed step 15 adds unmistakable tension.',
     accentLabel: 'Rumba Clave 延迟切分',
+    enAccentLabel: 'Rumba clave delayed push',
     color: '#63C08A',
   },
   'funk-one': {
@@ -50,7 +56,9 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     steps: 16,
     accentSteps: [0, 4, 10, 12],
     description: '重炮底鼓与电贝斯在第 1 拍（Step 0）猛烈砸下，军鼓锁死 2、4 拍，紧致十六分踩镲推动卡点。',
+    enDescription: 'Heavy kick and electric bass slam straight down on Beat 1 (step 0), snare locks 2 & 4, and tight 16th hi-hats drive every hit.',
     accentLabel: '重砸第 1 拍（On The One）',
+    enAccentLabel: 'Heavy downbeat on The One',
     color: '#F07A45',
   },
   'hiphop-boombap': {
@@ -62,7 +70,9 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     steps: 16,
     accentSteps: [0, 4, 7, 10, 12],
     description: '松弛厚重的 Boom-Bap 底鼓（0/7/10）与清脆军鼓（4/12），带着街头摇摆感的律动口袋。',
+    enDescription: 'Loose, weighty boom-bap kicks (0/7/10) and crisp backbeat snares (4/12) tucked into a swung street groove pocket.',
     accentLabel: '切分底鼓与 2/4 军鼓',
+    enAccentLabel: 'Syncopated kick & 2/4 snare',
     color: '#E65A82',
   },
   'house-4floor': {
@@ -74,7 +84,9 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     steps: 16,
     accentSteps: [0, 2, 4, 6, 8, 10, 12, 14],
     description: '标志性四四拍底鼓每拍稳推，反拍开镲（2/6/10/14）点燃地板弹力，轻拍手点亮 2、4 拍。',
+    enDescription: 'Iconic four-on-the-floor kick driving every quarter note, offbeat open hi-hats (2/6/10/14) lifting the floor, and claps on 2 & 4.',
     accentLabel: '四拍底鼓 + 反拍开镲',
+    enAccentLabel: '4/4 kick + offbeat open hat',
     color: '#AA8CF5',
   },
   'swing-lindy': {
@@ -86,7 +98,9 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     steps: 16,
     accentSteps: [0, 4, 7, 8, 12, 15],
     description: '三连音摇摆感觉的叮叮镲（Spang-a-lang）配合低音贝斯步行线，轻盈上扬的舞厅推进感。',
+    enDescription: 'Triplet-swung ride cymbal ("spang-a-lang") paired with a walking upright bassline for buoyant, upward ballroom momentum.',
     accentLabel: '摇摆叮叮镲 + 步行贝斯',
+    enAccentLabel: 'Swung ride + walking bass',
     color: '#D9A84E',
   },
 };

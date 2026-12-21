@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import type { AtlasData, Trail, TrailAudience } from '../types/atlas';
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
+import { useLanguage } from '../i18n/LanguageContext';
+import type { UiKey } from '../i18n/ui';
 
 export interface TrailGuideViewProps {
   data: AtlasData;
@@ -26,17 +28,17 @@ export interface TrailGuideViewProps {
   groovePlayer: GroovePlayerState;
 }
 
-const AUDIENCE_META: Record<TrailAudience, { label: string; className: string }> = {
+const AUDIENCE_META: Record<TrailAudience, { labelKey: UiKey; className: string }> = {
   beginner: {
-    label: '初学者入门',
+    labelKey: 'trails.audienceBeginner',
     className: 'border-emerald-400/25 bg-emerald-500/12 text-emerald-300',
   },
   crossover: {
-    label: '跨界顿悟',
+    labelKey: 'trails.audienceCrossover',
     className: 'border-amber-400/25 bg-amber-500/12 text-amber-300',
   },
   veteran: {
-    label: '资深进阶',
+    labelKey: 'trails.audienceVeteran',
     className: 'border-violet-400/25 bg-violet-500/12 text-violet-300',
   },
 };
@@ -50,6 +52,7 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
   onOpenPassport,
   groovePlayer,
 }) => {
+  const { isEn, t } = useLanguage();
   const [activeTrailId, setActiveTrailId] = useState<string>(() => data.trails[0]?.id ?? '');
   const [stopIndexByTrail, setStopIndexByTrail] = useState<Record<string, number>>({});
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
@@ -70,7 +73,7 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
   if (!activeTrail) {
     return (
       <div className="mx-auto max-w-4xl px-6 py-16 text-center text-white/60">
-        暂无导览路线数据。
+        {t('trails.empty')}
       </div>
     );
   }
@@ -116,34 +119,37 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
   };
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-5xl space-y-6 overflow-x-hidden px-3 py-4 pb-8 md:space-y-8 md:px-6 md:py-6 lg:px-8">
       {/* Header */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-xs tracking-[0.2em] text-amber-300/80 uppercase">
             <Compass className="h-3.5 w-3.5" />
-            Museum Trails · 策展导览路线
+            {t('trails.headerKicker')}
           </div>
           <h1 className="font-editorial text-2xl font-medium text-[#F4F1EA] sm:text-3xl">
-            跟着策展人走完 5 分钟舞池穿越
+            {t('trails.headerTitle')}
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-white/60">
-            完成每条路线的小挑战并盖章收集，集齐后可在「舞池护照」中导出 3:4 纪念海报。
+            {t('trails.headerSub')}
           </p>
         </div>
 
         <button
           type="button"
           onClick={onOpenPassport}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#121622] px-4 py-2.5 text-sm font-medium text-[#F4F1EA] transition-colors hover:border-amber-400/40 hover:bg-[#171B25]"
+          className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#121622] px-4 py-2.5 text-sm font-medium text-[#F4F1EA] transition-colors hover:border-amber-400/40 hover:bg-[#171B25]"
         >
           <Stamp className="h-4 w-4 text-amber-300" />
-          舞池护照 ({collectedStampCodes.length}/{data.trails.length})
+          {t('trails.passportCount', {
+            done: collectedStampCodes.length,
+            total: data.trails.length,
+          })}
         </button>
       </header>
 
       {/* Trail Chooser Cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
         {data.trails.map((trail) => {
           const isSelected = trail.id === activeTrail.id;
           const completed = collectedStampCodes.includes(trail.stampCode);
@@ -156,26 +162,26 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
                 setActiveTrailId(trail.id);
                 setJustStampedCode(null);
               }}
-              className={`group flex flex-col gap-3 rounded-2xl border p-5 text-left transition-all ${
+              className={`group flex flex-col gap-3 rounded-2xl border p-4 text-left transition-all sm:p-5 ${
                 isSelected
                   ? 'border-amber-400/45 bg-[#171B25] shadow-[0_0_24px_rgba(232,176,75,0.08)]'
                   : 'border-white/10 bg-[#121622]/85 hover:border-white/25 hover:bg-[#171B25]/75'
               }`}
             >
-              <div className="flex w-full items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+              <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${aud.className}`}>
-                    {aud.label}
+                    {t(aud.labelKey)}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] text-white/50">
                     <Clock className="h-3 w-3" />
-                    约 {trail.durationMin} 分钟 · {trail.stops.length} 站
+                    {t('trails.durationMin', { min: trail.durationMin, stops: trail.stops.length })}
                   </span>
                 </div>
                 {completed && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/12 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
                     <CheckCircle2 className="h-3 w-3" />
-                    已盖章
+                    {t('trails.completed')}
                   </span>
                 )}
               </div>
@@ -189,11 +195,13 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
                 </p>
               </div>
 
-              <div className="mt-auto flex items-center justify-between border-t border-white/[0.06] pt-3 text-[11px]">
-                <span className="text-white/45">印章预览</span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-amber-200/90">
-                  <Award className="h-3.5 w-3.5" />
-                  {trail.stampCode} · {trail.stampTitle}
+              <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3 text-[11px]">
+                <span className="shrink-0 text-white/45">{t('trails.stampPreview')}</span>
+                <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-amber-200/90">
+                  <Award className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">
+                    {trail.stampCode} · {trail.stampTitle}
+                  </span>
                 </span>
               </div>
             </button>
@@ -202,12 +210,15 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
       </div>
 
       {/* Active Trail Runner */}
-      <section className="space-y-6 rounded-3xl border border-white/10 bg-[#121622]/95 p-5 sm:p-8">
+      <section className="space-y-5 rounded-2xl border border-white/10 bg-[#121622]/95 p-4 sm:space-y-6 sm:rounded-3xl sm:p-8">
         {/* Progress bar & clickable breadcrumbs */}
         <div className="space-y-4">
           <div className="flex items-center justify-between text-xs text-white/55">
             <span>
-              第 {currentStopIdx + 1} / {activeTrail.stops.length} 站
+              {t('trails.stopProgress', {
+                current: currentStopIdx + 1,
+                total: activeTrail.stops.length,
+              })}
             </span>
             <span className="font-mono">{progressPct}%</span>
           </div>
@@ -217,17 +228,20 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {activeTrail.stops.map((stop, idx) => {
               const active = idx === currentStopIdx;
               const answeredKey = `${activeTrail.id}:${idx}`;
               const done = selectedAnswers[answeredKey] !== undefined || idx < currentStopIdx;
+              const cleanTitle = stop.title
+                .replace(/^第\s*\d+\s*站[：:]\s*/, '')
+                .replace(/^Stop\s*\d+\s*[:·-]\s*/i, '');
               return (
                 <button
                   key={stop.title}
                   type="button"
                   onClick={() => setStopIndex(idx)}
-                  className={`rounded-full border px-3 py-1 text-xs transition-colors ${
+                  className={`min-h-[34px] shrink-0 rounded-full border px-3 py-1 text-xs whitespace-nowrap transition-colors ${
                     active
                       ? 'border-amber-400/50 bg-amber-500/15 font-medium text-amber-100'
                       : done
@@ -235,7 +249,7 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
                         : 'border-white/10 bg-white/[0.03] text-white/50 hover:border-white/25 hover:text-white/80'
                   }`}
                 >
-                  {idx + 1}. {stop.title.replace(/^第\s*\d+\s*站[：:]\s*/, '')}
+                  {idx + 1}. {cleanTitle}
                 </button>
               );
             })}
@@ -243,12 +257,12 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
         </div>
 
         {/* Narrative Museum Card */}
-        <div className="space-y-5 rounded-2xl border border-white/10 bg-[#171B25] p-5 sm:p-7">
+        <div className="space-y-5 rounded-2xl border border-white/10 bg-[#171B25] p-4 sm:p-7">
           <div className="space-y-3">
-            <h3 className="font-editorial text-2xl font-medium leading-snug text-[#F4F1EA]">
+            <h3 className="font-editorial text-xl font-medium leading-snug text-[#F4F1EA] sm:text-2xl">
               {currentStop.title}
             </h3>
-            <p className="text-[15px] leading-8 text-[#EAE5DA]/90">
+            <p className="text-[14.5px] leading-7 text-[#EAE5DA]/90 sm:text-[15px] sm:leading-8">
               {currentStop.narrative}
             </p>
           </div>
@@ -256,7 +270,7 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
           {/* Focus style chips */}
           {currentStop.focusStyleIds.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-white/45">本站点相关舞种：</span>
+              <span className="text-xs text-white/45">{t('trails.relatedStyles')}</span>
               {currentStop.focusStyleIds.map((id) => {
                 const st = styleMap.get(id);
                 const fam = st ? familyMap.get(st.family) : undefined;
@@ -265,7 +279,7 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
                     key={id}
                     type="button"
                     onClick={() => onViewInAtlas([id])}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0B0D13]/70 px-3 py-1 text-xs text-[#EAE5DA] transition-colors hover:border-amber-400/40 hover:text-amber-100"
+                    className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-white/12 bg-[#0B0D13]/70 px-3 py-1 text-xs text-[#EAE5DA] transition-colors hover:border-amber-400/40 hover:text-amber-100"
                   >
                     <span
                       className="h-2 w-2 rounded-full"
@@ -279,37 +293,41 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
           )}
 
           {/* Action toolbar: audio + atlas + move lab */}
-          <div className="flex flex-wrap items-center gap-2.5 border-t border-white/[0.08] pt-4">
+          <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.08] pt-4 sm:gap-2.5">
             {stopPresetMeta && (
               <button
                 type="button"
                 onClick={() => groovePlayer.toggle(stopPresetMeta.id, stopPresetMeta.defaultBpm)}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/8 px-3.5 py-2 text-xs font-medium text-[#F4F1EA] transition-colors hover:bg-white/14"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/15 bg-white/8 px-3.5 py-2 text-xs font-medium text-[#F4F1EA] transition-colors hover:bg-white/14"
               >
                 {isStopPresetPlaying ? (
                   <Pause className="h-3.5 w-3.5 fill-current text-amber-300" />
                 ) : (
                   <Play className="h-3.5 w-3.5 fill-current text-amber-300" />
                 )}
-                {isStopPresetPlaying ? '暂停鼓点' : `听一段鼓点 · ${stopPresetMeta.name}`}
+                {isStopPresetPlaying
+                  ? t('trails.pauseGrooveCue')
+                  : t('trails.playGrooveCue', {
+                      name: isEn ? stopPresetMeta.enName : stopPresetMeta.name,
+                    })}
               </button>
             )}
             <button
               type="button"
               onClick={() => onViewInAtlas(currentStop.focusStyleIds)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/30 bg-amber-500/12 px-3.5 py-2 text-xs font-medium text-amber-200 transition-colors hover:bg-amber-500/20"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-amber-400/30 bg-amber-500/12 px-3.5 py-2 text-xs font-medium text-amber-200 transition-colors hover:bg-amber-500/20"
             >
               <MapPin className="h-3.5 w-3.5" />
-              在谱系图中定位
+              {t('trails.locateOnGlobe')}
             </button>
             {currentStop.focusMoveId && (
               <button
                 type="button"
                 onClick={() => onOpenMove(currentStop.focusMoveId!)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/12 px-3.5 py-2 text-xs font-medium text-cyan-200 transition-colors hover:bg-cyan-500/20"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/12 px-3.5 py-2 text-xs font-medium text-cyan-200 transition-colors hover:bg-cyan-500/20"
               >
                 <Layers className="h-3.5 w-3.5" />
-                打开对应动作对照
+                {t('trails.openMoveCompare')}
               </button>
             )}
           </div>
@@ -317,10 +335,10 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
 
         {/* Mini Challenge Quiz */}
         {currentStop.miniChallenge && (
-          <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0B0D13]/85 p-5">
+          <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0B0D13]/85 p-4 sm:p-5">
             <div className="space-y-1">
               <div className="text-[11px] font-semibold tracking-wider text-amber-300/80 uppercase">
-                小挑战 · Mini Challenge
+                {t('trails.miniChallengeTitle')}
               </div>
               <p className="text-sm font-medium leading-relaxed text-[#F4F1EA]">
                 {currentStop.miniChallenge.question}
@@ -355,7 +373,7 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
                         [challengeKey]: idx,
                       }))
                     }
-                    className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${stateClass}`}
+                    className={`flex min-h-[44px] items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${stateClass}`}
                   >
                     <span>{opt}</span>
                     {hasAnswered && isCorrectOpt && (
@@ -377,7 +395,7 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
                 }`}
               >
                 <span className="font-semibold">
-                  {isAnswerCorrect ? '✓ 答对了：' : '✕ 再看一眼解析：'}
+                  {isAnswerCorrect ? t('trails.correctPrefix') : t('trails.wrongPrefix')}
                 </span>
                 {currentStop.miniChallenge.explanation}
               </div>
@@ -387,7 +405,7 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
 
         {/* Celebratory Stamp Card */}
         {(justStampedCode === activeTrail.stampCode || (isLastStop && isCollected)) && (
-          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-amber-400/40 bg-gradient-to-br from-amber-500/15 via-[#171B25] to-emerald-500/10 p-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-amber-400/40 bg-gradient-to-br from-amber-500/15 via-[#171B25] to-emerald-500/10 p-4 sm:flex-row sm:items-center sm:p-5">
             <div className="flex items-start gap-3.5">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-amber-300/50 bg-amber-500/20 text-amber-200 shadow-[0_0_24px_rgba(245,158,11,0.25)]">
                 <Award className="h-6 w-6" />
@@ -397,20 +415,20 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
                   STAMP COLLECTED · {activeTrail.stampCode}
                 </div>
                 <div className="font-editorial text-lg font-medium text-[#F4F1EA]">
-                  恭喜获得「{activeTrail.stampTitle}」纪念章！
+                  {t('trails.stampedTitle', { title: activeTrail.stampTitle })}
                 </div>
                 <p className="text-xs text-white/65">
-                  已收入你的时空舞池护照，随时可以导出 3:4 小红书纪念海报。
+                  {t('trails.stampedBanner')}
                 </p>
               </div>
             </div>
             <button
               type="button"
               onClick={onOpenPassport}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-semibold text-[#0B0D13] transition-colors hover:bg-amber-300"
+              className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-semibold text-[#0B0D13] transition-colors hover:bg-amber-300 sm:w-auto"
             >
               <Stamp className="h-4 w-4" />
-              查看并导出我的舞池护照
+              {t('trails.viewPassport')}
             </button>
           </div>
         )}
@@ -421,29 +439,29 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
             type="button"
             onClick={() => setStopIndex(currentStopIdx - 1)}
             disabled={currentStopIdx === 0}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-[#F4F1EA] transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-[#F4F1EA] transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ArrowLeft className="h-4 w-4" />
-            上一站
+            {t('trails.prevStop')}
           </button>
 
           {!isLastStop ? (
             <button
               type="button"
               onClick={() => setStopIndex(currentStopIdx + 1)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#F4F1EA] px-5 py-2.5 text-sm font-semibold text-[#0B0D13] transition-colors hover:bg-amber-100"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#F4F1EA] px-5 py-2.5 text-sm font-semibold text-[#0B0D13] transition-colors hover:bg-amber-100"
             >
-              下一站
+              {t('trails.nextStop')}
               <ArrowRight className="h-4 w-4" />
             </button>
           ) : (
             <button
               type="button"
               onClick={handleCompleteTrail}
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-semibold text-[#0B0D13] transition-colors hover:bg-amber-300"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-semibold text-[#0B0D13] transition-colors hover:bg-amber-300"
             >
               <Stamp className="h-4 w-4" />
-              {isCollected ? '查看已盖印章' : '盖章完成本路线'}
+              {isCollected ? t('trails.viewStamp') : t('trails.finishStamp')}
             </button>
           )}
         </div>

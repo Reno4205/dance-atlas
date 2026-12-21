@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { AtlasData } from '../types/atlas';
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export interface MobileExplorerProps {
   data: AtlasData;
@@ -34,6 +35,7 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
   onSelectStyle,
   groovePlayer,
 }) => {
+  const { isEn, t } = useLanguage();
   const [selectedFamily, setSelectedFamily] = useState<string>('all');
   const [query, setQuery] = useState('');
 
@@ -57,7 +59,7 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
   }, [data.styles, selectedFamily, query]);
 
   return (
-    <div className="mx-auto w-full max-w-xl space-y-6 px-4 pb-20 pt-4">
+    <div className="mx-auto w-full max-w-xl space-y-6 overflow-x-hidden px-3 pb-24 pt-4">
       {/* Hero Card */}
       <section className="relative overflow-hidden rounded-3xl border border-amber-400/20 bg-gradient-to-br from-[#171B25] via-[#121622] to-[#0B0D13] p-5 shadow-xl">
         <div
@@ -66,14 +68,18 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
         />
         <div className="relative space-y-4">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">
-            Dance Atlas · 数字舞蹈博物馆
+            {t('mobile.heroKicker')}
           </div>
           <div className="space-y-1.5">
             <h1 className="font-editorial text-2xl font-medium leading-tight text-[#F4F1EA]">
-              街头、俱乐部与拉丁舞蹈谱系
+              {t('mobile.heroTitle')}
             </h1>
             <p className="text-xs leading-relaxed text-white/65">
-              {data.styles.length} 舞种 · {data.edges.length} 脉络 · {data.moves.length} 动作对照
+              {t('mobile.heroSub', {
+                styles: data.styles.length,
+                edges: data.edges.length,
+                moves: data.moves.length,
+              })}
             </p>
           </div>
 
@@ -82,11 +88,11 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
             <button
               type="button"
               onClick={onOpenTrails}
-              className="flex items-center justify-between rounded-2xl bg-amber-400 px-4 py-3 text-sm font-semibold text-[#0B0D13] transition-colors active:bg-amber-300"
+              className="flex min-h-[44px] items-center justify-between rounded-2xl bg-amber-400 px-4 py-3 text-sm font-semibold text-[#0B0D13] transition-colors active:bg-amber-300"
             >
               <span className="inline-flex items-center gap-2">
                 <Compass className="h-4 w-4" />
-                开始 5 分钟导览
+                {t('mobile.ctaTour')}
               </span>
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -94,18 +100,18 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
               <button
                 type="button"
                 onClick={() => data.moves[0] && onOpenMove(data.moves[0].id)}
-                className="flex items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-[#F4F1EA] active:bg-white/12"
+                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-[#F4F1EA] active:bg-white/12"
               >
-                <Layers className="h-3.5 w-3.5 text-cyan-300" />
-                打开动作对照台
+                <Layers className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+                <span className="truncate">{t('mobile.ctaMoveLab')}</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenAtlasFull()}
-                className="flex items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-[#F4F1EA] active:bg-white/12"
+                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-[#F4F1EA] active:bg-white/12"
               >
-                <MapIcon className="h-3.5 w-3.5 text-amber-300" />
-                查看完整谱系大图
+                <MapIcon className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                <span className="truncate">{t('mobile.ctaFullAtlas')}</span>
               </button>
             </div>
           </div>
@@ -116,31 +122,34 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
       <button
         type="button"
         onClick={onOpenPassport}
-        className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#121622] px-4 py-3.5 text-left transition-colors active:bg-[#171B25]"
+        className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#121622] px-4 py-3.5 text-left transition-colors active:bg-[#171B25]"
       >
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-500/12 text-amber-300">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-500/12 text-amber-300">
             <Stamp className="h-4 w-4" />
           </span>
           <div>
-            <div className="text-sm font-medium text-[#F4F1EA]">我的时空舞池护照</div>
+            <div className="text-sm font-medium text-[#F4F1EA]">{t('mobile.passportTitle')}</div>
             <div className="text-[11px] text-white/50">
-              已集 {collectedStampCodes.length}/{data.trails.length} 枚印章 · 可导出 3:4 海报
+              {t('mobile.passportTeaser', {
+                done: collectedStampCodes.length,
+                total: data.trails.length,
+              })}
             </div>
           </div>
         </div>
-        <ChevronRight className="h-4 w-4 text-white/40" />
+        <ChevronRight className="h-4 w-4 shrink-0 text-white/40" />
       </button>
 
       {/* Featured Move Lab Strip */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="font-editorial text-lg font-medium text-[#F4F1EA]">
-            精选动作对照 · Move Lab
+            {t('mobile.featuredMoves')}
           </h2>
-          <span className="text-[11px] text-white/45">左右滑动</span>
+          <span className="text-[11px] text-white/45">{t('mobile.swipeHint')}</span>
         </div>
-        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2">
+        <div className="-mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2">
           {data.moves.map((move) => {
             const firstPreset = move.groovePresets?.[0];
             const presetMeta = firstPreset ? GROOVE_PRESETS[firstPreset] : undefined;
@@ -160,7 +169,7 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
                   className="space-y-1.5 text-left"
                 >
                   <div className="text-[11px] text-amber-300/80">
-                    {move.styleIds.length} 种舞并排对照
+                    {t('mobile.compareCount', { count: move.styleIds.length })}
                   </div>
                   <div className="font-editorial text-base font-medium leading-snug text-[#F4F1EA]">
                     {move.title}
@@ -175,14 +184,16 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
                     <button
                       type="button"
                       onClick={() => groovePlayer.toggle(presetMeta.id, presetMeta.defaultBpm)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[11px] text-[#EAE5DA]"
+                      className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[11px] text-[#EAE5DA]"
                     >
                       {isPlaying ? (
                         <Pause className="h-3 w-3 fill-current text-amber-300" />
                       ) : (
                         <Play className="h-3 w-3 fill-current text-amber-300" />
                       )}
-                      {presetMeta.name}
+                      <span className="max-w-[140px] truncate">
+                        {isEn ? presetMeta.enName : presetMeta.name}
+                      </span>
                     </button>
                   ) : (
                     <span />
@@ -190,9 +201,9 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenMove(move.id)}
-                    className="inline-flex items-center gap-0.5 text-xs font-medium text-amber-300"
+                    className="inline-flex min-h-[32px] items-center gap-0.5 text-xs font-medium text-amber-300"
                   >
-                    去对照 <ChevronRight className="h-3.5 w-3.5" />
+                    {t('mobile.goCompare')} <ChevronRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
@@ -205,7 +216,7 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="font-editorial text-lg font-medium text-[#F4F1EA]">
-            舞种索引
+            {t('mobile.styleIndex')}
           </h2>
           <span className="text-[11px] text-white/45">
             {filteredStyles.length} / {data.styles.length}
@@ -219,15 +230,15 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索舞种、年代或关键词（如 Salsa / House）"
-            className="w-full rounded-xl border border-white/10 bg-[#121622] py-2.5 pl-10 pr-9 text-sm text-[#F4F1EA] placeholder:text-white/35 focus:border-amber-400/45 focus:outline-none"
+            placeholder={t('mobile.searchStylesPlaceholder')}
+            className="min-h-[42px] w-full rounded-xl border border-white/10 bg-[#121622] py-2.5 pl-10 pr-9 text-sm text-[#F4F1EA] placeholder:text-white/35 focus:border-amber-400/45 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-white/45"
-              aria-label="清空搜索"
+              aria-label={t('mobile.clearSearch')}
             >
               <X className="h-4 w-4" />
             </button>
@@ -235,17 +246,17 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
         </div>
 
         {/* Family filter chips */}
-        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+        <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1">
           <button
             type="button"
             onClick={() => setSelectedFamily('all')}
-            className={`shrink-0 rounded-full border px-3 py-1 text-xs transition-colors ${
+            className={`min-h-[34px] shrink-0 rounded-full border px-3 py-1 text-xs transition-colors ${
               selectedFamily === 'all'
                 ? 'border-amber-400/45 bg-amber-500/15 font-medium text-amber-100'
                 : 'border-white/10 bg-[#121622] text-white/60'
             }`}
           >
-            全部
+            {t('mobile.allFamilies')}
           </button>
           {data.families.map((fam) => {
             const active = selectedFamily === fam.id;
@@ -254,7 +265,7 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
                 key={fam.id}
                 type="button"
                 onClick={() => setSelectedFamily(fam.id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${
+                className={`inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${
                   active
                     ? 'border-white/30 bg-white/12 font-medium text-[#F4F1EA]'
                     : 'border-white/10 bg-[#121622] text-white/60'
@@ -279,7 +290,7 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
                 key={st.id}
                 type="button"
                 onClick={() => onSelectStyle(st.id)}
-                className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#121622]/90 p-3.5 text-left transition-colors active:bg-[#171B25]"
+                className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#121622]/90 p-3.5 text-left transition-colors active:bg-[#171B25]"
               >
                 <div className="flex min-w-0 items-start gap-3">
                   <span
@@ -304,7 +315,7 @@ export const MobileExplorer: React.FC<MobileExplorerProps> = ({
           })}
           {filteredStyles.length === 0 && (
             <div className="rounded-2xl border border-dashed border-white/12 py-8 text-center text-xs text-white/45">
-              没有找到匹配的舞种，换个关键词试试
+              {t('mobile.noMatches')}
             </div>
           )}
         </div>

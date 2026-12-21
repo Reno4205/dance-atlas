@@ -8,6 +8,8 @@
   bio: "Sam Solomon 在加州弗雷斯诺把奥克兰的 Boogaloo 摆动与肌肉瞬间收缩的 Pop 融合成一整套身体控制体系，并于 1977 年组建 Electric Boogaloos（早期称 Electric Boogaloo Lockers）。他从 James Brown 的唱片与叔叔的口头禅中获得灵感，将波浪、震点、机械感与律动整理成可跨地域传播的教学语汇，让全球街舞界得以追根溯源。"
   styleIds: ["popping", "ebs"]
   signatureNote: "艺名与舞名源自叔叔常挂在嘴边的那句“Boy, do that boogaloo!”。"
+  photo: "/pioneers/boogaloo-sam.jpg"
+  photoCredit: "YouTube 影像帧 · Boogaloo Sam | ChinaFunk.cn Special Interview"
 
 - id: don-campbell
   name: "Don Campbell"
@@ -18,6 +20,8 @@
   bio: "1969 年，Don Campbell 在洛杉矶尝试跳当时流行的 Funky Chicken 却因卡壳停顿，意外发明了突然“锁住”身体并配合夸张指人与喜剧表情的动作，随后演变成 Campbellock（后简称 Locking）。1973 年他组建 The Lockers 并登上电视节目《Soul Train》，成为最早进入全球大众视野的西海岸街舞宗师。"
   styleIds: ["locking"]
   signatureNote: "一次忘动作的即兴定格，开启了延续半个世纪的西海岸 Funk Styles。"
+  photo: "/pioneers/don-campbell.jpg"
+  photoCredit: "YouTube 影像帧 · Don Campbellock explains the origin of Locking"
 
 - id: larry-thompson
   name: "Larry Thompson"
@@ -28,6 +32,8 @@
   bio: "1966 年前后，Larry Thompson 吸收当时风靡全美的 boogaloo 社交舞、James Brown 与 Fred Astaire 的优雅脚步，在加州奥克兰创造出极具肩颈主导感与重心顿挫的西海岸 Boogaloo 风格。这一分支与同年纽约的拉丁 Boogaloo 同名异实，却是后来整个 Popping / Boogaloo 体系最直接的身体母体。"
   styleIds: ["oakboog"]
   signatureNote: "确立了“波浪式重心转移 + 顿点换边”的奥克兰独舞审美。"
+  photo: "/pioneers/larry-thompson.jpg"
+  photoCredit: "YouTube 影像帧 · Pirate and The Easy Walkers Preservatory"
 
 - id: kool-herc
   name: "DJ Kool Herc"
@@ -86,6 +92,8 @@
   bio: "作为 1970 年代洛杉矶地下同志俱乐部与电视节目《Soul Train》的传奇舞者，Tyrone Proctor 以凌厉精准的甩臂、极具故事感的银幕 pose 与澎湃的情感张力塑造了 Waacking / Punking 的美学标准。在 1980–90 年代社群遭受重创后，他坚持传承与教学，亲手帮助新一代舞者复兴了这门舞种。"
   styleIds: ["waacking"]
   signatureNote: "他反复强调：Waacking 不只是快速甩臂，而是把内心情绪演成一场电影。"
+  photo: "/pioneers/tyrone-proctor.jpg"
+  photoCredit: "YouTube 影像帧 · Tyrone Proctor & Princess Lockerooo | Ginger NY"
 
 - id: frankie-knuckles
   name: "Frankie Knuckles"
@@ -108,6 +116,8 @@
   bio: "Brian 'Footwork' Green 是 1990 年代纽约俱乐部核心舞者，以轻盈灵动、极富音乐性的 House 脚步闻名，并积极参与将 jacking、footwork 与 lofting 归纳为全球可学的教学框架。2000 年代他还在纽约重启 Waacking 课程并号召老一辈先驱重返舞台，直接点燃了 Waacking 的全球复兴。"
   styleIds: ["houseny", "waackrev"]
   signatureNote: "横跨 House 与 Waacking 两大俱乐部文化，是连接地下黄金时代与当代教学的关键桥梁。"
+  photo: "/pioneers/brian-footwork-green.jpg"
+  photoCredit: "YouTube 影像帧 · Brian 'Footwork' Green Judge Demo (Respect My Talent 2014)"
 
 - id: larry-levan
   name: "Larry Levan"
@@ -130,6 +140,8 @@
   bio: "1992 年洛杉矶暴动后，Thomas Johnson 涂白脸庞、戴上彩色假发，以“Tommy the Clown”的形象走进南洛杉矶社区生日派对与街头跳舞。他把高速胸击、滑稽模仿与群体聚会结合成 Clowning，建立了数十支少年舞团，在帮派暴力阴影下为当地年轻人开辟了一片安全而炽热的释放舞台。"
   styleIds: ["clowning"]
   signatureNote: "用快乐与社区归属感，为日后震撼世界的 Krump 培育了第一代舞者。"
+  photo: "/pioneers/tommy-the-clown.jpg"
+  photoCredit: "YouTube 影像帧 · Tommy The Clown Tells His Life Story (VladTV)"
 
 - id: tight-eyez
   name: "Tight Eyez"
@@ -140,6 +152,8 @@
   bio: "Ceasare 'Tight Eyez' Willis 早年在 Tommy the Clown 的体系中崭露头角，随后与 Big Mijo 一同剥离出喜剧装扮，创造出更原始、更锋利、直击内心的 Krump。他以爆发力惊人的 stomp、jab、chest pop 与极富戏剧张力的表情，将街头的压抑与愤怒转化为极具精神力量感的身体宣言。"
   styleIds: ["krump"]
   signatureNote: "2005 年纪录片《RIZE》让他与 Krump 的原始张力震撼全球。"
+  photo: "/pioneers/tight-eyez.jpg"
+  photoCredit: "YouTube 影像帧 · Tight Eyez explains what KRUMP is"
 
 - id: rp-boo
   name: "RP Boo"
@@ -162,6 +176,8 @@
   bio: "Charles 'Lil Buck' Riley 成长于孟菲斯街头与 Crystal Palace 旱冰场，把源自 Gangsta Walk 的连续滑步、脚尖站立（toe stand）与脚踝极限转向打磨得如丝绸般顺滑。2011 年他伴随大提琴家马友友演奏《天鹅》的即兴视频在网络爆红，让街头 Jookin 优雅地走进了全球古典音乐厅。"
   styleIds: ["jookin"]
   signatureNote: "一曲《天鹅》让世界看见街头舞者用运动鞋跳出的芭蕾级脚尖控制。"
+  photo: "/pioneers/lil-buck.jpg"
+  photoCredit: "YouTube 影像帧 · Lil Buck & Yo-Yo Ma - The Swan"
 
 - id: los-munequitos
   name: "Los Muñequitos de Matanzas"
@@ -172,6 +188,8 @@
   bio: "1952 年成立于古巴马坦萨斯的 Los Muñequitos de Matanzas 是全球最具影响力的非裔古巴 Rumba 团体。他们坚守院落（solares）口耳相传的 Yambú、Guaguancó 与 Columbia 打击乐与舞蹈传统，用三面康加鼓、Clave 与呼应吟唱守护着古巴本土 Rumba 的纯粹灵魂。"
   styleIds: ["cuban-rumba"]
   signatureNote: "曾获格莱美提名，七十余年来始终是区分“古巴真 Rumba”与国标伦巴的权威灯塔。"
+  photo: "/pioneers/los-munequitos.jpg"
+  photoCredit: "YouTube 影像帧 · Guaguancó: Los Muñequitos de Matanzas"
 
 - id: arsenio-rodriguez
   name: "Arsenio Rodríguez"
@@ -218,6 +236,8 @@
   bio: "被称为“拉丁布加卢之父”的 Joe Cuba 带领其六重奏乐团在纽约西班牙哈莱姆把 mambo 打击乐、R&B 律动与双语英文喊唱大胆杂交。1966 年那首引爆舞池的《Bang Bang》成为 Latin Boogaloo 时代的最高标志，也让纽约第二代拉丁青年的街头派对声音冲上了全美流行榜单。"
   styleIds: ["latboog"]
   signatureNote: "《Bang Bang》卖出逾百万张，是 1966 年纽约“拉丁 Boogaloo”风暴的代名词。"
+  photo: "/pioneers/joe-cuba.jpg"
+  photoCredit: "YouTube 影像帧 · Joe Cuba last interview: 2006 Salsa Sunday"
 
 - id: korke-judith
   name: "Korke & Judith"
@@ -228,6 +248,8 @@
   bio: "西班牙加的斯搭档 Korke Escalona 与 Judith Cordero 在保留多米尼加 Bachata 八拍四步拍点骨架的基础上，系统融入了身体波浪（body waves）、头部滚转与胸廓隔离技巧。他们通过高度清晰的引带力学教学法，在十余年间将 Bachata Sensual 推向全球拉丁社交舞池与国际艺术节。"
   styleIds: ["bachata-sensual"]
   signatureNote: "把现代舞与街舞的波浪控制，重新封装进双人引带的呼吸与物理张力中。"
+  photo: "/pioneers/korke-judith.jpg"
+  photoCredit: "YouTube 影像帧 · Korke & Judith Demo (Sensual Bachata Festival)"
 
 - id: pierre-lavelle
   name: "Pierre Lavelle"
@@ -238,6 +260,8 @@
   bio: "英国舞蹈教师 Pierre Lavelle 在 1950 年代亲赴古巴哈瓦那考察当地社交舞，回国后与 ISTD 同僚系统梳理并规范了国际标准拉丁舞大纲。他主导确立了 International Rumba（实源于古巴 Son/Bolero）与 International Cha-cha 的竞技脚步与直膝发力规则，深刻影响了此后全球国标赛场的审美。"
   styleIds: ["intl-rumba", "intl-chacha"]
   signatureNote: "一场古巴之行，无意中造就了“古巴街头舞”与“英国竞技拉丁”的双生对照。"
+  photo: "/pioneers/pierre-lavelle.jpg"
+  photoCredit: "YouTube 影像帧 · Pierre and Lavelle demonstration circa 1960"
 
 - id: bogle
   name: "Bogle (Gerald Levy)"
@@ -248,6 +272,8 @@
   bio: "绰号“Mr. Wacky”的牙买加舞王 Bogle 是 1990 年代金斯敦 Dancehall 舞池最具灵魂的创造者。从经典的 Bogle 律动到 Willie Bounce、Wacky Dip，他以极致的幽默感、弹性与街头气场把舞池变成命名舞步的狂欢场，其影响力从加勒比一直延伸到美国 Krump、Jookin 与当代 Afrobeats。"
   styleIds: ["dhall"]
   signatureNote: "他是 Dancehall 文化中“动作属于舞者姓名与社区记忆”最伟大的象征。"
+  photo: "/pioneers/bogle.jpg"
+  photoCredit: "YouTube 影像帧 · Dancehall Society (Bogle archival portrait)"
 
 - id: mestre-bimba
   name: "Mestre Bimba"

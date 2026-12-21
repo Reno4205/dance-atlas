@@ -23,7 +23,13 @@
     background-color: var(--color-museum-bg);
     color: var(--color-museum-ink);
     min-height: 100vh;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
   }
+}
+
+.pb-safe {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
 }
 
 .font-editorial {

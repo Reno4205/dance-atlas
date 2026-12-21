@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import type { AtlasData, EdgeKind, MoveDNA, StyleNode } from '../types/atlas';
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
+import { useLanguage } from '../i18n/LanguageContext';
+import type { UiKey } from '../i18n/ui';
 
 export interface AtlasCanvasProps {
   data: AtlasData;
@@ -53,14 +55,14 @@ const DECADES = [1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 200
 
 const EDGE_META: Record<
   EdgeKind,
-  { label: string; color: string; dash?: string; width: number }
+  { labelKey: UiKey; color: string; dash?: string; width: number }
 > = {
-  lineage: { label: '直接师承', color: '#E8E4DB', width: 1.8 },
-  influence: { label: '历史影响', color: '#8FA8DC', dash: '5 4', width: 1.45 },
-  move_dna: { label: '动作基因', color: '#C7A6FF', dash: '2 4', width: 1.75 },
-  venue_overlap: { label: '同场共振', color: '#5ED4B8', dash: '7 3 2 3', width: 1.55 },
-  contrast: { label: '同名辨析', color: '#F59E56', dash: '3 3', width: 1.7 },
-  terminology: { label: '术语演变', color: '#A9B4C6', dash: '1.5 3.5', width: 1.4 },
+  lineage: { labelKey: 'edge.lineage', color: '#E8E4DB', width: 1.8 },
+  influence: { labelKey: 'edge.influence', color: '#8FA8DC', dash: '5 4', width: 1.45 },
+  move_dna: { labelKey: 'edge.move_dna', color: '#C7A6FF', dash: '2 4', width: 1.75 },
+  venue_overlap: { labelKey: 'edge.venue_overlap', color: '#5ED4B8', dash: '7 3 2 3', width: 1.55 },
+  contrast: { labelKey: 'edge.contrast', color: '#F59E56', dash: '3 3', width: 1.7 },
+  terminology: { labelKey: 'edge.terminology', color: '#A9B4C6', dash: '1.5 3.5', width: 1.4 },
 };
 
 const ALL_EDGE_KINDS: EdgeKind[] = [
@@ -93,6 +95,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
   onOpenMove,
   groovePlayer,
 }) => {
+  const { isEn, t } = useLanguage();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [stageSize, setStageSize] = useState({ w: 1280, h: 720 });
 
@@ -673,7 +676,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                     fontSize="10"
                     fontWeight="600"
                   >
-                    {isPlayingThis ? '♪ 播放中' : `♪ ${music.bpmRange[0]}–${music.bpmRange[1]}`}
+                    {isPlayingThis ? t('atlas.musicPlayHint') : `♪ ${music.bpmRange[0]}–${music.bpmRange[1]}`}
                   </text>
                 )}
               </g>
@@ -710,7 +713,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                 fontSize="14"
                 fontWeight="600"
               >
-                {lane.cn}
+                {isEn ? lane.en : lane.cn}
               </text>
             )}
           </g>
@@ -844,7 +847,11 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                   r={3.2}
                   fill="#F59E56"
                 >
-                  <title>包含历史争议 / 同名辨析说明</title>
+                  <title>
+                    {isEn
+                      ? 'Historical debate / naming contrast'
+                      : '包含历史争议 / 同名辨析说明'}
+                  </title>
                 </circle>
               )}
             </g>
@@ -908,7 +915,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                   strokeWidth={isHovered ? 1.8 : 1.1}
                 />
                 <text x={x + 12} y={y + 20} fill="#C7A6FF" fontSize="10" fontWeight="600">
-                  动作 DNA · MOVE LAB
+                  {t('atlas.moveDnaLabel')} · {t('atlas.moveDnaSub')}
                 </text>
                 <text x={x + 12} y={y + 40} fill="#F5F2EB" fontSize="12.5" fontWeight="600">
                   {truncate(move.title, 18)}
@@ -989,7 +996,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               }}
             >
               <div className="px-8 pt-6 text-[18px] font-semibold tracking-[0.25em] text-[#E8B04B]/80">
-                LAYER 01 · MUSIC &amp; GROOVE 音乐基底
+                LAYER 01 · {t('atlas.musicBandLabel')}
               </div>
               {musicPositions.map(({ music, x, y, w, h }) => {
                 const isSelected = activeMusicId === music.id;
@@ -1024,7 +1031,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                     </span>
                     {music.groovePreset && w > 120 && (
                       <span className="ml-2 shrink-0 text-[11px] font-medium text-[#FFE6B0]">
-                        {isPlayingThis ? '♪ 播放' : `${music.bpmRange[0]}–${music.bpmRange[1]}`}
+                        {isPlayingThis ? t('atlas.musicPlayShort') : `${music.bpmRange[0]}–${music.bpmRange[1]}`}
                       </span>
                     )}
                   </button>
@@ -1055,7 +1062,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               }}
             >
               <div className="px-8 pt-6 text-[18px] font-semibold tracking-[0.25em] text-[#C7A6FF]/90">
-                LAYER 03 · MOVEMENT DNA 动作基因对照台
+                {t('atlas.layer03Header')}
               </div>
               {movePositions.map(({ move, x, w }) => {
                 const isHovered = hoveredMoveId === move.id;
@@ -1146,10 +1153,12 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               height: 44,
             }}
           >
-            <span className="text-[12.5px] font-semibold text-[#E8B04B]">音乐基底</span>
+            <span className="text-[12.5px] font-semibold text-[#E8B04B]">
+              {t('atlas.musicBandLabel')}
+            </span>
             {!isCompactLabels && (
               <span className="text-[9px] tracking-[0.14em] text-[#8E897D]">
-                MUSIC SUBSTRATE
+                {t('atlas.musicBandSub')}
               </span>
             )}
           </div>
@@ -1176,11 +1185,11 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                     isCompactLabels ? 'text-[11.5px]' : 'text-[13px]'
                   }`}
                 >
-                  {lane.cn}
+                  {isEn ? lane.en : lane.cn}
                 </span>
                 {!isCompactLabels && (
                   <span className="text-[8px] tracking-[0.12em] whitespace-nowrap text-[#6F7990]">
-                    {lane.en}
+                    {isEn ? lane.cn : lane.en}
                   </span>
                 )}
               </div>
@@ -1194,9 +1203,13 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               height: 44,
             }}
           >
-            <span className="text-[12px] font-semibold text-[#C7A6FF]">动作 DNA</span>
+            <span className="text-[12px] font-semibold text-[#C7A6FF]">
+              {t('atlas.moveDnaLabel')}
+            </span>
             {!isCompactLabels && (
-              <span className="text-[8.5px] tracking-[0.14em] text-[#8E82A8]">MOVE LAB</span>
+              <span className="text-[8.5px] tracking-[0.14em] text-[#8E82A8]">
+                {t('atlas.moveDnaSub')}
+              </span>
             )}
           </div>
         </div>
@@ -1229,7 +1242,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
       {/* ---------------- Top Floating Control Strip ---------------- */}
       <div
         data-canvas-ui="true"
-        className="pointer-events-none absolute inset-x-3 top-9 z-30 flex flex-nowrap items-start justify-between gap-2 md:inset-x-5"
+        className="pointer-events-none absolute inset-x-3 top-9 z-30 flex flex-wrap items-start justify-between gap-2 sm:flex-nowrap md:inset-x-5"
       >
         {/* Left: Search + Edge & Family Filters */}
         <div className="pointer-events-auto flex min-w-0 flex-col gap-1.5">
@@ -1244,8 +1257,8 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => setSearchFocused(true)}
                   onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
-                  placeholder="搜索舞种 / 先驱 / 年代…"
-                  className="w-40 bg-transparent text-[12px] text-[#F4F1EA] placeholder-[#7B859B] outline-none md:w-48"
+                  placeholder={t('atlas.searchPlaceholder')}
+                  className="w-28 bg-transparent text-[12px] text-[#F4F1EA] placeholder-[#7B859B] outline-none sm:w-40 md:w-48"
                 />
                 {searchQuery && (
                   <button
@@ -1306,7 +1319,10 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               }`}
             >
               <Filter className="h-3.5 w-3.5" />
-              <span>家族筛选{hasFamilyFilter ? ` (${selectedFamilyIds.size})` : ''}</span>
+              <span>
+                {t('atlas.familyFilter')}
+                {hasFamilyFilter ? ` (${selectedFamilyIds.size})` : ''}
+              </span>
             </button>
           </div>
 
@@ -1337,7 +1353,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                       strokeDasharray={meta.dash}
                     />
                   </svg>
-                  <span>{meta.label}</span>
+                  <span>{t(meta.labelKey)}</span>
                 </button>
               );
             })}
@@ -1345,7 +1361,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
 
           {/* Collapsible Family Filter Chips */}
           {familyDrawerOpen && (
-            <div className="flex max-w-[540px] flex-wrap items-center gap-1.5 rounded-xl border border-white/12 bg-[#111521]/92 p-2 backdrop-blur-xl">
+            <div className="flex max-w-[min(540px,calc(100vw-24px))] flex-wrap items-center gap-1.5 rounded-xl border border-white/12 bg-[#111521]/92 p-2 backdrop-blur-xl">
               {data.families.map((fam) => {
                 const active = selectedFamilyIds.has(fam.id);
                 return (
@@ -1373,7 +1389,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                   onClick={() => setSelectedFamilyIds(new Set())}
                   className="ml-1 rounded-full px-2 py-1 text-[10.5px] text-[#E8B04B] hover:bg-white/5"
                 >
-                  清空
+                  {t('atlas.clearFilters')}
                 </button>
               )}
             </div>
@@ -1394,7 +1410,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                     : 'text-[#8F99AF] hover:text-[#DDE3EE]'
                 }`}
               >
-                2D 平视
+                {t('atlas.view2d')}
               </button>
               <button
                 type="button"
@@ -1406,7 +1422,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                 }`}
               >
                 <Layers className="h-3 w-3" />
-                <span>2.5D 立体切片</span>
+                <span>{t('atlas.view25d')}</span>
               </button>
             </div>
 
@@ -1415,7 +1431,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               <button
                 type="button"
                 onClick={() => zoomBy(0.84)}
-                title="缩小"
+                title={t('atlas.zoomOut')}
                 className="grid h-9 w-9 place-items-center rounded-xl border border-white/12 bg-[#111521]/88 text-[#DDE3EE] backdrop-blur-md transition hover:border-white/25 hover:bg-[#1B2030]"
               >
                 <Minus className="h-4 w-4" />
@@ -1423,7 +1439,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               <button
                 type="button"
                 onClick={() => zoomBy(1.18)}
-                title="放大"
+                title={t('atlas.zoomIn')}
                 className="grid h-9 w-9 place-items-center rounded-xl border border-white/12 bg-[#111521]/88 text-[#DDE3EE] backdrop-blur-md transition hover:border-white/25 hover:bg-[#1B2030]"
               >
                 <Plus className="h-4 w-4" />
@@ -1433,14 +1449,14 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                 onClick={goHome}
                 className="h-9 rounded-xl border border-white/12 bg-[#111521]/88 px-3 text-[11.5px] font-medium text-[#DDE3EE] backdrop-blur-md transition hover:border-white/25 hover:bg-[#1B2030]"
               >
-                主视区
+                {t('atlas.home')}
               </button>
               <button
                 type="button"
                 onClick={fitAll}
                 className="h-9 rounded-xl border border-white/12 bg-[#111521]/88 px-3 text-[11.5px] font-medium text-[#DDE3EE] backdrop-blur-md transition hover:border-white/25 hover:bg-[#1B2030]"
               >
-                全图
+                {t('atlas.fitAll')}
               </button>
             </div>
           </div>
@@ -1450,10 +1466,10 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
             <div className="flex items-center gap-1 rounded-full border border-[#C7A6FF]/25 bg-[#121120]/88 p-0.5 backdrop-blur-md">
               {(
                 [
-                  { id: 'all', label: '全部层级' },
-                  { id: 'music', label: '音乐' },
-                  { id: 'lineage', label: '谱系' },
-                  { id: 'moves', label: '动作 DNA' },
+                  { id: 'all', label: t('atlas.layerAll') },
+                  { id: 'music', label: t('atlas.layerMusic') },
+                  { id: 'lineage', label: t('atlas.layerLineage') },
+                  { id: 'moves', label: t('atlas.layerMoves') },
                 ] as Array<{ id: StrataFocus; label: string }>
               ).map((item) => (
                 <button
@@ -1499,7 +1515,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               </span>
             </div>
             <div className="mt-0.5 text-[11px] text-[#9EA7BC]">
-              {activeMusicBar.rhythmSignature} · 已高亮关联舞种
+              {t('atlas.musicHighlightNote', { sig: activeMusicBar.rhythmSignature })}
             </div>
             <p className="mt-1 text-[11.5px] leading-relaxed text-[#C4CCD9]">
               {activeMusicBar.description}
@@ -1509,7 +1525,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
             <button
               type="button"
               onClick={() => setActiveMusicId(null)}
-              aria-label="关闭音乐信息"
+              aria-label={t('atlas.closeMusicInfo')}
               className="text-[#7E88A0] hover:text-white"
             >
               <X className="h-4 w-4" />
@@ -1524,18 +1540,22 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                     ? 'border-[#E8B04B]/65 bg-[#E8B04B]/24 text-[#FCE2A8]'
                     : 'border-white/18 bg-white/8 text-[#F4F1EA] hover:bg-white/16'
                 }`}
-                title={GROOVE_PRESETS[activeMusicBar.groovePreset].name}
+                title={
+                  isEn
+                    ? GROOVE_PRESETS[activeMusicBar.groovePreset].enName
+                    : GROOVE_PRESETS[activeMusicBar.groovePreset].name
+                }
               >
                 {groovePlayer.isPlaying &&
                 groovePlayer.activePreset === activeMusicBar.groovePreset ? (
                   <>
                     <Square className="h-2.5 w-2.5 fill-current" />
-                    <span>停止</span>
+                    <span>{t('sheet.stopBeat')}</span>
                   </>
                 ) : (
                   <>
                     <Play className="h-2.5 w-2.5 fill-current" />
-                    <span>试听鼓组</span>
+                    <span>{t('atlas.previewDrums')}</span>
                   </>
                 )}
               </button>
@@ -1556,17 +1576,15 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
         {isGuideMinimized ? (
           <div className="flex items-center gap-1.5 text-[11px] text-[#8F99AF]">
             <Sparkles className="h-3 w-3 text-[#C7A6FF]" />
-            <span>点击节点看详情 · 滚轮缩放 · 拖拽平移</span>
+            <span>{t('atlas.readGuideCompact')}</span>
           </div>
         ) : (
           <div>
             <div className="font-editorial text-[13.5px] font-semibold text-[#F4F1EA]">
-              怎么读这张谱系地图
+              {t('atlas.readGuideTitle')}
             </div>
             <p className="mt-1.5 text-[11.5px] leading-[1.68] text-[#9AA4B8]">
-              横轴＝年代（1900–2026），纵轴＝城市与场景，上方色带是音乐基底。点击任意
-              <b className="font-semibold text-[#D6DCE8]">音乐条</b>可高亮它催生的舞种并直接试听节奏；切换
-              <b className="font-semibold text-[#D8C2FF]">2.5D 立体切片</b>可透视跨层共振。
+              {t('atlas.readGuideBody')}
             </p>
           </div>
         )}

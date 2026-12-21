@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Award, Download, Stamp, X } from 'lucide-react';
 import type { AtlasData, Trail } from '../types/atlas';
+import { useLanguage, type Lang } from '../i18n/LanguageContext';
+import type { UiKey } from '../i18n/ui';
+
+type TranslateFn = (key: UiKey, params?: Record<string, string | number>) => string;
 
 export interface PassportModalProps {
   isOpen: boolean;
@@ -39,6 +43,8 @@ function drawStampSeal(
   collected: boolean,
   dateStr: string,
   index: number,
+  lang: Lang,
+  t: TranslateFn,
 ) {
   ctx.save();
   ctx.translate(cx, cy);
@@ -46,6 +52,14 @@ function drawStampSeal(
   ctx.rotate(angle);
 
   const color = collected ? (index % 2 === 0 ? '#E8B04B' : '#5EEAD4') : 'rgba(244,241,234,0.2)';
+  const sansFont =
+    lang === 'en'
+      ? '"Inter", "Helvetica Neue", Arial, sans-serif'
+      : '"PingFang SC", "Noto Sans SC", sans-serif';
+  const serifFont =
+    lang === 'en'
+      ? 'Georgia, "Times New Roman", serif'
+      : '"Songti SC", "Noto Serif SC", Georgia, serif';
 
   // Outer dashed/solid ring
   ctx.beginPath();
@@ -78,21 +92,31 @@ function drawStampSeal(
   ctx.textBaseline = 'middle';
 
   ctx.fillStyle = collected ? color : 'rgba(244,241,234,0.32)';
-  ctx.font = 'bold 20px "PingFang SC", "Noto Sans SC", sans-serif';
+  ctx.font = `bold 18px ${sansFont}`;
   ctx.fillText(trail.stampCode, 0, -34);
 
   ctx.fillStyle = collected ? '#F4F1EA' : 'rgba(244,241,234,0.35)';
-  ctx.font = 'bold 24px "Songti SC", "Noto Serif SC", Georgia, serif';
-  ctx.fillText(trail.stampTitle, 0, 2);
+  ctx.font = `bold ${lang === 'en' ? 19 : 24}px ${serifFont}`;
+  ctx.fillText(trail.stampTitle, 0, 2, radius * 1.65);
 
   ctx.fillStyle = collected ? 'rgba(244,241,234,0.72)' : 'rgba(244,241,234,0.25)';
-  ctx.font = '15px "PingFang SC", "Noto Sans SC", sans-serif';
-  ctx.fillText(collected ? `COLLECTED · ${dateStr}` : 'LOCKED · NOT VISITED', 0, 42);
+  ctx.font = `14px ${sansFont}`;
+  ctx.fillText(
+    collected ? t('passport.posterUnlocked', { date: dateStr }) : t('passport.posterLocked'),
+    0,
+    42,
+    radius * 1.5,
+  );
 
   ctx.restore();
 }
 
-function generatePassportPosterPng(data: AtlasData, collectedStampCodes: string[]) {
+function generatePassportPosterPng(
+  data: AtlasData,
+  collectedStampCodes: string[],
+  lang: Lang,
+  t: TranslateFn,
+) {
   const width = 900;
   const height = 1200;
   const canvas = document.createElement('canvas');
@@ -100,6 +124,15 @@ function generatePassportPosterPng(data: AtlasData, collectedStampCodes: string[
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  const sansFont =
+    lang === 'en'
+      ? '"Inter", "Helvetica Neue", Arial, sans-serif'
+      : '"PingFang SC", "Noto Sans SC", sans-serif';
+  const serifFont =
+    lang === 'en'
+      ? 'Georgia, "Times New Roman", serif'
+      : '"Songti SC", "Noto Serif SC", Georgia, serif';
 
   const today = new Date();
   const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(
@@ -151,18 +184,18 @@ function generatePassportPosterPng(data: AtlasData, collectedStampCodes: string[
   // Top label
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(232,176,75,0.85)';
-  ctx.font = '600 18px "PingFang SC", "Noto Sans SC", sans-serif';
-  ctx.fillText('MUSEUM PASS · TIMELINE EDITION', width / 2, 118);
+  ctx.font = `600 18px ${sansFont}`;
+  ctx.fillText(t('passport.posterEdition'), width / 2, 118);
 
   // Main title
   ctx.fillStyle = '#F4F1EA';
-  ctx.font = 'bold 72px "Songti SC", "Noto Serif SC", Georgia, serif';
+  ctx.font = `bold 72px ${serifFont}`;
   ctx.fillText('DANCE ATLAS', width / 2, 206);
 
   // Subtitle
   ctx.fillStyle = 'rgba(244,241,234,0.78)';
-  ctx.font = '28px "PingFang SC", "Noto Sans SC", sans-serif';
-  ctx.fillText('时空舞池通行证', width / 2, 260);
+  ctx.font = `28px ${sansFont}`;
+  ctx.fillText(t('passport.posterSubtitle'), width / 2, 260);
 
   // Divider line
   ctx.strokeStyle = 'rgba(232,176,75,0.35)';
@@ -174,11 +207,11 @@ function generatePassportPosterPng(data: AtlasData, collectedStampCodes: string[
 
   // Stats strip
   const stats = [
-    { label: 'STYLES / 舞种', value: String(data.styles.length) },
-    { label: 'LINKS / 脉络', value: String(data.edges.length) },
-    { label: 'MOVES / 动作对照', value: String(data.moves.length) },
+    { label: t('passport.posterStatStyles'), value: String(data.styles.length) },
+    { label: t('passport.posterStatEdges'), value: String(data.edges.length) },
+    { label: t('passport.posterStatMoves'), value: String(data.moves.length) },
     {
-      label: 'STAMPS / 已集印章',
+      label: t('passport.posterStatStamps'),
       value: `${collectedStampCodes.length}/${data.trails.length}`,
     },
   ];
@@ -187,11 +220,11 @@ function generatePassportPosterPng(data: AtlasData, collectedStampCodes: string[
   stats.forEach((st, i) => {
     const cx = startX + statWidth * i + statWidth / 2;
     ctx.fillStyle = '#F4F1EA';
-    ctx.font = 'bold 34px "Songti SC", "Noto Serif SC", Georgia, serif';
+    ctx.font = `bold 34px ${serifFont}`;
     ctx.fillText(st.value, cx, 366);
 
     ctx.fillStyle = 'rgba(244,241,234,0.48)';
-    ctx.font = '14px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.font = `14px ${sansFont}`;
     ctx.fillText(st.label, cx, 400);
   });
 
@@ -204,8 +237,8 @@ function generatePassportPosterPng(data: AtlasData, collectedStampCodes: string[
   ctx.stroke();
 
   ctx.fillStyle = 'rgba(244,241,234,0.5)';
-  ctx.font = '600 15px "PingFang SC", "Noto Sans SC", sans-serif';
-  ctx.fillText('OFFICIAL TRAIL STAMPS', width / 2, 502);
+  ctx.font = `600 15px ${sansFont}`;
+  ctx.fillText(t('passport.posterStampsHeader'), width / 2, 502);
 
   // Draw stamps neatly centered
   const trails = data.trails;
@@ -219,6 +252,8 @@ function generatePassportPosterPng(data: AtlasData, collectedStampCodes: string[
       collectedStampCodes.includes(trails[0].stampCode),
       dateStr,
       0,
+      lang,
+      t,
     );
   } else if (trails.length === 2) {
     drawStampSeal(
@@ -230,6 +265,8 @@ function generatePassportPosterPng(data: AtlasData, collectedStampCodes: string[
       collectedStampCodes.includes(trails[0].stampCode),
       dateStr,
       0,
+      lang,
+      t,
     );
     drawStampSeal(
       ctx,
@@ -240,11 +277,13 @@ function generatePassportPosterPng(data: AtlasData, collectedStampCodes: string[
       collectedStampCodes.includes(trails[1].stampCode),
       dateStr,
       1,
+      lang,
+      t,
     );
   } else {
     const cols = Math.min(3, trails.length);
     const cellW = (width - 210) / cols;
-    trails.slice(0, 6).forEach((t, idx) => {
+    trails.slice(0, 6).forEach((trailItem, idx) => {
       const col = idx % cols;
       const row = Math.floor(idx / cols);
       const cx = 105 + cellW * col + cellW / 2;
@@ -254,29 +293,31 @@ function generatePassportPosterPng(data: AtlasData, collectedStampCodes: string[
         cx,
         cy,
         trails.length <= 3 ? 102 : 84,
-        t,
-        collectedStampCodes.includes(t.stampCode),
+        trailItem,
+        collectedStampCodes.includes(trailItem.stampCode),
         dateStr,
         idx,
+        lang,
+        t,
       );
     });
   }
 
   // Footer
   ctx.fillStyle = 'rgba(244,241,234,0.68)';
-  ctx.font = '20px "PingFang SC", "Noto Sans SC", sans-serif';
-  ctx.fillText(`ISSUED ${dateStr}`, width / 2, 1028);
+  ctx.font = `20px ${sansFont}`;
+  ctx.fillText(t('passport.posterIssued', { date: dateStr }), width / 2, 1028);
 
   ctx.fillStyle = 'rgba(232,176,75,0.78)';
-  ctx.font = '18px "PingFang SC", "Noto Sans SC", sans-serif';
-  ctx.fillText('开源舞蹈谱系数字博物馆 · dance-atlas', width / 2, 1078);
+  ctx.font = `18px ${sansFont}`;
+  ctx.fillText(t('passport.posterFooter'), width / 2, 1078);
 
   ctx.fillStyle = 'rgba(244,241,234,0.35)';
-  ctx.font = '14px "PingFang SC", "Noto Sans SC", sans-serif';
-  ctx.fillText('STREET · CLUB · LATIN · MOVEMENT GENEALOGY', width / 2, 1114);
+  ctx.font = `14px ${sansFont}`;
+  ctx.fillText(t('passport.posterFooterSub'), width / 2, 1114);
 
   const link = document.createElement('a');
-  link.download = 'dance-atlas-passport.png';
+  link.download = `dance-atlas-passport-${lang}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
 }
@@ -287,6 +328,7 @@ export const PassportModal: React.FC<PassportModalProps> = ({
   data,
   collectedStampCodes,
 }) => {
+  const { lang, t } = useLanguage();
   const [exported, setExported] = useState(false);
 
   useEffect(() => {
@@ -306,72 +348,75 @@ export const PassportModal: React.FC<PassportModalProps> = ({
   ).padStart(2, '0')}`;
 
   const handleExport = () => {
-    generatePassportPosterPng(data, collectedStampCodes);
+    generatePassportPosterPng(data, collectedStampCodes, lang, t);
     setExported(true);
     window.setTimeout(() => setExported(false), 2600);
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="时空舞池护照"
+      aria-label={t('passport.title')}
     >
       <div
-        className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-amber-400/25 bg-[#121622] shadow-2xl"
+        className="relative flex max-h-[calc(100dvh-24px)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-amber-400/25 bg-[#121622] shadow-2xl sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+        <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2.5">
-            <Stamp className="h-5 w-5 text-amber-300" />
+            <Stamp className="h-5 w-5 shrink-0 text-amber-300" />
             <div>
-              <h2 className="font-editorial text-xl font-medium text-[#F4F1EA]">
-                时空舞池护照
+              <h2 className="font-editorial text-lg font-medium text-[#F4F1EA] sm:text-xl">
+                {t('passport.title')}
               </h2>
               <p className="text-[11px] tracking-wider text-white/45 uppercase">
-                Dance Atlas Passport · {collectedStampCodes.length}/{data.trails.length} 枚印章
+                {t('passport.subtitle', {
+                  done: collectedStampCodes.length,
+                  total: data.trails.length,
+                })}
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-white/10 bg-white/5 p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-[#F4F1EA]"
-            aria-label="关闭"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/60 transition-colors hover:bg-white/10 hover:text-[#F4F1EA]"
+            aria-label={t('passport.close')}
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="max-h-[75vh] space-y-6 overflow-y-auto p-6">
+        <div className="flex-1 space-y-5 overflow-y-auto p-4 sm:space-y-6 sm:p-6">
           {/* Stats ribbon */}
-          <div className="grid grid-cols-3 gap-3 rounded-2xl border border-white/10 bg-[#0B0D13]/75 p-4 text-center">
+          <div className="grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-[#0B0D13]/75 p-3.5 text-center sm:gap-3 sm:p-4">
             <div>
               <div className="font-editorial text-xl font-semibold text-[#F4F1EA]">
                 {data.styles.length}
               </div>
-              <div className="text-[11px] text-white/45">舞种节点</div>
+              <div className="text-[11px] text-white/45">{t('passport.stylesStat')}</div>
             </div>
             <div className="border-x border-white/10">
               <div className="font-editorial text-xl font-semibold text-[#F4F1EA]">
                 {data.edges.length}
               </div>
-              <div className="text-[11px] text-white/45">谱系脉络</div>
+              <div className="text-[11px] text-white/45">{t('passport.edgesStat')}</div>
             </div>
             <div>
               <div className="font-editorial text-xl font-semibold text-[#F4F1EA]">
                 {data.moves.length}
               </div>
-              <div className="text-[11px] text-white/45">动作对照</div>
+              <div className="text-[11px] text-white/45">{t('passport.movesStat')}</div>
             </div>
           </div>
 
           {/* Stamps Grid */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
             {data.trails.map((trail, idx) => {
               const collected = collectedStampCodes.includes(trail.stampCode);
               const accent = idx % 2 === 0 ? '#E8B04B' : '#5EEAD4';
@@ -379,14 +424,14 @@ export const PassportModal: React.FC<PassportModalProps> = ({
               return (
                 <div
                   key={trail.id}
-                  className={`relative flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center transition-all ${
+                  className={`relative flex flex-col items-center justify-center gap-3 rounded-2xl p-5 text-center transition-all sm:p-6 ${
                     collected
                       ? 'border border-amber-400/35 bg-gradient-to-b from-[#171B25] to-[#0B0D13]'
                       : 'border border-dashed border-white/15 bg-[#0B0D13]/40'
                   }`}
                 >
                   <div
-                    className={`flex h-32 w-32 flex-col items-center justify-center rounded-full border-2 px-2 ${
+                    className={`flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 px-2 sm:h-32 sm:w-32 ${
                       collected ? 'shadow-[0_0_28px_rgba(232,176,75,0.2)]' : 'border-dashed'
                     }`}
                     style={{
@@ -400,7 +445,7 @@ export const PassportModal: React.FC<PassportModalProps> = ({
                       style={{ color: collected ? accent : 'rgba(244,241,234,0.28)' }}
                     />
                     <span
-                      className="font-mono text-[10.5px] font-semibold tracking-wide whitespace-nowrap"
+                      className="font-mono text-[10px] font-semibold tracking-wide whitespace-nowrap sm:text-[10.5px]"
                       style={{ color: collected ? accent : 'rgba(244,241,234,0.35)' }}
                     >
                       {trail.stampCode}
@@ -416,7 +461,9 @@ export const PassportModal: React.FC<PassportModalProps> = ({
                       {trail.stampTitle}
                     </div>
                     <div className="text-xs text-white/45">
-                      {collected ? `已盖章 · ${dateLabel}` : `完成「${trail.title}」即可点亮`}
+                      {collected
+                        ? t('passport.collectedAt', { date: dateLabel })
+                        : t('passport.lockedHint', { title: trail.title })}
                     </div>
                   </div>
                 </div>
@@ -425,17 +472,17 @@ export const PassportModal: React.FC<PassportModalProps> = ({
           </div>
 
           {/* Export Button */}
-          <div className="flex flex-col items-center gap-2 pt-2">
+          <div className="flex flex-col items-center gap-2 pt-1 pb-1 sm:pt-2">
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 py-3.5 text-sm font-semibold text-[#0B0D13] shadow-lg transition-colors hover:bg-amber-300 sm:w-auto"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 py-3 text-sm font-semibold text-[#0B0D13] shadow-lg transition-colors hover:bg-amber-300 sm:w-auto"
             >
               <Download className="h-4 w-4" />
-              {exported ? '已下载 3:4 护照海报！' : '导出小红书 3:4 护照海报 PNG'}
+              {exported ? t('passport.exported') : t('passport.exportPng')}
             </button>
-            <p className="text-[11px] text-white/40">
-              生成 900×1200 高清暗调博物馆纪念海报，可直接发小红书 / 朋友圈
+            <p className="text-center text-[11px] text-white/40">
+              {t('passport.exportNote')}
             </p>
           </div>
         </div>

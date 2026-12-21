@@ -1,0 +1,948 @@
+families:
+  gold:
+    name: "Social & Latin"
+    description: "Swing, Cuban, and Latin dance lineages centered on partner leading, rhythmic dialogue, and the social dance floor."
+  orange:
+    name: "West Coast Funk Styles"
+    description: "Funk-era street dance systems born in Oakland, Fresno, and Los Angeles, rooted in freezes, muscular hits, and wave control."
+  rose:
+    name: "Hip-Hop & Street"
+    description: "Competitive, social, and expressive street forms grown from Bronx block parties, South Central LA, and Brooklyn."
+  violet:
+    name: "Club & Ballroom Culture"
+    description: "Improvisational, identity-affirming, and DJ-driven dances rooted in Harlem queer ballroom and underground New York and Chicago clubs."
+  sky:
+    name: "Stage & Commercial Choreography"
+    description: "Codified stage vocabularies and commercial choreographic workflows built for theater, Broadway, music videos, concerts, and studios."
+  green:
+    name: "Afro-Caribbean & Roots"
+    description: "A polycentric rhythmic wellspring spanning West African sacred traditions, Caribbean sound systems, and contemporary African popular dances."
+  teal:
+    name: "Southern & Regional"
+    description: "Hyper-distinct footwork and groove traditions that grew independently in local communities across Detroit, Memphis, and New Orleans."
+  bronze:
+    name: "International Ballroom Contrast"
+    description: "Mid-20th-century Latin and swing forms standardized and sportified by British bodies such as the ISTD, included as same-name foils to their folk and social originals."
+  grey:
+    name: "Terminology & Industry"
+    description: "Not standalone dance styles, but pivotal industry milestones charting training camps, studio video culture, and the evolution of class labels."
+
+music:
+  blues-rnb:
+    title: "Blues / R&B / Jump Blues"
+    rhythmSignature: "4/4 · Shuffle / Swing"
+    description: "The musical foundation of jazz and swing ballrooms, whose off-beat syncopation and swing bounce gave rise to Lindy Hop, early tap, and postwar R&B party dances."
+  funk:
+    title: "Funk"
+    rhythmSignature: "4/4 · On the One"
+    description: "James Brown locked the heavy accent onto beat one (\"The One\"), creating deeply syncopated basslines that directly birthed Locking, Popping, and the West Coast funk styles."
+  kpop-music:
+    title: "K-pop"
+    rhythmSignature: "4/4 · Hybrid Pop / Hip-Hop"
+    description: "An industrialized pop sound fusing American hip-hop, R&B, and EDM with sticky chorus hooks, propelled worldwide by razor-sharp group synchronization and point dances."
+  soul:
+    title: "Soul"
+    rhythmSignature: "4/4 · Backbeat 2 & 4"
+    description: "Melding gospel's emotional charge with R&B groove, Soul powered the television phenomenon Soul Train and the boogaloo social-dance wave of the 1960s and '70s."
+  techno:
+    title: "Techno"
+    rhythmSignature: "4/4 · Four-on-the-Floor Synth"
+    description: "Detroit's industrial electronic dance music, tightly linked to the razor-sharp stops of Detroit Jit and the British warehouse rave ecosystem."
+  disco:
+    title: "Disco"
+    rhythmSignature: "4/4 · Steady Kick & Open Hat"
+    description: "A steady four-on-the-floor kick and sweeping strings freed New York dancers from needing a fixed partner, laying the rhythmic soil for Waacking, Ballroom, and all solo club dancing."
+  house-music:
+    title: "House"
+    rhythmSignature: "4/4 · 120 BPM Jacking Pulse"
+    description: "Named after Chicago's The Warehouse, its warm, bouncy four-on-the-floor pulse drives Jacking, New York House Dance, and later Juke and Footwork."
+  hiphop-music:
+    title: "Hip-Hop Music"
+    rhythmSignature: "4/4 · Breakbeat / Boom-Bap"
+    description: "From Kool Herc looping vinyl drum breaks to golden-era boom-bap, Southern trap, and modern pop hybrids, hip-hop continuously fuels both street and commercial dance."
+  clave-son-salsa:
+    title: "Son · Mambo · Latin Soul · Salsa"
+    rhythmSignature: "4/4 · 2-3 / 3-2 Son Clave"
+    description: "Anchored by the Cuban clave, this continuum links Son, Palladium Mambo, Cha-cha-chá, Latin Boogaloo, and New York's Fania-era Salsa."
+  rnb-pop:
+    title: "Contemporary R&B / Pop"
+    rhythmSignature: "4/4 · Syncopated Vocal Groove"
+    description: "Mainstream late-20th- and 21st-century pop and R&B, serving as the primary soundtrack for Jazz Funk, LA Style, and studio choreography powerhouses like 1MILLION."
+  reggae-dancehall:
+    title: "Reggae / Dancehall"
+    rhythmSignature: "4/4 · One Drop / Dem Bow"
+    description: "Jamaica's bass-heavy sound system culture and post-Sleng Teng digital riddims directly shaped Dancehall's community of named, attributed steps."
+  afrobeats-music:
+    title: "Afrobeats"
+    rhythmSignature: "4/4 · Polyrhythmic Tresillo"
+    description: "Nigerian and Ghanaian pop dance music that swept the globe from the 2010s onward (distinct from Fela Kuti's 1970s Afrobeat), often propelled by viral short-form dance challenges."
+  gospel:
+    title: "Gospel"
+    rhythmSignature: "4/4 · Call & Response"
+    description: "Call-and-response singing and hand-clap grooves from the Black church planted seeds for Soul, Disco's ecstatic club spirit, and the spiritual intensity of Krump."
+  electro:
+    title: "Electro"
+    rhythmSignature: "4/4 · TR-808 Robotic Beat"
+    description: "Cool, mechanical beats built from synthesizers and the Roland TR-808 drum machine defined the sonic palette of 1980s Popping, Robotting, and early Breaking."
+  afro-cuban-percussion:
+    title: "Afro-Cuban Percussion (Batá / Congas)"
+    rhythmSignature: "6/8 & 4/4 · Rumba Clave / Polyrhythm"
+    description: "Sacred Yoruba Batá drums and Cuban congas (tumbadoras) form the centuries-old bedrock of Afro-Cuban body movement, ribcage waves, and the playful call-and-response of Guaguancó."
+  bachata-music:
+    title: "Bachata"
+    rhythmSignature: "4/4 · Requinto & Bongó Syncopation"
+    description: "Born from Dominican working-class guitar ballads, electrified in the 1990s, and blended with European pop in the 2000s, opening the door for Bachata Sensual's body-wave vocabulary."
+
+styles:
+  yoruba-roots:
+    title: "West African Yoruba & Polyrhythmic Roots"
+    subtitle: "West Africa · Yoruba Sacred Drumming & Polyrhythmic Matrix"
+    yearLabel: "Pre-19th c.–Present"
+    summary: "Rooted in West African Yoruba polyrhythmic drumming, call-and-response singing, and grounded movement traditions. Carried across the Atlantic by the slave trade, this physical language became the shared ancestor of Cuban Orishas, Brazilian Capoeira and Samba, North American Black social dance, and contemporary Afrobeats."
+    deepDive: "Its core somatic codes include a low, softly bent-knee grounded bounce, layered isolations of pelvis, ribs, and shoulders, and an ear attuned to interlocking drum lines. From Bronx block parties to Rio Carnival, its echo remains unmistakable centuries later."
+    city: "Ile-Ife / Lagos"
+    country: "Nigeria"
+    venue: "Yoruba Sacred Courtyards"
+    videoCaption: "Field footage of living Nigerian Yoruba Bàtá drumming and traditional dance, showing drum-dance dialogue and Orisha cultural roots."
+
+  orishas:
+    title: "Orishas"
+    subtitle: "Yoruba / Lucumí · Cuban Sacred Drum Tradition"
+    yearLabel: "19th c.–early 1900s"
+    summary: "A Yoruba / Lucumí sacred dance system carried to Cuba through the transatlantic slave trade. To the sound of Batá drums and call-and-response chants, dancers embody deities and forces of nature: Oshún (rivers and love), Yemayá (the ocean), Eleguá (roads and crossroads), Ogún (iron and labor), and Changó (thunder and fire)."
+    deepDive: "Biomechanically, Orishas form a deep reservoir of ribcage and spinal wave mechanics across Afro-Latin and street dance: Oshún's supple chest-and-shoulder rolls, Yemayá's surging swells, and Changó's explosive downward drops echo clearly in modern Cuban Rumba, Salsa shines, and even Popping's chest and shoulder rolls."
+    city: "Havana"
+    country: "Cuba"
+    videoCaption: "Afro-Cuban Orisha dance rooted in Yoruba tradition, portraying the goddess Oshún through flowing arms and sweeping skirt work."
+
+  cuban-rumba:
+    title: "Cuban Rumba"
+    subtitle: "Matanzas / Havana · Yambú / Guaguancó / Columbia"
+    yearLabel: "late 19th c.–1910s"
+    summary: "A percussion-driven folk and social dance born in working-class Cuban courtyards (solares) of Matanzas and Havana. It comprises three classic forms: slow, dignified Yambú; flirtatious, game-like Guaguancó (marked by the vacunao); and fast, virtuosic male solo Columbia. It is completely distinct from International Ballroom Rumba."
+    deepDive: "Built on wooden clave, tumbadoras (congas), and the improvising quinto drum, Guaguancó sets partners in a rhythmic dialogue of attack and evasion driven by shoulder waves and swaying weight. This elastic body movement feeds straight into modern Salsa styling and solo shines."
+    controversy: "Frequently confused with International Ballroom Rumba: the ballroom form stems from Cuban Son and Bolero standardized in 1930s–'40s Britain, whereas authentic Cuban Rumba is a percussion-led folk and street tradition centered on the vacunao."
+    city: "Matanzas"
+    country: "Cuba"
+    venue: "Matanzas Solares"
+    videoCaption: "Cuba's legendary Los Muñequitos de Matanzas performing traditional Guaguancó Rumba."
+
+  capoeira:
+    title: "Capoeira"
+    subtitle: "Brazil · Martial Art, Music & Roda Dialogue"
+    yearLabel: "19th c.–1930s"
+    summary: "A fusion of martial art, dance, and music forged within Afro-Brazilian communities. Driven by the single-string berimbau inside a circle (roda), two players flow from the rocking ginga base step into handstands, sweeps, evasive ducks, and flying kicks in improvised conversation."
+    deepDive: "Capoeira's cross-genre footprint on modern street dance is unmistakable: its low-center, hands-on-the-floor pathways directly inspired early Breaking floorwork and freezes, and New York House dancers absorbed its supple balance into lofting."
+    city: "Salvador, Bahia"
+    country: "Brazil"
+    videoCaption: "Rare archival footage of modern Capoeira pioneer Mestre Bimba playing in the roda with his students in Salvador."
+
+  samba-rio:
+    title: "Samba no Pé"
+    subtitle: "Rio de Janeiro · Carnival & Samba Schools"
+    yearLabel: "1910s–Present"
+    summary: "A groove and social dance born in Rio de Janeiro's Afro-Brazilian neighborhoods, notably the courtyard gatherings around Praça Onze. Its signature solo form, Samba no Pé, blends lightning-fast micro-steps, crisp hip oscillation, and springy weight shifts into one of the world's most iconic collective celebrations."
+    deepDive: "Samba spans both solo street improvisation (Samba no Pé) and partnered social dancing (Samba de Gafieira). Rooted in West African polyrhythm and fluid pelvic drive, it erupts each year across the avenues of Rio Carnival through the massive Escolas de Samba."
+    city: "Rio de Janeiro"
+    country: "Brazil"
+    venue: "Praça Onze / Escolas de Samba"
+    videoCaption: "On the ground at Rio Carnival, capturing the explosive speed and energy of Samba no Pé footwork."
+
+  cuban-son:
+    title: "Cuban Son"
+    subtitle: "1920s · Oriente Province → Havana"
+    yearLabel: "1920s"
+    summary: "Cuba's foundational partner social dance, fusing African rhythm (clave and bongó) with Spanish guitar and song traditions. Danced in closed or semi-open hold to a syncopated \"long-short-short\" weight shift, Son is the direct ancestor of Mambo, Cha-cha-chá, and Salsa."
+    deepDive: "Musically, Son established the clave as the organizing backbone for melody and bass; physically, it embedded syncopated stepping and natural hip motion into Latin partner dancing. When British teachers later codified International Rumba, the rhythm they borrowed was largely slow Son and Bolero."
+    city: "Havana"
+    country: "Cuba"
+
+  mambo:
+    title: "Mambo · Palladium"
+    subtitle: "1947–54 · New York / Cuba"
+    yearLabel: "1947–54"
+    summary: "Cuban Son fused with big-band jazz in the 1940s to become Mambo. By 1947, New York's Palladium Ballroom earned fame as the \"Home of the Mambo,\" where Puerto Rican, Black, and Jewish dancers turned partner work into fierce friendly competition, igniting the 1950s mambo craze and paving the way for Cha-cha-chá and Salsa."
+    deepDive: "The Palladium floor was a cross-ethnic crucible: dancers pushed the delayed break on beat two (On2) and dazzling solo shines to new heights, laying the direct blueprint for New York Salsa."
+    city: "Manhattan, NYC"
+    country: "USA"
+    venue: "Palladium Ballroom"
+    videoCaption: "Mambo King Tito Puente live in 1963, evoking the golden-era energy of New York's Palladium Ballroom."
+
+  chachacha:
+    title: "Cha-cha-chá"
+    subtitle: "1953 · Havana, Cuba · Enrique Jorrín"
+    yearLabel: "1953"
+    summary: "In 1953, Cuban violinist Enrique Jorrín heard dancers' shoes scraping the floor in a \"cha-cha-chá\" rhythm during slower Mambo/Danzón passages, naming this upbeat, playful, and accessible partner dance after the sound itself."
+    deepDive: "Traditional Cuban social Cha-cha-chá emphasizes relaxed knees, cheeky syncopation, and a grounded feel. Decades later, European and international competition floors reshaped it into International Cha-cha with locked straight legs, razor-sharp rotations, and amplified stage lines."
+    city: "Havana"
+    country: "Cuba"
+    videoCaption: "Enrique Jorrín's landmark tune \"La Engañadora,\" documenting the very rhythm that birthed Cuban Cha-cha-chá."
+
+  bachata:
+    title: "Bachata"
+    subtitle: "1962 · Dominican Republic · Working-Class Guitar Ballads"
+    yearLabel: "1962"
+    summary: "A guitar-ballad and partner-dance tradition born in Dominican neighborhood bars and working-class communities, structured around an eight-count, four-step pattern (side-together-side-tap) with subtle hip motion. Once dismissed by elites as music of the poor, it modernized with electric guitars in the 1990s and swept the globe."
+    deepDive: "Traditional Dominican Bachata features remarkably nimble footwork: dancers weave rapid improvised steps into syncopated guitar breaks while keeping a soft, breathing upper-body connection."
+    city: "Santo Domingo"
+    country: "Dominican Republic"
+
+  latboog:
+    title: "Latin Boogaloo"
+    subtitle: "1966 · Spanish Harlem, NYC"
+    yearLabel: "1966"
+    summary: "Puerto Rican and Cuban teenagers fused Mambo and Son with R&B and soul, yielding hits like Joe Cuba Sextet's \"Bang Bang\" and Pete Rodríguez's \"I Like It Like That.\" It shares a name—not a lineage—with California's Oakland Boogaloo from the exact same 1965–'66 national boogaloo craze."
+    deepDive: "Latin Boogaloo was a bilingual sonic manifesto for second-generation Nuyorican youth: English party chants riding on Afro-Latin percussion. Though its chart run was brief, it set the stage for Fania Records to synthesize Salsa in the 1970s."
+    controversy: "Shares a name with California's Oakland Boogaloo of the same year, yet the two are unrelated: one is New York's Latin-soul party wave, the other a direct West Coast ancestor of Popping."
+    city: "Harlem, NYC"
+    country: "USA"
+    venue: "Spanish Harlem"
+
+  salsa:
+    title: "Salsa"
+    subtitle: "1970s · New York · Fania Records"
+    yearLabel: "1970s"
+    summary: "In the late 1960s, Fania Records bundled Cuban Son, Mambo, Boogaloo, and the sound of New York's Latino communities under the catchy banner \"Salsa\" (literally \"sauce\"—a mix). By the 1970s it had become a global umbrella for Latin partner dance, absorbing Boogaloo's playful syncopation along the way."
+    deepDive: "Salsa's cross-steps, turn timing, and solo shines intertwine deeply with New York street dance: in the 1970s and '80s, many of the same Latino dancers moved freely between Salsa, Breaking's Toprock, and House, carrying rhythmic and footwork DNA across club and street."
+    city: "Manhattan, NYC"
+    country: "USA"
+    venue: "Fania / Cheetah Club"
+    videoCaption: "\"Mambo King\" Eddie Torres demonstrating New York Salsa On2 groove and classic workshop material."
+
+  salsa-calena:
+    title: "Salsa Caleña"
+    subtitle: "Cali, Colombia · Lightning Footwork & Aerial Lifts"
+    yearLabel: "Late 1970s–Present"
+    summary: "Cali, Colombia earned its title as the \"World Capital of Salsa.\" Local dancers pitched up imported New York Salsa vinyl on faster turntable speeds, spawning blistering toe kicks, shuffling footwork, and acrobatic partner lifts—a fierce Latin American branch worlds apart from smooth New York On2."
+    deepDive: "Instantly recognizable, Salsa Caleña pairs a poised, upright torso with legs moving like typewriter keys (signature steps include el pique and el brinco), defining the electrifying visuals of the Feria de Cali and international competitions."
+    city: "Cali"
+    country: "Colombia"
+    venue: "Juanchito / Feria de Cali"
+    videoCaption: "Signature high-speed footwork and sharp kicks of Colombian Salsa Caleña from Cali."
+
+  bachata-sensual:
+    title: "Bachata Sensual"
+    subtitle: "2008 · Cádiz, Spain · Korke & Judith"
+    yearLabel: "2008"
+    summary: "A modern partner-dance branch created by Korke Escalona and Judith Cordero in Cádiz, Spain. Keeping Bachata's core count intact, it layers in body waves, head rolls, and ribcage isolations tailored to the phrasing and breath of contemporary pop ballads."
+    deepDive: "Bachata Sensual openly borrows isolation and wave mechanics from contemporary dance, hip-hop, and Popping—its side waves mirror the spinal articulation of a Popping snake wave—repackaging them inside partnered tension and physical frame."
+    controversy: "Some traditional Dominican dancers argue it strips away grassroots footwork syncopation and cultural context, functioning more as a contemporary partner fusion danced to Bachata music."
+    city: "Cádiz"
+    country: "Spain"
+    videoCaption: "Sensual Bachata founders Korke & Judith demonstrating partnered body waves and leading mechanics."
+
+  reggae:
+    title: "Reggae / Dancehall"
+    subtitle: "1970s–80s · Jamaica"
+    yearLabel: "1970s–80s"
+    summary: "Within Jamaica's sound system culture, Reggae's laid-back skank and DJ toasting evolved into Dancehall. Dance floor moves were co-invented by DJs, dancers, and the crowd; once a step caught fire, it could sweep the entire island overnight."
+    deepDive: "Jamaican sound system culture was also DJ Kool Herc's direct blueprint for bringing massive bass stacks, block parties, and mic hosting to the Bronx, linking Reggae/Dancehall directly to the birth environment of Breaking."
+    city: "Kingston"
+    country: "Jamaica"
+    videoCaption: "Roots reggae sound system session and classic Jamaican visuals highlighting heavy-bass groove and street-party spirit."
+
+  dhall:
+    title: "Dancehall"
+    subtitle: "1990s · Bogle / Elephant Man"
+    yearLabel: "1990s"
+    summary: "Post-Sleng Teng digital riddims made Dancehall harder and faster. Dancers like Bogle and Elephant Man turned clashes into libraries of named steps—Willie Bounce, Dutty Wine, Tek Weh Yuhself—spreading via VHS tapes and YouTube worldwide and feeding directly into Krump, Jookin, and Afrobeats."
+    deepDive: "Dancehall places enormous weight on authorship and cultural storytelling: nearly every foundational step carries the name of its creator and era. Doing the move right—and carrying its true attitude—is fundamental respect for the culture."
+    city: "Kingston"
+    country: "Jamaica"
+    videoCaption: "Jamaican dancers honoring Dancehall icon Bogle's signature moves and the classic Willie Bounce."
+
+  azonto:
+    title: "Azonto"
+    subtitle: "2010–11 · Ghana"
+    yearLabel: "2010–11"
+    summary: "Paired with Ghanaian hiplife and Azonto tracks, this gesture-driven street dance turns everyday chores—ironing, driving, talking on the phone—into witty few-bar vignettes spiced with facial expressions and hip groove. Spread via YouTube and mobile clips across West Africa, it turned the \"dance challenge\" into standard pop-music rollout."
+    deepDive: "Azonto's magic lies in its democracy: anyone can fold daily life into the beat. That low barrier to entry and sharp sense of humor made it one of the first African street dances to go genuinely viral in the mobile era."
+    city: "Accra"
+    country: "Ghana"
+    videoCaption: "Fuse ODG and Tiffany's official \"Azonto\" video, catapulting Ghana's everyday-gesture street dance into a global craze."
+
+  afrobeats:
+    title: "Afrobeats"
+    subtitle: "2010s · Nigeria / Ghana"
+    yearLabel: "2010s"
+    summary: "Not to be confused with Fela Kuti's 1970s Afrobeat (singular), Afrobeats is the international 2010s label for Nigerian and Ghanaian popular dance music. Powered by Burna Boy, Wizkid, Davido, and TikTok challenges, it exemplifies globalized music where the move often travels ahead of the album."
+    deepDive: "On the dance floor, contemporary Afrobeats (or Afro Dance) blends Ghana's Azonto and Alkayida, Nigeria's Shaku Shaku and Zanku, South African Amapiano influences, and global street-dance bounce into a springy, grounded, polycentric groove."
+    controversy: "Must be clearly distinguished from Fela Kuti's politically charged 1970s jazz-funk genre Afrobeat (singular)."
+    city: "Lagos"
+    country: "Nigeria"
+    videoCaption: "Lagos street-born Afrobeats groove breaking down signature steps like Legwork and Poco Dance."
+
+  intl-jive:
+    title: "International Jive"
+    subtitle: "1940s · British Competitive Swing"
+    yearLabel: "1940s"
+    summary: "After U.S. soldiers carried Lindy Hop and Jitterbug to Europe during World War II, Britain's Imperial Society of Teachers of Dancing (ISTD) and allied bodies codified them for competition. Retaining the six-count bouncy swing frame, Jive tightened torso posture, kick lines, and judging criteria."
+    deepDive: "Unlike the loose, low-slung improvisation of Harlem Lindy Hop, International Jive runs near 176 BPM and prioritizes crisp ankle elasticity, an upright frame, and standardized readability for judges."
+    city: "London"
+    country: "UK"
+    videoCaption: "Professional Jive final highlights from Blackpool and the UK Open, showcasing high-speed kicks and competitive Latin bounce."
+
+  intl-rumba:
+    title: "International Rumba"
+    subtitle: "1940s–50s · UK ISTD Codification (from Son/Bolero)"
+    yearLabel: "1940s–50s"
+    summary: "What British and international ballroom circuits call \"Rumba\" actually grew out of Cuban Son and slow Bolero standardized by European teachers—not the street percussion Rumba (Yambú / Guaguancó / Columbia) of Matanzas, Cuba."
+    deepDive: "International Rumba prizes slow dramatic tension, straightened leg extension, and precise figure-eight Cuban Motion hips accented on beat four. That contrasts sharply with folk Cuban Rumba's bent knees, grounded feel, and improvised drum-led flirtation."
+    controversy: "A textbook \"same name, different dance\" case: it borrowed the name Rumba, yet its technical roots lie in Cuban Son and Bolero."
+    city: "London"
+    country: "UK"
+    videoCaption: "International Open Latin Rumba competition at Blackpool's iconic Winter Gardens."
+
+  intl-chacha:
+    title: "International Cha-cha"
+    subtitle: "Late 1950s · Competitive Latin Cha-cha"
+    yearLabel: "late 1950s"
+    summary: "Following research trips to Cuba, British teacher Pierre Lavelle brought the new Cha-cha-chá back to Europe and wrote it into the ISTD Latin syllabus. Where Cuba's social version stays relaxed and playful, the competitive style evolved sharp lock steps, straightened knees, and dramatic presentation."
+    deepDive: "The clearest difference between International and Cuban Cha-cha-chá sits in knee tension and stride: the ballroom version serves big arenas and judges with sculptural snap-stops, while the social floor favors effortless bounce and witty eye contact."
+    city: "London"
+    country: "UK"
+    videoCaption: "Professional Latin Cha-cha-chá final at Blackpool, highlighting lock steps, crisp syncopation, and competitive partner tension."
+
+  rave:
+    title: "Acid House / Rave"
+    subtitle: "1988 · UK · Second Summer of Love"
+    yearLabel: "1988"
+    summary: "When Chicago House and Detroit Techno crossed the Atlantic, Britain's 1988 Second Summer of Love transformed Acid House into warehouse parties and massive outdoor raves. Tens of thousands moved freely to one shared electronic pulse—charting a European club path distinct from North American street battles."
+    deepDive: "British rave culture blew up Chicago House's intimate club warmth into temporary autonomous zones of thousands, birthing a diffuse, free-form, collectively ecstatic European electronic dance tradition."
+    city: "London"
+    country: "UK"
+    videoCaption: "Archival 1988–1989 UK Acid House and Second Summer of Love footage capturing warehouse raves and ecstatic free-form dancing."
+
+  kpop:
+    title: "K-pop Choreography"
+    subtitle: "1992 · Seo Taiji and Boys"
+    yearLabel: "1992"
+    summary: "In 1992, Seo Taiji and Boys brought American hip-hop, rock, and tight synchronized dance to Korean television. SM (1995), JYP (1997), and YG (1998) then institutionalized the trainee system, while acts like H.O.T. and S.E.S. turned razor-sharp group formations into K-pop's defining visual signature."
+    deepDive: "K-pop industrialized Western commercial choreography: chorus point dances must balance camera-ready clarity, instant hook memorability, and fan learnability, letting global audiences participate remotely through dance-practice videos."
+    city: "Seoul"
+    country: "South Korea"
+    videoCaption: "Seo Taiji and Boys' 1992 debut \"I Know,\" fusing street dance with idol staging to launch the modern K-pop choreography era."
+
+  udc:
+    title: "Urban Dance Camp"
+    subtitle: "2000s · German Training Camp"
+    yearLabel: "2000s"
+    summary: "This summer camp in Germany flew in the world's top choreographers and posted slick class videos that swept the internet. When Asian studios copied those class schedules, they mistook \"Urban\" for a standalone dance genre. It was actually a misread label for choreography—yet it shaped global commercial dance education for two decades."
+    deepDive: "UDC marked the YouTube inflection point in dance transmission: choreography once learned only via traded VHS tapes and costly tours suddenly reached studios everywhere in crisp multi-angle HD."
+    controversy: "Its rapid popularity inadvertently reinforced the misconception—especially across Asian studio schedules—that \"Urban\" is a standalone dance style."
+    city: "Wangen / UDC"
+    country: "Germany"
+    videoCaption: "Signature Urban Dance Camp showcase footage highlighting world-class choreographers' musicality and stage polish."
+
+  million:
+    title: "1MILLION / Cover Culture"
+    subtitle: "2010s · Seoul · Dance-Practice Videos"
+    yearLabel: "2010s"
+    summary: "Seoul studios like 1MILLION filmed choreography with high cameras and smooth long takes, turning \"learning a combo\" into a polished online experience. K-pop point dances, cover crews, and TikTok challenges scaled the model globally, establishing Seoul as the largest commercial choreography hub outside Los Angeles."
+    deepDive: "The practice-video format turned studios into film sets: lighting, dynamic camera blocking, small-group select rounds, and clean white walls set the visual benchmark for short-form choreography."
+    city: "Seoul"
+    country: "South Korea"
+    videoCaption: "Signature choreography from 1MILLION co-founder Lia Kim, showcasing the polished camera aesthetic that brought studio dance to the masses."
+
+  term:
+    title: "Urban → Choreography"
+    subtitle: "2010s–20s · Retirement of a Label"
+    yearLabel: "2010s–20s"
+    summary: "After 2020 and the murder of George Floyd, Western and Korean dance communities largely retired the label \"urban,\" arguing it flattened Black-created cultures into a vague commercial adjective. Classes and competitions rebranded to choreography, street dance, and commercial choreography—a reminder that \"Urban Dance\" was always an industry category, never a style."
+    deepDive: "The terminology shift goes deeper than rebranding: it asks every dancer and fan to recognize which city, community, and history each movement came from before remixing it into a single combo."
+    controversy: "Sparked widespread public debate and studio rebranding over whether \"urban\" erases Black cultural authorship and whitewashes commercial labeling."
+    city: "Seoul"
+    country: "South Korea"
+    videoCaption: "STEEZY breaks down why the dance community moved away from \"Urban Dance,\" tracing its history and the shift toward \"choreography\" and \"open style.\""
+
+  jack:
+    title: "Jacking"
+    subtitle: "1980s · The Warehouse, Chicago · Frankie Knuckles"
+    yearLabel: "1980s"
+    summary: "At Chicago's The Warehouse (1977–'82), resident DJ Frankie Knuckles spliced disco, Philly soul, and European electronics on reel-to-reel tape and drum machines. Dancers rippled their torsos forward and back to the 116–120 BPM four-on-the-floor kick—that wave was \"the Jack,\" and record shops dubbed the sound \"House\" music."
+    deepDive: "The heart of Jacking sits not in the feet, but in an undulating wave rolling through pelvis, spine, and chest in sync with the kick drum. It became the foundational torso engine for both New York House Dance and Chicago Footwork."
+    city: "Chicago, IL"
+    country: "USA"
+    venue: "The Warehouse"
+    videoCaption: "Early Frankie Knuckles mixing at Chicago's The Warehouse paired with a breakdown of House's foundational Jacking groove."
+
+  footwork:
+    title: "Footwork / Juke"
+    subtitle: "1990s · RP Boo / DJ Rashad / Teklife"
+    yearLabel: "1990s"
+    summary: "Chicago's ghetto house and juke surged up to 160 BPM, driving dancers to shred syncopated patterns with their feet while keeping their upper bodies cool and weightless. Pioneers RP Boo, DJ Rashad, and the Teklife crew carried it to Europe and Japan, earning it a place in major battles like Juste Debout."
+    deepDive: "Chicago Footwork pushes \"playing drums with your feet\" to an extreme: inside the cypher, blazing crossovers, toe-taps, glides, and razor directional switches create a hypnotic illusion of weightlessness—a stark, accelerated counterpoint to New York House."
+    city: "Chicago, IL"
+    country: "USA"
+    venue: "Battlegrounds / South Side"
+    videoCaption: "Documentary look at South Side Chicago Footwork culture and blistering high-speed footwork battles."
+
+  jit:
+    title: "Detroit Jit"
+    subtitle: "1970s–80s · Detroit · Danced to Techno"
+    yearLabel: "1970s–80s"
+    summary: "In the 1970s, Detroit teens stripped down and sped up Jitterbug and Lindy Hop with quick footwork and sudden stops; by the 1980s they were hitting those steps to homegrown techno and electro. Jit stands alongside Chicago Footwork and Memphis Jookin as one of the Midwest/South's three great regional footwork styles."
+    deepDive: "Short for \"Jitterbug,\" Jit shed the partner frame in Detroit's rec centers and warehouses, evolving into a fierce solo battle style built on lightning drops, slides, and sudden locked freezes."
+    city: "Detroit, MI"
+    country: "USA"
+    videoCaption: "Cross-cultural exchange with Detroit Jit ambassador Haleem \"Stringz\" Rasul, spotlighting rapid footwork and African rhythmic echoes."
+
+  bounce:
+    title: "New Orleans Bounce"
+    subtitle: "1980s–90s · New Orleans"
+    yearLabel: "1980s–90s"
+    summary: "Driven by New Orleans bounce tracks built on the iconic \"Triggerman\" beat, this explosive party style centers on hip bounces, shaking, and call-and-response duels. Artists like Big Freedia carried it worldwide, leaving an unmistakable mark on pop hits such as Beyoncé's \"Formation.\""
+    deepDive: "New Orleans Bounce fuses phenomenal pelvic isolation with shouted call-and-response chants and deep ties to Black queer culture (Sissy Bounce), making it one of the American South's most infectious party languages."
+    city: "New Orleans, LA"
+    country: "USA"
+    videoCaption: "\"Queen of Bounce\" Big Freedia breaks down Bounce etiquette and the signature party energy of New Orleans."
+
+  jookin:
+    title: "Memphis Jookin"
+    subtitle: "1980s–90s · Memphis · Born from Gangsta Walk"
+    yearLabel: "1980s–90s"
+    summary: "Born from 1980s Memphis Gangsta Walk (named by DJ Spanish Fly) and seasoned with New Orleans buck-jump bounce, Jookin was smoothed out at the Crystal Palace skating rink in the 1990s into continuous glides, toe stands, freezes, and ankle-bending pivots. In 2011, Lil Buck's viral video with cellist Yo-Yo Ma brought it onto classical concert stages."
+    deepDive: "Jookin's hallmark moves—balancing on the tips of sneakers (toe stands) and gravity-defying ankle rolls—carry the silky momentum of roller-rink floors, pairing naturally with both hip-hop beats and classical strings."
+    city: "Memphis, TN"
+    country: "USA"
+    venue: "Crystal Palace Skating Rink"
+    videoCaption: "Lil Buck's iconic improvised duet of \"The Swan\" with cellist Yo-Yo Ma, showcasing Memphis Jookin's extraordinary control."
+
+  jsetting:
+    title: "J-Setting"
+    subtitle: "1990s–2000s · Jackson State → Atlanta"
+    yearLabel: "1990s–2000s"
+    summary: "Originating in the 1970s with Jackson State University's marching-band danceline, the Prancing J-Settes, this razor-sharp precision style moved into Southern Black gay clubs and balls in the 1990s as an explosive Atlanta battle culture. Beyoncé's 2008 \"Single Ladies\" brought its silhouette to the global mainstream."
+    deepDive: "J-Setting thrives on a lead-and-follow synchronization duel: the leader fires off explosive kicks, hair flips, and hip snaps that the line behind must mirror beat-for-beat within a single count."
+    city: "Atlanta / Jackson"
+    country: "USA"
+    venue: "Jackson State → Atlanta Clubs"
+    videoCaption: "Game-day highlights of Jackson State's Prancing J-Settes, displaying the razor-sharp call-and-response precision born in HBCU marching bands."
+
+  tap:
+    title: "Tap · Harlem"
+    subtitle: "1930s · Nicholas Brothers"
+    yearLabel: "1930s"
+    summary: "American tap traces back to the 19th century, but Jazz Age Harlem turned dancers into \"drummers with feet.\" The Nicholas Brothers carried acrobatic tap into Hollywood, passing its crisp rhythmic articulation straight down to theatrical jazz and commercial choreography."
+    deepDive: "Harlem tap fused African syncopated percussion with Irish and British step traditions, making the dancer a live percussionist. Its buoyant weight shifts, rolling footwork, and improvisational ear still echo in New York House footwork and jazz rhythms decades later."
+    city: "Harlem, NYC"
+    country: "USA"
+    venue: "Cotton Club / Apollo"
+    videoCaption: "The Nicholas Brothers' legendary \"Jumpin' Jive\" sequence from 1943's Stormy Weather—a pinnacle of tap and acrobatic film history."
+
+  lindy:
+    title: "Lindy Hop"
+    subtitle: "1927 · Savoy Ballroom, Harlem"
+    yearLabel: "1927"
+    summary: "The exuberant partner dance of Harlem's Savoy Ballroom during the Swing Era. Pioneers like Frankie Manning turned throws, air steps, and improvised banter into collective joy—marking the first time Black American social dance swept the globe and spawning nearly every swing form that followed."
+    deepDive: "Built on elastic eight- and six-count loops (the breakaway and swingout), Lindy Hop lets partners lock together and break apart for solo improvisation (shines)—a \"connect, separate, improvise\" grammar echoed in Salsa shines and street-dance cyphers."
+    city: "Harlem, NYC"
+    country: "USA"
+    venue: "Savoy Ballroom"
+    videoCaption: "Frankie Manning and Whitey's Lindy Hoppers tearing up the screen in the iconic 1941 film Hellzapoppin'."
+
+  ballroom:
+    title: "Ballroom / Vogue"
+    subtitle: "1960s · Harlem Drag Balls"
+    yearLabel: "1960s"
+    summary: "Harlem's Black and Latino queer communities transformed drag pageants into fiercely competitive runway and posing battles. Early \"performance\" drew directly from Vogue magazine photo spreads, with icons like Paris Dupree and Crystal LaBeija laying the foundations."
+    deepDive: "More than a dance, Ballroom is a chosen-family support system and competitive arena organized into Houses. Walking categories like Runway, Face, Realness, and Performance turns marginalized daily lives into moments of absolute command on the floor."
+    city: "Harlem, NYC"
+    country: "USA"
+    venue: "Harlem Drag Balls"
+    videoCaption: "Classic Harlem underground ballroom runway and posing footage from Paris Is Burning."
+
+  vogenew:
+    title: "Old Way → New Way"
+    subtitle: "1980s–90s · From Lines to Fluidity"
+    yearLabel: "1980s–90s"
+    summary: "Old Way celebrates crisp angles, symmetrical geometry, and frozen poses; around 1990, New Way ushered in fluid musicality, duckwalks, catwalks, spins, and dramatic dips. Ballroom historians generally mark 1990 as the bridge between the two generations."
+    deepDive: "Old Way drew inspiration from Egyptian hieroglyphics, martial-arts lines, and military precision for head-to-head pose battles; New Way added hyper-flexible shoulder and arms control alongside faster, springier travel across the floor."
+    city: "Harlem, NYC"
+    country: "USA"
+    videoCaption: "Vogue icon Willi Ninja demonstrating Old Way lines and New Way geometric hand precision."
+
+  voguefem:
+    title: "Vogue Fem"
+    subtitle: "1990s · Five Elements · Heels & Dramatic Flair"
+    yearLabel: "1990s"
+    summary: "Championed by figures like Tiny LaBeija, Vogue Fem unites five core elements—hands, catwalk, duckwalk, spin/dip, and floor performance—with heightened femininity and signature \"effects.\" Today it is the dominant competitive category in Ballroom scenes worldwide."
+    deepDive: "Vogue Fem branches into two main vibes: Soft & Cunt (graceful, fluid, hyper-controlled) and Dramatics (explosive power, whipping spins, and jaw-dropping dips/death drops). Every element locks tightly to the DJ's ha-crash beats to tell a personal story."
+    city: "Harlem, NYC"
+    country: "USA"
+    videoCaption: "Legend Leiomy Maldonado unleashing the five core elements of Vogue Femme with fierce explosive power."
+
+  jazz:
+    title: "Theatrical Jazz"
+    subtitle: "1940s · Jack Cole"
+    yearLabel: "1940s"
+    summary: "Dubbed the \"father of theatrical jazz,\" Jack Cole distilled Lindy bounce, Harlem ballroom grooves, Indian hand gestures, and balletic isolations into a teachable stage language. Bob Fosse and Jerome Robbins both grew from his blueprint—proving jazz dance was forged for the theater as much as the street."
+    deepDive: "Theatrical jazz was the first Western stage pedagogy to codify independent body-part isolations, bridging ballet's vertical lines with the syncopated pelvic, shoulder, and ribcage rhythms of Black social dance."
+    city: "Manhattan, NYC"
+    country: "USA"
+    venue: "Broadway"
+    videoCaption: "Bob Fosse's unmistakable theatrical jazz choreography, built on crisp isolations, hunched shoulders, and sculpted freezes."
+
+  jazzfunk:
+    title: "Jazz Funk"
+    subtitle: "1980s · MTV, Concerts & Commercials"
+    yearLabel: "1980s"
+    summary: "The commercial hybrid born when jazz dance collided with MTV and pop music—built for sharp lines, explosive hits, camera presence, and star attitude. Most studio \"Jazz\" or \"Jazz Funk\" classes today teach this lineage, which is unrelated to the 1970s jazz-funk music genre."
+    deepDive: "Quick-cut MTV editing shifted choreography from playing to the back balcony toward gripping close-ups: facial performance, shoulder-and-chest accent hits, and unforgettable chorus silhouettes."
+    controversy: "Studio \"Jazz Funk\" is a commercial dance term with no direct historical link to the 1970s jazz-funk music genre associated with artists like Herbie Hancock."
+    city: "Los Angeles, CA"
+    country: "USA"
+    videoCaption: "High-octane LA commercial Jazz Funk choreography collaboration from Yanis Marshall and Brian Friedman."
+
+  commercial:
+    title: "Commercial / Urban Choreography"
+    subtitle: "1990s–2000s · Los Angeles → Seoul"
+    yearLabel: "1990s–2000s"
+    summary: "Hybrid choreography built for music videos, arena tours, and ads, remixing hip-hop, popping, house, and jazz vocabulary into unified routines. Born in 1990s Los Angeles (once called LA Style), it was rebranded in the 2000s through camps and YouTube as \"Urban Dance\"—a working method, never a standalone genre."
+    deepDive: "Commercial choreography's core craft is translating sound into visuals: switching seamlessly between street vocabularies to match vocals, snares, and synth FX while building impact through formation shifts and camera blocking."
+    controversy: "Frequently mistaken by beginners for a standalone dance genre (\"Urban Dance\"), leading most studios after 2020 to rename classes Choreography or Commercial."
+    city: "Los Angeles, CA"
+    country: "USA"
+    videoCaption: "Signature pop commercial choreography and camera-ready staging from LA's famed Millennium Dance Complex."
+
+  breaking:
+    title: "Breaking / B-boying"
+    subtitle: "1973 · Bronx · Kool Herc's Parties"
+    yearLabel: "1973"
+    summary: "When DJ Kool Herc looped the hottest drum breaks on two turntables, b-boys and b-girls exploded into the stretched climax. Starting upright as toprock (echoing James Brown's \"Get on the Good Foot\"), Breaking absorbed martial arts, gymnastics, and Capoeira as it dropped to the floor. The 1984 film Breakin' took it global—and stuck it with the media nickname \"breakdance.\""
+    deepDive: "A complete Breaking round weaves four foundational elements: Toprock (standing rhythmic dialogue), Downrock/Footwork (floor-level patterns), Power Moves (centrifugal spins and aerial tricks), and Freezes (sculpted stops). Many early Bronx breakers came from Puerto Rican families, naturally infusing Salsa cross-steps into Toprock."
+    controversy: "The community strongly prefers Breaking, B-boying, or B-girling, arguing that the media-coined term \"breakdance\" strips away its Bronx block-party and hip-hop cultural roots."
+    city: "Bronx, NYC"
+    country: "USA"
+    venue: "1520 Sedgwick Ave"
+    videoCaption: "Rock Steady Crew delivering raw early Breaking footage inside the 1983 hip-hop classic Wild Style."
+
+  hipparty:
+    title: "Hip-Hop Party Dances"
+    subtitle: "1970s–80s · Block-Party Social Steps"
+    yearLabel: "1970s–80s"
+    summary: "At Bronx and Harlem block parties, MCs and DJs got crowds moving in sync to named grooves like the Apache and Rob Base steps. Spread via music videos and Soul Train in the '80s, they became the must-know social dances of their era—direct ancestors of today's viral Renegade and Savage challenges."
+    deepDive: "Party dances form the true bedrock of Hip-Hop dance: moves like the Running Man, Roger Rabbit, Cabbage Patch, and Bart Simpson hinge on a low, buoyant bounce and rock that prize collective groove over acrobatic tricks."
+    city: "Bronx, NYC"
+    country: "USA"
+
+  flexing:
+    title: "Flexing / Bone Breaking"
+    subtitle: "1990s · Brooklyn"
+    yearLabel: "1990s"
+    summary: "A raw Brooklyn street style centered in Bed-Stuy, where dancers contort arms and torsos past natural joint angles (bone breaking), alternating rapid rhythms with sharp angled freezes. Sharing New York's ecosystem with Harlem Shake and Litefeet, Flexing went global in the 2010s through crews and viral battles."
+    deepDive: "Deeply shaped by Jamaican Dancehall music and the local TV show Flex, the style blends Bone Breaking (reversed shoulder and elbow turns), Pausing (stutter stops), Gliding, and Connecting (story-driven visual tableaux)."
+    city: "Brooklyn, NYC"
+    country: "USA"
+    venue: "Bed-Stuy"
+    videoCaption: "Brooklyn Flexing and Bone Breaking showcasing joint illusions, hyper-flexibility, and emotional storytelling."
+
+  litefeet:
+    title: "Litefeet / Get Lite"
+    subtitle: "2006 · Harlem · Subway Showtime"
+    yearLabel: "2006"
+    summary: "Harlem and Bronx youth mashed up social staples like the Harlem Shake, Chicken Noodle Soup, and Tone Wop into a buoyant, light-on-your-feet freestyle. Its most iconic stage is the \"Showtime\" performance inside moving NYC subway cars (often dodging transit police). By the 2010s, YouTube and TV had turned it into a global studio class."
+    deepDive: "Usually riding crisp 100–110 BPM drums, Litefeet sparkles with hat tricks, shoe tricks, and pole acrobatics—a living case study in how neighborhood party dances evolve into kinetic street theater."
+    city: "Harlem, NYC"
+    country: "USA"
+    videoCaption: "Harlem Litefeet's breezy footwork and improvised NYC subway-car Showtime culture."
+
+  disco:
+    title: "Disco Dance Floor"
+    subtitle: "1973–79 · The Loft / Paradise Garage"
+    yearLabel: "1973–79"
+    summary: "1970s New York DJ parties—David Mancuso's The Loft and Larry Levan's Paradise Garage—freed dancing from fixed partners into shared solo improvisation. Dancers surrendered to the DJ's seamless mix, launching the blueprint for every solo club dance that followed."
+    deepDive: "The disco floor sparked a social revolution: Black, Latino, queer, and Italian-American New Yorkers packed one wooden floor where the DJ replaced the band as emotional conductor. That partner-free, music-first sanctuary birthed House Dance and modern club culture."
+    city: "Manhattan, NYC"
+    country: "USA"
+    venue: "The Loft / Paradise Garage"
+    videoCaption: "Classic 1970s Soul Train lines radiating golden-era funk and disco floor energy."
+
+  houseny:
+    title: "House Dance"
+    subtitle: "1980s–90s · New York Club Scene"
+    yearLabel: "1980s–90s"
+    summary: "Forged where Chicago's Jack collided with New York club temples (Paradise Garage, Sound Factory, Shelter), House Dance was codified by Brian \"Footwork\" Green, Ejoe Wilson, Caleaf Sellers, and peers into three pillars: jacking, footwork, and lofting—drawing freely from hip-hop, tap, jazz, Salsa, African dance, and Capoeira."
+    deepDive: "Unlike hip-hop's heavy downward drop, House floats on a continuous fluid torso wave (the jack) and nimble, gliding cross-steps (pas de bourrée, loose legs, cross step). Salsa dancers instantly recognize the syncopation and turns threaded into House footwork."
+    city: "Manhattan, NYC"
+    country: "USA"
+    venue: "Sound Factory / Shelter"
+    videoCaption: "New York House Dance pioneers Ejoe Wilson and Brian Green demonstrating classic groove and footwork."
+
+  madonna:
+    title: "Madonna's \"Vogue\""
+    subtitle: "1990 · Ballroom Enters the Mainstream"
+    yearLabel: "1990"
+    summary: "Madonna's hit single and stark black-and-white music video beamed Ballroom poses, hand performance, and runway walks into pop culture worldwide, giving mainstream audiences their first glimpse of Harlem's queer scene—while igniting a lasting debate over who truly owns Vogue."
+    deepDive: "Directed by David Fincher and choreographed by Jose Gutierez and Luis Camacho of the House of Xtravaganza, \"Vogue\" remains a textbook case of mainstream absorption: delivering global visibility while exposing sharp imbalances in credit and compensation."
+    controversy: "Sparked enduring debates over cultural appropriation, mainstream credit, and the lack of equitable economic return for the Black and Latino queer creators who built Ballroom."
+    city: "Manhattan, NYC"
+    country: "USA"
+    videoCaption: "Madonna's 1990 \"Vogue,\" the landmark moment underground Ballroom crossed into global pop culture."
+
+  locking:
+    title: "Locking"
+    subtitle: "1969 · Los Angeles · Don Campbell"
+    yearLabel: "1969"
+    summary: "Don Campbell blended 1960s boogaloo grooves with sudden freezes (locks), sharp points, and comic flair, forming The Lockers in 1973 and bursting onto Soul Train. It was the first West Coast street dance to conquer television, named after its signature \"locking\" pause."
+    deepDive: "Originally called Campbellock, it was born when Don Campbell paused mid-step trying to imitate the Funky Chicken. It thrives on playful showmanship, wrist twirls, crisp points, self-fives (give yourself five), and electric eye contact with the crowd."
+    city: "Los Angeles, CA"
+    country: "USA"
+    venue: "Soul Train / Watts"
+    videoCaption: "Classic 1975 routine and documentary interview with Locking founder Don Campbell and The Lockers."
+
+  waacking:
+    title: "Waacking / Punking"
+    subtitle: "1970s · Los Angeles Gay Clubs"
+    yearLabel: "1970s"
+    summary: "Born inside Black, Latino, and Asian LGBTQ underground clubs in Los Angeles (Gino's, Paradise Ballroom), it channels disco energy and silver-screen glamour (Garbo, Dietrich, Monroe) through whipping arms, wrist rolls, and dramatic poses. Originally called Punking, Tyrone Proctor explained \"waack\" described the arm action—Jeffrey Daniel added the second \"a\" so it wouldn't be confused with \"wack.\" Nearly lost to the 1980s–'90s HIV/AIDS crisis, a new generation revived it in the 2000s."
+    deepDive: "While high-speed shoulder-driven arm whips define its surface, the soul of Waacking is storytelling—every frozen pose reads like a dramatic close-up caught under a golden-age film spotlight."
+    controversy: "Early eras mixed labels like Locking, Whacking, and Punking; several pioneers emphasize that Punking was the original umbrella embracing theatrical storytelling, while Waacking specifically described the arm movements."
+    city: "Los Angeles, CA"
+    country: "USA"
+    venue: "Gino's / Paradise Ballroom"
+    videoCaption: "Waacking icon Tyrone Proctor and Princess Lockerooo reflecting on the roots and spirit of the style."
+
+  clowning:
+    title: "Clowning"
+    subtitle: "1992 · South Central LA · Tommy the Clown"
+    yearLabel: "1992"
+    summary: "Following the 1992 Los Angeles riots, Tommy the Clown painted his face, threw on a bright wig, and danced at South Central birthday parties and street gatherings to give kids an alternative to gang life. Its joyful, high-energy performance laid the stepping stone for Krump: first make them laugh, then let them see the rage."
+    deepDive: "Blending rapid chest hits, comedic impersonations, acrobatics, and block gatherings, Clowning spawned dozens of youth crews (Hip-Hop Clowns) across South Central LA—incubating the entire first generation of Krump dancers."
+    city: "Los Angeles, CA"
+    country: "USA"
+    venue: "South Central LA"
+    videoCaption: "Tommy the Clown's South Central LA Clowning movement, the direct incubator for Krump culture."
+
+  krump:
+    title: "Krump"
+    subtitle: "Late 1990s–2000s · Tight Eyez & Big Mijo"
+    yearLabel: "late 1990s–2000s"
+    summary: "Tight Eyez and Big Mijo broke away from Clowning, stripping the makeup to punch out grief, pressure, and raw energy through heavy bass, chest pops, stomps, and fierce facial intensity. David LaChapelle's 2005 documentary RIZE introduced it worldwide; dancers often backronym Krump as \"Kingdom Radically Uplifted Mighty Praise.\""
+    deepDive: "Built on four core pillars—stomps, jabs, chest pops, and arm swings—Krump lives inside raw communal \"sessions\" and \"labbing.\" Its guiding ideal isn't pretty lines, but radical emotional honesty."
+    city: "Los Angeles, CA"
+    country: "USA"
+    venue: "South Central LA"
+    videoCaption: "The raw explosive power of Krump pioneer Tight Eyez captured in RIZE and everyday street sessions."
+
+  waackrev:
+    title: "Waacking Revival"
+    subtitle: "2000s–2010s · Global Classes & Battles"
+    yearLabel: "2000s–2010s"
+    summary: "Brian \"Footwork\" Green relaunched classes in New York and rallied the surviving pioneers back into the spotlight, while artists like Kumari Suraj and Princess Lockerooo carried Waacking onto TV and major battles (So You Think You Can Dance, Juste Debout). Today it stands as a global battle staple sharing queer club roots with Vogue."
+    deepDive: "The revival reconnected 1970s originators with young women and queer dancers across Asia and Europe, expanding the style's speed, musicality, and theatrical range for modern battle stages."
+    city: "Los Angeles, CA"
+    country: "USA"
+    videoCaption: "Kumari Suraj and top international competitors battling in the global Waacking revival wave."
+
+  oakboog:
+    title: "Oakland Boogaloo"
+    subtitle: "1966 · Oakland · Larry Thompson"
+    yearLabel: "1966"
+    summary: "Drawing on the 1965–'66 boogaloo social-dance craze, James Brown, and Fred Astaire, Larry Thompson crafted Oakland's signature solo groove: side-to-side sways led by the head, neck, and shoulders, pausing with a sharp beat before switching sides. Unrelated to New York's Latin Boogaloo, this West Coast cousin is the true root of the Popping-world Boogaloo."
+    deepDive: "Separating 1966's \"two Boogaloos\" is essential: Spanish Harlem's Latin Boogaloo was a Latin-soul party wave, whereas Oakland Boogaloo built a solo West Coast funk foundation out of rolling weight shifts, neck-and-chest isolation, and bouncy knees."
+    controversy: "Often confused with New York's Latin Boogaloo from the same year; the two share a name but developed completely independently."
+    city: "Oakland, CA"
+    country: "USA"
+
+  robot:
+    title: "Robotting / Strutting"
+    subtitle: "1970s · Bay Area Names for One Groove"
+    yearLabel: "1970s"
+    summary: "Across the Bay Area, the same vocabulary of mechanical stops, pauses, and groove went by local street names: Robottin' in Richmond, Strutting in San Francisco and San Jose, Strikin' in Sacramento, and pop-locking down in LA. That fragmented naming proves it traveled mouth-to-mouth on the street long before any industry coined a label."
+    deepDive: "Drawing from mime, marionettes, and mechanical start-stop illusions, Robotting turned smooth travel punctuated by razor-sharp halts into living optical illusion, later folded straight into the Popping toolkit."
+    city: "Oakland, CA"
+    country: "USA"
+    videoCaption: "Bay Area Boogaloo Robot Strut lineage carried forward into modern robotic freeze illusions."
+
+  popping:
+    title: "Popping / Boogaloo"
+    subtitle: "1975–77 · Fresno · Boogaloo Sam"
+    yearLabel: "1975–77"
+    summary: "In Fresno, Sam Solomon (Boogaloo Sam) fused Oakland's rolling Boogaloo with crisp muscular contractions (pops) into a complete system: pop, hit, wave, roll, tut, and animation. Inspired by James Brown records and an uncle's catchphrase (\"Boy, do that boogaloo!\"), Sam didn't invent every move alone—but the Electric Boogaloos codified them into a teachable language that circled the globe."
+    deepDive: "Popping's body-control vocabulary—passing waves, chest rolls, and snake waves—shares a striking centuries-spanning kinematic kinship with Afro-Cuban Orishas spinal movement and modern Bachata Sensual side waves."
+    controversy: "Technically, \"Popping\" became an umbrella popularized later by media and the wider dance scene; the Electric Boogaloos emphasize that Popping and Boogaloo are parallel, complementary styles."
+    city: "Fresno, CA"
+    country: "USA"
+    venue: "West Side / Fresno"
+    videoCaption: "Rare early Electric Boogaloos archive looking back at how Boogaloo Sam and pioneers forged Popping's core vocabulary."
+
+  ebs:
+    title: "Electric Boogaloos"
+    subtitle: "1977–78 · From Lockers to Global System"
+    yearLabel: "1977–78"
+    summary: "In 1977, Boogaloo Sam teamed up with Nate \"Slide\" Johnson and Joe \"Slim\" Thomas as the Electric Boogaloo Lockers, dropping \"Lockers\" the next year to become the Electric Boogaloos. Spreading through Soul Train, tours, and film in the '80s—and championing the term \"funk styles\" in the '90s to stand apart from breakdance—they remain the source behind nearly every Popping lesson taught today."
+    deepDive: "They unified scattered West Coast grooves—boogaloo, robot, pop, and tick—into a clear, teachable lineage, etching these kinetic illusions into global pop memory through collaborations with icons like Michael Jackson."
+    city: "Fresno, CA"
+    country: "USA"
+    videoCaption: "The Electric Boogaloos' foundational 1980 Soul Train group Popping performance."
+
+  tech:
+    title: "Popping Technique Branching"
+    subtitle: "1980s · Wave / Tut / Animation"
+    yearLabel: "1980s"
+    summary: "Popping quickly branched into specialized disciplines dancers could drill individually: waves (energy passing joint-by-joint), tutting (Egyptian-inspired right-angle geometry), animation (stop-motion puppet illusions), gliding, and robot. Eighties TV and film turned these \"special effects of the body\" into a global obsession."
+    deepDive: "That modular split made Popping one of the most motor-control-intensive street styles: dancers can build an entire artistic voice specializing solely in finger tutting, dime stops, or snake waves."
+    city: "Los Angeles, CA"
+    country: "USA"
+    videoCaption: "Core Popping technical showcase spanning waves, ticking hits, and stop-motion animation illusions."
+
+  turf:
+    title: "Turfing"
+    subtitle: "1990s · Oakland · Taking Up Room on the Floor"
+    yearLabel: "1990s"
+    summary: "Oakland youth fused Boogaloo, popping, locking, and mime-like storytelling over hyphy beats to narrate life in their neighborhoods. Jeriel Bey coined the backronym \"Taking Up Room on the Floor\" and founded The Architeckz in 2002. Trading playful rivalry with LA Krump 600 km south, Turfing put Bay Area street dance back on the global map in the 2000s."
+    deepDive: "Deeply tied to Oakland geography, Turfing blends glides, heel pivots, bone-breaking arm angles, and pantomime dialogues to reenact street memories or honor lost friends—echoing from street corners to BART train cars."
+    city: "Oakland, CA"
+    country: "USA"
+    videoCaption: "YAK Films' iconic rain-soaked Oakland tribute by Turf Feinz, capturing the raw soul of Turfing."
+
+edges:
+  e-lindy-jazz:
+    note: "Jack Cole absorbed the syncopated bounce and swing groove of Lindy Hop and Harlem ballrooms."
+  e-tap-jazz:
+    note: "American tap's crisp rhythmic phrasing and springy weight shifts fed straight into Broadway theatrical jazz."
+  e-jazz-jazzfunk:
+    note: "Theatrical jazz collided with MTV, pop tours, and advertising to become camera-driven Jazz Funk."
+  e-jazzfunk-commercial:
+    note: "Jazz Funk merged with street-dance vocabulary to form the commercial choreography idiom of the 1990s onward."
+  e-ballroom-vogenew:
+    note: "Harlem ballroom magazine posing branched into sharp, geometric Old Way and fluid, athletic New Way."
+  e-vogenew-voguefem:
+    note: "New Way's flexibility and floor drops distilled further into the five core elements of Vogue Fem."
+  e-vogenew-madonna:
+    note: "Madonna's 1990 \"Vogue\" video enlisted House of Xtravaganza choreographers, catapulting Ballroom into the global mainstream."
+  e-mambo-latboog:
+    note: "New York Latino youth fused Mambo with soul and R&B, sparking 1966's Latin Boogaloo craze."
+  e-mambo-salsa:
+    note: "Palladium-era Mambo was the single most direct ancestor of 1970s New York Fania Salsa."
+  e-latboog-salsa:
+    note: "Latin Boogaloo's loose syncopation and English party shouts flowed directly into early Salsa records and floors."
+  e-reggae-dhall:
+    note: "Post-Sleng Teng digital drum machines propelled Jamaican Dancehall into an era of named, attributed steps."
+  e-dhall-azonto:
+    note: "Ghana's Azonto echoed the Caribbean–West African playbook of naming everyday moves for rapid community spread."
+  e-azonto-afrobeats:
+    note: "Azonto's viral challenge model became the launch template for 2010s global Afrobeats."
+  e-oakboog-popping:
+    note: "Boogaloo Sam built on Oakland Boogaloo's groove foundation, layering in muscular contractions (pops) to forge a system."
+  e-oakboog-robot:
+    note: "Across the 1970s Bay Area, similar stops and wave grooves went by Robotting, Strutting, or Strikin'."
+  e-popping-ebs:
+    note: "The Electric Boogaloos codified Popping and Boogaloo into a global, teachable curriculum."
+  e-popping-tech:
+    note: "In the 1980s, Popping branched into specialized drills like waving, tutting, animation, and gliding."
+  e-locking-waacking:
+    note: "Both grew up in early-1970s LA TV and club scenes, sharing overlapping pioneers such as Shabba-Doo and Jeffrey Daniel."
+  e-waacking-houseny:
+    note: "Waacking's expressive arm whips and disco musicality flowed into early New York underground House clubs."
+  e-clowning-krump:
+    note: "Tight Eyez and Big Mijo broke from Tommy the Clown's Clowning to create the fiercer, rawer Krump."
+  e-disco-jack:
+    note: "Chicago Warehouse DJs re-edited disco with tape and drum machines, sparking the four-on-the-floor torso wave of Jacking."
+  e-jack-houseny:
+    note: "Chicago's Jacking wave traveled east to New York clubs, becoming one of House Dance's three pillars."
+  e-jack-footwork:
+    note: "Chicago ghetto house and juke sped toward 160 BPM, evolving into blistering syncopated Footwork."
+  e-disco-houseny:
+    note: "The continuous-mix solo dance floor of Paradise Garage and The Loft transitioned seamlessly into New York House."
+  e-bounce-jookin:
+    note: "New Orleans bounce and buck-jump stomps fed into 1980s–'90s Memphis Gangsta Walk and Jookin."
+  e-hipparty-litefeet:
+    note: "Harlem youth remixed classic social party dances into the upbeat, improvisational subway Showtime culture of Litefeet."
+  e-kpop-million:
+    note: "K-pop practice-room culture and point dances powered the rise of Seoul choreography video studios like 1MILLION."
+  e-udc-million:
+    note: "Germany's Urban Dance Camp HD class-video format inspired Asia's studio choreography video boom."
+  e-udc-term:
+    note: "After UDC went viral, global reflection on the misreading of \"Urban\" ultimately fueled the term's retirement."
+  e-orishas-cuban-rumba:
+    note: "Yoruba deity-dance call-and-response drumming and torso waves flowed straight into Matanzas and Havana Rumba."
+  e-orishas-cuban-son:
+    note: "Batá drums and Afro-Cuban polyrhythm underpinned the clave backbone of Cuban Son."
+  e-cuban-rumba-cuban-son:
+    note: "Sharing the Afro-Cuban working-class communities of Matanzas and Havana, both cross-pollinated groove and percussion."
+  e-cuban-rumba-salsa:
+    note: "Guaguancó's ribcage waves, shoulder rolls, and playful vacunao anchor modern Salsa body movement and shines."
+  e-cuban-son-mambo:
+    note: "Son's driving montuno section fused with big-band jazz to erupt as Mambo in the 1940s."
+  e-mambo-chachacha:
+    note: "Enrique Jorrín distilled Cha-cha-chá from the shoe-scraping rhythm of slower Mambo and Danzón floors."
+  e-bachata-sensual:
+    note: "Korke & Judith kept Dominican Bachata's eight-count skeleton while branching into body-wave-driven modern partnering."
+  e-salsa-houseny:
+    note: "Overlapping New York House and Latino club crowds carried Salsa cross-steps and crisp weight shifts into House footwork."
+  e-salsa-breaking:
+    note: "With many early Bronx b-boys hailing from Puerto Rican families, Salsa cross-steps and syncopation infused standing Toprock."
+  e-tap-houseny:
+    note: "House footwork's \"drumming with your feet\" aesthetic carries forward Harlem tap's syncopated tradition."
+  e-hipparty-houseny:
+    note: "In the late 1980s, New York hip-hop dancers hit House clubs, bringing buoyant bounce and party steps onto the floor."
+  e-capoeira-breaking:
+    note: "Capoeira's low sweeps, inversions, and evasive roda circle deeply inspired early Breaking floorwork."
+  e-capoeira-houseny:
+    note: "House's lofting borrowed Capoeira's agile hand supports, dives, and sweeping floor arcs."
+  e-reggae-breaking:
+    note: "DJ Kool Herc transplanted Jamaica's heavy-bass sound system block-party blueprint straight into the Bronx birthplace of Breaking."
+  e-orishas-popping:
+    note: "Cross-era somatic kin: Oshún and Yemayá's chest-shoulder rolls echo Popping's chest rolls and waves biomechanically."
+  e-popping-bachata-sensual:
+    note: "Bachata Sensual's side waves and isolations borrow directly from street dance and Popping's joint-by-joint articulation."
+  e-robot-popping:
+    note: "Bay Area mechanical pauses and illusions (Robotting/Strutting) were systematically folded into Popping vocabulary."
+  e-cuban-rumba-intl-rumba:
+    note: "Same name, different dance: Matanzas street Rumba prizes bent knees and vacunao; Ballroom Rumba adapts codified Son/Bolero."
+  e-cuban-son-intl-rumba:
+    note: "When Britain's ISTD standardized International Rumba in the 1940s, its actual music and footwork drew from Cuban Son and Bolero."
+  e-lindy-intl-jive:
+    note: "Loose, low-slung Harlem Lindy Hop was reshaped by European competition floors into upright, blazing-fast International Jive."
+  e-chachacha-intl-chacha:
+    note: "Relaxed, cheeky Cuban social Cha-cha-chá stands in sharp contrast to the straight-legged, razor-sharp ISTD competitive version."
+  e-latboog-oakboog:
+    note: "1966's unrelated namesake twins: New York's Latin-soul party wave vs. Oakland's West Coast funk solo precursor."
+  e-breaking-commercial:
+    note: "Commercial choreography routinely samples Breaking Toprock and Freezes for high-impact chorus peaks."
+  e-popping-commercial:
+    note: "Popping's isolations, hits, and waves provide the core muscular texture behind modern commercial choreography."
+  e-houseny-commercial:
+    note: "House's nimble cross-steps and fluid torso groove bridge high-speed transitions in commercial routines."
+  e-commercial-kpop:
+    note: "Korean entertainment agencies recruited LA commercial choreographers, turning LA Style into hyper-synchronized idol stages."
+  e-jazzfunk-kpop:
+    note: "Jazz Funk's camera-facing expression, sharp lines, and close-up freezes saturate K-pop fancam choreography."
+  e-jack-rave:
+    note: "Chicago House jumped the Atlantic, erupting in Britain's 1988 Second Summer of Love as massive outdoor raves."
+  e-lindy-jit:
+    note: "Detroit teens sped up Jitterbug and Lindy and ditched the partner hold, creating techno-fueled Detroit Jit."
+  e-waacking-waackrev:
+    note: "After the devastating 1980s–'90s HIV/AIDS crisis, a new generation reconnected with surviving pioneers in the 2000s to revive Waacking globally."
+  e-popping-turf:
+    note: "Oakland Turfing inherited local Boogaloo and Popping glides, joint illusions, and body control."
+  e-locking-turf:
+    note: "Turfing absorbed Locking's theatrical storytelling pauses and sharp hand freezes."
+  e-dhall-krump:
+    note: "Jamaican Dancehall's chest-shoulder punch and heavy-bass presence fed into South Central LA Krump's physical intensity."
+  e-dhall-jookin:
+    note: "Dancehall video grooves and hip bounce likewise filtered into Southern community dances and Jookin."
+  e-hipparty-flexing:
+    note: "Brooklyn neighborhood parties and TV dance scenes nurtured the leap from social steps into contortion-based Flexing."
+  e-disco-ballroom:
+    note: "1970s New York disco floors and Harlem Ballroom shared the same liberated, partner-free queer club ecosystem."
+  e-breaking-hipparty:
+    note: "At early Bronx block parties, the same youth battled Breaking in the cypher and danced collective party grooves side by side."
+  e-yoruba-roots-orishas:
+    note: "The transatlantic slave trade carried West African Yoruba polyrhythms and sacred dances to Cuba, blooming into Lucumí / Orishas."
+  e-yoruba-roots-capoeira:
+    note: "West African low-center shifts, polyrhythms, and call-and-response circles anchor Brazil's Capoeira roda tradition."
+  e-yoruba-roots-lindy:
+    note: "Syncopation, grounded bounce, and improvised dialogue crossed centuries of Black tradition to ignite Harlem's swing floors."
+  e-yoruba-roots-samba-rio:
+    note: "West African polycentric isolations and call-and-response percussion took root in Rio's Afro-Brazilian courtyards as Samba."
+  e-yoruba-roots-afrobeats:
+    note: "Contemporary Lagos and Accra Afrobeats still pulse with homegrown West African polyrhythm and grounded bounce."
+  e-salsa-salsa-calena:
+    note: "After 1970s New York Salsa records hit Cali, Colombia, locals pitched them faster and layered blistering footwork and lifts into Salsa Caleña."
+  e-capoeira-samba-rio:
+    note: "Sharing Afro-Brazilian roda gatherings and street percussion scenes, both echo each other's agile footwork and weight shifts."
+
+pioneers:
+  boogaloo-sam:
+    role: "Popping / Boogaloo Architect · Founder of the Electric Boogaloos"
+    bio: "In Fresno, California, Sam Solomon fused Oakland's rolling Boogaloo with crisp muscular pops into a unified body-control system, founding the Electric Boogaloos (initially the Electric Boogaloo Lockers) in 1977. Inspired by James Brown records and an uncle's catchphrase, he organized waves, hits, robotics, and groove into a teachable language that lets street dancers worldwide trace their lineage."
+    signatureNote: "His stage name and dance name came from his uncle's favorite phrase: \"Boy, do that boogaloo!\""
+  don-campbell:
+    role: "Creator of Locking (Campbellock) · Leader of The Lockers"
+    bio: "In 1969 Los Angeles, Don Campbell froze mid-step while trying to do the Funky Chicken—accidentally inventing a sudden \"lock\" paired with exaggerated points and comic flair that evolved into Campbellock (later Locking). Forming The Lockers in 1973 and appearing on Soul Train, he became the first West Coast street-dance icon to reach a global TV audience."
+    signatureNote: "One improvised freeze after forgetting a move kicked off a half-century of West Coast funk styles."
+  larry-thompson:
+    role: "Oakland Boogaloo Pioneer"
+    bio: "Around 1966, Larry Thompson blended the nationwide boogaloo social-dance craze with James Brown's groove and Fred Astaire's slick footwork to shape Oakland's head-and-shoulder-led, rolling-stop solo style. Unrelated to New York's Latin Boogaloo from the same year, it served as the most direct physical matrix for the entire Popping / Boogaloo system."
+    signatureNote: "Established Oakland's solo aesthetic of \"waving weight shift + paused directional switch.\""
+  kool-herc:
+    role: "Father of Hip-Hop · Architect of Breaking's Birthplace Parties"
+    bio: "Jamaican-born Clive Campbell (DJ Kool Herc) transplanted Caribbean bass-heavy sound system culture and block parties to the Bronx. In August 1973 at 1520 Sedgwick Ave, he used two turntables to extend vinyl drum breaks, letting dancers rush the floor during the stretched climax—directly birthing b-boying and Breaking culture."
+    signatureNote: "Invented the \"Merry-Go-Round\" dual-turntable break-extending technique that lit the night hip-hop was born."
+  frankie-manning:
+    role: "Lindy Hop Ambassador · Core of Whitey's Lindy Hoppers"
+    bio: "During the Savoy Ballroom's golden era in Harlem, Frankie Manning and his partner pioneered Lindy Hop's thrilling aerials (air steps), catapulting swing into collective spectacle. In his later decades he tirelessly toured the globe teaching Lindy Hop, reconnecting new generations with the joyful Black social-dance roots of the form."
+    signatureNote: "Hit what is widely recognized as swing dance's first air step at the Savoy Ballroom in 1935."
+  nicholas-brothers:
+    role: "Masters of Acrobatic Jazz Tap"
+    bio: "Brothers Fayard and Harold Nicholas lit up Harlem's Cotton Club and Golden Age Hollywood with blistering rhythmic clarity, balletic grace, and jaw-dropping leapfrogging splits. Their musicality and elasticity deeply shaped Broadway jazz, Michael Jackson, and later street-dance floorwork."
+    signatureNote: "Fred Astaire called their staircase-jumping splits in Stormy Weather the greatest dance number ever filmed."
+  crystal-labeija:
+    role: "Architect of the Modern Ballroom House System"
+    bio: "Confronting rampant racial bias in late-1960s drag pageants, Black trans dancer and beauty queen Crystal LaBeija publicly protested and founded the first House led by Black and Latino queer artists—the House of LaBeija. She cemented the \"House\" as both chosen family and competitive team, anchoring Vogue and Ballroom's dignity and aesthetic legacy."
+    signatureNote: "Founded the House of LaBeija in 1972, forever reshaping Harlem Ballroom's family structure."
+  tyrone-proctor:
+    role: "Core Waacking / Punking Pioneer & Mentor"
+    bio: "A legend of 1970s Los Angeles underground gay clubs and Soul Train, Tyrone Proctor forged Waacking / Punking's gold standard with razor-sharp arm whips, cinematic poses, and raw emotional conviction. After the AIDS crisis devastated the scene in the '80s and '90s, he stayed dedicated to teaching and personally helped a new generation revive the form."
+    signatureNote: "He stressed again and again that Waacking isn't just fast arms—it's acting out your emotions like a movie."
+  frankie-knuckles:
+    role: "Godfather of House Music · Resident DJ at The Warehouse"
+    bio: "New York–born Frankie Knuckles took over Chicago's legendary The Warehouse in 1977, using reel-to-reel tape and drum machines to re-edit disco, soul, and European electronics into an irresistible four-on-the-floor pulse. Dancers answered with the torso-rolling Jack, and \"House\"—short for The Warehouse—changed club floors forever."
+    signatureNote: "The city of Chicago officially renamed the stretch of street outside The Warehouse \"Frankie Knuckles Way.\""
+  brian-footwork-green:
+    role: "NY House Dance Systematizer · Catalyst of the Waacking Revival"
+    bio: "A pillar of 1990s New York clubs, Brian \"Footwork\" Green gained global acclaim for his light, deeply musical House footwork and helped codify jacking, footwork, and lofting for dancers worldwide. In the 2000s, he relaunched Waacking classes in New York and rallied surviving pioneers back onto the stage, igniting Waacking's global comeback."
+    signatureNote: "Bridging both House and Waacking, he stands as a vital link between the underground golden era and modern training."
+  larry-levan:
+    role: "Resident DJ at Paradise Garage · Soul of Modern Club Culture"
+    bio: "For a decade behind the booth at New York's mythical Paradise Garage, Larry Levan turned sound engineering, lighting mood, and genre-spanning selections—soul, funk, Latin, electronics—into an all-night communal ritual. The Garage's partner-free dance floor set the spiritual blueprint for House Dance and contemporary clubbing worldwide."
+    signatureNote: "The custom Garage sound system he helped tune is revered as the holy grail of modern club acoustics."
+  tommy-the-clown:
+    role: "Creator of Clowning · Community Crew Leader"
+    bio: "After the 1992 LA riots, Thomas Johnson painted his face white, popped on a colorful wig, and danced through South Central birthday parties and streets as \"Tommy the Clown.\" Fusing rapid chest hits, comedy, and community gatherings into Clowning, he launched dozens of youth crews—carving out a safe, electric stage amid gang violence."
+    signatureNote: "Through joy and belonging, he nurtured the entire first generation of dancers who would shock the world with Krump."
+  tight-eyez:
+    role: "Co-founder of Krump"
+    bio: "Rising through Tommy the Clown's ranks, Ceasare \"Tight Eyez\" Willis joined Big Mijo to strip away the clown paint and forge the rawer, sharper, soul-baring language of Krump. With explosive stomps, jabs, chest pops, and fearless facial drama, he transformed street pressure and anger into a commanding physical testament."
+    signatureNote: "The 2005 documentary RIZE sent him and Krump's raw force echoing around the globe."
+  rp-boo:
+    role: "Pioneer of Chicago Footwork Music & Movement"
+    bio: "A trailblazer on Chicago's South Side dance floors and in the booth, RP Boo pushed ghetto house to blistering 160 BPM speeds with syncopated cuts made for lightning-fast feet. Both producer and dancer, he defined Footwork's iconic contrast—calm, floating upper body over ferocious, razor-precise footwork—pointing the way for Teklife."
+    signatureNote: "Widely hailed as the first-generation architect of the Chicago Footwork sound."
+  lil-buck:
+    role: "Global Ambassador of Memphis Jookin"
+    bio: "Growing up on Memphis streets and the Crystal Palace skating rink, Charles \"Lil Buck\" Riley polished Gangsta Walk's glides, toe stands, and impossible ankle rolls to silk-smooth perfection. When his 2011 improvised clip with cellist Yo-Yo Ma playing \"The Swan\" went viral, street Jookin glided straight into classical concert halls worldwide."
+    signatureNote: "One impromptu \"Swan\" performance showed the world ballet-level pointe control performed in sneakers."
+  los-munequitos:
+    role: "Living Legacy Ensemble of Cuban Folk Rumba"
+    bio: "Founded in Matanzas, Cuba in 1952, Los Muñequitos de Matanzas stand as the world's most influential Afro-Cuban Rumba group. Guarding the courtyard (solar) traditions of Yambú, Guaguancó, and Columbia passed down orally, their three congas, clave, and call-and-response vocals protect the living soul of Cuban Rumba."
+    signatureNote: "Grammy-nominated legends who for over seventy years have stood as the beacon separating true Cuban Rumba from ballroom Rumba."
+  arsenio-rodriguez:
+    role: "Cuban Son Innovator · Spiritual Grandfather of Mambo & Salsa"
+    bio: "Blind tres master and composer Arsenio Rodríguez expanded the traditional Cuban Son ensemble with congas, piano, and twin trumpets while intensifying the driving montuno section. Those bold arrangements laid the sonic foundation straight beneath 1940s–'50s Mambo big bands and 1970s New York Salsa."
+    signatureNote: "Celebrated across Latin music history for cementing the conga drum as the engine of modern Cuban dance music."
+  tito-puente:
+    role: "King of Mambo · Heart of the Palladium Ballroom"
+    bio: "Born in East Harlem to Puerto Rican parents, percussion giant Tito Puente ruled the 1950s Palladium Ballroom with dazzling timbales solos and scorching big-band arrangements. He fused Cuban rhythms with New York jazz firepower, lighting the golden age for generations of Mambo and Salsa dancers."
+    signatureNote: "Recorded over a hundred albums; his signature \"Oye Como Va\" endures as a cross-generational Latin anthem."
+  johnny-pacheco:
+    role: "Co-founder of Fania Records · Bandleader of the Fania All-Stars"
+    bio: "Dominican-born flutist and producer Johnny Pacheco co-founded Fania Records in New York in 1964 and popularized the catchy label \"Salsa\" (sauce) to unite Cuban Son, Mambo, Puerto Rican rhythms, and New York soul. Leading the Fania All-Stars, he propelled that sound and partner dance into a global phenomenon."
+    signatureNote: "The quiet mastermind who rallied New York's Latino music community into a worldwide cultural movement."
+  joe-cuba:
+    role: "Godfather of Latin Boogaloo · Leader of the Joe Cuba Sextet"
+    bio: "Known as the \"Father of Latin Boogaloo,\" Joe Cuba led his sextet in Spanish Harlem to collide Mambo percussion, R&B groove, and bilingual English chants. Their smash 1966 single \"Bang Bang\" defined the Latin Boogaloo era, launching second-generation Nuyorican street-party energy onto pop charts nationwide."
+    signatureNote: "\"Bang Bang\" sold over a million copies, becoming synonymous with New York's 1966 Latin Boogaloo explosion."
+  korke-judith:
+    role: "Co-creators of Bachata Sensual"
+    bio: "In Cádiz, Spain, partners Korke Escalona and Judith Cordero kept Dominican Bachata's eight-count, four-step skeleton while systematically layering in body waves, head rolls, and ribcage isolations. Their ultra-clear mechanical leading pedagogy propelled Bachata Sensual onto Latin social floors and congresses worldwide within a decade."
+    signatureNote: "Repackaged modern- and street-dance wave control inside the breath and physical tension of partner leading."
+  pierre-lavelle:
+    role: "Key Architect of British ISTD International Latin Standardization"
+    bio: "In the 1950s, British dance teacher Pierre Lavelle traveled to Havana to study Cuba's social dances firsthand, returning to help ISTD colleagues codify the International Latin syllabus. He drove the competitive footwork and straight-leg rules of International Rumba (rooted in Son/Bolero) and International Cha-cha, defining ballroom floors ever since."
+    signatureNote: "One research trip to Cuba inadvertently produced the twin contrast between Cuban street dance and British competitive Latin."
+  bogle:
+    role: "Legendary Architect of Modern Dancehall Steps"
+    bio: "Nicknamed \"Mr. Wacky,\" Jamaican icon Bogle was the creative soul of 1990s Kingston Dancehall floors. From the classic Bogle groove to Willie Bounce and Wacky Dip, his humor, elasticity, and swagger turned dances into a celebrated canon of named moves whose echo runs from the Caribbean through Krump, Jookin, and Afrobeats."
+    signatureNote: "The towering symbol of Dancehall's ethos that moves belong to a dancer's name and community memory."
+  mestre-bimba:
+    role: "Founder of Modern Capoeira Regional"
+    bio: "In Salvador, Bahia, Manoel dos Reis Machado (Mestre Bimba) organized Afro-Brazilian Capoeira into a formal training method, weaving in martial strikes to create faster, sharper Capoeira Regional. Opening Brazil's first officially licensed Capoeira academy in the 1930s, he lifted a once-banned tradition into daylight and out to the world."
+    signatureNote: "Carried Capoeira from banned street circles into academies and global rodas—indirectly inspiring Breaking floorwork."
+  lia-kim:
+    role: "Co-founder of 1MILLION · Face of Modern Choreography Visualization"
+    bio: "Starting out as a Popping and Locking battler, Lia Kim co-founded Seoul's powerhouse 1MILLION Dance Studio and crafted iconic chorus hooks for K-pop giants like TWICE and Sunmi. Her crisp high-angle long takes transformed \"learning a dance from a video\" into an everyday ritual of the short-form era."
+    signatureNote: "Guided 1MILLION past 20 million subscribers, cementing Seoul as the biggest commercial choreography exporter outside LA."
