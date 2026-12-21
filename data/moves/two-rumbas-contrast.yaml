@@ -21,7 +21,7 @@ sourceIds:
 comparisons:
   - styleId: "cuban-rumba"
     styleLabel: "Cuban Rumba（Matanzas 街头 Guaguancó）"
-    accentCue: "以 Rumba Clave（与 Son Clave 不同，第 3 拍常延后半拍）和鼓手 Quinto 的即兴重击为灵魂。"
+    accentCue: "以常见教学框架为例，Rumba Clave 常把第 3 击相对 Son Clave 延后半拍，并与鼓手 Quinto 的即兴重击呼应。"
     bodyMechanics: "双膝微屈接地、骨盆自由摆动、上半身前倾机敏；核心互动是男性寻找破绽的 Vacunao（求爱/点刺手势）与女性迅速用裙摆或手掩护（Botao）的戏剧追逐。"
     musicality: "极高密度的打击乐对话（Conga、Cata、Claves）与领唱/合唱呼应（Call & Response），没有吉他也没有钢琴。"
     videos:
@@ -33,7 +33,7 @@ comparisons:
       searchQueryYt: "Cuban rumba guaguanco Matanzas tutorial"
   - styleId: "cuban-son"
     styleLabel: "Cuban Son（国标 Rumba 真正的近亲）"
-    accentCue: "经典的 contratiempo 反拍起步（常避开重拍 1，在拍子 4 或 2 踏出并保持 slow 滑行）。"
+    accentCue: "常见示范为 contratiempo 反拍起步（避开重拍 1，在拍子 4 或 2 踏出并保持 slow 滑行；不同地区与流派亦有变体）。"
     bodyMechanics: "优雅直立的闭式双人拥抱、克制平稳的重心转移与柔和的古巴式胯部摆动（Cuban motion），没有街头追逐的剧烈幅度，讲究男女步伐像钟表齿轮一样咬合。"
     musicality: "吉他 Tres、Bongo、低音贝斯（Tumbao）与 Son Clave 编织出的抒情旋律与摇曳感——这正是后来被欧洲老师改造为国标慢伦巴的底本。"
     videos:

@@ -33,6 +33,7 @@ import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage, type Lang } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
 import { formatCompactYear } from '../utils/yearDisplay';
+import { getSafeExternalUrl } from '../utils/safeUrl';
 import type { DetailSheetMode } from './GlobeRadialConstellation';
 
 export interface GlobeSpotlightPanelProps {
@@ -611,7 +612,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                   {family?.name ?? activeStyle.family}
                 </span>
                 <span className="font-mono text-[10.5px] text-museum-muted">
-                  {activeStyle.yearLabel || activeStyle.year}
+                  {activeStyle.yearLabel || formatCompactYear(activeStyle, isEn)}
                 </span>
               </div>
               <h2 className="font-editorial text-lg md:text-xl font-semibold tracking-tight text-museum-ink leading-tight">
@@ -815,7 +816,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                       style={{ backgroundColor: stColor }}
                     />
                     <span className="font-mono text-[10px] opacity-85 mr-1">
-                      {formatCompactYear(st.year, isEn)}
+                      {formatCompactYear(st, isEn)}
                     </span>
                     <span>{st.title}</span>
                   </button>
@@ -846,7 +847,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
               {family?.name ?? activeStyle.family}
             </span>
             <span className="rounded-full border border-white/12 bg-white/5 px-2 py-0.5 font-mono text-[10.5px] text-museum-ink/90">
-              {activeStyle.yearLabel || activeStyle.year}
+              {activeStyle.yearLabel || formatCompactYear(activeStyle, isEn)}
             </span>
           </div>
 
@@ -1184,7 +1185,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                       </span>
                       {other.title}{' '}
                       <span className="font-mono text-[10px] text-museum-muted">
-                        ({formatCompactYear(other.year, isEn)})
+                        ({formatCompactYear(other, isEn)})
                       </span>
                     </p>
                     {edge.note && (
@@ -1248,9 +1249,9 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-medium text-museum-ink/90">{src.title}</span>
-                    {src.url && (
+                    {getSafeExternalUrl(src.url) && (
                       <a
-                        href={src.url}
+                        href={getSafeExternalUrl(src.url)!}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="shrink-0 text-amber-200/80 hover:text-amber-200"

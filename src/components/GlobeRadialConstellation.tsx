@@ -368,7 +368,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                   >
                     <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
                     <span className="font-mono text-[10px] text-museum-muted">
-                      {formatCompactYear(st.year, isEn)}
+                      {formatCompactYear(st, isEn)}
                     </span>
                     <span>{st.title}</span>
                   </button>
@@ -381,7 +381,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
     }
 
     const inputs = cityStyles.map((st) => {
-      const labelText = `${formatCompactYear(st.year, isEn)} ${truncateText(st.title, 22)}`;
+      const labelText = `${formatCompactYear(st, isEn)} ${truncateText(st.title, 22)}`;
       const w = Math.round(Math.min(220, Math.max(142, estimateTextWidth(labelText) + 40)));
       return { id: st.id, width: w, height: 34 };
     });
@@ -486,7 +486,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
               }}
               className="pointer-events-auto group absolute flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0c111d]/90 px-2.5 text-left shadow-[0_8px_24px_rgba(0,0,0,0.52)] backdrop-blur-md transition-colors hover:border-amber-300/60 hover:bg-[#141b2e]/95 cursor-pointer"
               title={t('constellation.styleTitleHint', {
-                year: formatCompactYear(st.year, isEn),
+                year: formatCompactYear(st, isEn),
                 title: st.title,
               })}
             >
@@ -495,7 +495,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 style={{ backgroundColor: color, boxShadow: `0 0 8px ${color}99` }}
               />
               <span className="shrink-0 font-mono text-[10px] text-amber-200/80">
-                {formatCompactYear(st.year, isEn)}
+                {formatCompactYear(st, isEn)}
               </span>
               <span className="truncate text-[11px] font-medium text-museum-ink group-hover:text-white">
                 {st.title}
@@ -683,7 +683,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                     style={{ backgroundColor: accentColor }}
                   />
                   <span className="font-mono text-[10px] text-amber-200/85">
-                    {formatCompactYear(style.year, isEn)}
+                    {formatCompactYear(style, isEn)}
                   </span>
                   <span className="truncate text-sm font-semibold text-museum-ink">
                     {style.title}
@@ -917,7 +917,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                   style={{ backgroundColor: accentColor }}
                 />
                 <span className="font-mono text-[10px] text-amber-200/85">
-                  {formatCompactYear(style.year, isEn)}
+                  {formatCompactYear(style, isEn)}
                 </span>
                 <span className="truncate text-[12.5px] font-semibold text-museum-ink">
                   {style.title}

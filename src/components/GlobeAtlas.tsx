@@ -106,7 +106,7 @@ interface SearchResultItem {
 }
 
 const MIN_YEAR = 1900;
-const MAX_YEAR = 2025;
+const DEFAULT_MAX_YEAR = 2025;
 const INITIAL_POV = { lat: 24, lng: -76, altitude: 1.75 };
 
 const REGION_PRESETS: ReadonlyArray<{
@@ -453,13 +453,21 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     };
   }, [viewportSize]);
 
+  const maxYear = useMemo(
+    () => Math.max(DEFAULT_MAX_YEAR, ...data.styles.map((s) => s.year)),
+    [data.styles],
+  );
+
   // Visible styles given time scrubber
   const visibleStyles = useMemo(() => {
     if (timeMode === 'all' || activeYear === null) return stylesWithGeo;
     if (timeMode === 'cumulative') {
       return stylesWithGeo.filter((s) => s.year <= activeYear);
     }
-    return stylesWithGeo.filter((s) => Math.abs(s.year - activeYear) <= 8);
+    return stylesWithGeo.filter((s) => {
+      if (s.year < MIN_YEAR && activeYear <= MIN_YEAR + 8) return true;
+      return Math.abs(s.year - activeYear) <= 8;
+    });
   }, [stylesWithGeo, timeMode, activeYear]);
 
   const visibleStyleIdSet = useMemo(
@@ -702,7 +710,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   isEnRef.current = isEn;
   const tRef = useRef(t);
   tRef.current = t;
-  const lastNotifiedStyleIdRef = useRef<string | null>(selectedStyleId);
+  const lastNotifiedStyleIdRef = useRef<string | null>(null);
 
   const syncRafRef = useRef<number | null>(null);
   const flyAnimRafRef = useRef<number | null>(null);
@@ -1042,7 +1050,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           key: `style:${s.id}`,
           kind: 'style',
           title: s.title,
-          subtitle: `${formatCompactYear(s.year, isEn)} · ${s.geo?.city ?? t('constellation.unknownCity')}`,
+          subtitle: `${formatCompactYear(s, isEn)} · ${s.geo?.city ?? t('constellation.unknownCity')}`,
           accentColor: familyById.get(s.family)?.color ?? '#60A5FA',
           focus: { type: 'style', styleId: s.id },
           score,
@@ -1248,7 +1256,17 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     };
     controls.addEventListener('change', handleControlChange);
 
-    globe.pointOfView(INITIAL_POV, 0);
+    const initialStyle = selectedStyleId ? styleByIdRef.current.get(selectedStyleId) : undefined;
+    if (initialStyle?.geo) {
+      const targetPov = {
+        lat: initialStyle.geo.lat,
+        lng: initialStyle.geo.lng,
+        altitude: initialStyle.geo.clusterId.startsWith('nyc-') ? 0.56 : 0.92,
+      };
+      globe.pointOfView(targetPov, 0);
+    } else {
+      globe.pointOfView(INITIAL_POV, 0);
+    }
     setViewportSize({ w: width, h: height });
 
     const handleWindowResize = () => {
@@ -1322,15 +1340,15 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     const timer = window.setInterval(() => {
       setActiveYear((prev) => {
         const current = prev ?? MIN_YEAR;
-        if (current >= MAX_YEAR) {
+        if (current >= maxYear) {
           setIsPlayingTime(false);
-          return MAX_YEAR;
+          return maxYear;
         }
         return current + 1;
       });
     }, 180);
     return () => window.clearInterval(timer);
-  }, [isPlayingTime]);
+  }, [isPlayingTime, maxYear]);
 
   const handleRegionJump = (preset: (typeof REGION_PRESETS)[number]) => {
     setActiveRegionId(preset.id);
@@ -1347,7 +1365,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       setIsPlayingTime(false);
       return;
     }
-    if (timeMode === 'all' || activeYear === null || activeYear >= MAX_YEAR) {
+    if (timeMode === 'all' || activeYear === null || activeYear >= maxYear) {
       setTimeMode('cumulative');
       setActiveYear(MIN_YEAR);
     }
@@ -2126,8 +2144,8 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         <input
           type="range"
           min={MIN_YEAR}
-          max={MAX_YEAR}
-          value={activeYear ?? MAX_YEAR}
+          max={maxYear}
+          value={activeYear ?? maxYear}
           onChange={(e) => handleSliderChange(Number(e.target.value))}
           className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-white/18 accent-amber-400"
         />
@@ -2164,7 +2182,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
             </button>
             <div className="min-w-[96px]">
               <div className="font-editorial text-xl font-semibold leading-none tracking-tight text-museum-ink tabular-nums">
-                {timeMode === 'all' || activeYear === null ? `${MIN_YEAR}–${MAX_YEAR}` : activeYear}
+                {timeMode === 'all' || activeYear === null ? `${MIN_YEAR}–${maxYear}` : activeYear}
               </div>
               <div className="mt-0.5 text-[10px] text-museum-muted">
                 {t('globe.scrubberStats', {
@@ -2184,13 +2202,13 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
             <input
               type="range"
               min={MIN_YEAR}
-              max={MAX_YEAR}
-              value={activeYear ?? MAX_YEAR}
+              max={maxYear}
+              value={activeYear ?? maxYear}
               onChange={(e) => handleSliderChange(Number(e.target.value))}
               className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-amber-400"
             />
             <span className="font-mono text-[10px] text-museum-muted">
-              {MAX_YEAR}
+              {maxYear}
             </span>
           </div>
 

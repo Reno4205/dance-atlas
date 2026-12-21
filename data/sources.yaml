@@ -55,7 +55,8 @@
   year: 2009
   kind: "book"
   publisher: "Oxford University Press"
-  note: "基于纽约资深 B-Boy/B-Girl 长期田野访谈的人类学专著，剖析 Breaking 的技术谱系、教学伦理与文化记忆。"
+  isbn: "978-0195334067"
+  note: "基于纽约资深 B-Boy/B-Girl 长期田野访谈的人类学专著（平装 ISBN 978-0195334067），剖析 Breaking 的技术谱系、教学伦理与文化记忆。"
 
 - id: flores-latin-boogaloo
   title: "From Bomba to Hip-Hop: Puerto Rican Culture and Latino Identity"
@@ -169,7 +170,7 @@
   author: "Walter Laird / ISTD"
   year: "1961 / 2003"
   kind: "book"
-  note: "国际标准舞拉丁舞系（Rumba、Cha-cha-cha、Jive 等）的经典技术教材与标准化大纲。"
+  note: "国际标准舞拉丁舞系（Rumba、Cha-cha-cha、Jive 等）的经典技术教材（1961 年 Walter Laird 初版 / 2003 年 ISTD 修订大纲）。"
 
 - id: capoeira-lewis
   title: "Ring of Liberation: Deceptive Discourse in Brazilian Capoeira"

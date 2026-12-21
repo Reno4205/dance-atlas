@@ -5,6 +5,7 @@
   track: 0
   year: 1895
   yearLabel: "古代西非（千年传统）–当代"
+  displayYearShort: "古源"
   title: "西非约鲁巴与复节奏传统 · West African Roots"
   subtitle: "西非 · 约鲁巴圣鼓与复节奏母体"
   soloOrPartner: "group"
@@ -34,6 +35,7 @@
   track: 1
   year: 1896
   yearLabel: "古代西非起源（19世纪传入古巴）–当代"
+  displayYearShort: "古源"
   title: "Orishas 神祇舞"
   subtitle: "西非约鲁巴古代祭祀舞 · 19世纪随 Lucumí 传入古巴"
   soloOrPartner: "group"
@@ -64,13 +66,14 @@
   family: gold
   track: 1
   year: 1910
-  yearLabel: "late 19th c.–1910s"
+  yearLabel: "19世纪中后期起源（1910s 定型扩散）"
+  displayYearShort: "19c末"
   title: "古巴伦巴 · Cuban Rumba"
   subtitle: "古巴马坦萨斯 / 哈瓦那 · Yambú / Guaguancó / Columbia"
   soloOrPartner: "both"
   setting: "sacred-folk"
-  summary: "诞生于古巴马坦萨斯与哈瓦那工人阶层院落（solares）的打击乐与社交/民间舞蹈，包含三种核心形态：缓慢端庄的 Yambú、男女调情博弈（vacunao）的 Guaguancó，以及男性竞技独舞 Columbia。它与国际标准舞里的 Ballroom Rumba 完全不是一回事。"
-  deepDive: "Guaguancó 的节奏骨架由木质 Clave、康加鼓（Tumbadora）与 Quinto 即兴领奏构成，舞者通过肩胸波浪与重心晃动在“进攻与遮蔽”间对话。它直接注入了现代 Salsa 的身体弹性（body movement）与即兴 solo 语汇。"
+  summary: "起源于 19 世纪中后期古巴马坦萨斯与哈瓦那工人阶层院落（solares）的打击乐与社交/民间舞蹈，包含三种核心形态：缓慢端庄的 Yambú、男女调情博弈（vacunao）的 Guaguancó，以及男性竞技独舞 Columbia。因早期属于口传街头传统，无单一精确诞生日；它与国际标准舞里的 Ballroom Rumba 完全不是一回事。"
+  deepDive: "Guaguancó 的节奏骨架由木质 Clave、康加鼓（Tumbadora）与 Quinto 即兴领奏构成，舞者通过肩胸波浪与重心晃动在“进攻与遮蔽”间对话。Los Muñequitos de Matanzas、Yoruba Andabo 等代表团体完整传承了这一体系，并持续滋养现代 Salsa 的身体弹性（body movement）与即兴 solo 语汇。"
   pioneers:
     - "Los Muñequitos de Matanzas"
     - "Yoruba Andabo"
@@ -96,14 +99,15 @@
   lane: afro-latin
   family: green
   track: 2
-  year: 1912
-  yearLabel: "19th c.–1930s"
+  year: 1932
+  yearLabel: "16–19世纪起源（1930s 学院化）"
+  displayYearShort: "16–19c"
   title: "Capoeira"
   subtitle: "巴西 · 格斗、音乐与圆圈对话"
   soloOrPartner: "both"
   setting: "social"
-  summary: "在巴西非裔社群中发展起来的武术、舞蹈与音乐融合体。在 Berimbau 单弦弓的节奏下，两名舞者在圆圈（roda）内以摇摆步 ginga 为基础，用倒立、扫腿、闪避与腾空踢展开即兴对话。"
-  deepDive: "Capoeira 的跨界影响常被舞史研究提及：它低重心、双手撑地与倒置转体的运动方式，常被视为早期 Breaking floorwork 与 freeze 的平行参照或影响来源之一（与体操、武术并列），也被许多纽约 House 舞者吸收进 lofting 与地板动作中。"
+  summary: "16–19 世纪在巴西非裔社群中发展起来的武术、舞蹈与音乐融合体；1932 年 Mestre Bimba 在萨尔瓦多创办学院，开启现代 Capoeira Regional 的教学规范化。在 Berimbau 单弦弓的节奏下，两名舞者在圆圈（roda）内以摇摆步 ginga 为基础，用倒立、扫腿、闪避与腾空踢展开即兴对话。"
+  deepDive: "从跨舞种身体力学视角看，Capoeira 低重心、双手撑地、圆圈对抗与倒置转体的运动方式，常被用来与早期 Breaking 的 floorwork/freeze 以及纽约 House 的 lofting 进行平行比较（与体操、武术等训练背景并列参照）。"
   pioneers:
     - "Mestre Bimba"
     - "Mestre Pastinha"
@@ -127,12 +131,13 @@
   family: green
   track: 2
   year: 1917
-  yearLabel: "1910s–当代"
+  yearLabel: "19世纪末–1910s 城市定型（1917 唱片里程碑）"
+  displayYearShort: "19c末–1910s"
   title: "巴西桑巴 · Samba no Pé"
   subtitle: "里约热内卢 · 狂欢节与桑巴学校"
   soloOrPartner: "both"
   setting: "social"
-  summary: "诞生于巴西里约热内卢非裔社区（如 Praça Onze 的院落）的律动与社交舞传统。标志性的 Samba no Pé 以高速微步、灵巧的胯部摆动与极具弹性的重心交替为核心，成为全球最著名的集体狂欢身体语言。"
+  summary: "19 世纪末至 1910 年代在巴西里约热内卢非裔社区（如 Praça Onze 的院落）逐渐定型的律动与社交舞传统；1917 年《Pelo telefone》走红标志着其早期唱片传播里程碑，而非舞蹈从该年才诞生。标志性的 Samba no Pé 以高速微步、灵巧的胯部摆动与极具弹性的重心交替为核心。"
   deepDive: "桑巴既包含街头单人即兴的 Samba no Pé，也涵盖双人社交的 Samba de Gafieira。其源自西非的打击乐切分与连绵起伏的骨盆动态，在每年里约狂欢节的桑巴学校方阵中释放出震撼全城的群体能量。"
   pioneers:
     - "Tia Ciata"
@@ -155,12 +160,13 @@
   family: gold
   track: 0
   year: 1920
-  yearLabel: "1920s"
+  yearLabel: "19世纪末东方省起源（1920s 哈瓦那普及）"
+  displayYearShort: "19c末"
   title: "Cuban Son"
-  subtitle: "1920s · 古巴东方省 → 哈瓦那"
+  subtitle: "19世纪末古巴东方省起源 · 1920s 哈瓦那普及"
   soloOrPartner: "partner"
   setting: "social"
-  summary: "融合非洲节奏（Clave 与 Bongó）与西班牙吉他/歌谣传统的古巴国宝级双人社交舞。舞者在闭式与半开式握持间踩着“长—短—短”的切分重心步，是后来 Mambo、Cha-cha 与 Salsa 的直接祖辈。"
+  summary: "起源于 19 世纪末古巴东部东方省（Oriente）乡村、融合非洲节奏与西班牙吉他/歌谣传统的国宝级双人社交舞，1920 年代随广播、唱片与六重奏乐团（sextetos）在哈瓦那风靡全国。舞者在闭式与半开式握持间踩着切分重心步，是后来 Mambo、Cha-cha 与 Salsa 的重要祖辈。"
   deepDive: "Son 在音乐上确立了 Clave 对旋律和低音的统领地位，在舞蹈上则把“踩在切分拍、用胯部随支撑腿自然摆动”写进了拉丁双人舞的底层基因。英国人后来标准化国际拉丁 Rumba 时，借用的核心节奏其实也是慢速 Son/Bolero。"
   pioneers:
     - "Sexteto Habanero"
@@ -171,12 +177,13 @@
     - "celia-cruz"
     - "machito-bauza"
   geo:
-    lat: 23.1136
-    lng: -82.3666
-    city: "哈瓦那 · Havana"
+    lat: 20.0247
+    lng: -75.8219
+    city: "圣地亚哥·德·古巴（东方省）· Santiago de Cuba (Oriente)"
     country: "古巴"
     region: "caribbean"
-    clusterId: "havana"
+    venue: "Oriente → Havana Radio / Sextetos"
+    clusterId: "santiago-cuba"
   musicIds:
     - "clave-son-salsa"
     - "afro-cuban-percussion"
@@ -189,12 +196,13 @@
   family: gold
   track: 1
   year: 1947
-  yearLabel: "1947–54"
+  yearLabel: "1930s末古巴孕育 · 1947–54 纽约爆发"
+  displayYearShort: "1940s"
   title: "Mambo · Palladium"
-  subtitle: "1947–54 · 纽约 / 古巴"
+  subtitle: "1930s末古巴 → 1947–54 纽约 Palladium"
   soloOrPartner: "partner"
   setting: "social"
-  summary: "古巴 son 与爵士在 1940 年代变成 mambo；1947 年纽约 Palladium 舞厅成为“mambo 宫殿”，波多黎各与黑人青年把双人舞跳成竞技。1950 年代 mambo craze 席卷美国，并直接催生了后来的 cha-cha 与 salsa。"
+  summary: "Mambo 音乐与早期舞步于 1930 年代末至 1940 年代在古巴孕育（如 Cachao 与 Pérez Prado），并在跨加勒比与纽约网络中迅速融合大乐队爵士；1947 年起纽约曼哈顿 Palladium 舞厅成为“mambo 宫殿”，推动 1950 年代席卷全美的 Mambo 热潮。"
   deepDive: "Palladium 舞厅是跨族裔身体对话的熔炉：非裔美国人、波多黎各裔与犹太裔舞者同台竞技，把踩在第二拍（On2）的延迟律动和炫目的单人拆步（shines）推向极致，为纽约 Salsa 的诞生铺平了道路。"
   pioneers:
     - "Tito Puente"
@@ -213,7 +221,7 @@
     city: "曼哈顿 · Manhattan, NYC"
     country: "美国"
     region: "north-america"
-    venue: "Palladium Ballroom"
+    venue: "Cuba (1930s–40s) → Palladium Ballroom, NYC"
     clusterId: "nyc-manhattan"
   musicIds:
     - "clave-son-salsa"
@@ -254,12 +262,13 @@
   family: gold
   track: 2
   year: 1962
-  yearLabel: "1962"
+  yearLabel: "1960s初定型（1962 早期录音锚点）"
+  displayYearShort: "1960s初"
   title: "Bachata"
-  subtitle: "1962 · 多米尼加共和国 · 市井吉他歌谣"
+  subtitle: "1960s初 · 多米尼加共和国 · 市井吉他歌谣"
   soloOrPartner: "partner"
   setting: "social"
-  summary: "起源于多米尼加共和国街头酒馆与底层社区的吉他歌谣与双人舞，以八拍四步（侧并侧点拍 tap）与细腻的胯部摆动为核心。早期曾被精英阶层污名化为“底层音乐”，1990 年代电吉他化后走向全球。"
+  summary: "源于多米尼加共和国街头酒馆与底层社区的吉他歌谣与双人舞，1962 年以早期商业录音（如 José Manuel Calderón）成为重要历史锚点，并非从该年突然创生。早期曾被精英阶层污名化为“底层音乐”，1990 年代电吉他化后走向全球。"
   deepDive: "传统多米尼加 Bachata（Dominican Bachata）的脚步其实极其灵巧轻快：舞者会在吉他切分段落加入大量即兴碎步（footwork），同时保持柔和的上半身贴合与呼吸感。"
   pioneers:
     - "José Manuel Calderón"
@@ -360,7 +369,7 @@
   subtitle: "哥伦比亚卡利 · 极速脚步与杂技托举"
   soloOrPartner: "partner"
   setting: "social"
-  summary: "哥伦比亚卡利被誉为“世界萨尔萨之都”。当地舞者把纽约传入的 Salsa 黑胶唱片加速播放，在高速节拍里发展出炫目至极的脚尖点踢、碎步切换与杂技式双人抛接，形成与纽约 On2 截然不同的拉美狂热分支。"
+  summary: "哥伦比亚卡利被誉为“世界萨尔萨之都”。当地舞者在吸收纽约传入的 Salsa 唱片（常以加速播放强化张力）的同时，也融合了本地舞厅与早期 guaracha、rumba、jitterbug 等快节奏脚步传统，发展出极具辨识度的脚尖点踢、碎步切换与杂技式双人抛接。"
   deepDive: "Salsa Caleña 极具辨识度：舞者上身保持相对直立稳定，双腿与双脚在极快节奏下如同打字机般高频交替（如 el pique、el brinco），成为卡利狂欢节（Feria de Cali）与国际竞技舞台上的标志性风景。"
   pioneers:
     - "Swing Latino"

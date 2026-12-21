@@ -98,6 +98,7 @@ styles:
     title: "West African Yoruba & Polyrhythmic Roots"
     subtitle: "West Africa · Yoruba Sacred Drumming & Polyrhythmic Matrix"
     yearLabel: "Ancient West Africa (millennia)–Present"
+    displayYearShort: "Ancient"
     summary: "Rooted in West African Yoruba polyrhythmic drumming, call-and-response singing, and grounded movement traditions. Carried across the Atlantic by the slave trade, this physical language formed a major cultural matrix informing Cuban Orishas, Brazilian Capoeira and Samba, North American Black social dance, and contemporary Afrobeats."
     deepDive: "Its core somatic codes include a low, softly bent-knee grounded bounce, layered isolations of pelvis, ribs, and shoulders, and an ear attuned to interlocking drum lines. From Bronx block parties to Rio Carnival, its echo remains unmistakable centuries later."
     city: "Ile-Ife / Oyo (Yorubaland)"
@@ -109,6 +110,7 @@ styles:
     title: "Orishas"
     subtitle: "Ancient West African Yoruba Sacred Dance · Carried to Cuba in the 19th c."
     yearLabel: "Ancient West Africa (19th c. in Cuba)–Present"
+    displayYearShort: "Ancient"
     summary: "An ancient sacred deity dance and drumming tradition originating centuries to over a millennium ago in West Africa's Yorubaland (Ilé-Ifẹ̀ and the Ọ̀yọ́ Empire, modern-day southwestern Nigeria and Benin). Following the early 19th-century collapse of Ọ̀yọ́, waves of Yoruba captives (called Lucumí in Cuba) carried this system across the Atlantic, sustaining Oshún (rivers and love), Yemayá (the ocean), Eleguá (roads and crossroads), Ogún (iron and labor), and Changó (thunder and fire) through sacred batá drums and call-and-response chants."
     deepDive: "As chronicled in Ned Sublette's Cuba and Its Music (2004), Yvonne Daniel (1995), and Robert Farris Thompson (1974), Orishas (Òrìṣà) are not a modern Cuban invention but an ancient West African liturgical tradition rooted in Yoruba cosmology and talking batá drums. During the 1810s–1830s collapse of Ọ̀yọ́, massive Lucumí arrivals preserved the tradition inside Cuban cabildos and Regla de Ocha (including the 1830s consecration of Cuban añá batá drums linked to African-born masters Añabí and Atandá). From Oshún's flowing torso arcs and Yemayá's ocean swells to Changó's thunderbolt drops and Eleguá's agile crossroads play, this sacred vocabulary anchors the rhythmic bedrock of Cuban Rumba, Son, and Salsa."
     city: "Ile-Ife / Oyo (Yorubaland)"
@@ -119,9 +121,10 @@ styles:
   cuban-rumba:
     title: "Cuban Rumba"
     subtitle: "Matanzas / Havana · Yambú / Guaguancó / Columbia"
-    yearLabel: "late 19th c.–1910s"
-    summary: "A percussion-driven folk and social dance born in working-class Cuban courtyards (solares) of Matanzas and Havana. It comprises three classic forms: slow, dignified Yambú; flirtatious, game-like Guaguancó (marked by the vacunao); and fast, virtuosic male solo Columbia. It is completely distinct from International Ballroom Rumba."
-    deepDive: "Built on wooden clave, tumbadoras (congas), and the improvising quinto drum, Guaguancó sets partners in a rhythmic dialogue of attack and evasion driven by shoulder waves and swaying weight. This elastic body movement feeds straight into modern Salsa styling and solo shines."
+    yearLabel: "Mid–late 19th c. origin (1910s spread)"
+    displayYearShort: "Late 19th c."
+    summary: "A percussion-driven folk and social dance rooted in mid-to-late 19th-century working-class Cuban courtyards (solares) of Matanzas and Havana. With no single recorded birth date, its oral tradition spans slow, dignified Yambú; flirtatious, game-like Guaguancó (marked by the vacunao); and virtuosic male solo Columbia. It is completely distinct from International Ballroom Rumba."
+    deepDive: "Built on wooden clave, tumbadoras (congas), and the improvising quinto drum, Guaguancó sets partners in a rhythmic dialogue of attack and evasion driven by shoulder waves and swaying weight. Canonical ensembles such as Los Muñequitos de Matanzas and Yoruba Andabo carry this tradition forward, nourishing modern Salsa body movement and solo shines."
     controversy: "Frequently confused with International Ballroom Rumba: the ballroom form stems from Cuban Son and Bolero standardized in 1930s–'40s Britain, whereas authentic Cuban Rumba is a percussion-led folk and street tradition centered on the vacunao."
     city: "Matanzas"
     country: "Cuba"
@@ -131,9 +134,10 @@ styles:
   capoeira:
     title: "Capoeira"
     subtitle: "Brazil · Martial Art, Music & Roda Dialogue"
-    yearLabel: "19th c.–1930s"
-    summary: "A fusion of martial art, dance, and music forged within Afro-Brazilian communities. Driven by the single-string berimbau inside a circle (roda), two players flow from the rocking ginga base step into handstands, sweeps, evasive ducks, and flying kicks in improvised conversation."
-    deepDive: "Capoeira's cross-genre footprint on modern street dance is unmistakable: its low-center, hands-on-the-floor pathways directly inspired early Breaking floorwork and freezes, and New York House dancers absorbed its supple balance into lofting."
+    yearLabel: "16th–19th c. origin (1930s codification)"
+    displayYearShort: "16th–19th c."
+    summary: "A fusion of martial art, dance, and music forged within Afro-Brazilian communities between the 16th and 19th centuries; Mestre Bimba opened his Salvador academy in 1932, launching modern Capoeira Regional codification. Driven by the single-string berimbau inside a circle (roda), two players flow from the rocking ginga base step into handstands, sweeps, evasive ducks, and flying kicks."
+    deepDive: "From a comparative movement perspective, Capoeira's low-center stance, hand-supported arcs, circular confrontation, and inverted freezes are frequently examined alongside early Breaking floorwork and New York House lofting as parallel physical vocabularies (alongside gymnastics and martial arts)."
     city: "Salvador, Bahia"
     country: "Brazil"
     videoCaption: "Rare archival footage of modern Capoeira pioneer Mestre Bimba playing in the roda with his students in Salvador."
@@ -141,8 +145,9 @@ styles:
   samba-rio:
     title: "Samba no Pé"
     subtitle: "Rio de Janeiro · Carnival & Samba Schools"
-    yearLabel: "1910s–Present"
-    summary: "A groove and social dance born in Rio de Janeiro's Afro-Brazilian neighborhoods, notably the courtyard gatherings around Praça Onze. Its signature solo form, Samba no Pé, blends lightning-fast micro-steps, crisp hip oscillation, and springy weight shifts into one of the world's most iconic collective celebrations."
+    yearLabel: "Late 19th c.–1910s urban formation (1917 recording milestone)"
+    displayYearShort: "Late 19th c.–1910s"
+    summary: "A groove and social dance coalescing in Rio de Janeiro's Afro-Brazilian neighborhoods (notably Praça Onze) during the late 19th century and 1910s; the 1917 hit \"Pelo telefone\" marked a recording breakthrough rather than the dance's birth. Its signature solo form, Samba no Pé, blends lightning-fast micro-steps, crisp hip oscillation, and springy weight shifts."
     deepDive: "Samba spans both solo street improvisation (Samba no Pé) and partnered social dancing (Samba de Gafieira). Rooted in West African polyrhythm and fluid pelvic drive, it erupts each year across the avenues of Rio Carnival through the massive Escolas de Samba."
     city: "Rio de Janeiro"
     country: "Brazil"
@@ -151,22 +156,25 @@ styles:
 
   cuban-son:
     title: "Cuban Son"
-    subtitle: "1920s · Oriente Province → Havana"
-    yearLabel: "1920s"
-    summary: "Cuba's foundational partner social dance, fusing African rhythm (clave and bongó) with Spanish guitar and song traditions. Danced in closed or semi-open hold to a syncopated \"long-short-short\" weight shift, Son is the direct ancestor of Mambo, Cha-cha-chá, and Salsa."
+    subtitle: "Late 19th c. Oriente Origin · 1920s Havana Boom"
+    yearLabel: "Late 19th c. Oriente origin (1920s Havana boom)"
+    displayYearShort: "Late 19th c."
+    summary: "Cuba's foundational partner social dance, originating in rural eastern Oriente Province in the late 19th century before booming nationwide via 1920s Havana radio, records, and sextetos. Fusing African rhythm with Spanish guitar and song traditions in closed or semi-open hold, Son became a crucial ancestor of Mambo, Cha-cha-chá, and Salsa."
     deepDive: "Musically, Son established the clave as the organizing backbone for melody and bass; physically, it embedded syncopated stepping and natural hip motion into Latin partner dancing. When British teachers later codified International Rumba, the rhythm they borrowed was largely slow Son and Bolero."
-    city: "Havana"
+    city: "Santiago de Cuba (Oriente)"
     country: "Cuba"
+    venue: "Oriente → Havana Radio / Sextetos"
 
   mambo:
     title: "Mambo · Palladium"
-    subtitle: "1947–54 · New York / Cuba"
-    yearLabel: "1947–54"
-    summary: "Cuban Son fused with big-band jazz in the 1940s to become Mambo. By 1947, New York's Palladium Ballroom earned fame as the \"Home of the Mambo,\" where Puerto Rican, Black, and Jewish dancers turned partner work into fierce friendly competition, igniting the 1950s mambo craze and paving the way for Cha-cha-chá and Salsa."
+    subtitle: "Late 1930s Cuba → 1947–54 NYC Palladium"
+    yearLabel: "Late 1930s Cuba origin · 1947–54 NYC Palladium boom"
+    displayYearShort: "1940s"
+    summary: "Mambo took shape in late-1930s and 1940s Cuba (including Cachao and Pérez Prado) across Caribbean–New York musical networks blending Cuban Son with big-band jazz. From 1947 onward, Manhattan's Palladium Ballroom became the \"Home of the Mambo,\" igniting the 1950s mambo craze and paving the way for Cha-cha-chá and Salsa."
     deepDive: "The Palladium floor was a cross-ethnic crucible: dancers pushed the delayed break on beat two (On2) and dazzling solo shines to new heights, laying the direct blueprint for New York Salsa."
     city: "Manhattan, NYC"
     country: "USA"
-    venue: "Palladium Ballroom"
+    venue: "Cuba (1930s–40s) → Palladium Ballroom, NYC"
     videoCaption: "Archival 1950s footage of Palladium Ballroom Mambo dancers including Millie Donay & Cuban Pete."
 
   chachacha:
@@ -181,9 +189,10 @@ styles:
 
   bachata:
     title: "Bachata"
-    subtitle: "1962 · Dominican Republic · Working-Class Guitar Ballads"
-    yearLabel: "1962"
-    summary: "A guitar-ballad and partner-dance tradition born in Dominican neighborhood bars and working-class communities, structured around an eight-count, four-step pattern (side-together-side-tap) with subtle hip motion. Once dismissed by elites as music of the poor, it modernized with electric guitars in the 1990s and swept the globe."
+    subtitle: "Early 1960s · Dominican Republic · Working-Class Guitar Ballads"
+    yearLabel: "Early 1960s (1962 recording milestone)"
+    displayYearShort: "Early 1960s"
+    summary: "A guitar-ballad and partner-dance tradition rooted in Dominican neighborhood bars and working-class communities; 1962 marks early commercial recordings (e.g., José Manuel Calderón) rather than a single instant of invention. Once dismissed by elites as music of the poor, it modernized with electric guitars in the 1990s and swept the globe."
     deepDive: "Traditional Dominican Bachata features remarkably nimble footwork: dancers weave rapid improvised steps into syncopated guitar breaks while keeping a soft, breathing upper-body connection."
     city: "Santo Domingo"
     country: "Dominican Republic"
@@ -214,7 +223,7 @@ styles:
     title: "Salsa Caleña"
     subtitle: "Cali, Colombia · Lightning Footwork & Aerial Lifts"
     yearLabel: "Late 1970s–Present"
-    summary: "Cali, Colombia earned its title as the \"World Capital of Salsa.\" Local dancers pitched up imported New York Salsa vinyl on faster turntable speeds, spawning blistering toe kicks, shuffling footwork, and acrobatic partner lifts—a fierce Latin American branch worlds apart from smooth New York On2."
+    summary: "Cali, Colombia earned its title as the \"World Capital of Salsa.\" Blending imported New York Salsa records (often pitched faster for extra fire) with local ballroom culture and earlier fast guaracha, rumba, and jitterbug footwork traditions, Caleño dancers forged blistering toe kicks, rapid shuffles, and acrobatic lifts."
     deepDive: "Instantly recognizable, Salsa Caleña pairs a poised, upright torso with legs moving like typewriter keys (signature steps include el pique and el brinco), defining the electrifying visuals of the Feria de Cali and international competitions."
     city: "Cali"
     country: "Colombia"
@@ -349,7 +358,7 @@ styles:
     title: "Urban → Choreography"
     subtitle: "2010s–20s · Retirement of a Label"
     yearLabel: "2010s–20s"
-    summary: "After 2020 and the murder of George Floyd, Western and Korean dance communities largely retired the label \"urban,\" arguing it flattened Black-created cultures into a vague commercial adjective. Classes and competitions rebranded to choreography, street dance, and commercial choreography—a reminder that \"Urban Dance\" was always an industry category, never a style."
+    summary: "Following 2020 and the murder of George Floyd, many studios, competitions, and educators across North America, Europe, and parts of Asia shifted away from the label \"urban,\" arguing it flattened Black-created cultures into a vague commercial adjective. While regional usage still varies, \"choreography,\" \"street dance,\" and \"commercial choreography\" have become more common—underscoring that \"Urban Dance\" was an industry label rather than an independent style."
     deepDive: "The terminology shift goes deeper than rebranding: it asks every dancer and fan to recognize which city, community, and history each movement came from before remixing it into a single combo."
     controversy: "Sparked widespread public debate and studio rebranding over whether \"urban\" erases Black cultural authorship and whitewashes commercial labeling."
     city: "Seoul"
@@ -400,9 +409,10 @@ styles:
 
   jookin:
     title: "Memphis Jookin"
-    subtitle: "1980s–90s · Memphis · Born from Gangsta Walk"
-    yearLabel: "1980s–90s"
-    summary: "Born from 1980s Memphis Gangsta Walk (named by DJ Spanish Fly) and seasoned with New Orleans buck-jump bounce, Jookin was smoothed out at the Crystal Palace skating rink in the 1990s into continuous glides, toe stands, freezes, and ankle-bending pivots. In 2011, Lil Buck's viral video with cellist Yo-Yo Ma brought it onto classical concert stages."
+    subtitle: "Late 1980s–90s · Memphis · Born from Gangsta Walk"
+    yearLabel: "Late 1980s origin · 1990s rink codification"
+    displayYearShort: "Late 1980s–90s"
+    summary: "Growing out of late-1980s Memphis Gangsta Walk (closely associated with DJ Spanish Fly's early mixtapes and local radio play), Jookin was smoothed out at the Crystal Palace skating rink in the 1990s into continuous glides, toe stands, freezes, and ankle-bending pivots. In 2011, Lil Buck's viral video with cellist Yo-Yo Ma brought it onto classical concert stages."
     deepDive: "Jookin's hallmark moves—balancing on the tips of sneakers (toe stands) and gravity-defying ankle rolls—carry the silky momentum of roller-rink floors, pairing naturally with both hip-hop beats and classical strings."
     city: "Memphis, TN"
     country: "USA"
@@ -422,8 +432,9 @@ styles:
 
   tap:
     title: "Tap · Harlem"
-    subtitle: "1930s · Nicholas Brothers"
-    yearLabel: "1930s"
+    subtitle: "Mid-19th c. origin · 1930s Nicholas Brothers"
+    yearLabel: "Mid-19th c. origin (1930s Harlem & film peak)"
+    displayYearShort: "Mid-19th c."
     summary: "American tap traces back to the 19th century, but Jazz Age Harlem turned dancers into \"drummers with feet.\" The Nicholas Brothers carried acrobatic tap into Hollywood, passing its crisp rhythmic articulation straight down to theatrical jazz and commercial choreography."
     deepDive: "Harlem tap fused African syncopated percussion with Irish and British step traditions, making the dancer a live percussionist. Its buoyant weight shifts, rolling footwork, and improvisational ear still echo in New York House footwork and jazz rhythms decades later."
     city: "Harlem, NYC"
@@ -444,9 +455,10 @@ styles:
 
   ballroom:
     title: "Ballroom / Vogue"
-    subtitle: "1960s · Harlem Drag Balls"
-    yearLabel: "1960s"
-    summary: "Harlem's Black and Latino queer communities transformed drag pageants into fiercely competitive runway and posing battles. Early \"performance\" drew directly from Vogue magazine photo spreads, with icons like Paris Dupree and Crystal LaBeija laying the foundations."
+    subtitle: "1920s drag balls · 1960s–70s House system"
+    yearLabel: "1920s Harlem drag balls · 1960s–70s House system"
+    displayYearShort: "1920s / 1960s"
+    summary: "Harlem drag balls date back to the 1920s and 1930s; during the 1960s and 1970s, Black and Latino queer leaders confronting racial bias reshaped them into the modern House system and competitive runway and posing battles, with pioneers such as Crystal LaBeija and Paris Dupree playing central roles."
     deepDive: "More than a dance, Ballroom is a chosen-family support system and competitive arena organized into Houses. Walking categories like Runway, Face, Realness, and Performance turns marginalized daily lives into moments of absolute command on the floor."
     city: "Harlem, NYC"
     country: "USA"
@@ -474,10 +486,10 @@ styles:
     videoCaption: "Legend Leiomy Maldonado unleashing the five core elements of Vogue Femme with fierce explosive power."
 
   jazz:
-    title: "Theatrical Jazz"
-    subtitle: "1940s · Jack Cole"
+    title: "Theatrical Jazz (Broadway)"
+    subtitle: "1940s · Broadway Codification · Jack Cole"
     yearLabel: "1940s"
-    summary: "Dubbed the \"father of theatrical jazz,\" Jack Cole distilled Lindy bounce, Harlem ballroom grooves, Indian hand gestures, and balletic isolations into a teachable stage language. Bob Fosse and Jerome Robbins both grew from his blueprint—proving jazz dance was forged for the theater as much as the street."
+    summary: "This entry covers 1940s Broadway theatrical jazz (distinct from older vernacular Black social jazz dance): Jack Cole distilled Lindy bounce, Harlem ballroom grooves, Indian hand gestures, and balletic isolations into a teachable stage vocabulary, inspiring Bob Fosse and Jerome Robbins."
     deepDive: "Theatrical jazz was the first Western stage pedagogy to codify independent body-part isolations, bridging ballet's vertical lines with the syncopated pelvic, shoulder, and ribcage rhythms of Black social dance."
     city: "Manhattan, NYC"
     country: "USA"
@@ -488,7 +500,7 @@ styles:
     title: "Jazz Funk"
     subtitle: "1980s · MTV, Concerts & Commercials"
     yearLabel: "1980s"
-    summary: "The commercial hybrid born when jazz dance collided with MTV and pop music—built for sharp lines, explosive hits, camera presence, and star attitude. Most studio \"Jazz\" or \"Jazz Funk\" classes today teach this lineage, which is unrelated to the 1970s jazz-funk music genre."
+    summary: "A commercial hybrid shaped where pop-music industry staging, television, theatrical jazz lines, hip-hop accents, and street grooves intersect—not a single linear offshoot. Most studio \"Jazz\" or \"Jazz Funk\" classes today teach this lineage, unrelated to the 1970s jazz-funk music genre."
     deepDive: "Quick-cut MTV editing shifted choreography from playing to the back balcony toward gripping close-ups: facial performance, shoulder-and-chest accent hits, and unforgettable chorus silhouettes."
     controversy: "Studio \"Jazz Funk\" is a commercial dance term with no direct historical link to the 1970s jazz-funk music genre associated with artists like Herbie Hancock."
     city: "Los Angeles, CA"
@@ -758,9 +770,9 @@ edges:
   e-udc-term:
     note: "After UDC went viral, global reflection on the misreading of \"Urban\" ultimately fueled the term's retirement."
   e-orishas-cuban-rumba:
-    note: "19th-century Lucumí / Yoruba transatlantic migration carried West African Orisha chants, percussion, and torso waves to Cuba, directly nourishing Matanzas and Havana Rumba."
+    note: "Among multiple African and Spanish influences, 19th-century Lucumí / Yoruba transatlantic migration carried Orisha chants, percussion, and torso waves that formed a vital African-derived strand of Cuban Rumba."
   e-orishas-cuban-son:
-    note: "Sacred batá drums and Afro-Cuban polyrhythm carried from Yorubaland anchored the clave backbone of Cuban Son."
+    note: "West African Yoruba batá drumming and Afro-Cuban polyrhythm joined Spanish guitar, song traditions, and Oriente local music in nourishing Cuban Son."
   e-cuban-rumba-cuban-son:
     note: "Sharing the Afro-Cuban working-class communities of Matanzas and Havana, both cross-pollinated groove and percussion."
   e-cuban-rumba-salsa:
@@ -780,9 +792,9 @@ edges:
   e-hipparty-houseny:
     note: "In the late 1980s, New York hip-hop dancers hit House clubs, bringing buoyant bounce and party steps onto the floor."
   e-capoeira-breaking:
-    note: "Capoeira's low sweeps, inversions, and evasive roda circle deeply inspired early Breaking floorwork."
+    note: "Comparative movement parallel: Capoeira's low sweeps, inversions, and roda circle are frequently compared alongside early Breaking floorwork (alongside gymnastics and martial arts) rather than established as a single direct lineage."
   e-capoeira-houseny:
-    note: "House's lofting borrowed Capoeira's agile hand supports, dives, and sweeping floor arcs."
+    note: "Comparative movement parallel: House lofting's hand supports, dives, and sweeping floor arcs share vivid biomechanical parallels with Capoeira."
   e-reggae-breaking:
     note: "DJ Kool Herc transplanted Jamaica's heavy-bass sound system block-party blueprint straight into the Bronx birthplace of Breaking."
   e-orishas-popping:
@@ -872,9 +884,9 @@ pioneers:
     bio: "Brothers Fayard and Harold Nicholas lit up Harlem's Cotton Club and Golden Age Hollywood with blistering rhythmic clarity, balletic grace, and jaw-dropping leapfrogging splits. Their musicality and elasticity deeply shaped Broadway jazz, Michael Jackson, and later street-dance floorwork."
     signatureNote: "Fred Astaire called their staircase-jumping splits in Stormy Weather the greatest dance number ever filmed."
   crystal-labeija:
-    role: "Architect of the Modern Ballroom House System"
-    bio: "Confronting rampant racial bias in late-1960s drag pageants, Black trans dancer and beauty queen Crystal LaBeija publicly protested and founded the first House led by Black and Latino queer artists—the House of LaBeija. She cemented the \"House\" as both chosen family and competitive team, anchoring Vogue and Ballroom's dignity and aesthetic legacy."
-    signatureNote: "Founded the House of LaBeija in 1972, forever reshaping Harlem Ballroom's family structure."
+    role: "Key Architect of the Modern Ballroom House System"
+    bio: "Confronting rampant racial bias in late-1960s drag pageants, Black trans dancer and beauty queen Crystal LaBeija publicly protested and founded the landmark House of LaBeija. She helped cement the \"House\" as both chosen family and competitive team, shaping the foundation of modern Black and Latino queer Ballroom culture."
+    signatureNote: "Founded the House of LaBeija in 1972, profoundly shaping Harlem Ballroom's House structure."
   tyrone-proctor:
     role: "Core Waacking / Punking Pioneer & Mentor"
     bio: "A legend of 1970s Los Angeles underground gay clubs and Soul Train, Tyrone Proctor forged Waacking / Punking's gold standard with razor-sharp arm whips, cinematic poses, and raw emotional conviction. After the AIDS crisis devastated the scene in the '80s and '90s, he stayed dedicated to teaching and personally helped a new generation revive the form."

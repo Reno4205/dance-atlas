@@ -58,6 +58,7 @@ export function localizeAtlasData(
       title: ov.title ?? s.title,
       subtitle: ov.subtitle ?? s.subtitle,
       yearLabel: ov.yearLabel ?? s.yearLabel,
+      displayYearShort: ov.displayYearShort ?? s.displayYearShort,
       summary: ov.summary ?? s.summary,
       deepDive: ov.deepDive ?? s.deepDive,
       controversy: ov.controversy ?? s.controversy,

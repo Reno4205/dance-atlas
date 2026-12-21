@@ -29,6 +29,7 @@ import type {
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
+import { getSafeExternalUrl } from '../utils/safeUrl';
 
 export interface NodeDrawerProps {
   data: AtlasData;
@@ -709,16 +710,18 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                 {t('sheet.sourcesShort')}
               </div>
               <ul className="space-y-1.5">
-                {sourceRefs.map((src) => (
+                {sourceRefs.map((src) => {
+                  const safeUrl = getSafeExternalUrl(src.url);
+                  return (
                   <li
                     key={src.id}
                     className="rounded-lg border border-white/7 bg-white/3 px-3 py-2 text-[11.5px] leading-[1.55]"
                   >
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="font-medium text-[#E0E4EE]">
-                        {src.url ? (
+                        {safeUrl ? (
                           <a
-                            href={src.url}
+                            href={safeUrl}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-1 underline decoration-white/25 underline-offset-2 hover:text-white"
@@ -741,7 +744,8 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                       {src.note ? ` · ${src.note}` : ''}
                     </div>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </section>
           )}

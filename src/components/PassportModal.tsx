@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Award, Download, Stamp, X } from 'lucide-react';
 import type { AtlasData, Trail } from '../types/atlas';
 import { useLanguage, type Lang } from '../i18n/LanguageContext';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import type { UiKey } from '../i18n/ui';
 
 type TranslateFn = (key: UiKey, params?: Record<string, string | number>) => string;
@@ -330,15 +331,8 @@ export const PassportModal: React.FC<PassportModalProps> = ({
 }) => {
   const { lang, t } = useLanguage();
   const [exported, setExported] = useState(false);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  useDialogFocus(isOpen, dialogRef, onClose);
 
   if (!isOpen) return null;
 
@@ -362,6 +356,8 @@ export const PassportModal: React.FC<PassportModalProps> = ({
       aria-label={t('passport.title')}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className="relative flex max-h-[calc(100dvh-24px)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-amber-400/25 bg-[#121622] shadow-2xl sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >

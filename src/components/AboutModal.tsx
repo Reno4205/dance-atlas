@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useRef } from 'react';
 import { BookOpenCheck, ExternalLink, Info, Scale, ShieldAlert, X } from 'lucide-react';
 import type { AtlasData } from '../types/atlas';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export interface AboutModalProps {
   isOpen: boolean;
@@ -13,15 +14,8 @@ const GITHUB_ISSUES_URL = 'https://github.com/reno-dance-atlas/dance-atlas/issue
 
 export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, data }) => {
   const { t } = useLanguage();
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  useDialogFocus(isOpen, dialogRef, onClose);
 
   if (!isOpen) return null;
 
@@ -52,6 +46,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, data })
       aria-label={t('about.title')}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className="relative flex max-h-[calc(100dvh-24px)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-amber-400/25 bg-[#121622] shadow-2xl sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >

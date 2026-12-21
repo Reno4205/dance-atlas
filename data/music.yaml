@@ -126,9 +126,9 @@
   title: "Afrobeats"
   color: "#63C08A"
   bpmRange: [95, 120]
-  rhythmSignature: "4/4 · Polyrhythmic Tresillo"
+  rhythmSignature: "4/4 · Varied Syncopated Pop (e.g. Tresillo)"
   groovePreset: "salsa-clave"
-  description: "2010 年代起席卷全球的尼日利亚与加纳流行舞曲（区别于 1970 年代 Fela Kuti 的 Afrobeat），常以短视频舞步挑战驱动扩散。"
+  description: "2010 年代起席卷全球的尼日利亚与加纳流行舞曲伞形标签（区别于 1970 年代 Fela Kuti 的 Afrobeat），涵盖多种节奏型，内置音频仅展示其中一类代表性 Tresillo 切分律动。"
 
 - id: gospel
   track: 6

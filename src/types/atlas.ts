@@ -94,6 +94,7 @@ export interface StyleNode {
   track: number;
   year: number;
   yearLabel: string;
+  displayYearShort?: string;
   title: string;
   subtitle: string;
   family: string;

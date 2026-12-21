@@ -18,8 +18,9 @@ import type { AtlasEnOverlay } from './i18n/types';
 import { localizeAtlasData } from './i18n/localizeData';
 import { useLanguage } from './i18n/LanguageContext';
 import { GROOVE_PRESETS, useGroovePlayer } from './audio/grooveEngine';
-import { GlobeAtlas } from './components/GlobeAtlas';
-
+const GlobeAtlas = React.lazy(() =>
+  import('./components/GlobeAtlas').then((m) => ({ default: m.GlobeAtlas })),
+);
 const AtlasCanvas = React.lazy(() =>
   import('./components/AtlasCanvas').then((m) => ({ default: m.AtlasCanvas })),
 );
@@ -86,16 +87,21 @@ class MuseumErrorBoundary extends React.Component<
   }
 }
 
-function readInitialHash(): {
+const VALID_STYLE_IDS = new Set(baseAtlasData.styles.map((s) => s.id));
+const VALID_MOVE_IDS = new Set(baseAtlasData.moves.map((m) => m.id));
+
+function parseHashRoute(rawHash: string): {
   tab: ViewTab;
   styleId: string | null;
   moveId: string | null;
 } {
-  const hash = window.location.hash.replace(/^#\/?/, '');
+  const hash = rawHash.replace(/^#\/?/, '');
   const [route, queryStr] = hash.split('?');
   const params = new URLSearchParams(queryStr ?? '');
-  const styleId = params.get('style');
-  const moveId = params.get('move');
+  const rawStyleId = params.get('style');
+  const rawMoveId = params.get('move');
+  const styleId = rawStyleId && VALID_STYLE_IDS.has(rawStyleId) ? rawStyleId : null;
+  const moveId = rawMoveId && VALID_MOVE_IDS.has(rawMoveId) ? rawMoveId : null;
   if (route === 'moves' || moveId) {
     return { tab: 'moves', styleId, moveId };
   }
@@ -115,7 +121,7 @@ function AppContent() {
     [lang],
   );
 
-  const initial = readInitialHash();
+  const initial = useMemo(() => parseHashRoute(window.location.hash), []);
   const [activeTab, setActiveTab] = useState<ViewTab>(initial.tab);
   const [selectedStyleId, setSelectedStyleId] = useState<string | null>(initial.styleId);
   const [highlightStyleIds, setHighlightStyleIds] = useState<string[]>([]);
@@ -155,6 +161,25 @@ function AppContent() {
       // ignore storage errors in private mode
     }
   }, [collectedStampCodes]);
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const next = parseHashRoute(window.location.hash);
+      setActiveTab(next.tab);
+      if (next.tab === 'globe' || next.tab === 'atlas') {
+        setSelectedStyleId(next.styleId);
+      }
+      if (next.tab === 'moves' && next.moveId) {
+        setActiveMoveId(next.moveId);
+      }
+    };
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -321,14 +346,22 @@ function AppContent() {
       <main className="relative min-h-0 flex-1 overflow-hidden">
         {activeTab === 'globe' && (
           <div className="relative h-full w-full">
-            <GlobeAtlas
-              data={atlasData}
-              selectedStyleId={selectedStyleId}
-              highlightStyleIds={highlightStyleIds}
-              onSelectStyle={handleSelectStyle}
-              onOpenMove={handleOpenMove}
-              groovePlayer={groovePlayer}
-            />
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center bg-[#060912] text-xs tracking-wider text-[#8D96AA]">
+                  {t('app.loadingView')}
+                </div>
+              }
+            >
+              <GlobeAtlas
+                data={atlasData}
+                selectedStyleId={selectedStyleId}
+                highlightStyleIds={highlightStyleIds}
+                onSelectStyle={handleSelectStyle}
+                onOpenMove={handleOpenMove}
+                groovePlayer={groovePlayer}
+              />
+            </Suspense>
           </div>
         )}
 

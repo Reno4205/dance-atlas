@@ -20,6 +20,7 @@ import {
 } from '../audio/grooveEngine';
 import { useLanguage, type Lang } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
+import { getSafeExternalUrl } from '../utils/safeUrl';
 
 export interface MoveLabViewProps {
   data: AtlasData;
@@ -814,9 +815,9 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                       {src.isbn ? ` · ISBN ${src.isbn}` : ''}
                     </div>
                   </div>
-                  {src.url && (
+                  {getSafeExternalUrl(src.url) && (
                     <a
-                      href={src.url}
+                      href={getSafeExternalUrl(src.url)!}
                       target="_blank"
                       rel="noreferrer"
                       className="shrink-0 text-amber-300/80 hover:text-amber-200"

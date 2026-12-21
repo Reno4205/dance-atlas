@@ -13,6 +13,7 @@ export interface AtlasEnOverlay {
       title?: string;
       subtitle?: string;
       yearLabel?: string;
+      displayYearShort?: string;
       summary?: string;
       deepDive?: string;
       controversy?: string;

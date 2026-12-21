@@ -91,6 +91,7 @@ const StyleNodeSchema = z.object({
   track: z.number().int().min(0).max(2),
   year: z.number().int().min(1850).max(2026),
   yearLabel: z.string().min(1),
+  displayYearShort: z.string().min(1).optional(),
   title: z.string().min(1),
   subtitle: z.string().min(1),
   family: z.string().min(1),
@@ -227,6 +228,15 @@ const TrailSchema = z.object({
   stops: z.array(TrailStopSchema).min(1),
 });
 
+function isSafeHttpUrl(raw: string): boolean {
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
 const SourceRefSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -235,8 +245,107 @@ const SourceRefSchema = z.object({
   kind: z.enum(['book', 'documentary', 'oral-history', 'article']),
   publisher: z.string().optional(),
   isbn: z.string().optional(),
-  url: z.string().optional(),
+  url: z
+    .string()
+    .refine(isSafeHttpUrl, { message: 'Source URL must use http:// or https://' })
+    .optional(),
   note: z.string().optional(),
+});
+
+const AtlasEnOverlaySchema = z.object({
+  families: z
+    .record(z.string(), z.object({ name: z.string().min(1), description: z.string().optional() }))
+    .optional(),
+  lanes: z.record(z.string(), z.object({ cn: z.string().optional() })).optional(),
+  music: z
+    .record(
+      z.string(),
+      z.object({
+        title: z.string().optional(),
+        rhythmSignature: z.string().optional(),
+        description: z.string().optional(),
+      }),
+    )
+    .optional(),
+  styles: z
+    .record(
+      z.string(),
+      z.object({
+        title: z.string().optional(),
+        subtitle: z.string().optional(),
+        yearLabel: z.string().optional(),
+        displayYearShort: z.string().min(1).optional(),
+        summary: z.string().optional(),
+        deepDive: z.string().optional(),
+        controversy: z.string().optional(),
+        city: z.string().optional(),
+        country: z.string().optional(),
+        venue: z.string().optional(),
+        videoCaption: z.string().optional(),
+      }),
+    )
+    .optional(),
+  edges: z.record(z.string(), z.object({ note: z.string().min(1) })).optional(),
+  pioneers: z
+    .record(
+      z.string(),
+      z.object({
+        role: z.string().optional(),
+        bio: z.string().optional(),
+        signatureNote: z.string().optional(),
+        photoCredit: z.string().optional(),
+      }),
+    )
+    .optional(),
+  moves: z
+    .record(
+      z.string(),
+      z.object({
+        title: z.string().optional(),
+        evidenceNote: z.string().optional(),
+        tagline: z.string().optional(),
+        beginnerSummary: z.string().optional(),
+        veteranInsight: z.string().optional(),
+        comparisons: z
+          .record(
+            z.string(),
+            z.object({
+              styleLabel: z.string().optional(),
+              accentCue: z.string().optional(),
+              bodyMechanics: z.string().optional(),
+              musicality: z.string().optional(),
+            }),
+          )
+          .optional(),
+      }),
+    )
+    .optional(),
+  trails: z
+    .record(
+      z.string(),
+      z.object({
+        title: z.string().optional(),
+        stampTitle: z.string().optional(),
+        intro: z.string().optional(),
+        stops: z
+          .array(
+            z.object({
+              title: z.string().optional(),
+              narrative: z.string().optional(),
+              miniChallenge: z
+                .object({
+                  question: z.string().min(1),
+                  options: z.array(z.string().min(1)).min(2),
+                  explanation: z.string().min(1),
+                })
+                .optional(),
+            }),
+          )
+          .optional(),
+      }),
+    )
+    .optional(),
+  sources: z.record(z.string(), z.object({ note: z.string().optional() })).optional(),
 });
 
 function readYamlFile(filePath: string): unknown {
@@ -555,6 +664,52 @@ function main(): void {
     }
   }
 
+  // Hard CI guard: prevent pre-1900 historical labels from displaying misleading >=1900 numeric years
+  const PRE_1900_RE = /(?:1[5-9]th\s*c\.|1[5-9](?:–1[6-9])?\s*世纪|古代|Ancient|Pre-)/i;
+  for (const s of styles) {
+    if (PRE_1900_RE.test(s.yearLabel) && s.year >= 1900 && !s.displayYearShort) {
+      errors.push(
+        `[timeline-truth] Style "${s.id}" has pre-1900 yearLabel ("${s.yearLabel}") with numeric year ${s.year} but is missing displayYearShort`,
+      );
+    }
+  }
+
+  // Hard CI guard: global video ID uniqueness across styles & moves (with explicit reuse whitelist)
+  const ALLOWED_SHARED_VIDEO_IDS = new Set([
+    'yt:2yFUouzE7Yk', // Orisha Oshun Dance from Cuba: intentionally reused in style:orishas and move:rolls-orishas-popping/orishas
+  ]);
+  const videoOwners = new Map<string, string[]>();
+  const registerVideo = (key: string, owner: string) => {
+    const list = videoOwners.get(key) ?? [];
+    list.push(owner);
+    videoOwners.set(key, list);
+  };
+  for (const entry of styleVideoEntries) {
+    if (entry.videos.bilibili?.bvid) {
+      registerVideo(`bili:${entry.videos.bilibili.bvid}`, `style:${entry.styleId}`);
+    }
+    if (entry.videos.youtube?.videoId) {
+      registerVideo(`yt:${entry.videos.youtube.videoId}`, `style:${entry.styleId}`);
+    }
+  }
+  for (const m of moves) {
+    for (const c of m.comparisons) {
+      if (c.videos.bilibili?.bvid) {
+        registerVideo(`bili:${c.videos.bilibili.bvid}`, `move:${m.id}/${c.styleId}`);
+      }
+      if (c.videos.youtube?.videoId) {
+        registerVideo(`yt:${c.videos.youtube.videoId}`, `move:${m.id}/${c.styleId}`);
+      }
+    }
+  }
+  for (const [videoKey, owners] of videoOwners.entries()) {
+    if (owners.length > 1 && !ALLOWED_SHARED_VIDEO_IDS.has(videoKey)) {
+      errors.push(
+        `[duplicate-video] Video "${videoKey}" is reused across multiple slots (${owners.join(', ')}) without whitelist approval`,
+      );
+    }
+  }
+
   if (errors.length > 0) {
     console.error(`\n❌ Dance Atlas data validation failed (${errors.length} error(s)):\n`);
     for (const err of errors) {
@@ -593,8 +748,16 @@ function main(): void {
     for (const filePath of enFiles) {
       const rel = path.relative(ROOT_DIR, filePath);
       try {
-        const parsed = readYamlFile(filePath) as AtlasEnOverlay | null;
-        if (!parsed || typeof parsed !== 'object') continue;
+        const rawParsed = readYamlFile(filePath);
+        if (!rawParsed || typeof rawParsed !== 'object') continue;
+        const checked = AtlasEnOverlaySchema.safeParse(rawParsed);
+        if (!checked.success) {
+          for (const issue of checked.error.issues) {
+            console.error(`❌ [i18n-schema] ${rel} (${issue.path.join('.')}): ${issue.message}`);
+          }
+          process.exit(1);
+        }
+        const parsed = checked.data as AtlasEnOverlay;
         const mergeRecord = <K extends keyof AtlasEnOverlay>(key: K) => {
           const incoming = parsed[key];
           if (!incoming || typeof incoming !== 'object') return;
@@ -617,6 +780,55 @@ function main(): void {
         process.exit(1);
       }
     }
+  }
+
+  // Hard CI guards: EN overlay key validity & 100% parity
+  const i18nErrors: string[] = [];
+  const checkOverlayParity = (
+    section: keyof AtlasEnOverlay,
+    expectedIds: Set<string>,
+    requireFullCoverage: boolean,
+  ) => {
+    const map = (enOverlay[section] ?? {}) as Record<string, unknown>;
+    for (const id of Object.keys(map)) {
+      if (!expectedIds.has(id)) {
+        i18nErrors.push(`[i18n-unknown-key] EN overlay "${section}" has unknown id "${id}"`);
+      }
+    }
+    if (requireFullCoverage) {
+      for (const id of expectedIds) {
+        if (!(id in map)) {
+          i18nErrors.push(`[i18n-missing] EN overlay "${section}" is missing id "${id}"`);
+        }
+      }
+    }
+  };
+  checkOverlayParity('families', familyIds, false);
+  checkOverlayParity('lanes', laneIds, false);
+  checkOverlayParity('music', musicIds, false);
+  checkOverlayParity('styles', styleIds, true);
+  checkOverlayParity('edges', new Set(edges.map((e) => e.id)), true);
+  checkOverlayParity('pioneers', pioneerIds, true);
+  checkOverlayParity('moves', moveIds, true);
+  checkOverlayParity('trails', new Set(trails.map((t) => t.id)), true);
+  checkOverlayParity('sources', sourceIds, true);
+
+  for (const s of styles) {
+    const ov = enOverlay.styles?.[s.id];
+    if (s.displayYearShort && !ov?.displayYearShort) {
+      i18nErrors.push(
+        `[i18n-timeline-truth] Style "${s.id}" defines displayYearShort ("${s.displayYearShort}") but EN overlay is missing displayYearShort`,
+      );
+    }
+  }
+
+  if (i18nErrors.length > 0) {
+    console.error(`\n❌ Dance Atlas EN overlay validation failed (${i18nErrors.length} error(s)):\n`);
+    for (const err of i18nErrors) {
+      console.error(`  - ${err}`);
+    }
+    console.error('');
+    process.exit(1);
   }
   fs.writeFileSync(OUT_EN_FILE, JSON.stringify(enOverlay, null, 2), 'utf8');
 

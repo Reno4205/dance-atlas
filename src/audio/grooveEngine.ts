@@ -144,6 +144,14 @@ function ensureAudioContext(): AudioContext | null {
   return sharedCtx;
 }
 
+function suspendAudioContext(): void {
+  if (sharedCtx && sharedCtx.state === 'running') {
+    sharedCtx.suspend().catch(() => {
+      // Ignore suspend errors
+    });
+  }
+}
+
 function playKick(
   ctx: AudioContext,
   time: number,
@@ -516,6 +524,7 @@ export function useGroovePlayer(): GroovePlayerState {
     setIsPlaying(false);
     setActivePreset(null);
     setCurrentStep(-1);
+    suspendAudioContext();
   }, [clearTimer]);
 
   const scheduleNext = useCallback(() => {
@@ -587,6 +596,7 @@ export function useGroovePlayer(): GroovePlayerState {
     return () => {
       clearTimer();
       playingRef.current = false;
+      suspendAudioContext();
     };
   }, [clearTimer]);
 

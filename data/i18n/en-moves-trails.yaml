@@ -128,12 +128,12 @@ moves:
     comparisons:
       cuban-rumba:
         styleLabel: "Cuban Rumba (Matanzas Street Guaguancó)"
-        accentCue: "Driven by the Rumba clave (distinct from Son clave, with its third hit delayed half a beat) and the sharp improvisations of the quinto lead drum."
+        accentCue: "In a common teaching framework, Rumba clave delays the third hit by half a beat relative to Son clave, interacting with the improvisations of the quinto lead drum."
         bodyMechanics: "Bent knees, grounded stance, free hips, and an alert forward torso; the centerpiece is the playful pursuit between the male's cheeky vacunao (symbolic gesture) and the female's swift protective cover (botao)."
         musicality: "Pure, high-density percussion dialogue (congas, catá, claves) and call-and-response vocals—no guitar, no piano."
       cuban-son:
         styleLabel: "Cuban Son (Ballroom Rumba's True Relative)"
-        accentCue: "Classic contratiempo (off-beat) timing—typically stepping off beat 1 onto 4 or 2 and riding a smooth slow glide."
+        accentCue: "Commonly taught as contratiempo (off-beat) timing—stepping off beat 1 onto 4 or 2 and riding a smooth slow glide (regional and stylistic variations exist)."
         bodyMechanics: "Upright, elegant closed embrace with restrained weight shifts and understated Cuban motion; instead of street chase theatrics, partners interlock like precision clockwork."
         musicality: "Lyrical sway woven by tres guitar, bongo, tumbao bass, and Son clave—the exact foundation European teachers adapted into slow ballroom Rumba."
       intl-rumba:
@@ -189,7 +189,7 @@ trails:
           explanation: "Born in Chicago's Warehouse, Jacking centers on a fluid torso wave locked directly to the four-on-the-floor beat."
 
       - title: "Stop 5: So Why Isn't 'Urban' a Dance Style?"
-        narrative: "Starting in the 1990s, LA commercial choreographers pulled vocabulary from Hip-hop, Popping, House, and Jazz to stage music videos and arena tours. When Germany's Urban Dance Camp and Seoul's 1MILLION blew up online in the 2000s, studios slapped 'Urban' onto class schedules as if it were a standalone genre—even though it was really a blended choreographic approach. Since 2020, most of the global community has shifted to clearer names like Choreography."
+        narrative: "Starting in the 1990s, LA commercial choreographers pulled vocabulary from Hip-hop, Popping, House, and Jazz to stage music videos and arena tours. When Germany's Urban Dance Camp and Seoul's 1MILLION blew up online in the 2000s, studios slapped 'Urban' onto class schedules as if it were a standalone genre—even though it was really a blended choreographic approach. Since 2020, many studios and events across North America, Europe, and parts of Asia have shifted to clearer names like Choreography, Street Dance, or Commercial."
         miniChallenge:
           question: "What is the most accurate way to understand 'Urban Dance'?"
           options:

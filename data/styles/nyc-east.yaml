@@ -4,9 +4,10 @@
   family: sky
   track: 0
   year: 1930
-  yearLabel: "1930s"
+  yearLabel: "19世纪中叶起源（1930s 哈莱姆与电影黄金期）"
+  displayYearShort: "19c中叶"
   title: "Tap · 哈莱姆"
-  subtitle: "1930s · Nicholas Brothers"
+  subtitle: "19世纪中叶起源 · 1930s Nicholas Brothers"
   soloOrPartner: "solo"
   setting: "stage"
   summary: "美式踢踏的根在 19 世纪，但它在哈莱姆的爵士时代长成“有脚的鼓”：Nicholas Brothers 把杂技式踢踏带进好莱坞，也把那种清脆的节奏感留给了后来的剧场爵士与商业编舞。"
@@ -73,12 +74,13 @@
   family: violet
   track: 1
   year: 1962
-  yearLabel: "1960s"
+  yearLabel: "1920s 哈莱姆舞会传统 · 1960s–70s House 体系成型"
+  displayYearShort: "1920s/60s"
   title: "Ballroom / Vogue"
-  subtitle: "1960s · 哈莱姆变装舞会"
+  subtitle: "1920s 舞会传统 · 1960s–70s House 与走台"
   soloOrPartner: "solo"
   setting: "club"
-  summary: "哈莱姆的黑人与拉丁裔酷儿社群把变装选美（drag ball）变成对抗性的走台与摆姿势比赛。最初的 posing / performance 以《Vogue》杂志的模特大片为模板；Paris Dupree、Crystal LaBeija 是早期核心人物。"
+  summary: "哈莱姆变装舞会（drag balls）早在 1920–30 年代便已存在；1960–70 年代，黑人与拉丁裔酷儿社群在反抗种族偏见的浪潮中将其重塑为现代 House 体系与对抗性走台/摆姿势比赛，早期代表人物包括 Crystal LaBeija 与 Paris Dupree 等。"
   deepDive: "Ballroom 不仅是一种舞蹈，更是一套由 House（家族）组织的社会支持系统与竞赛场域。舞者通过 runway、face、realness 与 performance 等类目争夺荣誉，将日常被边缘化的身份转化为舞台上的绝对掌控。"
   pioneers:
     - "Crystal LaBeija"
@@ -172,11 +174,11 @@
   track: 0
   year: 1943
   yearLabel: "1940s"
-  title: "剧场爵士"
-  subtitle: "1940s · Jack Cole"
+  title: "剧场爵士 · Theatrical Jazz"
+  subtitle: "1940s · 百老汇舞台化 · Jack Cole"
   soloOrPartner: "both"
   setting: "stage"
-  summary: "Jack Cole 把 Lindy、哈莱姆舞厅的动律、印度舞的手势与芭蕾的“隔离”技术整理成可教的舞台语汇，被称为“剧场爵士舞之父”。Bob Fosse、Jerome Robbins 都从他这里出发；爵士舞并不是一种纯粹的民间舞，而是被剧场化的产物。"
+  summary: "本词条聚焦 1940 年代百老汇剧场爵士（区别于更早的非裔民间社交爵士舞 vernacular jazz）：Jack Cole 把 Lindy、哈莱姆舞厅动律、印度舞手势与芭蕾隔离技术整理成可教的舞台语汇，推动 Bob Fosse、Jerome Robbins 等人塑造了现代剧场爵士体系。"
   deepDive: "剧场爵士第一次把身体不同部位的独立控制（isolation）写进西方舞台训练体系，使其能够同时承受芭蕾的线条要求与黑人社交舞的骨盆、肩胸切分节奏。"
   pioneers:
     - "Jack Cole"
@@ -209,7 +211,7 @@
   subtitle: "1980s · MTV、演唱会与广告"
   soloOrPartner: "group"
   setting: "stage"
-  summary: "爵士舞撞上电视与流行音乐工业后的商业分支：更强调线条、爆发、镜头感与表演性。今天舞室里的 Jazz / Jazz Funk 多半指这一支，名字与 1970 年代的音乐流派 jazz-funk 并不是一回事。"
+  summary: "流行音乐工业与电视编舞交汇形成的混合商业分支：同时汲取剧场爵士的线条控制、Hip-hop 与街舞的律动重音及镜头表演感，并非单一线性演变。名字与 1970 年代的器乐流派 jazz-funk 也不是一回事。"
   deepDive: "MTV 时代的短镜头剪辑改变了编舞重心：动作不再只服务剧场后排观众的远距离阅读，而是强化近景姿态、表情管理、肩胸重拍卡点与极具记忆点的副歌造型。"
   pioneers:
     - "Paula Abdul"

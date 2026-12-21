@@ -235,17 +235,17 @@
 - id: e-orishas-cuban-rumba
   source: orishas
   target: cuban-rumba
-  kind: lineage
+  kind: influence
   evidenceLevel: documented
-  note: "19 世纪 Lucumí / 约鲁巴跨大西洋迁徙将西非 Orishas 的打击乐呼应结构与胸肩波浪带入古巴，直接滋养马坦萨斯与哈瓦那 Rumba。"
+  note: "在非洲与西班牙多重文化源流交汇中，19 世纪 Lucumí / 约鲁巴跨大西洋迁徙带来的 Orishas 打击乐呼应结构与胸肩波浪，是塑造古巴 Rumba 的关键非洲根源之一。"
   sourceIds: ["cuba-and-its-music", "rumba-cuba-daniel"]
 
 - id: e-orishas-cuban-son
   source: orishas
   target: cuban-son
-  kind: lineage
+  kind: influence
   evidenceLevel: documented
-  note: "由西非约鲁巴带入古巴的 Batá 圣鼓与非裔古巴复节奏基因，支撑起 Cuban Son 的 Clave 底层骨架。"
+  note: "西非约鲁巴 Batá 圣鼓与非裔古巴复节奏传统，与西班牙吉他、歌谣及古巴东方省地方音乐共同滋养了 Cuban Son 的形成。"
   sourceIds: ["cuba-and-its-music"]
 
 - id: e-cuban-rumba-cuban-son
@@ -324,16 +324,16 @@
   source: capoeira
   target: breaking
   kind: move_dna
-  evidenceLevel: documented
-  note: "Capoeira 的低重心扫腿、倒立与闪避圆圈（roda）深刻启发了早期 Breaking 地板动作。"
+  evidenceLevel: comparative_note
+  note: "跨舞种动作参照：Capoeira 的低重心扫腿、倒立与圆圈对抗（roda）常被与早期 Breaking 地板动作进行平行比较（与体操、武术等训练并列探讨），而非已证实的单一直接师承。"
   sourceIds: ["schloss-foundation", "capoeira-lewis", "freshest-kids"]
 
 - id: e-capoeira-houseny
   source: capoeira
   target: houseny
   kind: move_dna
-  evidenceLevel: documented
-  note: "House 的 lofting（腾空翻转与贴地流动）吸收了 Capoeira 的灵巧支撑与空间圆弧。"
+  evidenceLevel: comparative_note
+  note: "跨舞种动作参照：House 的 lofting（贴地流动、手撑转换与空间圆弧）在身体力学上常与 Capoeira 进行平行对照。"
   sourceIds: ["check-your-body", "capoeira-lewis"]
 
 - id: e-reggae-breaking
