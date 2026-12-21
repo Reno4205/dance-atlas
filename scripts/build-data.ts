@@ -78,6 +78,8 @@ const PioneerProfileSchema = z.object({
   bio: z.string().min(1),
   styleIds: z.array(z.string()),
   signatureNote: z.string().optional(),
+  photo: z.string().optional(),
+  photoCredit: z.string().optional(),
 });
 
 const StyleNodeSchema = z.object({
@@ -359,11 +361,19 @@ function main(): void {
     PioneerProfileSchema,
     errors,
   );
-  const styleVideoEntries = parseArrayFile(
-    path.join(DATA_DIR, 'style-videos.yaml'),
-    StyleVideoEntrySchema,
-    errors,
-  );
+  const styleVideoEntries: z.infer<typeof StyleVideoEntrySchema>[] = [];
+  const styleVideoFiles = fs
+    .readdirSync(DATA_DIR)
+    .filter((f) => /^style-videos.*\.ya?ml$/.test(f))
+    .sort()
+    .map((f) => path.join(DATA_DIR, f));
+  if (styleVideoFiles.length === 0) {
+    errors.push('[data] No style-videos*.yaml files found under data/');
+  } else {
+    for (const filePath of styleVideoFiles) {
+      styleVideoEntries.push(...parseArrayFile(filePath, StyleVideoEntrySchema, errors));
+    }
+  }
 
   // Styles: merge arrays from all data/styles/*.yaml
   const styles: z.infer<typeof StyleNodeSchema>[] = [];

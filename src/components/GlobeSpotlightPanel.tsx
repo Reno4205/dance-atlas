@@ -24,11 +24,24 @@ import type {
 } from '../types/atlas';
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
 
+export interface GlobeSpotlightDesktopPlacement {
+  left: number;
+  top: number;
+  width: number;
+  maxHeight: number;
+  height: number;
+  isRight: boolean;
+}
+
 export interface GlobeSpotlightPanelProps {
   data: AtlasData;
   selectedStyleId: string | null;
   selectedClusterId: string | null;
   activeYear: number | null;
+  calloutKey?: string;
+  anchorPoint?: { x: number; y: number } | null;
+  viewportSize?: { w: number; h: number };
+  desktopPlacement?: GlobeSpotlightDesktopPlacement | null;
   onClose: () => void;
   onSelectStyle: (styleId: string) => void;
   onOpenMove: (moveId: string) => void;
@@ -166,39 +179,65 @@ function SpotlightVideoCard({
     <div className="rounded-xl border border-museum-border/80 bg-[#0d111b]/90 p-3 space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex rounded-lg border border-museum-border bg-[#090c14] p-0.5">
-          <button
-            type="button"
-            onClick={() => setSource('bilibili')}
-            className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
-              effectiveSource === 'bilibili'
-                ? 'bg-[#00A1D6]/20 text-[#5CCBF2] border border-[#00A1D6]/40'
-                : 'text-museum-muted hover:text-museum-ink border border-transparent'
-            }`}
-          >
-            B站{hasBili ? '' : '（搜）'}
-          </button>
-          <button
-            type="button"
-            onClick={() => setSource('youtube')}
-            className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
-              effectiveSource === 'youtube'
-                ? 'bg-[#FF4E4E]/18 text-[#FF8A8A] border border-[#FF4E4E]/35'
-                : 'text-museum-muted hover:text-museum-ink border border-transparent'
-            }`}
-          >
-            YouTube{hasYt ? '' : '（搜）'}
-          </button>
+          {hasBili ? (
+            <button
+              type="button"
+              onClick={() => setSource('bilibili')}
+              className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
+                effectiveSource === 'bilibili'
+                  ? 'bg-[#00A1D6]/20 text-[#5CCBF2] border border-[#00A1D6]/40'
+                  : 'text-museum-muted hover:text-museum-ink border border-transparent'
+              }`}
+            >
+              B站
+            </button>
+          ) : (
+            <a
+              href={biliSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-medium rounded-md text-museum-muted/85 hover:text-[#5CCBF2] transition-colors"
+            >
+              <span>B站待补充 · 去搜索</span>
+              <ExternalLink className="h-2.5 w-2.5 opacity-65" />
+            </a>
+          )}
+          {hasYt ? (
+            <button
+              type="button"
+              onClick={() => setSource('youtube')}
+              className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
+                effectiveSource === 'youtube'
+                  ? 'bg-[#FF4E4E]/18 text-[#FF8A8A] border border-[#FF4E4E]/35'
+                  : 'text-museum-muted hover:text-museum-ink border border-transparent'
+              }`}
+            >
+              YouTube
+            </button>
+          ) : (
+            <a
+              href={ytSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-medium rounded-md text-museum-muted/85 hover:text-[#FF8A8A] transition-colors"
+            >
+              <span>YouTube待补充 · 去搜索</span>
+              <ExternalLink className="h-2.5 w-2.5 opacity-65" />
+            </a>
+          )}
         </div>
 
-        <span
-          className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] ${
-            clipStatus === 'verified'
-              ? 'border-emerald-400/35 bg-emerald-500/12 text-emerald-300'
-              : 'border-amber-400/30 bg-amber-500/10 text-amber-200/90'
-          }`}
-        >
-          {clipStatus === 'verified' ? '已核验片段' : 'AI 初筛候选 · 欢迎校准'}
-        </span>
+        {(hasBili || hasYt) && (
+          <span
+            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] ${
+              clipStatus === 'verified'
+                ? 'border-emerald-400/35 bg-emerald-500/12 text-emerald-300'
+                : 'border-amber-400/30 bg-amber-500/10 text-amber-200/90'
+            }`}
+          >
+            {clipStatus === 'verified' ? '已核验片段' : 'AI 初筛候选 · 欢迎校准'}
+          </span>
+        )}
       </div>
 
       {/* Lazy click-to-load 16:9 embed */}
@@ -245,8 +284,8 @@ function SpotlightVideoCard({
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center">
             <Video className="h-6 w-6 text-museum-muted/60" />
-            <p className="text-xs text-museum-muted">
-              当前舞种暂未绑定直连片段，可直接检索现场视频
+            <p className="text-xs text-museum-muted leading-relaxed">
+              当前暂未收录直连视频 · 欢迎通过 GitHub 补充
             </p>
           </div>
         )}
@@ -260,15 +299,17 @@ function SpotlightVideoCard({
 
       {/* Direct & search fallback buttons */}
       <div className="flex flex-wrap items-center gap-2 pt-0.5">
-        <a
-          href={effectiveSource === 'bilibili' ? biliDirectUrl : ytDirectUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-md border border-museum-border bg-museum-surface/80 px-2.5 py-1 text-[11px] text-museum-ink hover:border-amber-400/40 hover:text-amber-200 transition-colors"
-        >
-          <span>{effectiveSource === 'bilibili' ? '去 B站打开' : '去 YouTube 打开'}</span>
-          <ExternalLink className="h-3 w-3 opacity-75" />
-        </a>
+        {hasActiveClip && (
+          <a
+            href={effectiveSource === 'bilibili' ? biliDirectUrl : ytDirectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-md border border-museum-border bg-museum-surface/80 px-2.5 py-1 text-[11px] text-museum-ink hover:border-amber-400/40 hover:text-amber-200 transition-colors"
+          >
+            <span>{effectiveSource === 'bilibili' ? '去 B站打开' : '去 YouTube 打开'}</span>
+            <ExternalLink className="h-3 w-3 opacity-75" />
+          </a>
+        )}
         <a
           href={biliSearchUrl}
           target="_blank"
@@ -297,12 +338,15 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
   selectedStyleId,
   selectedClusterId,
   activeYear,
+  calloutKey,
+  desktopPlacement,
   onClose,
   onSelectStyle,
   onOpenMove,
   groovePlayer,
 }) => {
   const [showDeepDive, setShowDeepDive] = useState(false);
+  const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set());
 
   const familyById = useMemo(
     () => new Map(data.families.map((f) => [f.id, f])),
@@ -467,8 +511,26 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
 
   return (
     <aside
+      key={calloutKey ?? selectedClusterId ?? 'spotlight'}
       aria-label="城市与舞种聚光灯面板"
-      className="fixed inset-x-0 bottom-0 z-30 flex max-h-[68vh] flex-col overflow-hidden rounded-t-2xl border border-white/12 bg-[#0b0f1a]/92 text-museum-ink shadow-[0_-16px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl md:absolute md:inset-x-auto md:top-3 md:right-4 md:bottom-36 md:max-h-none md:w-[410px] md:rounded-2xl md:shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+      style={
+        desktopPlacement
+          ? {
+              left: `${desktopPlacement.left}px`,
+              top: `${desktopPlacement.top}px`,
+              width: `${desktopPlacement.width}px`,
+              maxHeight: `${desktopPlacement.maxHeight}px`,
+              height: `${desktopPlacement.height}px`,
+              transformOrigin: desktopPlacement.isRight ? 'left center' : 'right center',
+              animation: 'calloutPopIn 280ms cubic-bezier(0.16, 1, 0.3, 1)',
+            }
+          : undefined
+      }
+      className={
+        desktopPlacement
+          ? 'pointer-events-auto absolute z-30 flex flex-col overflow-hidden rounded-2xl border border-white/14 bg-[#0b0f1a]/94 text-museum-ink shadow-[0_24px_70px_rgba(0,0,0,0.72),0_0_1px_rgba(232,176,75,0.4)] backdrop-blur-xl'
+          : 'pointer-events-auto fixed inset-x-0 bottom-0 z-30 flex max-h-[68vh] flex-col overflow-hidden rounded-t-2xl border border-white/12 bg-[#0b0f1a]/94 text-museum-ink shadow-[0_-16px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl'
+      }
     >
       {/* Top gradient accent hairline */}
       <div
@@ -519,10 +581,10 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
         {clusterStyles.length > 1 && (
           <div className="mt-3">
             <div className="mb-1.5 flex items-center justify-between text-[10px] uppercase tracking-wider text-museum-muted">
-              <span>同城舞种切换</span>
+              <span>同城舞种切换（点击即看）</span>
               <span>{clusterStyles.length} 项</span>
             </div>
-            <div className="flex gap-1.5 overflow-x-auto pb-1">
+            <div className="flex flex-wrap gap-1.5">
               {clusterStyles.map((st) => {
                 const isCurrent = st.id === activeStyle.id;
                 const stColor = familyById.get(st.family)?.color ?? '#E8B04B';
@@ -531,14 +593,18 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                     key={st.id}
                     type="button"
                     onClick={() => onSelectStyle(st.id)}
-                    className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] transition-all cursor-pointer ${
+                    className={`rounded-full border px-2.5 py-1 text-[11px] leading-tight transition-all cursor-pointer ${
                       isCurrent
-                        ? 'bg-white/12 text-museum-ink shadow-sm font-medium'
-                        : 'border-white/10 bg-white/[0.03] text-museum-muted hover:text-museum-ink hover:bg-white/[0.07]'
+                        ? 'text-museum-ink shadow-sm font-semibold'
+                        : 'border-white/10 bg-white/[0.03] text-museum-muted hover:text-museum-ink hover:bg-white/[0.08] hover:border-white/25'
                     }`}
                     style={
                       isCurrent
-                        ? { borderColor: `${stColor}99`, boxShadow: `0 0 12px ${stColor}28` }
+                        ? {
+                            borderColor: `${stColor}cc`,
+                            backgroundColor: `${stColor}22`,
+                            boxShadow: `0 0 14px ${stColor}40`,
+                          }
                         : undefined
                     }
                   >
@@ -546,7 +612,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                       className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle"
                       style={{ backgroundColor: stColor }}
                     />
-                    <span className="font-mono text-[10px] opacity-80 mr-1">{st.year}</span>
+                    <span className="font-mono text-[10px] opacity-85 mr-1">{st.year}</span>
                     <span>{st.title}</span>
                   </button>
                 );
@@ -638,35 +704,63 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
 
             {matchedPioneers.length > 0 ? (
               <div className="space-y-2.5">
-                {matchedPioneers.map((p) => (
-                  <div
-                    key={p.id}
-                    className="rounded-xl border border-amber-300/20 bg-gradient-to-br from-amber-500/[0.07] via-[#0e1320]/90 to-[#0b0f19]/90 p-3 space-y-2"
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-300/45 bg-gradient-to-br from-amber-400/25 to-amber-700/20 font-editorial text-sm font-semibold text-amber-200 shadow-inner">
-                        {getInitials(p.name)}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                          <span className="text-sm font-semibold text-museum-ink">{p.name}</span>
-                          {p.cnName && (
-                            <span className="text-xs text-amber-200/85">{p.cnName}</span>
+                {matchedPioneers.map((p) => {
+                  const hasPhoto = Boolean(p.photo && !failedPhotos.has(p.photo));
+                  return (
+                    <div
+                      key={p.id}
+                      className="rounded-xl border border-amber-300/20 bg-gradient-to-br from-amber-500/[0.07] via-[#0e1320]/90 to-[#0b0f19]/90 p-3 space-y-2"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        {hasPhoto ? (
+                          <img
+                            src={p.photo}
+                            alt={p.cnName ? `${p.name}（${p.cnName}）` : p.name}
+                            title={p.photoCredit ? `图片来源：${p.photoCredit}` : p.name}
+                            loading="lazy"
+                            onError={() => {
+                              setFailedPhotos((prev) => {
+                                const next = new Set(prev);
+                                next.add(p.photo!);
+                                return next;
+                              });
+                            }}
+                            className="h-12 w-12 shrink-0 rounded-xl border border-amber-300/35 object-cover object-top shadow-md"
+                          />
+                        ) : (
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-300/45 bg-gradient-to-br from-amber-400/25 to-amber-700/20 font-editorial text-sm font-semibold text-amber-200 shadow-inner">
+                            {getInitials(p.name)}
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                            <span className="text-sm font-semibold text-museum-ink">{p.name}</span>
+                            {p.cnName && (
+                              <span className="text-xs text-amber-200/85">{p.cnName}</span>
+                            )}
+                          </div>
+                          <p className="mt-0.5 text-[10.5px] text-museum-muted">
+                            {p.role} · <span className="font-mono">{p.era}</span>
+                          </p>
+                          {hasPhoto && p.photoCredit && (
+                            <p
+                              className="mt-0.5 text-[9.5px] text-museum-muted/65 truncate"
+                              title={p.photoCredit}
+                            >
+                              图片来源：{p.photoCredit}
+                            </p>
                           )}
                         </div>
-                        <p className="mt-0.5 text-[10.5px] text-museum-muted">
-                          {p.role} · <span className="font-mono">{p.era}</span>
-                        </p>
                       </div>
+                      <p className="text-[11.5px] leading-relaxed text-museum-ink/85">{p.bio}</p>
+                      {p.signatureNote && (
+                        <div className="rounded-lg border-l-2 border-amber-300/70 bg-amber-400/[0.08] px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-100/90">
+                          {p.signatureNote}
+                        </div>
+                      )}
                     </div>
-                    <p className="text-[11.5px] leading-relaxed text-museum-ink/85">{p.bio}</p>
-                    {p.signatureNote && (
-                      <div className="rounded-lg border-l-2 border-amber-300/70 bg-amber-400/[0.08] px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-100/90">
-                        {p.signatureNote}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             ) : (
               <div className="flex flex-wrap gap-1.5">

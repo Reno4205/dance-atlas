@@ -73,6 +73,8 @@ export interface PioneerProfile {
   bio: string;
   styleIds: string[];
   signatureNote?: string;
+  photo?: string;
+  photoCredit?: string;
 }
 
 export interface StyleVideoSet {

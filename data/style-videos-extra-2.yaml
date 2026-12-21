@@ -1,0 +1,219 @@
+- styleId: ballroom
+  videos:
+    youtube:
+      videoId: "iVmvapZhoJg"
+      title: "Paris is Burning Voguing / Pop Dip and Spin"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1GtLdziE2g"
+      title: "【TED】Ballroom文化：Voguing的语言"
+      status: "candidate"
+    searchQueryBili: "巴黎在燃烧 Paris Is Burning Ballroom 舞会文化"
+    searchQueryYt: "Paris Is Burning ballroom voguing"
+    caption: "哈林区地下舞会文化与《Paris Is Burning》经典走秀定格影像。"
+
+- styleId: vogenew
+  videos:
+    youtube:
+      videoId: "6S0S1n1n0QE"
+      title: "A moment w/ Icon Willi Ninja Voguing in Studio and at The house of fields ball"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1af4y1Q7ZT"
+      title: "JOSE XTRAVAGANZA & WILLI NINJA"
+      status: "candidate"
+    searchQueryBili: "Willi Ninja Vogue Old Way New Way 教学"
+    searchQueryYt: "Willi Ninja vogue old way new way"
+    caption: "Vogue 教父 Willi Ninja 领衔展现 Old Way 线条与 New Way 几何手势。"
+
+- styleId: voguefem
+  videos:
+    youtube:
+      videoId: "pm9emJoXvH0"
+      title: "Amazing LEIOMY - Vogue Femme solo STREETSTAR 2013"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1dWgfzTEYm"
+      title: "【Voguing】Leiomy 小课堂之教你如何Voguing"
+      status: "candidate"
+    searchQueryBili: "Leiomy Vogue Femme 五大元素 教学"
+    searchQueryYt: "Leiomy Maldonado vogue femme 5 elements"
+    caption: "传奇舞者 Leiomy 演绎 Vogue Femme 五大核心元素与极致爆发力。"
+
+- styleId: jazz
+  videos:
+    youtube:
+      videoId: "JFt2x20JuYs"
+      title: "Bob Fosse's Iconic Choreography from Sweet Charity | TUNE"
+      status: "candidate"
+    bilibili:
+      bvid: "BV11b411o7oj"
+      title: "【百老汇Theatre Dance】Dancin' Man from Bob Fosse's Dancin' On Broadway"
+      status: "candidate"
+    searchQueryBili: "Bob Fosse 百老汇 爵士舞 经典编舞"
+    searchQueryYt: "Bob Fosse jazz dance Sweet Charity choreography"
+    caption: "鲍勃·福斯标志性戏剧爵士编舞，以孤立控点、耸肩与定格构图著称。"
+
+- styleId: jazzfunk
+  videos:
+    youtube:
+      videoId: "pc60VhalUJw"
+      title: "YANIS MARSHALL & BRIAN FRIEDMAN HEELS CHOREOGRAPHY \"SWISH SWISH\" KATY PERRY. FEAT BLAKE MCGRATH"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1Ps411b7Wg"
+      title: "[Millennium] Brian Friedman合作Yanis Marshall编舞 布兰妮经典Change Your Mind"
+      status: "candidate"
+    searchQueryBili: "Yanis Marshall Brian Friedman Jazz Funk 编舞"
+    searchQueryYt: "Yanis Marshall Brian Friedman jazz funk heels choreography"
+    caption: "Yanis Marshall 与 Brian Friedman 强强联手的 LA 高能 Jazz Funk 商业编舞。"
+
+- styleId: commercial
+  videos:
+    youtube:
+      videoId: "8hgtUft4Zxs"
+      title: "Sportscar - Tate McRae /Choreography by Kiel Tutin"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1AW411q7sy"
+      title: "【Millennium Dance Complex红房子】MDC舞蹈定义者-最高级的性感是对音乐的理解"
+      status: "candidate"
+    searchQueryBili: "Millennium Dance Complex 商业街舞 LA Style 编舞"
+    searchQueryYt: "Millennium Dance Complex commercial LA style choreography"
+    caption: "洛杉矶红房子 MDC 代表性的流行商业编舞与舞台镜头感呈现。"
+
+- styleId: flexing
+  videos:
+    youtube:
+      videoId: "-B6hvH33oqQ"
+      title: "Bonebreaking X repping Flexn at Flex the Lite | All Styles battle in Brooklyn"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1Xy4y1E7yM"
+      title: "【折骨舞】James Thomas"
+      status: "candidate"
+    searchQueryBili: "Brooklyn Flexing Bone Breaking 折骨舞 街舞"
+    searchQueryYt: "Brooklyn flexing bone breaking dance battle"
+    caption: "布鲁克林街头 Flexing 与折骨舞代表性关节错位、柔韧与情绪叙事。"
+
+- styleId: litefeet
+  videos:
+    youtube:
+      videoId: "l73mf1tdLwc"
+      title: "NYC #Subway #litefeet cypher 🔥💯 Going crazy! #getlite #dance #ny #dancer #harlemshake #harlem"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1J741127o7"
+      title: "| 纯FUN享 | 史上最全的街舞教学 | LITE FEET STYLE | 黑人们最喜爱的舞蹈风格之一"
+      status: "candidate"
+    searchQueryBili: "Litefeet 纽约地铁 Showtime 街舞"
+    searchQueryYt: "Harlem litefeet NYC subway showtime dance"
+    caption: "哈林区 Litefeet 轻量舞步与纽约地铁 Showtime 车厢即兴文化。"
+
+- styleId: disco
+  videos:
+    youtube:
+      videoId: "Mms687brfus"
+      title: "Soul Train Line Dancers (1974) | “Cold Blooded” – James Brown 🔥 Funk Classic"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1rt411Z7GK"
+      title: "Soul Train灵魂列车dancer舞蹈秀 70年代篇Soul Dance"
+      status: "candidate"
+    searchQueryBili: "Soul Train 70年代 Disco 迪斯科 舞蹈"
+    searchQueryYt: "1970s disco dancing Soul Train line dance"
+    caption: "1970 年代《Soul Train》灵魂列车双列长龙与黄金迪斯科律动。"
+
+- styleId: madonna
+  videos:
+    youtube:
+      videoId: "GuJQSAiODqI"
+      title: "Madonna - Vogue (Official Video)"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1GFRYYsEcq"
+      title: "【4K】Madonna 麦当娜 VOGUE 1990 MTV Awards"
+      status: "candidate"
+    searchQueryBili: "Madonna Vogue 1990 MV 现场"
+    searchQueryYt: "Madonna Vogue official music video 1990"
+    caption: "1990 年麦当娜《Vogue》让地下 Ballroom 舞步正式破圈进入主流流行文化。"
+
+- styleId: clowning
+  videos:
+    youtube:
+      videoId: "Sm3fMuUN9FM"
+      title: "RIZE | DOCUMENTARY | Full Movie"
+      status: "candidate"
+    searchQueryBili: "Tommy the Clown Clowning 小丑舞 Rize 纪录片"
+    searchQueryYt: "Tommy the Clown clowning dance battle Rize"
+    caption: "洛杉矶中南部 Tommy the Clown 开创小丑舞，直接孕育了后来的 Krump 文化。"
+
+- styleId: waackrev
+  videos:
+    youtube:
+      videoId: "yZun3GVy7QM"
+      title: "Doma vs Kumari Suraj TOP 24 Waacking Forever | Summer Dance Forever 2023"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1Fh4y1Y7K9"
+      title: "Kumari Suraj 印度风格waacking教学"
+      status: "candidate"
+    searchQueryBili: "Waacking Kumari Suraj Summer Dance Forever 甩手舞"
+    searchQueryYt: "Kumari Suraj waacking Waacking Forever battle"
+    caption: "Waacking 复兴浪潮中 Kumari Suraj 与国际顶尖赛事的甩手舞对决。"
+
+- styleId: robot
+  videos:
+    youtube:
+      videoId: "DuYqpWVAiz4"
+      title: "(BRS) BOOGALOO ROBOT STRUT (BAY AREA DANCE)"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1hx411B76x"
+      title: "【世界顶级舞蹈机械】【Top10】屌爆了！high爆坚持向后看完！啊！Break dance and Robot dance in the world 2017"
+      status: "candidate"
+    searchQueryBili: "Robot Dance 机械舞 Strutting 经典"
+    searchQueryYt: "Bay Area strutting robot dance classic"
+    caption: "湾区 Boogaloo Robot Strut 传统与现代机械舞定格错觉的延续。"
+
+- styleId: ebs
+  videos:
+    youtube:
+      videoId: "0m53ENpWhQQ"
+      title: "Electric Boogaloos Dance to Bar-Kays “Up in Here” | Soul Train (1980) #classicsoul"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1gp411d7G3"
+      title: "【Electric Boogaloos】珍藏级别的popping老视频"
+      status: "candidate"
+    searchQueryBili: "Electric Boogaloos Soul Train Popping 经典"
+    searchQueryYt: "Electric Boogaloos Soul Train 1980 performance"
+    caption: "Electric Boogaloos 1980 年登上《Soul Train》的奠基级 Popping 齐舞表演。"
+
+- styleId: tech
+  videos:
+    youtube:
+      videoId: "UvRODqErLro"
+      title: "Advanced Popping Dance Tutorial | Animated Waves Step by Step"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1Ft41117EY"
+      title: "【街舞教学/机械舞popping教学】街舞震感舞popping教学： Ticking教学"
+      status: "candidate"
+    searchQueryBili: "Popping Wave Tutting Animation 电流 震感 教学"
+    searchQueryYt: "popping dance wave tutting animation tutorial demo"
+    caption: "Popping 核心技术体系演示，涵盖 Wave 电流、Ticking 震点与定格动画感。"
+
+- styleId: turf
+  videos:
+    youtube:
+      videoId: "JQRRnAhmB58"
+      title: "TURF FEINZ RIP RichD Dancing in the Rain Oakland Street | YAK FILMS"
+      status: "candidate"
+    bilibili:
+      bvid: "BV1Hv4y1Z7hw"
+      title: "TURF FEINZ奥克兰街头雨中Turfing舞蹈纪念RichD"
+      status: "candidate"
+    searchQueryBili: "Turf Feinz Oakland Turfing 街头 街舞"
+    searchQueryYt: "Oakland Turfing Turf Feinz Yak Films RIP RichD"
+    caption: "YAK Films 镜头下奥克兰 Turf Feinz 雨中街头致敬名作，展现 Turfing 灵魂。"

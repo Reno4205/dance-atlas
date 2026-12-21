@@ -38,6 +38,8 @@
   bio: "来自牙买加的 Clive Campbell（DJ Kool Herc）将加勒比 Sound System 重低音音响与街区派对带到纽约布朗克斯。1973 年 8 月，他在 1520 Sedgwick Ave 用两只唱机循环延长唱片最炸裂的鼓点段落（break），让年轻人在被拉长的高潮里轮番冲进圆圈，直接孕育了 b-boying / Breaking 文化。"
   styleIds: ["breaking", "reggae"]
   signatureNote: "发明“Merry-Go-Round”双唱机延长 break 技巧，点亮嘻哈诞生之夜。"
+  photo: "/pioneers/kool-herc.jpg"
+  photoCredit: "Mika Väisänen · Wikimedia Commons (CC BY-SA 4.0)"
 
 - id: frankie-manning
   name: "Frankie Manning"
@@ -48,6 +50,8 @@
   bio: "在哈莱姆 Savoy 舞厅的黄金时代，Frankie Manning 与搭档首创了 Lindy Hop 著名的空中抛接动作（air steps），把摇摆舞推向极具视觉震撼的集体狂欢。晚年他不遗余力地在全球复教摇摆舞，将这项诞生于非裔社区的社交舞重新连接回世界各地的年轻舞者。"
   styleIds: ["lindy"]
   signatureNote: "1935 年在 Savoy 舞厅跳出公认历史上第一个摇摆舞空中抛接动作。"
+  photo: "/pioneers/frankie-manning.png"
+  photoCredit: "The Riz · Wikimedia Commons (CC BY-SA 2.0)"
 
 - id: nicholas-brothers
   name: "Nicholas Brothers"
@@ -58,6 +62,8 @@
   bio: "Fayard 与 Harold Nicholas 兄弟是哈莱姆 Cotton Club 与好莱坞黄金时代最耀眼的踢踏舞双人组，以惊人的节奏清晰度、芭蕾般轻盈的体态与“跃过彼此头顶后稳稳落入劈叉”的高难度杂技动作震慑影坛。他们的节奏感与身体弹性深刻影响了后来的百老汇爵士、MJ 与街舞地板动作。"
   styleIds: ["tap"]
   signatureNote: "电影《Stormy Weather》中的楼梯跳劈叉段落被 Fred Astaire 誉为影史最伟大的舞蹈镜头。"
+  photo: "/pioneers/nicholas-brothers.jpg"
+  photoCredit: "James Kollar / Radio City, N.Y. · Wikimedia Commons (Public domain)"
 
 - id: crystal-labeija
   name: "Crystal LaBeija"
@@ -68,6 +74,8 @@
   bio: "面对 1960 年代末传统变装选美中普遍存在的种族偏见，黑人跨性别舞者与选美皇后 Crystal LaBeija 公开抗议并创办了历史上第一个真正由黑人与拉丁裔酷儿主导的家族——House of LaBeija。她不仅奠定了“House”作为互助家庭与竞技团队的双重结构，也为 Vogue 与 Ballroom 文化立下了尊严与审美的根基。"
   styleIds: ["ballroom"]
   signatureNote: "1972 年创立 House of LaBeija，彻底重塑哈莱姆舞厅的家族体系。"
+  photo: "/pioneers/crystal-labeija.jpg"
+  photoCredit: "Wikipedia (Fair use)"
 
 - id: tyrone-proctor
   name: "Tyrone Proctor"
@@ -88,6 +96,8 @@
   bio: "来自纽约的 Frankie Knuckles 于 1977 年成为芝加哥传奇俱乐部 The Warehouse 的驻场 DJ，他用开盘磁带与鼓机把 disco、灵魂乐与欧洲电子节拍重新剪辑成令人欲罢不能的四拍脉冲。舞者在他的音乐中发明了躯干波浪式的 Jacking，而“House”这个改变全球舞池的名字正是 The Warehouse 的简称。"
   styleIds: ["jack"]
   signatureNote: "芝加哥市政府曾将 The Warehouse 所在街段正式命名为 Frankie Knuckles Way。"
+  photo: "/pioneers/frankie-knuckles.jpg"
+  photoCredit: "HaeB · Wikimedia Commons (CC BY-SA 4.0)"
 
 - id: brian-footwork-green
   name: "Brian 'Footwork' Green"
@@ -108,6 +118,8 @@
   bio: "Larry Levan 在纽约传奇夜店 Paradise Garage 主持了十年的混音台，他将音响工程、灯光情绪与跨越灵魂、放克、拉丁和电子乐的选曲化作一场持续整夜的集体仪式。Paradise Garage 无需固定舞伴的自由舞池，为后来的 House Dance 与全球当代俱乐部独舞确立了精神蓝图。"
   styleIds: ["disco"]
   signatureNote: "他亲自参与调校的 Garage 音响系统，被誉为现代俱乐部声学设计的圣殿。"
+  photo: "/pioneers/larry-levan.jpg"
+  photoCredit: "Wikipedia (Fair use)"
 
 - id: tommy-the-clown
   name: "Tommy the Clown"
@@ -138,6 +150,8 @@
   bio: "作为芝加哥南城舞池与制作界的先驱，RP Boo 是将 ghetto house 推向极速 160 BPM、以切分碎拍驱动双脚闪电切换的关键人物。他既是 DJ/制作人也是舞者，奠定了 Footwork 冷静放松的上身与狂暴精准的脚下反差美学，并为后来的 Teklife 团队指明了方向。"
   styleIds: ["footwork"]
   signatureNote: "公认塑造了“芝加哥 Footwork 声音模板”的第一代建筑师。"
+  photo: "/pioneers/rp-boo.jpg"
+  photoCredit: "swimfinfan from Chicago · Wikimedia Commons (CC BY-SA 2.0)"
 
 - id: lil-buck
   name: "Lil Buck"
@@ -168,6 +182,8 @@
   bio: "盲人 tres 吉他大师兼作曲家 Arsenio Rodríguez 在古巴 Son 的传统编制中加入康加鼓、钢琴与双小号，并强化了充满推动力的 montuno 循环段落。正是他的这一系列大胆编曲革新，直接铺就了 1940–50 年代 Mambo 大乐队与 1970 年代纽约 Salsa 的声响地基。"
   styleIds: ["cuban-son"]
   signatureNote: "被拉丁音乐史公认为将康加鼓正式确立为现代古巴舞曲核心引擎的先行者。"
+  photo: "/pioneers/arsenio-rodriguez.jpg"
+  photoCredit: "Wikimedia Commons (Public domain)"
 
 - id: tito-puente
   name: "Tito Puente"
@@ -178,6 +194,8 @@
   bio: "生于纽约东哈莱姆波多黎各裔家庭的打击乐巨匠 Tito Puente，以令人眩目的 timbales 独奏与炽热的大乐队编排统治了 1950 年代 Palladium 舞厅。他将古巴节奏与纽约爵士能量推向沸点，陪伴并点燃了整整一代 Mambo 与后来 Salsa 舞者的黄金岁月。"
   styleIds: ["mambo"]
   signatureNote: "一生录制超过一百张专辑，名曲《Oye Como Va》成为跨世代拉丁节奏象征。"
+  photo: "/pioneers/tito-puente.jpg"
+  photoCredit: "Wikimedia Commons (CC BY-SA 2.0)"
 
 - id: johnny-pacheco
   name: "Johnny Pacheco"
@@ -188,6 +206,8 @@
   bio: "多米尼加裔长笛演奏家兼制作人 Johnny Pacheco 于 1964 年在纽约联合创立 Fania 唱片，并率先用“Salsa（酱汁）”这一通俗响亮的名字统称融合了古巴 Son、Mambo、波多黎各节拍与纽约灵魂乐的拉丁舞曲。他组建的 Fania All-Stars 将这股声音与双人社交舞风暴推向全世界。"
   styleIds: ["salsa"]
   signatureNote: "将纽约拉丁音乐社群凝聚成全球级文化运动的幕后总舵手。"
+  photo: "/pioneers/johnny-pacheco.jpg"
+  photoCredit: "Hykso623 · Wikimedia Commons (CC BY-SA 4.0)"
 
 - id: joe-cuba
   name: "Joe Cuba"
@@ -238,6 +258,8 @@
   bio: "Manoel dos Reis Machado（Mestre Bimba）在巴西巴伊亚萨尔瓦多将非裔战舞 Capoeira 整理出系统训练体系，融合其他搏击动作创立了速度更快、攻防凌厉的 Capoeira Regional。他在 1930 年代开设了巴西历史上第一所获得官方合法许可的 Capoeira 学院，使这项一度被禁的传统得以重见天日并传遍世界。"
   styleIds: ["capoeira"]
   signatureNote: "他让 Capoeira 从街头禁忌走进学院与全球圆圈（roda），并间接启发了 Breaking 地板动作。"
+  photo: "/pioneers/mestre-bimba.jpg"
+  photoCredit: "Wikipedia (Fair use)"
 
 - id: lia-kim
   name: "Lia Kim"
@@ -248,3 +270,5 @@
   bio: "早年以 Popping 与 Locking 舞者身份活跃的 Lia Kim，随后联合创办首尔传奇舞室 1MILLION Dance Studio，并为 TWICE、宣美等众多 K-pop 艺人打造了标志性的副歌编舞。她擅长用高机位长镜头与极富层次的练习室视频呈现编舞，让“跟着视频学一支舞”成为全球短视频时代的日常景观。"
   styleIds: ["million"]
   signatureNote: "带领 1MILLION 频道突破两千万订阅，把首尔打造成洛杉矶之外最大的商业编舞输出中心。"
+  photo: "/pioneers/lia-kim.jpg"
+  photoCredit: "SBS Radio 에라오 · Wikimedia Commons (CC BY 3.0)"
