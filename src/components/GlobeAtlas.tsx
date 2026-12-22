@@ -82,11 +82,10 @@ interface GlobeArcDatum {
   startLng: number;
   endLat: number;
   endLng: number;
-  color: string;
+  color: string | [string, string];
   label: string;
   isActive: boolean;
   isDimmed: boolean;
-  stroke: number;
 }
 
 interface BorderPath {
@@ -656,14 +655,13 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         endLat: tgt.geo.lat,
         endLng: tgt.geo.lng,
         color: isDimmed
-          ? hexToRgba(baseColor, 0.14)
+          ? hexToRgba(baseColor, 0.06)
           : isActive
-            ? baseColor
-            : hexToRgba(baseColor, 0.68),
+            ? [hexToRgba(baseColor, 0.42), hexToRgba(baseColor, 0.88)]
+            : [hexToRgba(baseColor, 0.1), hexToRgba(baseColor, 0.26)],
         label: `${src.geo.city} (${src.title}) → ${tgt.geo.city} (${tgt.title})`,
         isActive,
         isDimmed,
-        stroke: isActive ? 0.98 : isDimmed ? 0.22 : 0.46,
       });
     }
     return items;
@@ -1226,12 +1224,12 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       .arcEndLat('endLat')
       .arcEndLng('endLng')
       .arcColor('color')
-      .arcStroke('stroke')
-      .arcAltitudeAutoScale(0.36)
-      .arcDashLength((d) => ((d as GlobeArcDatum).isActive ? 0.54 : 0.34))
-      .arcDashGap((d) => ((d as GlobeArcDatum).isActive ? 0.16 : 0.44))
-      .arcDashInitialGap(() => Math.random())
-      .arcDashAnimateTime((d) => ((d as GlobeArcDatum).isActive ? 1500 : 2800))
+      .arcStroke(() => null)
+      .arcAltitudeAutoScale(0.24)
+      .arcDashLength((d) => ((d as GlobeArcDatum).isActive ? 0.86 : 1))
+      .arcDashGap((d) => ((d as GlobeArcDatum).isActive ? 0.14 : 0))
+      .arcDashInitialGap((d) => ((d as GlobeArcDatum).isActive ? 0.2 : 0))
+      .arcDashAnimateTime((d) => ((d as GlobeArcDatum).isActive ? 6800 : 0))
       .arcLabel((d) => {
         const a = d as GlobeArcDatum;
         return `<div style="padding:5px 9px;border-radius:8px;background:rgba(10,14,24,0.92);border:1px solid rgba(255,255,255,0.14);color:#f4f1ea;font-size:11px;">${escapeHtml(a.label)}</div>`;
