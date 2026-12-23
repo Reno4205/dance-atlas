@@ -78,6 +78,8 @@ export function localizeAtlasData(
     return {
       ...p,
       role: ov.role ?? p.role,
+      era: ov.era ?? p.era,
+      city: ov.city ?? p.city,
       bio: ov.bio ?? p.bio,
       signatureNote: ov.signatureNote ?? p.signatureNote,
       photoCredit: ov.photoCredit ?? p.photoCredit,

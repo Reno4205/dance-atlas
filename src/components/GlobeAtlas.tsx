@@ -33,6 +33,8 @@ import type { GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
 import { formatCompactYear } from '../utils/yearDisplay';
+import { parseCityLabel } from '../utils/cityLabel';
+import { isStyleVisibleAtTime, MIN_TIMELINE_YEAR } from '../utils/timeVisibility';
 import {
   isPointVisibleOnGlobe,
   resolveLabelCollisions,
@@ -104,7 +106,7 @@ interface SearchResultItem {
   score: number;
 }
 
-const MIN_YEAR = 1900;
+const MIN_YEAR = MIN_TIMELINE_YEAR;
 const DEFAULT_MAX_YEAR = 2025;
 const INITIAL_POV = { lat: 24, lng: -76, altitude: 1.75 };
 
@@ -253,28 +255,6 @@ function buildUsStatePaths(): BorderPath[] {
   return paths;
 }
 
-function parseCityLabel(city: string, isEn: boolean): { primary: string; secondary: string } {
-  const shorten = (raw: string) =>
-    raw
-      .replace(/,\s*(CA|NYC|IL|MI|LA|TN|Bahia)$/i, '')
-      .replace(/\s*\/\s*UDC$/i, '')
-      .replace(/\s*\/\s*Jackson$/i, '')
-      .replace(/^Los Angeles$/i, 'LA')
-      .replace(/^Rio de Janeiro$/i, 'Rio')
-      .replace(/^Ile-Ife\s*\/\s*Lagos$/i, 'Ile-Ife')
-      .trim();
-
-  if (isEn) {
-    const clean = shorten(city);
-    return { primary: clean || city, secondary: '' };
-  }
-
-  const parts = city.split('·').map((s) => s.trim());
-  const cn = parts[0] || city;
-  const en = shorten(parts[1] ?? '');
-  return { primary: cn, secondary: en };
-}
-
 function hexToRgba(hex: string, alpha: number): string {
   const clean = hex.replace('#', '');
   if (clean.length !== 6) return `rgba(232,176,75,${alpha})`;
@@ -358,6 +338,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [activeSearchIdx, setActiveSearchIdx] = useState(-1);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   // Unified Focus & Detail Sheet state
@@ -457,17 +438,11 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     [data.styles],
   );
 
-  // Visible styles given time scrubber
-  const visibleStyles = useMemo(() => {
-    if (timeMode === 'all' || activeYear === null) return stylesWithGeo;
-    if (timeMode === 'cumulative') {
-      return stylesWithGeo.filter((s) => s.year <= activeYear);
-    }
-    return stylesWithGeo.filter((s) => {
-      if (s.year < MIN_YEAR && activeYear <= MIN_YEAR + 8) return true;
-      return Math.abs(s.year - activeYear) <= 8;
-    });
-  }, [stylesWithGeo, timeMode, activeYear]);
+  // Visible styles given time scrubber (unified rule shared across Globe)
+  const visibleStyles = useMemo(
+    () => stylesWithGeo.filter((s) => isStyleVisibleAtTime(s.year, timeMode, activeYear)),
+    [stylesWithGeo, timeMode, activeYear],
+  );
 
   const visibleStyleIdSet = useMemo(
     () => new Set(visibleStyles.map((s) => s.id)),
@@ -709,6 +684,8 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   const tRef = useRef(t);
   tRef.current = t;
   const lastNotifiedStyleIdRef = useRef<string | null>(null);
+  const selectedStyleIdRef = useRef(selectedStyleId);
+  selectedStyleIdRef.current = selectedStyleId;
 
   const syncRafRef = useRef<number | null>(null);
   const flyAnimRafRef = useRef<number | null>(null);
@@ -745,13 +722,13 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       ) {
         continue;
       }
-      const { primary, secondary } = parseCityLabel(c.city, curIsEn);
+      const cachedLabel = cityLabelCacheRef.current.get(c.clusterId);
+      const primary = cachedLabel?.primary ?? c.city;
+      const secondary = cachedLabel?.secondary ?? '';
       const width =
-        Math.max(
-          curIsEn ? primary.length * 6.4 : primary.length * 11,
-          secondary.length * 6.2,
-        ) + (c.count > 1 ? 36 : 20);
-      const height = secondary ? 30 : 22;
+        (cachedLabel?.baseWidth ?? primary.length * (curIsEn ? 6.4 : 11)) +
+        (c.count > 1 ? 36 : 20);
+      const height = cachedLabel?.height ?? (secondary ? 30 : 22);
       const isHub = c.clusterId === curHubId;
       const priority =
         isHub || c.isSelected || c.isHighlighted
@@ -804,6 +781,23 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     }
   };
 
+  // Precompute parsed city label text & estimated width once per data/language change
+  const cityLabelCache = useMemo(() => {
+    const map = new Map<string, { primary: string; secondary: string; baseWidth: number; height: number }>();
+    for (const c of allCityCoordsById.values()) {
+      const { primary, secondary } = parseCityLabel(c.city, isEn);
+      const baseWidth = Math.max(
+        isEn ? primary.length * 6.4 : primary.length * 11,
+        secondary.length * 6.2,
+      );
+      map.set(c.clusterId, { primary, secondary, baseWidth, height: secondary ? 30 : 22 });
+    }
+    return map;
+  }, [allCityCoordsById, isEn]);
+
+  const cityLabelCacheRef = useRef(cityLabelCache);
+  cityLabelCacheRef.current = cityLabelCache;
+
   const scheduleSyncRef = useRef<() => void>(() => {});
   scheduleSyncRef.current = () => {
     if (syncRafRef.current !== null) return;
@@ -821,7 +815,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     const start = performance.now();
     const total = Math.max(200, durationMs + 120);
     const tick = (now: number) => {
-      syncOverlayRef.current();
+      scheduleSyncRef.current();
       if (now - start < total) {
         flyAnimRafRef.current = window.requestAnimationFrame(tick);
       } else {
@@ -876,6 +870,15 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       }
 
       if (next.type === 'city') {
+        if (selectedStyleIdRef.current !== null) onSelectStyle(null);
+        // Ensure at least one style in this city is visible under the active time filter
+        const hasVisibleInCity = stylesWithGeo.some(
+          (s) => s.geo?.clusterId === next.clusterId && visibleStyleIdSet.has(s.id),
+        );
+        if (!hasVisibleInCity && timeMode !== 'all') {
+          setTimeMode('all');
+          setActiveYear(null);
+        }
         const c = clusterById.get(next.clusterId) ?? allCityCoordsById.get(next.clusterId);
         if (c) {
           flyToPov({ lat: c.lat, lng: c.lng, altitude: 0.72 }, 850);
@@ -887,7 +890,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         const st = styleById.get(next.styleId);
         if (st) ensureStyleYearVisible(st);
         lastNotifiedStyleIdRef.current = next.styleId;
-        onSelectStyle(next.styleId);
+        if (selectedStyleIdRef.current !== next.styleId) onSelectStyle(next.styleId);
 
         const nextClusterId = st?.geo?.clusterId ?? null;
         if (st?.geo && nextClusterId !== prevClusterId) {
@@ -899,6 +902,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       }
 
       if (next.type === 'pioneer') {
+        if (selectedStyleIdRef.current !== null) onSelectStyle(null);
         const pids = getPioneerStyleIds(next.pioneerId);
         const firstVisible = pids.find((id) => visibleStyleIdSet.has(id) && styleById.get(id)?.geo);
         const fallback = pids.find((id) => styleById.get(id)?.geo);
@@ -911,6 +915,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       }
 
       if (next.type === 'music') {
+        if (selectedStyleIdRef.current !== null) onSelectStyle(null);
         const pts: Array<{ lat: number; lng: number }> = [];
         const seen = new Set<string>();
         for (const s of stylesWithGeo) {
@@ -986,10 +991,15 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   const handleClearFocusRef = useRef(handleClearFocus);
   handleClearFocusRef.current = handleClearFocus;
 
-  // Sync external selectedStyleId prop cleanly (e.g. jumping from Move Lab or Trails)
+  // Sync external selectedStyleId prop cleanly (including clearing focus when Back navigates to #globe)
   useEffect(() => {
     if (!selectedStyleId) {
       lastNotifiedStyleIdRef.current = null;
+      if (focusRef.current?.type === 'style') {
+        setDetailSheet(null);
+        setFocus(null);
+        setFocusAnchor(null);
+      }
       return;
     }
     if (selectedStyleId === lastNotifiedStyleIdRef.current) return;
@@ -1003,6 +1013,31 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       navigateFocus({ type: 'style', styleId: selectedStyleId }, true);
     }
   }, [selectedStyleId, styleById, navigateFocus]);
+
+  // Unified top-down Escape priority inside Globe (modals using useDialogFocus intercept in capture phase)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (detailSheet) {
+        if (detailSheet.mode !== 'video') {
+          e.preventDefault();
+          setDetailSheet(null);
+        }
+        return;
+      }
+      if (isSearchFocused) {
+        e.preventDefault();
+        setIsSearchFocused(false);
+        return;
+      }
+      if (focus) {
+        e.preventDefault();
+        handleClearFocusRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [detailSheet, focus, isSearchFocused]);
 
   // Multi-Entity Search (all 5 types: city / style / pioneer / music / move)
   const searchResults = useMemo<SearchResultItem[]>(() => {
@@ -1485,7 +1520,9 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           // Hide duplicate label when this exact city is the active hub rendered by GlobeRadialConstellation
           if (c.clusterId === hubClusterId) return null;
 
-          const { primary, secondary } = parseCityLabel(c.city, isEn);
+          const cachedLabel = cityLabelCache.get(c.clusterId);
+          const primary = cachedLabel?.primary ?? c.city;
+          const secondary = cachedLabel?.secondary ?? '';
           const isHovered = hoveredCityId === c.clusterId;
           const isHighlighted = c.isSelected || c.isHighlighted;
           const opacity = c.isDimmed && !isHovered ? 0.32 : 1;
@@ -1581,7 +1618,29 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
               value={searchQuery}
               onFocus={() => setIsSearchFocused(true)}
               onBlur={() => window.setTimeout(() => setIsSearchFocused(false), 160)}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setActiveSearchIdx(0);
+              }}
+              onKeyDown={(e) => {
+                if (!isSearchFocused || searchResults.length === 0) return;
+                if (e.key === 'ArrowDown') {
+                  e.preventDefault();
+                  setActiveSearchIdx((idx) => (idx + 1) % searchResults.length);
+                } else if (e.key === 'ArrowUp') {
+                  e.preventDefault();
+                  setActiveSearchIdx((idx) => (idx <= 0 ? searchResults.length - 1 : idx - 1));
+                } else if (e.key === 'Enter') {
+                  const chosen = searchResults[activeSearchIdx >= 0 ? activeSearchIdx : 0];
+                  if (chosen) {
+                    e.preventDefault();
+                    navigateFocus(chosen.focus);
+                    setSearchQuery('');
+                    setActiveSearchIdx(-1);
+                    setIsSearchFocused(false);
+                  }
+                }
+              }}
               placeholder={t('globe.searchPlaceholder')}
               className="h-9 w-full rounded-xl border border-white/12 bg-[#0b101d]/84 pl-8 pr-7 text-xs text-museum-ink placeholder:text-museum-muted/75 backdrop-blur-xl focus:border-amber-300/50 focus:outline-none"
             />
@@ -1602,19 +1661,24 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                 {searchResults.length === 0 ? (
                   <p className="px-3 py-2 text-xs text-museum-muted">{t('globe.noResults')}</p>
                 ) : (
-                  searchResults.map((item) => {
+                  searchResults.map((item, idx) => {
                     const meta = SEARCH_KIND_META[item.kind];
+                    const isActiveItem = idx === activeSearchIdx;
                     return (
                       <button
                         key={item.key}
                         type="button"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
+                        onMouseDown={(e) => e.preventDefault()}
+                        onMouseEnter={() => setActiveSearchIdx(idx)}
+                        onClick={() => {
                           navigateFocus(item.focus);
                           setSearchQuery('');
+                          setActiveSearchIdx(-1);
                           setIsSearchFocused(false);
                         }}
-                        className="flex w-full items-start justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-white/[0.08] cursor-pointer"
+                        className={`flex w-full items-start justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                          isActiveItem ? 'bg-white/[0.12]' : 'hover:bg-white/[0.08]'
+                        }`}
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
@@ -1854,7 +1918,29 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
               value={searchQuery}
               onFocus={() => setIsSearchFocused(true)}
               onBlur={() => window.setTimeout(() => setIsSearchFocused(false), 160)}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setActiveSearchIdx(0);
+              }}
+              onKeyDown={(e) => {
+                if (!isSearchFocused || searchResults.length === 0) return;
+                if (e.key === 'ArrowDown') {
+                  e.preventDefault();
+                  setActiveSearchIdx((idx) => (idx + 1) % searchResults.length);
+                } else if (e.key === 'ArrowUp') {
+                  e.preventDefault();
+                  setActiveSearchIdx((idx) => (idx <= 0 ? searchResults.length - 1 : idx - 1));
+                } else if (e.key === 'Enter') {
+                  const chosen = searchResults[activeSearchIdx >= 0 ? activeSearchIdx : 0];
+                  if (chosen) {
+                    e.preventDefault();
+                    navigateFocus(chosen.focus);
+                    setSearchQuery('');
+                    setActiveSearchIdx(-1);
+                    setIsSearchFocused(false);
+                  }
+                }
+              }}
               placeholder={t('globe.searchPlaceholder')}
               className="w-full rounded-xl border border-white/12 bg-[#0b101d]/82 py-1.5 pl-8 pr-7 text-xs text-museum-ink placeholder:text-museum-muted/75 backdrop-blur-xl focus:border-amber-300/50 focus:outline-none"
             />
@@ -1877,19 +1963,24 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
                     {t('globe.noResults')}
                   </p>
                 ) : (
-                  searchResults.map((item) => {
+                  searchResults.map((item, idx) => {
                     const meta = SEARCH_KIND_META[item.kind];
+                    const isActiveItem = idx === activeSearchIdx;
                     return (
                       <button
                         key={item.key}
                         type="button"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
+                        onMouseDown={(e) => e.preventDefault()}
+                        onMouseEnter={() => setActiveSearchIdx(idx)}
+                        onClick={() => {
                           navigateFocus(item.focus);
                           setSearchQuery('');
+                          setActiveSearchIdx(-1);
                           setIsSearchFocused(false);
                         }}
-                        className="flex w-full items-start justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-white/[0.08] cursor-pointer"
+                        className={`flex w-full items-start justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                          isActiveItem ? 'bg-white/[0.12]' : 'hover:bg-white/[0.08]'
+                        }`}
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
@@ -2144,6 +2235,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           min={MIN_YEAR}
           max={maxYear}
           value={activeYear ?? maxYear}
+          aria-label={isEn ? 'Timeline year' : '时间轴年份'}
           onChange={(e) => handleSliderChange(Number(e.target.value))}
           className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-white/18 accent-amber-400"
         />
@@ -2202,6 +2294,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
               min={MIN_YEAR}
               max={maxYear}
               value={activeYear ?? maxYear}
+              aria-label={isEn ? 'Timeline year' : '时间轴年份'}
               onChange={(e) => handleSliderChange(Number(e.target.value))}
               className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-amber-400"
             />

@@ -1,26 +1,27 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
-  ExternalLink,
   Info,
   Layers,
   MapPin,
   Pause,
   Play,
   Radio,
-  Search,
   Sparkles,
   Volume2,
 } from 'lucide-react';
 import type { AtlasData, EvidenceLevel, MoveCategory, MoveComparison, MoveDNA } from '../types/atlas';
 import {
   GROOVE_PRESETS,
+  useGrooveStep,
   type GroovePlayerState,
   type GroovePresetId,
+  type GroovePresetMeta,
 } from '../audio/grooveEngine';
-import { useLanguage, type Lang } from '../i18n/LanguageContext';
+import { useLanguage } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
-import { getSafeExternalUrl } from '../utils/safeUrl';
+import { VideoEmbed } from './VideoEmbed';
+import { SourceList } from './SourceList';
 
 export interface MoveLabViewProps {
   data: AtlasData;
@@ -80,19 +81,6 @@ const STEP_LABELS = [
   '4', 'e', '&', 'a',
 ];
 
-function getInitialVideoSource(comp: MoveComparison, lang: Lang): 'bilibili' | 'youtube' {
-  const hasBili = Boolean(comp.videos.bilibili?.bvid);
-  const hasYt = Boolean(comp.videos.youtube?.videoId);
-  if (lang === 'en') {
-    if (hasYt) return 'youtube';
-    if (hasBili) return 'bilibili';
-    return 'youtube';
-  }
-  if (hasBili) return 'bilibili';
-  if (hasYt) return 'youtube';
-  return 'bilibili';
-}
-
 interface ComparisonCardProps {
   moveId: string;
   comp: MoveComparison;
@@ -101,65 +89,7 @@ interface ComparisonCardProps {
 }
 
 function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: ComparisonCardProps) {
-  const { lang, t } = useLanguage();
-  const hasBili = Boolean(comp.videos.bilibili?.bvid);
-  const hasYt = Boolean(comp.videos.youtube?.videoId);
-
-  const [source, setSource] = useState<'bilibili' | 'youtube'>(() =>
-    getInitialVideoSource(comp, lang),
-  );
-  const [loadedKey, setLoadedKey] = useState<string | null>(null);
-
-  useEffect(() => {
-    setSource(getInitialVideoSource(comp, lang));
-    setLoadedKey(null);
-  }, [lang, moveId, comp.styleId, hasBili, hasYt]);
-
-  const effectiveSource: 'bilibili' | 'youtube' =
-    source === 'bilibili' && !hasBili && hasYt
-      ? 'youtube'
-      : source === 'youtube' && !hasYt && hasBili
-        ? 'bilibili'
-        : source;
-
-  const currentKey = `${moveId}:${comp.styleId}:${effectiveSource}`;
-  const isIframeLoaded = loadedKey === currentKey;
-
-  const activeBili = effectiveSource === 'bilibili' ? comp.videos.bilibili : undefined;
-  const activeYt = effectiveSource === 'youtube' ? comp.videos.youtube : undefined;
-  const hasActiveClip = Boolean(activeBili?.bvid || activeYt?.videoId);
-
-  const biliSearchUrl = `https://search.bilibili.com/all?keyword=${encodeURIComponent(
-    comp.videos.searchQueryBili,
-  )}`;
-  const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
-    comp.videos.searchQueryYt,
-  )}`;
-
-  const biliDirectUrl = activeBili?.bvid
-    ? `https://www.bilibili.com/video/${activeBili.bvid}${
-        activeBili.startSec ? `?t=${Math.floor(activeBili.startSec)}` : ''
-      }`
-    : biliSearchUrl;
-  const ytDirectUrl = activeYt?.videoId
-    ? `https://www.youtube.com/watch?v=${activeYt.videoId}${
-        activeYt.startSec ? `&t=${Math.floor(activeYt.startSec)}s` : ''
-      }`
-    : ytSearchUrl;
-
-  const biliEmbedUrl = activeBili?.bvid
-    ? `https://player.bilibili.com/player.html?bvid=${activeBili.bvid}&page=1&high_quality=1&danmaku=0&t=${
-        activeBili.startSec ?? 0
-      }`
-    : '';
-  const ytEmbedUrl = activeYt?.videoId
-    ? `https://www.youtube-nocookie.com/embed/${activeYt.videoId}?start=${
-        activeYt.startSec ?? 0
-      }${activeYt.endSec ? `&end=${activeYt.endSec}` : ''}&rel=0`
-    : '';
-
-  const activeClipTitle = activeBili?.title ?? activeYt?.title ?? '';
-  const activeClipStatus = activeBili?.status ?? activeYt?.status;
+  const { t } = useLanguage();
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121622] transition-colors hover:border-white/20">
@@ -204,190 +134,70 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
           </div>
         </div>
 
-        {/* Video player section */}
-        <div className="mt-auto space-y-2.5 pt-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex rounded-lg border border-white/10 bg-[#0B0D13] p-0.5 text-xs">
-              {hasBili ? (
-                <button
-                  type="button"
-                  onClick={() => setSource('bilibili')}
-                  className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer ${
-                    effectiveSource === 'bilibili'
-                      ? 'bg-[#00A1D6]/20 text-[#5CCBF2] border border-[#00A1D6]/40'
-                      : 'text-white/55 hover:text-white/85 border border-transparent'
-                  }`}
-                >
-                  {t('sheet.biliTab')}
-                </button>
-              ) : (
-                <a
-                  href={biliSearchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[32px] items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-white/55 transition-colors hover:text-[#5CCBF2]"
-                >
-                  <span>{t('sheet.biliMissingSearch')}</span>
-                  <ExternalLink className="h-3 w-3 opacity-70" />
-                </a>
-              )}
-              {hasYt ? (
-                <button
-                  type="button"
-                  onClick={() => setSource('youtube')}
-                  className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer ${
-                    effectiveSource === 'youtube'
-                      ? 'bg-[#FF4E4E]/18 text-[#FF8A8A] border border-[#FF4E4E]/35'
-                      : 'text-white/55 hover:text-white/85 border border-transparent'
-                  }`}
-                >
-                  {t('sheet.ytTab')}
-                </button>
-              ) : (
-                <a
-                  href={ytSearchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[32px] items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-white/55 transition-colors hover:text-[#FF8A8A]"
-                >
-                  <span>{t('sheet.ytMissingSearch')}</span>
-                  <ExternalLink className="h-3 w-3 opacity-70" />
-                </a>
-              )}
-            </div>
-            {activeClipStatus === 'candidate' && hasActiveClip && (
-              <span className="rounded-full border border-amber-400/25 bg-amber-500/10 px-2 py-0.5 text-[10px] text-amber-200/90">
-                {t('sheet.videoCandidateFull')}
-              </span>
-            )}
-          </div>
-
-          <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-[#0B0D13]">
-            {hasActiveClip ? (
-              isIframeLoaded ? (
-                effectiveSource === 'bilibili' ? (
-                  <iframe
-                    src={biliEmbedUrl}
-                    title={activeClipTitle || comp.styleLabel}
-                    className="h-full w-full border-0"
-                    referrerPolicy="no-referrer"
-                    sandbox="allow-scripts allow-same-origin allow-presentation"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                ) : (
-                  <iframe
-                    src={ytEmbedUrl}
-                    title={activeClipTitle || comp.styleLabel}
-                    className="h-full w-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                )
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setLoadedKey(currentKey)}
-                  className="group relative flex h-full w-full flex-col items-center justify-center gap-3 p-4 text-center transition-colors hover:bg-white/[0.03]"
-                >
-                  <div
-                    className="pointer-events-none absolute inset-0 opacity-20"
-                    style={{
-                      background: `radial-gradient(circle at 50% 45%, ${familyColor}55, transparent 65%)`,
-                    }}
-                  />
-                  <span
-                    className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#F4F1EA] shadow-lg backdrop-blur transition-transform group-hover:scale-105"
-                  >
-                    <Play className="ml-0.5 h-5 w-5 fill-current" />
-                  </span>
-                  <div className="relative max-w-[92%] space-y-1">
-                    <div className="line-clamp-2 text-xs font-medium leading-snug text-[#F4F1EA]">
-                      {activeClipTitle}
-                    </div>
-                    <div className="text-[11px] text-white/50">
-                      {t('sheet.clickLoadPlayerShort', {
-                        platform: effectiveSource === 'bilibili' ? t('sheet.biliTab') : t('sheet.ytTab'),
-                      })}
-                    </div>
-                  </div>
-                </button>
-              )
-            ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-4 text-center">
-                <Search className="h-6 w-6 text-white/35" />
-                <p className="text-xs text-white/60">{t('sheet.noDirectVideoShort')}</p>
-                <div className="flex flex-wrap justify-center gap-2">
-                  <a
-                    href={biliSearchUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#F4F1EA] transition-colors hover:bg-white/10"
-                  >
-                    {t('sheet.searchBili')} <ExternalLink className="h-3 w-3" />
-                  </a>
-                  <a
-                    href={ytSearchUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#F4F1EA] transition-colors hover:bg-white/10"
-                  >
-                    {t('sheet.searchYt')} <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* External links row */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/50">
-            <div className="flex items-center gap-3">
-              {hasBili ? (
-                <a
-                  href={biliDirectUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#F4F1EA]"
-                >
-                  {t('sheet.openOnBili')} <ExternalLink className="h-3 w-3" />
-                </a>
-              ) : (
-                <a
-                  href={biliSearchUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#F4F1EA]"
-                >
-                  {t('sheet.searchBiliLink')} <Search className="h-3 w-3" />
-                </a>
-              )}
-              {hasYt ? (
-                <a
-                  href={ytDirectUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#F4F1EA]"
-                >
-                  {t('sheet.openOnYt')} <ExternalLink className="h-3 w-3" />
-                </a>
-              ) : (
-                <a
-                  href={ytSearchUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#F4F1EA]"
-                >
-                  {t('sheet.searchYtLink')} <Search className="h-3 w-3" />
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
+        {/* Shared Video Player */}
+        <VideoEmbed
+          embedKey={`${moveId}:${comp.styleId}`}
+          videos={comp.videos}
+          accentColor={familyColor}
+          variant="card"
+        />
       </div>
     </article>
   );
 }
+
+/** Isolated step visualizer subscribed directly to the groove step store. */
+const GrooveStepGrid: React.FC<{
+  activePresetMeta: GroovePresetMeta;
+  isThisPresetPlaying: boolean;
+}> = ({ activePresetMeta, isThisPresetPlaying }) => {
+  const currentStep = useGrooveStep();
+  return (
+    <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-[repeat(16,minmax(0,1fr))]">
+      {STEP_LABELS.map((label, idx) => {
+        const isAccent = activePresetMeta.accentSteps.includes(idx);
+        const isDownbeat = idx % 4 === 0;
+        const isCurrent = isThisPresetPlaying && currentStep === idx;
+
+        return (
+          <div
+            key={idx}
+            className={`relative flex min-h-[42px] flex-col items-center justify-center rounded-lg border py-2 transition-all duration-75 ${
+              isCurrent
+                ? isAccent
+                  ? 'scale-[1.04] border-amber-300 bg-amber-400/35 shadow-[0_0_16px_rgba(245,158,11,0.45)]'
+                  : 'scale-[1.03] border-white/50 bg-white/20 shadow-[0_0_12px_rgba(255,255,255,0.25)]'
+                : isAccent
+                  ? 'border-amber-400/35 bg-amber-500/12'
+                  : isDownbeat
+                    ? 'border-white/15 bg-white/[0.06]'
+                    : 'border-white/[0.06] bg-white/[0.02]'
+            }`}
+          >
+            <span
+              className={`mb-1 h-1.5 w-1.5 rounded-full ${
+                isCurrent ? 'bg-[#F4F1EA]' : isAccent ? 'bg-amber-400' : 'bg-white/20'
+              }`}
+            />
+            <span
+              className={`font-mono text-[11px] ${
+                isCurrent
+                  ? 'font-bold text-[#F4F1EA]'
+                  : isDownbeat
+                    ? 'font-semibold text-white/85'
+                    : isAccent
+                      ? 'text-amber-200/90'
+                      : 'text-white/35'
+              }`}
+            >
+              {label}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
 export const MoveLabView: React.FC<MoveLabViewProps> = ({
   data,
@@ -722,54 +532,11 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
               </div>
             </div>
 
-            {/* 16-Step Animated Beat Visualizer (2x8 on mobile, 1x16 on sm+) */}
-            <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-[repeat(16,minmax(0,1fr))]">
-              {STEP_LABELS.map((label, idx) => {
-                const isAccent = activePresetMeta.accentSteps.includes(idx);
-                const isDownbeat = idx % 4 === 0;
-                const isCurrent = isThisPresetPlaying && groovePlayer.currentStep === idx;
-
-                return (
-                  <div
-                    key={idx}
-                    className={`relative flex min-h-[42px] flex-col items-center justify-center rounded-lg border py-2 transition-all duration-75 ${
-                      isCurrent
-                        ? isAccent
-                          ? 'scale-[1.04] border-amber-300 bg-amber-400/35 shadow-[0_0_16px_rgba(245,158,11,0.45)]'
-                          : 'scale-[1.03] border-white/50 bg-white/20 shadow-[0_0_12px_rgba(255,255,255,0.25)]'
-                        : isAccent
-                          ? 'border-amber-400/35 bg-amber-500/12'
-                          : isDownbeat
-                            ? 'border-white/15 bg-white/[0.06]'
-                            : 'border-white/[0.06] bg-white/[0.02]'
-                    }`}
-                  >
-                    <span
-                      className={`mb-1 h-1.5 w-1.5 rounded-full ${
-                        isCurrent
-                          ? 'bg-[#F4F1EA]'
-                          : isAccent
-                            ? 'bg-amber-400'
-                            : 'bg-white/20'
-                      }`}
-                    />
-                    <span
-                      className={`font-mono text-[11px] ${
-                        isCurrent
-                          ? 'font-bold text-[#F4F1EA]'
-                          : isDownbeat
-                            ? 'font-semibold text-white/85'
-                            : isAccent
-                              ? 'text-amber-200/90'
-                              : 'text-white/35'
-                      }`}
-                    >
-                      {label}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
+            {/* 16-Step Animated Beat Visualizer (isolated subscription, 2x8 on mobile, 1x16 on sm+) */}
+            <GrooveStepGrid
+              activePresetMeta={activePresetMeta}
+              isThisPresetPlaying={isThisPresetPlaying}
+            />
           </div>
         )}
 
@@ -801,34 +568,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
             <div className="mb-2.5 text-xs font-semibold tracking-wider text-white/45 uppercase">
               {t('moves.sourcesTitle')}
             </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {matchedSources.map((src) => (
-                <div
-                  key={src.id}
-                  className="flex items-start justify-between gap-3 rounded-xl border border-white/[0.06] bg-[#171B25]/60 px-3.5 py-2.5 text-xs"
-                >
-                  <div className="space-y-0.5">
-                    <div className="font-medium text-[#EAE5DA]">{src.title}</div>
-                    <div className="text-white/50">
-                      {src.author} ({src.year})
-                      {src.publisher ? ` · ${src.publisher}` : ''}
-                      {src.isbn ? ` · ISBN ${src.isbn}` : ''}
-                    </div>
-                  </div>
-                  {getSafeExternalUrl(src.url) && (
-                    <a
-                      href={getSafeExternalUrl(src.url)!}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="shrink-0 text-amber-300/80 hover:text-amber-200"
-                      aria-label={t('sheet.openSourceAria', { title: src.title })}
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                </div>
-              ))}
-            </div>
+            <SourceList sources={matchedSources} variant="card" />
           </footer>
         )}
       </section>

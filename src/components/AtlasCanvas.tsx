@@ -96,11 +96,14 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
   groovePlayer,
 }) => {
   const { isEn, t } = useLanguage();
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const [stageSize, setStageSize] = useState({ w: 1280, h: 720 });
-
-  // View transform (world -> screen: translate(tx, ty) scale(scale))
   const [transform, setTransform] = useState({ x: -1150, y: -320, scale: 0.72 });
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  // Measure viewport (start at 0x0 so goHome waits for real container dimensions)
+  const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
+
+  // Pointer drag / pinch state
+  const activePointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchStartRef = useRef<{ dist: number; scale: number; midX: number; midY: number; tx: number; ty: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef<{
     active: boolean;
@@ -138,7 +141,9 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
       }
     });
     ro.observe(el);
-    setStageSize({ w: el.clientWidth || 1280, h: el.clientHeight || 720 });
+    if (el.clientWidth > 0 && el.clientHeight > 0) {
+      setStageSize({ w: el.clientWidth, h: el.clientHeight });
+    }
     return () => ro.disconnect();
   }, []);
 
@@ -200,11 +205,14 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
       return { move, desiredX: avgX };
     });
     raw.sort((a, b) => a.desiredX - b.desiredX);
-    const minGap = MOVE_CARD_W + 34;
+    const effectiveCardW = viewMode === '2.5d' ? MOVE_CARD_W + 40 : MOVE_CARD_W;
+    const minGap = viewMode === '2.5d' ? effectiveCardW + 170 : effectiveCardW + 30;
+    const minX = X0 + 20;
+    const maxX = WORLD_W - effectiveCardW - 60;
     const placed: Array<{ move: MoveDNA; x: number; y: number; w: number; h: number; cx: number }> =
       [];
     for (const item of raw) {
-      let x = Math.max(X0 + 20, Math.min(WORLD_W - MOVE_CARD_W - 80, item.desiredX - MOVE_CARD_W / 2));
+      let x = Math.max(minX, Math.min(maxX, item.desiredX - effectiveCardW / 2));
       if (placed.length > 0) {
         const prev = placed[placed.length - 1];
         if (x < prev.x + minGap) x = prev.x + minGap;
@@ -213,13 +221,24 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
         move: item.move,
         x,
         y: MOVE_ROW_Y,
-        w: MOVE_CARD_W,
+        w: effectiveCardW,
         h: MOVE_CARD_H,
-        cx: x + MOVE_CARD_W / 2,
+        cx: x + effectiveCardW / 2,
       });
     }
+    if (placed.length > 0 && placed[placed.length - 1].x > maxX) {
+      placed[placed.length - 1].x = maxX;
+      for (let i = placed.length - 2; i >= 0; i--) {
+        if (placed[i].x > placed[i + 1].x - minGap) {
+          placed[i].x = Math.max(minX, placed[i + 1].x - minGap);
+        }
+      }
+      for (const item of placed) {
+        item.cx = item.x + effectiveCardW / 2;
+      }
+    }
     return placed;
-  }, [data.moves, nodePositions]);
+  }, [data.moves, nodePositions, viewMode]);
 
   // Focus & camera presets
   const fitAll = useCallback(() => {
@@ -319,11 +338,38 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
     return () => el.removeEventListener('wheel', onWheel);
   }, [zoomBy]);
 
-  // Pointer drag handlers
+  // Pointer drag & two-finger pinch-zoom handlers
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     const target = e.target as HTMLElement;
-    if (target.closest('[data-canvas-ui="true"]')) return;
+    if (target.closest('[data-canvas-ui="true"],[data-node-interactive="true"]')) return;
+
+    activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointersRef.current.size === 2) {
+      const pts = Array.from(activePointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const midX = (pts[0].x + pts[1].x) / 2;
+      const midY = (pts[0].y + pts[1].y) / 2;
+      pinchStartRef.current = {
+        dist: Math.max(10, dist),
+        scale: transform.scale,
+        midX,
+        midY,
+        tx: transform.x,
+        ty: transform.y,
+      };
+      dragRef.current.active = false;
+      setIsDragging(true);
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore capture failure
+      }
+      return;
+    }
+
+    if (activePointersRef.current.size > 2) return;
 
     dragRef.current = {
       active: true,
@@ -334,10 +380,34 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
       originY: transform.y,
     };
     setIsDragging(true);
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore capture failure
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!activePointersRef.current.has(e.pointerId)) return;
+    activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointersRef.current.size === 2 && pinchStartRef.current) {
+      const pts = Array.from(activePointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const midX = (pts[0].x + pts[1].x) / 2;
+      const midY = (pts[0].y + pts[1].y) / 2;
+      const ps = pinchStartRef.current;
+      const nextScale = Math.max(0.28, Math.min(1.65, ps.scale * (dist / ps.dist)));
+      const worldX = (ps.midX - ps.tx) / ps.scale;
+      const worldY = (ps.midY - ps.ty) / ps.scale;
+      setTransform({
+        scale: nextScale,
+        x: midX - worldX * nextScale,
+        y: midY - worldY * nextScale,
+      });
+      return;
+    }
+
     if (!dragRef.current.active) return;
     const dx = e.clientX - dragRef.current.startX;
     const dy = e.clientY - dragRef.current.startY;
@@ -351,17 +421,36 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
     }));
   };
 
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
-    const wasMoved = dragRef.current.moved;
-    dragRef.current.active = false;
-    setIsDragging(false);
+  const releasePointer = (e: React.PointerEvent<HTMLDivElement>, allowDeselect: boolean) => {
+    const wasTracked = activePointersRef.current.delete(e.pointerId);
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {
       // Ignore if capture was already released
     }
-    if (!wasMoved) {
+
+    if (activePointersRef.current.size < 2) {
+      pinchStartRef.current = null;
+    }
+    if (activePointersRef.current.size === 1) {
+      const remaining = Array.from(activePointersRef.current.values())[0];
+      dragRef.current = {
+        active: true,
+        moved: true,
+        startX: remaining.x,
+        startY: remaining.y,
+        originX: transform.x,
+        originY: transform.y,
+      };
+      return;
+    }
+
+    const wasMoved = dragRef.current.moved;
+    const wasActive = dragRef.current.active;
+    dragRef.current.active = false;
+    setIsDragging(false);
+
+    if (allowDeselect && wasTracked && wasActive && !wasMoved) {
       const target = e.target as HTMLElement;
       if (!target.closest('[data-node-interactive="true"]')) {
         onSelectStyle(null);
@@ -369,6 +458,9 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
       }
     }
   };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => releasePointer(e, true);
+  const handlePointerCancel = (e: React.PointerEvent<HTMLDivElement>) => releasePointer(e, false);
 
   // Search results
   const searchResults = useMemo(() => {
@@ -775,7 +867,10 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
             <g
               key={node.id}
               data-node-interactive="true"
-              className="cursor-pointer"
+              role="button"
+              tabIndex={0}
+              aria-label={node.title}
+              className="cursor-pointer outline-none focus-visible:opacity-100"
               style={{
                 opacity: isDim ? 0.14 : 1,
                 transition: 'opacity 180ms ease',
@@ -785,6 +880,13 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectStyle(node.id);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onSelectStyle(node.id);
+                }
               }}
             >
               {/* Soft selection glow */}
@@ -952,7 +1054,7 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
     >
       {/* ---------------- Canvas Viewport ---------------- */}
       {viewMode === '2d' ? (
@@ -1080,12 +1182,12 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                       e.stopPropagation();
                       onOpenMove(move.id);
                     }}
-                    className="pointer-events-auto absolute rounded-2xl border p-5 text-left backdrop-blur-md transition hover:-translate-y-1"
+                    className="pointer-events-auto absolute rounded-2xl border p-4 text-left backdrop-blur-md transition hover:-translate-y-1"
                     style={{
                       left: x,
                       top: y,
-                      width: w + 64,
-                      minHeight: 156,
+                      width: w,
+                      minHeight: 144,
                       background: isHovered
                         ? 'linear-gradient(145deg, rgba(48,34,79,0.92), rgba(20,18,34,0.92))'
                         : 'linear-gradient(145deg, rgba(30,22,52,0.84), rgba(16,16,28,0.84))',
@@ -1098,10 +1200,10 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                     <div className="text-[11px] font-semibold tracking-widest text-[#C7A6FF]">
                       MOVE DNA
                     </div>
-                    <div className="font-editorial mt-2 text-[21px] leading-snug font-bold text-[#F7F3FF]">
+                    <div className="font-editorial mt-2 text-[18px] leading-snug font-bold text-[#F7F3FF]">
                       {move.title}
                     </div>
-                    <div className="mt-2 text-[13px] leading-relaxed text-[#CFC6E4]">
+                    <div className="mt-1.5 line-clamp-3 text-[13px] leading-relaxed text-[#CFC6E4]">
                       {move.tagline}
                     </div>
                   </button>
@@ -1426,8 +1528,8 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               </button>
             </div>
 
-            {/* Zoom Controls */}
-            <div className="hidden items-center gap-1 sm:flex">
+            {/* Zoom Controls (compact and visible on mobile too) */}
+            <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => zoomBy(0.84)}

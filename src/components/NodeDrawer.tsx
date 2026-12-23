@@ -24,12 +24,11 @@ import type {
   PioneerCategory,
   PioneerProfile,
   SoloOrPartner,
-  SourceKind,
 } from '../types/atlas';
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
-import { getSafeExternalUrl } from '../utils/safeUrl';
+import { SourceList } from './SourceList';
 
 export interface NodeDrawerProps {
   data: AtlasData;
@@ -97,13 +96,6 @@ const EDGE_KIND_META: Record<
     bg: 'rgba(169, 180, 198, 0.1)',
     border: 'rgba(169, 180, 198, 0.25)',
   },
-};
-
-const SOURCE_KIND_LABEL: Record<SourceKind, UiKey> = {
-  book: 'sheet.sourceBook',
-  documentary: 'sheet.sourceDocumentary',
-  'oral-history': 'sheet.sourceOralHistory',
-  article: 'sheet.sourceArticle',
 };
 
 const PIONEER_CAT_META: Record<PioneerCategory, { labelKey: UiKey; className: string }> = {
@@ -709,44 +701,7 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                 <BookOpen className="h-3.5 w-3.5" />
                 {t('sheet.sourcesShort')}
               </div>
-              <ul className="space-y-1.5">
-                {sourceRefs.map((src) => {
-                  const safeUrl = getSafeExternalUrl(src.url);
-                  return (
-                  <li
-                    key={src.id}
-                    className="rounded-lg border border-white/7 bg-white/3 px-3 py-2 text-[11.5px] leading-[1.55]"
-                  >
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-medium text-[#E0E4EE]">
-                        {safeUrl ? (
-                          <a
-                            href={safeUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 underline decoration-white/25 underline-offset-2 hover:text-white"
-                          >
-                            {src.title}
-                            <ExternalLink className="h-3 w-3" />
-                          </a>
-                        ) : (
-                          src.title
-                        )}
-                      </span>
-                      <span className="shrink-0 rounded bg-white/8 px-1.5 py-0.5 text-[10px] text-[#9AA4B8]">
-                        {t(SOURCE_KIND_LABEL[src.kind])}
-                      </span>
-                    </div>
-                    <div className="mt-0.5 text-[11px] text-[#8A94AA]">
-                      {src.author} ({src.year})
-                      {src.publisher ? ` · ${src.publisher}` : ''}
-                      {src.isbn ? ` · ISBN ${src.isbn}` : ''}
-                      {src.note ? ` · ${src.note}` : ''}
-                    </div>
-                  </li>
-                  );
-                })}
-              </ul>
+              <SourceList sources={sourceRefs} variant="drawer" />
             </section>
           )}
 

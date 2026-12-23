@@ -26,6 +26,12 @@ export interface TrailGuideViewProps {
   onOpenMove: (moveId: string) => void;
   onOpenPassport: () => void;
   groovePlayer: GroovePlayerState;
+  activeTrailId: string;
+  onChangeTrailId: (trailId: string) => void;
+  stopIndexByTrail: Record<string, number>;
+  onChangeStopIndex: (trailId: string, idx: number) => void;
+  selectedAnswers: Record<string, number>;
+  onSelectAnswer: (challengeKey: string, optionIdx: number) => void;
 }
 
 const AUDIENCE_META: Record<TrailAudience, { labelKey: UiKey; className: string }> = {
@@ -51,11 +57,14 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
   onOpenMove,
   onOpenPassport,
   groovePlayer,
+  activeTrailId,
+  onChangeTrailId,
+  stopIndexByTrail,
+  onChangeStopIndex,
+  selectedAnswers,
+  onSelectAnswer,
 }) => {
   const { isEn, t } = useLanguage();
-  const [activeTrailId, setActiveTrailId] = useState<string>(() => data.trails[0]?.id ?? '');
-  const [stopIndexByTrail, setStopIndexByTrail] = useState<Record<string, number>>({});
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [justStampedCode, setJustStampedCode] = useState<string | null>(null);
 
   const styleMap = useMemo(
@@ -91,10 +100,10 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
       : 0;
 
   const setStopIndex = (idx: number) => {
-    setStopIndexByTrail((prev) => ({
-      ...prev,
-      [activeTrail.id]: Math.max(0, Math.min(activeTrail.stops.length - 1, idx)),
-    }));
+    onChangeStopIndex(
+      activeTrail.id,
+      Math.max(0, Math.min(activeTrail.stops.length - 1, idx)),
+    );
   };
 
   const challengeKey = `${activeTrail.id}:${currentStopIdx}`;
@@ -159,7 +168,7 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
               key={trail.id}
               type="button"
               onClick={() => {
-                setActiveTrailId(trail.id);
+                onChangeTrailId(trail.id);
                 setJustStampedCode(null);
               }}
               className={`group flex flex-col gap-3 rounded-2xl border p-4 text-left transition-all sm:p-5 ${
@@ -368,10 +377,7 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
                     key={opt}
                     type="button"
                     onClick={() =>
-                      setSelectedAnswers((prev) => ({
-                        ...prev,
-                        [challengeKey]: idx,
-                      }))
+                      onSelectAnswer(challengeKey, idx)
                     }
                     className={`flex min-h-[44px] items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${stateClass}`}
                   >

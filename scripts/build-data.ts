@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
@@ -291,6 +292,8 @@ const AtlasEnOverlaySchema = z.object({
       z.string(),
       z.object({
         role: z.string().optional(),
+        era: z.string().optional(),
+        city: z.string().optional(),
         bio: z.string().optional(),
         signatureNote: z.string().optional(),
         photoCredit: z.string().optional(),
@@ -710,6 +713,39 @@ function main(): void {
     }
   }
 
+  // Hard CI guard: pioneer photo assets must exist under public/
+  for (const p of pioneers) {
+    if (p.photo) {
+      const relPhoto = p.photo.replace(/^\/+/, '');
+      const fullPhoto = path.join(ROOT_DIR, 'public', relPhoto);
+      if (!fs.existsSync(fullPhoto)) {
+        errors.push(`[asset-missing] Pioneer "${p.id}" photo does not exist: public/${relPhoto}`);
+      }
+    }
+  }
+
+  // Hard CI guard: video clip endSec must be strictly greater than startSec when both are set
+  const checkClipRange = (owner: string, clip?: { startSec?: number; endSec?: number }) => {
+    if (
+      clip &&
+      clip.startSec !== undefined &&
+      clip.endSec !== undefined &&
+      clip.endSec <= clip.startSec
+    ) {
+      errors.push(`[video-range] ${owner} has endSec (${clip.endSec}) <= startSec (${clip.startSec})`);
+    }
+  };
+  for (const entry of styleVideoEntries) {
+    checkClipRange(`style:${entry.styleId}/bilibili`, entry.videos.bilibili);
+    checkClipRange(`style:${entry.styleId}/youtube`, entry.videos.youtube);
+  }
+  for (const m of moves) {
+    for (const c of m.comparisons) {
+      checkClipRange(`move:${m.id}/${c.styleId}/bilibili`, c.videos.bilibili);
+      checkClipRange(`move:${m.id}/${c.styleId}/youtube`, c.videos.youtube);
+    }
+  }
+
   if (errors.length > 0) {
     console.error(`\n❌ Dance Atlas data validation failed (${errors.length} error(s)):\n`);
     for (const err of errors) {
@@ -719,7 +755,7 @@ function main(): void {
     process.exit(1);
   }
 
-  const atlasData: AtlasData = {
+  const payloadCore = {
     families,
     lanes: [...lanes].sort((a, b) => a.order - b.order),
     music,
@@ -729,11 +765,16 @@ function main(): void {
     trails,
     sources,
     pioneers,
-    generatedAt: new Date().toISOString(),
   };
-
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(OUT_FILE, JSON.stringify(atlasData, null, 2), 'utf8');
+  const contentHash = crypto
+    .createHash('sha256')
+    .update(JSON.stringify(payloadCore))
+    .digest('hex')
+    .slice(0, 12);
+  const atlasData: AtlasData = {
+    ...payloadCore,
+    generatedAt: `sha256:${contentHash}`,
+  };
 
   // Merge optional English i18n overlay files under data/i18n/en*.yaml
   const enOverlay: AtlasEnOverlay = {};
@@ -822,6 +863,55 @@ function main(): void {
     }
   }
 
+  const CJK_RE = /[\u4e00-\u9fff]/;
+  for (const p of pioneers) {
+    const ov = enOverlay.pioneers?.[p.id];
+    const eraEn = ov?.era ?? p.era;
+    const cityEn = ov?.city ?? p.city;
+    if (CJK_RE.test(eraEn)) {
+      i18nErrors.push(`[i18n-cjk] EN pioneer "${p.id}" era still contains CJK: "${eraEn}"`);
+    }
+    if (CJK_RE.test(cityEn)) {
+      i18nErrors.push(`[i18n-cjk] EN pioneer "${p.id}" city still contains CJK: "${cityEn}"`);
+    }
+  }
+  for (const m of moves) {
+    const ov = enOverlay.moves?.[m.id];
+    if (ov?.comparisons) {
+      const expected = new Set(m.comparisons.map((c) => c.styleId));
+      for (const sid of Object.keys(ov.comparisons)) {
+        if (!expected.has(sid)) {
+          i18nErrors.push(`[i18n-unknown-key] EN move "${m.id}" comparisons has unknown styleId "${sid}"`);
+        }
+      }
+      for (const sid of expected) {
+        if (!(sid in ov.comparisons)) {
+          i18nErrors.push(`[i18n-missing] EN move "${m.id}" comparisons missing styleId "${sid}"`);
+        }
+      }
+    }
+  }
+  for (const tr of trails) {
+    const ov = enOverlay.trails?.[tr.id];
+    if (ov?.stops) {
+      if (ov.stops.length !== tr.stops.length) {
+        i18nErrors.push(
+          `[i18n-length] EN trail "${tr.id}" stops length (${ov.stops.length}) != ZH (${tr.stops.length})`,
+        );
+      } else {
+        for (let i = 0; i < tr.stops.length; i++) {
+          const zOpt = tr.stops[i].miniChallenge?.options.length;
+          const eOpt = ov.stops[i].miniChallenge?.options.length;
+          if (zOpt !== undefined && eOpt !== undefined && zOpt !== eOpt) {
+            i18nErrors.push(
+              `[i18n-length] EN trail "${tr.id}" stop[${i}] miniChallenge options length (${eOpt}) != ZH (${zOpt})`,
+            );
+          }
+        }
+      }
+    }
+  }
+
   if (i18nErrors.length > 0) {
     console.error(`\n❌ Dance Atlas EN overlay validation failed (${i18nErrors.length} error(s)):\n`);
     for (const err of i18nErrors) {
@@ -830,6 +920,8 @@ function main(): void {
     console.error('');
     process.exit(1);
   }
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(OUT_FILE, JSON.stringify(atlasData, null, 2), 'utf8');
   fs.writeFileSync(OUT_EN_FILE, JSON.stringify(enOverlay, null, 2), 'utf8');
 
   console.log('✅ Dance Atlas data validation passed!');

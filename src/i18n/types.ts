@@ -26,7 +26,14 @@ export interface AtlasEnOverlay {
   edges?: Record<string, { note: string }>;
   pioneers?: Record<
     string,
-    { role?: string; bio?: string; signatureNote?: string; photoCredit?: string }
+    {
+      role?: string;
+      era?: string;
+      city?: string;
+      bio?: string;
+      signatureNote?: string;
+      photoCredit?: string;
+    }
   >;
   moves?: Record<
     string,

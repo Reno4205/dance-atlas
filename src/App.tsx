@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Compass,
   Globe2,
@@ -12,7 +12,6 @@ import {
   X,
 } from 'lucide-react';
 import rawAtlasData from './generated/atlas-data.json';
-import rawEnOverlay from './generated/atlas-i18n-en.json';
 import type { AtlasData } from './types/atlas';
 import type { AtlasEnOverlay } from './i18n/types';
 import { localizeAtlasData } from './i18n/localizeData';
@@ -47,7 +46,20 @@ type ViewTab = 'globe' | 'moves' | 'trails' | 'atlas';
 
 const STORAGE_KEY = 'dance-atlas-stamps-v1';
 const baseAtlasData = rawAtlasData as unknown as AtlasData;
-const enOverlay = rawEnOverlay as unknown as AtlasEnOverlay;
+
+let cachedEnOverlay: AtlasEnOverlay | null = null;
+let enOverlayPromise: Promise<AtlasEnOverlay> | null = null;
+
+function loadEnOverlay(): Promise<AtlasEnOverlay> {
+  if (cachedEnOverlay) return Promise.resolve(cachedEnOverlay);
+  if (!enOverlayPromise) {
+    enOverlayPromise = import('./generated/atlas-i18n-en.json').then((mod) => {
+      cachedEnOverlay = (mod.default ?? mod) as unknown as AtlasEnOverlay;
+      return cachedEnOverlay;
+    });
+  }
+  return enOverlayPromise;
+}
 
 class MuseumErrorBoundary extends React.Component<
   { children: React.ReactNode },
@@ -89,6 +101,7 @@ class MuseumErrorBoundary extends React.Component<
 
 const VALID_STYLE_IDS = new Set(baseAtlasData.styles.map((s) => s.id));
 const VALID_MOVE_IDS = new Set(baseAtlasData.moves.map((m) => m.id));
+const DEFAULT_MOVE_ID = baseAtlasData.moves[0]?.id ?? null;
 
 function parseHashRoute(rawHash: string): {
   tab: ViewTab;
@@ -102,23 +115,62 @@ function parseHashRoute(rawHash: string): {
   const rawMoveId = params.get('move');
   const styleId = rawStyleId && VALID_STYLE_IDS.has(rawStyleId) ? rawStyleId : null;
   const moveId = rawMoveId && VALID_MOVE_IDS.has(rawMoveId) ? rawMoveId : null;
-  if (route === 'moves' || moveId) {
-    return { tab: 'moves', styleId, moveId };
+  if (route === 'moves') {
+    return { tab: 'moves', styleId: null, moveId: moveId ?? DEFAULT_MOVE_ID };
   }
   if (route === 'trails') {
-    return { tab: 'trails', styleId, moveId };
+    return { tab: 'trails', styleId: null, moveId: null };
   }
   if (route === 'atlas') {
-    return { tab: 'atlas', styleId, moveId };
+    return { tab: 'atlas', styleId, moveId: null };
   }
-  return { tab: 'globe', styleId, moveId };
+  if (route === 'globe') {
+    return { tab: 'globe', styleId, moveId: null };
+  }
+  if (moveId) {
+    return { tab: 'moves', styleId: null, moveId };
+  }
+  return { tab: 'globe', styleId, moveId: null };
+}
+
+function formatHashRoute(
+  tab: ViewTab,
+  styleId: string | null,
+  moveId: string | null,
+): string {
+  const params = new URLSearchParams();
+  if ((tab === 'globe' || tab === 'atlas') && styleId) {
+    params.set('style', styleId);
+  }
+  if (tab === 'moves' && moveId) {
+    params.set('move', moveId);
+  }
+  const qs = params.toString();
+  return `#${tab}${qs ? `?${qs}` : ''}`;
 }
 
 function AppContent() {
   const { lang, toggleLang, isEn, t } = useLanguage();
+  const [enOverlay, setEnOverlay] = useState<AtlasEnOverlay | null>(() => cachedEnOverlay);
+
+  useEffect(() => {
+    if (lang !== 'en' || enOverlay) return;
+    let active = true;
+    loadEnOverlay()
+      .then((loaded) => {
+        if (active) setEnOverlay(loaded);
+      })
+      .catch(() => {
+        // Fallback gracefully to base data if dynamic chunk fails
+      });
+    return () => {
+      active = false;
+    };
+  }, [lang, enOverlay]);
+
   const atlasData = useMemo(
-    () => localizeAtlasData(baseAtlasData, enOverlay, lang),
-    [lang],
+    () => (lang === 'en' && enOverlay ? localizeAtlasData(baseAtlasData, enOverlay, 'en') : baseAtlasData),
+    [lang, enOverlay],
   );
 
   const initial = useMemo(() => parseHashRoute(window.location.hash), []);
@@ -126,14 +178,23 @@ function AppContent() {
   const [selectedStyleId, setSelectedStyleId] = useState<string | null>(initial.styleId);
   const [highlightStyleIds, setHighlightStyleIds] = useState<string[]>([]);
   const [activeMoveId, setActiveMoveId] = useState<string | null>(
-    initial.moveId ?? baseAtlasData.moves[0]?.id ?? null,
+    initial.moveId ?? DEFAULT_MOVE_ID,
   );
+  // Lifted Trail progress so jumping to Globe / Move Lab never resets the active tour
+  const [activeTrailId, setActiveTrailId] = useState<string>(
+    () => baseAtlasData.trails[0]?.id ?? '',
+  );
+  const [stopIndexByTrail, setStopIndexByTrail] = useState<Record<string, number>>({});
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
+
   const [isPassportOpen, setIsPassportOpen] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [mobileShowFullAtlas, setMobileShowFullAtlas] = useState(false);
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 768,
   );
+  const didSyncInitialUrlRef = useRef(false);
+  const lastSyncedHashRef = useRef<string>('');
 
   const [collectedStampCodes, setCollectedStampCodes] = useState<string[]>(() => {
     try {
@@ -164,13 +225,20 @@ function AppContent() {
 
   useEffect(() => {
     const syncFromHash = () => {
-      const next = parseHashRoute(window.location.hash);
-      setActiveTab(next.tab);
-      if (next.tab === 'globe' || next.tab === 'atlas') {
-        setSelectedStyleId(next.styleId);
+      const currentHash = window.location.hash;
+      const next = parseHashRoute(currentHash);
+      const canonical = formatHashRoute(next.tab, next.styleId, next.moveId);
+      if (currentHash === lastSyncedHashRef.current || canonical === lastSyncedHashRef.current) {
+        return;
       }
-      if (next.tab === 'moves' && next.moveId) {
-        setActiveMoveId(next.moveId);
+      lastSyncedHashRef.current = canonical;
+      if (currentHash !== canonical) {
+        window.history.replaceState(null, '', canonical);
+      }
+      setActiveTab(next.tab);
+      setSelectedStyleId(next.tab === 'globe' || next.tab === 'atlas' ? next.styleId : null);
+      if (next.tab === 'moves') {
+        setActiveMoveId(next.moveId ?? DEFAULT_MOVE_ID);
       }
     };
     window.addEventListener('hashchange', syncFromHash);
@@ -182,19 +250,43 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    const params = new URLSearchParams();
-    if ((activeTab === 'globe' || activeTab === 'atlas') && selectedStyleId) {
-      params.set('style', selectedStyleId);
+    const nextHash = formatHashRoute(activeTab, selectedStyleId, activeMoveId);
+
+    if (!didSyncInitialUrlRef.current) {
+      didSyncInitialUrlRef.current = true;
+      lastSyncedHashRef.current = nextHash;
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, '', nextHash);
+      }
+      return;
     }
-    if (activeTab === 'moves' && activeMoveId) {
-      params.set('move', activeMoveId);
+
+    if (nextHash === lastSyncedHashRef.current) {
+      return;
     }
-    const qs = params.toString();
-    const nextHash = `#${activeTab}${qs ? `?${qs}` : ''}`;
+
+    lastSyncedHashRef.current = nextHash;
     if (window.location.hash !== nextHash) {
-      window.history.replaceState(null, '', nextHash);
+      window.history.pushState(null, '', nextHash);
     }
   }, [activeTab, selectedStyleId, activeMoveId]);
+
+  const handleSelectTab = useCallback((tab: ViewTab) => {
+    setActiveTab(tab);
+    if (tab === 'moves' || tab === 'trails') {
+      setSelectedStyleId(null);
+    }
+  }, []);
+
+  const handleClosePassport = useCallback(() => setIsPassportOpen(false), []);
+  const handleCloseAbout = useCallback(() => setIsAboutOpen(false), []);
+  const handleOpenPassport = useCallback(() => setIsPassportOpen(true), []);
+  const handleChangeStopIndex = useCallback((trailId: string, idx: number) => {
+    setStopIndexByTrail((prev) => ({ ...prev, [trailId]: idx }));
+  }, []);
+  const handleSelectTrailAnswer = useCallback((challengeKey: string, optionIdx: number) => {
+    setSelectedAnswers((prev) => ({ ...prev, [challengeKey]: optionIdx }));
+  }, []);
 
   const handleCollectStamp = useCallback((stampCode: string) => {
     setCollectedStampCodes((prev) =>
@@ -247,7 +339,7 @@ function AppContent() {
       <header className="z-40 flex h-12 flex-none items-center justify-between gap-2 border-b border-white/[0.08] bg-[#090C14]/95 px-3 backdrop-blur-md md:h-auto md:gap-3 md:px-5 md:py-2.5">
         <button
           type="button"
-          onClick={() => setActiveTab('globe')}
+          onClick={() => handleSelectTab('globe')}
           className="flex min-w-0 items-center gap-2 text-left md:gap-2.5"
         >
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber-300/30 bg-amber-400/10 text-[11px] font-bold tracking-wider text-amber-200 md:h-8 md:w-8 md:text-xs">
@@ -284,7 +376,8 @@ function AppContent() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveTab(item.id)}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => handleSelectTab(item.id)}
                 className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition ${
                   active
                     ? 'bg-[#F4F1EA] text-[#0B0D13] shadow-sm'
@@ -468,8 +561,14 @@ function AppContent() {
                 onCollectStamp={handleCollectStamp}
                 onViewInAtlas={handleViewInAtlas}
                 onOpenMove={handleOpenMove}
-                onOpenPassport={() => setIsPassportOpen(true)}
+                onOpenPassport={handleOpenPassport}
                 groovePlayer={groovePlayer}
+                activeTrailId={activeTrailId}
+                onChangeTrailId={setActiveTrailId}
+                stopIndexByTrail={stopIndexByTrail}
+                onChangeStopIndex={handleChangeStopIndex}
+                selectedAnswers={selectedAnswers}
+                onSelectAnswer={handleSelectTrailAnswer}
               />
             </Suspense>
           </div>
@@ -502,8 +601,9 @@ function AppContent() {
             <button
               key={item.id}
               type="button"
+              aria-current={active ? 'page' : undefined}
               onClick={() => {
-                setActiveTab(item.id);
+                handleSelectTab(item.id);
                 if (item.id === 'atlas') {
                   setMobileShowFullAtlas(false);
                 }
@@ -521,7 +621,7 @@ function AppContent() {
 
       {/* Subtle Floating Groove Status Bar when playing */}
       {groovePlayer.isPlaying && activePresetMeta && (
-        <div className="fixed right-3 bottom-[70px] z-50 flex items-center gap-2.5 rounded-full border border-white/15 bg-[#121622]/95 px-3.5 py-2 text-xs shadow-2xl backdrop-blur-md md:right-4 md:bottom-4 md:gap-3 md:px-4">
+        <div className="fixed right-3 bottom-[calc(70px+env(safe-area-inset-bottom,0px))] z-50 flex items-center gap-2.5 rounded-full border border-white/15 bg-[#121622]/95 px-3.5 py-2 text-xs shadow-2xl backdrop-blur-md md:right-4 md:bottom-4 md:gap-3 md:px-4">
           <Volume2
             className="h-4 w-4 shrink-0 animate-pulse"
             style={{ color: activePresetMeta.color }}
@@ -548,7 +648,7 @@ function AppContent() {
       <Suspense fallback={null}>
         <PassportModal
           isOpen={isPassportOpen}
-          onClose={() => setIsPassportOpen(false)}
+          onClose={handleClosePassport}
           data={atlasData}
           collectedStampCodes={collectedStampCodes}
         />
@@ -558,7 +658,7 @@ function AppContent() {
       <Suspense fallback={null}>
         <AboutModal
           isOpen={isAboutOpen}
-          onClose={() => setIsAboutOpen(false)}
+          onClose={handleCloseAbout}
           data={atlasData}
         />
       </Suspense>

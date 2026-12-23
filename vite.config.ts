@@ -9,6 +9,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.includes('/src/generated/atlas-i18n-en')) {
+            return 'atlas-i18n-en';
+          }
           if (id.includes('/src/generated/')) {
             return 'atlas-data';
           }

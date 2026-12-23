@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,6 +25,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
 import { computeRadialSatellites, type ViewportBounds } from '../utils/labelLayout';
 import { formatCompactYear } from '../utils/yearDisplay';
+import { shortCityLabel } from '../utils/cityLabel';
 
 const PIONEER_CAT_META: Record<PioneerCategory, { labelKey: UiKey; className: string }> = {
   dancer: {
@@ -131,13 +132,6 @@ function truncateText(text: string, maxLen: number): string {
   return `${text.slice(0, Math.max(1, maxLen - 1))}…`;
 }
 
-function shortCityLabel(city: string | undefined, fallback: string): string {
-  if (!city) return fallback;
-  // Keep concise first segment if formatted as "曼哈顿 · Manhattan"
-  const parts = city.split('·').map((s) => s.trim()).filter(Boolean);
-  return parts[0] ?? city;
-}
-
 function estimateTextWidth(text: string): number {
   let w = 0;
   for (const ch of text) {
@@ -176,11 +170,9 @@ function resolveClusterStyles(
   visibleStyleIds: Set<string>,
 ): StyleNode[] {
   const inCluster = allStyles
-    .filter((s) => s.geo?.clusterId === clusterId)
+    .filter((s) => s.geo?.clusterId === clusterId && visibleStyleIds.has(s.id))
     .sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
-  if (inCluster.length === 0) return [];
-  const visible = inCluster.filter((s) => visibleStyleIds.has(s.id));
-  return visible.length > 0 ? visible : inCluster;
+  return inCluster;
 }
 
 const CONSTELLATION_STYLES = `
@@ -240,17 +232,6 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
 }) => {
   const { isEn, t } = useLanguage();
   const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set());
-
-  useEffect(() => {
-    if (!focus) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onCloseFocus();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [focus, onCloseFocus]);
 
   const familyById = useMemo(
     () => new Map(data.families.map((f) => [f.id, f])),

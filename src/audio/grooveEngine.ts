@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { GroovePresetId } from '../types/atlas';
 
 export type { GroovePresetId };
@@ -108,12 +108,36 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
 export interface GroovePlayerState {
   isPlaying: boolean;
   activePreset: GroovePresetId | null;
-  currentStep: number; // 0..15, or -1 when stopped
   bpm: number;
   play: (presetId: GroovePresetId, customBpm?: number) => void;
   stop: () => void;
   toggle: (presetId: GroovePresetId, customBpm?: number) => void;
   setBpm: (bpm: number) => void;
+}
+
+// ---------- High-frequency step store (avoids re-rendering AppContent every 16th note) ----------
+let currentGrooveStep = -1;
+const stepListeners = new Set<() => void>();
+
+function emitGrooveStep(nextStep: number): void {
+  if (currentGrooveStep === nextStep) return;
+  currentGrooveStep = nextStep;
+  stepListeners.forEach((fn) => fn());
+}
+
+function subscribeGrooveStep(listener: () => void): () => void {
+  stepListeners.add(listener);
+  return () => {
+    stepListeners.delete(listener);
+  };
+}
+
+function getGrooveStep(): number {
+  return currentGrooveStep;
+}
+
+export function useGrooveStep(): number {
+  return useSyncExternalStore(subscribeGrooveStep, getGrooveStep, getGrooveStep);
 }
 
 // ---------- Module-level Web Audio singleton ----------
@@ -386,8 +410,13 @@ function playBass(ctx: AudioContext, time: number, freq: number, gainAmount = 0.
   osc.stop(time + decay + 0.02);
 }
 
-function triggerGrooveStep(ctx: AudioContext, preset: GroovePresetId, step: number) {
-  const t = ctx.currentTime + 0.008;
+function triggerGrooveStep(
+  ctx: AudioContext,
+  preset: GroovePresetId,
+  step: number,
+  scheduledTime: number,
+) {
+  const t = scheduledTime;
 
   switch (preset) {
     case 'salsa-clave': {
@@ -497,80 +526,116 @@ function triggerGrooveStep(ctx: AudioContext, preset: GroovePresetId, step: numb
   }
 }
 
+const LOOKAHEAD_MS = 25;
+const SCHEDULE_AHEAD_SEC = 0.09;
+
 export function useGroovePlayer(): GroovePlayerState {
   const [isPlaying, setIsPlaying] = useState(false);
   const [activePreset, setActivePreset] = useState<GroovePresetId | null>(null);
-  const [currentStep, setCurrentStep] = useState(-1);
   const [bpm, setBpmState] = useState(108);
 
   const timerRef = useRef<number | null>(null);
+  const uiTimersRef = useRef<number[]>([]);
   const playingRef = useRef(false);
+  const playGenRef = useRef(0);
   const presetRef = useRef<GroovePresetId | null>(null);
   const bpmRef = useRef(108);
   const stepRef = useRef(0);
+  const nextStepTimeRef = useRef(0);
 
-  const clearTimer = useCallback(() => {
+  const clearTimers = useCallback(() => {
     if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current);
+      window.clearInterval(timerRef.current);
       timerRef.current = null;
+    }
+    if (uiTimersRef.current.length > 0) {
+      for (const id of uiTimersRef.current) window.clearTimeout(id);
+      uiTimersRef.current = [];
     }
   }, []);
 
   const stop = useCallback(() => {
-    clearTimer();
+    playGenRef.current += 1;
+    clearTimers();
     playingRef.current = false;
     presetRef.current = null;
     stepRef.current = 0;
     setIsPlaying(false);
     setActivePreset(null);
-    setCurrentStep(-1);
-    suspendAudioContext();
-  }, [clearTimer]);
+    emitGrooveStep(-1);
+    const gen = playGenRef.current;
+    window.setTimeout(() => {
+      if (playGenRef.current === gen && !playingRef.current) {
+        suspendAudioContext();
+      }
+    }, 60);
+  }, [clearTimers]);
 
-  const scheduleNext = useCallback(() => {
-    if (!playingRef.current || !presetRef.current) return;
+  const schedulerTick = useCallback((gen: number) => {
+    if (!playingRef.current || !presetRef.current || playGenRef.current !== gen) return;
     const ctx = ensureAudioContext();
-    const step = stepRef.current;
     const preset = presetRef.current;
+    if (!ctx) return;
 
-    if (ctx) {
-      triggerGrooveStep(ctx, preset, step);
+    // Guard against tab-background jumps so we never fire a burst of catch-up notes
+    if (nextStepTimeRef.current < ctx.currentTime - 0.15) {
+      nextStepTimeRef.current = ctx.currentTime + 0.02;
     }
-    setCurrentStep(step);
-    stepRef.current = (step + 1) % 16;
 
-    // Slight swing feel for swing-lindy & hiphop-boombap on odd steps
-    const baseMs = (60 / bpmRef.current / 4) * 1000;
-    let factor = 1;
-    if (preset === 'swing-lindy') {
-      factor = step % 2 === 0 ? 1.24 : 0.76;
-    } else if (preset === 'hiphop-boombap') {
-      factor = step % 2 === 0 ? 1.12 : 0.88;
+    while (nextStepTimeRef.current < ctx.currentTime + SCHEDULE_AHEAD_SEC) {
+      const step = stepRef.current;
+      const scheduledTime = nextStepTimeRef.current;
+      triggerGrooveStep(ctx, preset, step, scheduledTime);
+
+      const delayMs = Math.max(0, (scheduledTime - ctx.currentTime) * 1000);
+      const uiTimer = window.setTimeout(() => {
+        if (playingRef.current && playGenRef.current === gen) {
+          emitGrooveStep(step);
+        }
+        uiTimersRef.current = uiTimersRef.current.filter((id) => id !== uiTimer);
+      }, delayMs);
+      uiTimersRef.current.push(uiTimer);
+
+      // Preserve slight swing feel for swing-lindy & hiphop-boombap on odd steps
+      const baseSec = 60 / bpmRef.current / 4;
+      let factor = 1;
+      if (preset === 'swing-lindy') {
+        factor = step % 2 === 0 ? 1.24 : 0.76;
+      } else if (preset === 'hiphop-boombap') {
+        factor = step % 2 === 0 ? 1.12 : 0.88;
+      }
+      nextStepTimeRef.current += Math.max(0.045, baseSec * factor);
+      stepRef.current = (step + 1) % 16;
     }
-    timerRef.current = window.setTimeout(scheduleNext, Math.max(45, baseMs * factor));
   }, []);
 
   const play = useCallback(
     (presetId: GroovePresetId, customBpm?: number) => {
-      clearTimer();
+      playGenRef.current += 1;
+      const gen = playGenRef.current;
+      clearTimers();
+
       const meta = GROOVE_PRESETS[presetId];
       const nextBpm = customBpm ?? meta.defaultBpm;
       const clampedBpm = Math.max(meta.bpmRange[0], Math.min(meta.bpmRange[1], Math.round(nextBpm)));
 
-      ensureAudioContext();
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
 
       presetRef.current = presetId;
       bpmRef.current = clampedBpm;
       stepRef.current = 0;
+      nextStepTimeRef.current = ctx.currentTime + 0.02;
       playingRef.current = true;
 
       setActivePreset(presetId);
       setBpmState(clampedBpm);
       setIsPlaying(true);
 
-      scheduleNext();
+      schedulerTick(gen);
+      timerRef.current = window.setInterval(() => schedulerTick(gen), LOOKAHEAD_MS);
     },
-    [clearTimer, scheduleNext]
+    [clearTimers, schedulerTick],
   );
 
   const toggle = useCallback(
@@ -581,7 +646,7 @@ export function useGroovePlayer(): GroovePlayerState {
         play(presetId, customBpm);
       }
     },
-    [play, stop]
+    [play, stop],
   );
 
   const setBpm = useCallback((nextBpm: number) => {
@@ -594,20 +659,24 @@ export function useGroovePlayer(): GroovePlayerState {
 
   useEffect(() => {
     return () => {
-      clearTimer();
+      playGenRef.current += 1;
+      clearTimers();
       playingRef.current = false;
+      emitGrooveStep(-1);
       suspendAudioContext();
     };
-  }, [clearTimer]);
+  }, [clearTimers]);
 
-  return {
-    isPlaying,
-    activePreset,
-    currentStep,
-    bpm,
-    play,
-    stop,
-    toggle,
-    setBpm,
-  };
+  return useMemo(
+    () => ({
+      isPlaying,
+      activePreset,
+      bpm,
+      play,
+      stop,
+      toggle,
+      setBpm,
+    }),
+    [isPlaying, activePreset, bpm, play, stop, toggle, setBpm],
+  );
 }

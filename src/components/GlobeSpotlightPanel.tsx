@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
-  ExternalLink,
   Layers,
   MapPin,
   Music,
@@ -30,10 +29,12 @@ import type {
   StyleVideoSet,
 } from '../types/atlas';
 import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
-import { useLanguage, type Lang } from '../i18n/LanguageContext';
+import { useLanguage } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
 import { formatCompactYear } from '../utils/yearDisplay';
-import { getSafeExternalUrl } from '../utils/safeUrl';
+import { useDialogFocus } from '../hooks/useDialogFocus';
+import { VideoEmbed } from './VideoEmbed';
+import { SourceList } from './SourceList';
 import type { DetailSheetMode } from './GlobeRadialConstellation';
 
 export interface GlobeSpotlightPanelProps {
@@ -133,15 +134,6 @@ const EVIDENCE_BADGE_STYLE: Record<
   },
 };
 
-function pickDefaultVideoSource(
-  lang: Lang,
-  hasBili: boolean,
-  hasYt: boolean,
-): 'bilibili' | 'youtube' {
-  if (lang === 'en') return hasYt ? 'youtube' : hasBili ? 'bilibili' : 'youtube';
-  return hasBili ? 'bilibili' : hasYt ? 'youtube' : 'bilibili';
-}
-
 function formatCoord(lat: number, lng: number): string {
   const latDir = lat >= 0 ? 'N' : 'S';
   const lngDir = lng >= 0 ? 'E' : 'W';
@@ -159,236 +151,6 @@ function getInitials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-function SpotlightVideoCard({
-  styleId,
-  videos,
-  fallbackCaption,
-}: {
-  styleId: string;
-  videos: StyleVideoSet;
-  fallbackCaption?: string;
-}) {
-  const { lang, t } = useLanguage();
-  const hasBili = Boolean(videos.bilibili?.bvid);
-  const hasYt = Boolean(videos.youtube?.videoId);
-
-  const [source, setSource] = useState<'bilibili' | 'youtube'>(() =>
-    pickDefaultVideoSource(lang, hasBili, hasYt),
-  );
-  const [loadedKey, setLoadedKey] = useState<string | null>(null);
-
-  useEffect(() => {
-    setSource(pickDefaultVideoSource(lang, hasBili, hasYt));
-    setLoadedKey(null);
-  }, [styleId, hasBili, hasYt, lang]);
-
-  const effectiveSource: 'bilibili' | 'youtube' =
-    source === 'bilibili' && !hasBili && hasYt
-      ? 'youtube'
-      : source === 'youtube' && !hasYt && hasBili
-        ? 'bilibili'
-        : source;
-
-  const currentKey = `${styleId}:${effectiveSource}`;
-  const isLoaded = loadedKey === currentKey;
-
-  const activeBili = effectiveSource === 'bilibili' ? videos.bilibili : undefined;
-  const activeYt = effectiveSource === 'youtube' ? videos.youtube : undefined;
-  const hasActiveClip = Boolean(activeBili?.bvid || activeYt?.videoId);
-
-  const biliSearchUrl = `https://search.bilibili.com/all?keyword=${encodeURIComponent(
-    videos.searchQueryBili,
-  )}`;
-  const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
-    videos.searchQueryYt,
-  )}`;
-
-  const biliDirectUrl = activeBili?.bvid
-    ? `https://www.bilibili.com/video/${activeBili.bvid}${
-        activeBili.startSec ? `?t=${Math.floor(activeBili.startSec)}` : ''
-      }`
-    : biliSearchUrl;
-  const ytDirectUrl = activeYt?.videoId
-    ? `https://www.youtube.com/watch?v=${activeYt.videoId}${
-        activeYt.startSec ? `&t=${Math.floor(activeYt.startSec)}s` : ''
-      }`
-    : ytSearchUrl;
-
-  const biliEmbedUrl = activeBili?.bvid
-    ? `https://player.bilibili.com/player.html?bvid=${activeBili.bvid}&page=1&high_quality=1&danmaku=0&t=${
-        activeBili.startSec ?? 0
-      }`
-    : '';
-  const ytEmbedUrl = activeYt?.videoId
-    ? `https://www.youtube-nocookie.com/embed/${activeYt.videoId}?start=${
-        activeYt.startSec ?? 0
-      }&rel=0`
-    : '';
-
-  const clipTitle = activeBili?.title ?? activeYt?.title ?? '';
-  const clipStatus = activeBili?.status ?? activeYt?.status;
-
-  return (
-    <div className="rounded-xl border border-museum-border/80 bg-[#0d111b]/90 p-3 space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex rounded-lg border border-museum-border bg-[#090c14] p-0.5">
-          {hasBili ? (
-            <button
-              type="button"
-              onClick={() => setSource('bilibili')}
-              className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
-                effectiveSource === 'bilibili'
-                  ? 'bg-[#00A1D6]/20 text-[#5CCBF2] border border-[#00A1D6]/40'
-                  : 'text-museum-muted hover:text-museum-ink border border-transparent'
-              }`}
-            >
-              {t('sheet.biliTab')}
-            </button>
-          ) : (
-            <a
-              href={biliSearchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-medium rounded-md text-museum-muted/85 hover:text-[#5CCBF2] transition-colors"
-            >
-              <span>{t('sheet.biliMissingSearch')}</span>
-              <ExternalLink className="h-2.5 w-2.5 opacity-65" />
-            </a>
-          )}
-          {hasYt ? (
-            <button
-              type="button"
-              onClick={() => setSource('youtube')}
-              className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
-                effectiveSource === 'youtube'
-                  ? 'bg-[#FF4E4E]/18 text-[#FF8A8A] border border-[#FF4E4E]/35'
-                  : 'text-museum-muted hover:text-museum-ink border border-transparent'
-              }`}
-            >
-              {t('sheet.ytTab')}
-            </button>
-          ) : (
-            <a
-              href={ytSearchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-medium rounded-md text-museum-muted/85 hover:text-[#FF8A8A] transition-colors"
-            >
-              <span>{t('sheet.ytMissingSearch')}</span>
-              <ExternalLink className="h-2.5 w-2.5 opacity-65" />
-            </a>
-          )}
-        </div>
-
-        {(hasBili || hasYt) && (
-          <span
-            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] ${
-              clipStatus === 'verified'
-                ? 'border-emerald-400/35 bg-emerald-500/12 text-emerald-300'
-                : 'border-amber-400/30 bg-amber-500/10 text-amber-200/90'
-            }`}
-          >
-            {clipStatus === 'verified' ? t('sheet.videoVerified') : t('sheet.videoCandidate')}
-          </span>
-        )}
-      </div>
-
-      {/* Lazy click-to-load 16:9 embed */}
-      <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-museum-border/70 bg-[#070a12]">
-        {isLoaded && hasActiveClip ? (
-          effectiveSource === 'bilibili' ? (
-            <iframe
-              key={biliEmbedUrl}
-              src={biliEmbedUrl}
-              title={clipTitle || 'Bilibili Video'}
-              className="h-full w-full"
-              referrerPolicy="no-referrer"
-              sandbox="allow-scripts allow-same-origin allow-presentation"
-              allowFullScreen
-            />
-          ) : (
-            <iframe
-              key={ytEmbedUrl}
-              src={ytEmbedUrl}
-              title={clipTitle || 'YouTube Video'}
-              className="h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          )
-        ) : hasActiveClip ? (
-          <button
-            type="button"
-            onClick={() => setLoadedKey(currentKey)}
-            className="group flex h-full w-full flex-col items-center justify-center gap-2.5 bg-[radial-gradient(circle_at_center,rgba(232,176,75,0.12),transparent_70%)] px-4 text-center transition-colors hover:bg-[#0d1424] cursor-pointer"
-          >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-amber-300/45 bg-amber-500/15 text-amber-200 shadow-lg transition-transform group-hover:scale-105">
-              <Play className="h-5 w-5 fill-current ml-0.5" />
-            </span>
-            <div className="space-y-1 max-w-[90%]">
-              <p className="text-xs font-medium text-museum-ink line-clamp-2">
-                {clipTitle || t('sheet.clickLoadRefVideo')}
-              </p>
-              <p className="text-[10.5px] text-museum-muted">
-                {t('sheet.clickLoadPlayer', {
-                  platform: effectiveSource === 'bilibili' ? t('sheet.biliTab') : t('sheet.ytTab'),
-                })}
-              </p>
-            </div>
-          </button>
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center">
-            <Video className="h-6 w-6 text-museum-muted/60" />
-            <p className="text-xs text-museum-muted leading-relaxed">
-              {t('sheet.noDirectVideo')}
-            </p>
-          </div>
-        )}
-      </div>
-
-      {(videos.caption || fallbackCaption) && (
-        <p className="text-[11px] leading-relaxed text-museum-muted/90">
-          {videos.caption ?? fallbackCaption}
-        </p>
-      )}
-
-      {/* Direct & search fallback buttons */}
-      <div className="flex flex-wrap items-center gap-2 pt-0.5">
-        {hasActiveClip && (
-          <a
-            href={effectiveSource === 'bilibili' ? biliDirectUrl : ytDirectUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-md border border-museum-border bg-museum-surface/80 px-2.5 py-1 text-[11px] text-museum-ink hover:border-amber-400/40 hover:text-amber-200 transition-colors"
-          >
-            <span>
-              {effectiveSource === 'bilibili' ? t('sheet.openOnBili') : t('sheet.openOnYt')}
-            </span>
-            <ExternalLink className="h-3 w-3 opacity-75" />
-          </a>
-        )}
-        <a
-          href={biliSearchUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-md border border-museum-border/70 bg-transparent px-2 py-1 text-[10.5px] text-museum-muted hover:text-museum-ink hover:border-museum-border transition-colors"
-        >
-          <span>{t('sheet.searchBili')}</span>
-          <ExternalLink className="h-2.5 w-2.5 opacity-60" />
-        </a>
-        <a
-          href={ytSearchUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-md border border-museum-border/70 bg-transparent px-2 py-1 text-[10.5px] text-museum-muted hover:text-museum-ink hover:border-museum-border transition-colors"
-        >
-          <span>{t('sheet.searchYt')}</span>
-          <ExternalLink className="h-2.5 w-2.5 opacity-60" />
-        </a>
-      </div>
-    </div>
-  );
-}
 
 export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
   data,
@@ -408,6 +170,8 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
   const [showDeepDive, setShowDeepDive] = useState(false);
   const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set());
   const pioneerScrollRef = useRef<HTMLDivElement | null>(null);
+  const videoDialogRef = useRef<HTMLDivElement | null>(null);
+  useDialogFocus(mode === 'video' && Boolean(styleId), videoDialogRef, onClose);
 
   const familyById = useMemo(
     () => new Map(data.families.map((f) => [f.id, f])),
@@ -443,17 +207,6 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
     setShowDeepDive(false);
     pioneerScrollRef.current?.scrollTo({ left: 0 });
   }, [activeStyle?.id]);
-
-  // Escape closes the detail sheet cleanly
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
 
   const matchedPioneers = useMemo<PioneerProfile[]>(() => {
     if (!activeStyle) return [];
@@ -569,6 +322,8 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
         aria-label={t('sheet.videoTheaterAria', { title: activeStyle.title })}
       >
         <div
+          ref={videoDialogRef}
+          tabIndex={-1}
           className="pointer-events-auto flex max-h-[calc(100dvh-120px)] w-full max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-2xl border border-white/16 bg-[#0b0f1a]/96 text-museum-ink shadow-[0_28px_80px_rgba(0,0,0,0.82),0_0_1px_rgba(232,176,75,0.45)] backdrop-blur-xl md:max-h-[88vh] md:max-w-[540px]"
           onClick={(e) => e.stopPropagation()}
         >
@@ -644,10 +399,11 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
           {/* Body */}
           <div className="flex-1 overflow-y-auto px-3.5 py-3.5 md:px-4 md:py-4 space-y-4">
             {resolvedVideos && (
-              <SpotlightVideoCard
-                styleId={activeStyle.id}
+              <VideoEmbed
+                embedKey={activeStyle.id}
                 videos={resolvedVideos.set}
                 fallbackCaption={resolvedVideos.caption}
+                accentColor={accentColor}
               />
             )}
 
@@ -1057,10 +813,11 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                 {t('sheet.theaterMode')}
               </button>
             </div>
-            <SpotlightVideoCard
-              styleId={activeStyle.id}
+            <VideoEmbed
+              embedKey={activeStyle.id}
               videos={resolvedVideos.set}
               fallbackCaption={resolvedVideos.caption}
+              accentColor={accentColor}
             />
           </section>
         )}
@@ -1241,34 +998,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
             <p className="text-[11px] font-semibold tracking-wide text-museum-muted">
               {t('sheet.sources')}
             </p>
-            <div className="space-y-1.5">
-              {matchedSources.map((src) => (
-                <div
-                  key={src.id}
-                  className="rounded-lg border border-white/8 bg-white/[0.02] px-2.5 py-2 text-[11px]"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="font-medium text-museum-ink/90">{src.title}</span>
-                    {getSafeExternalUrl(src.url) && (
-                      <a
-                        href={getSafeExternalUrl(src.url)!}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="shrink-0 text-amber-200/80 hover:text-amber-200"
-                        aria-label={t('sheet.openSourceAria', { title: src.title })}
-                      >
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    )}
-                  </div>
-                  <p className="mt-0.5 text-[10px] text-museum-muted">
-                    {src.author} ({src.year})
-                    {src.publisher ? ` · ${src.publisher}` : ''}
-                    {src.isbn ? ` · ISBN ${src.isbn}` : ''}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <SourceList sources={matchedSources} variant="compact" />
           </section>
         )}
       </div>
