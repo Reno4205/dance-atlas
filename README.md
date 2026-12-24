@@ -86,7 +86,7 @@ Dance Atlas 为**非商业性开源教育文化档案**：
 
 - **先驱肖像**：来源包括 Wikimedia Commons / Wikipedia 开放档案及经核验的教学向 YouTube 视频帧，均保留来源署名信息。
 - **视频片段**：统一通过 Bilibili / YouTube 官方播放器内嵌播放，不重新托管受版权保护的视频文件。
-- **撤图与勘误通道**：如权利人认为任何图片、视频链接或史料描述存在署名偏差或版权疑虑，请通过 [GitHub Issues](https://github.com/reno-dance-atlas/dance-atlas/issues/new) 联系，我们将在核实后第一时间移除或替换。
+- **撤图与勘误通道**：如权利人认为任何图片、视频链接或史料描述存在署名偏差或版权疑虑，请通过 [GitHub Issues](https://github.com/Reno4205/dance-atlas/issues/new) 联系，我们将在核实后第一时间移除或替换。
 
 ## 参与贡献
 

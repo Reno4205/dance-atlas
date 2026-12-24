@@ -146,9 +146,9 @@ const EVIDENCE_BADGE_STYLE: Record<
   },
 };
 
-// Placeholder repository URL for community contributions / corrections
+// Repository URL for community contributions / corrections
 const CONTRIBUTE_ISSUE_URL =
-  'https://github.com/reno-dance-atlas/dance-atlas/issues/new';
+  'https://github.com/Reno4205/dance-atlas/issues/new';
 
 export const NodeDrawer: React.FC<NodeDrawerProps> = ({
   data,

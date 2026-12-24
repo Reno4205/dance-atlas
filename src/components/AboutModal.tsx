@@ -10,7 +10,7 @@ export interface AboutModalProps {
   data: AtlasData;
 }
 
-const GITHUB_ISSUES_URL = 'https://github.com/reno-dance-atlas/dance-atlas/issues/new';
+const GITHUB_ISSUES_URL = 'https://github.com/Reno4205/dance-atlas/issues/new';
 
 export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, data }) => {
   const { t } = useLanguage();
