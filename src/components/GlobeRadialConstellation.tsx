@@ -254,21 +254,24 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
     [data.moves],
   );
 
-  const isMobile = bounds.width < 640;
+  const usableHeight = bounds.height - bounds.topPad - bounds.bottomPad;
+  const useCompactSheet = bounds.width < 640 || usableHeight < 280;
 
-  // Center anchor clamped gently within usable viewport bounds for desktop radial hubs
-  const safeCenter = useMemo(() => {
+  // Clamp a radial hub center using its exact rendered width/height so hub never clips bounds
+  const clampHubCenter = (hubWidth: number, hubHeight: number) => {
     const rawX = anchor?.x ?? bounds.width / 2;
     const rawY = anchor?.y ?? bounds.height / 2;
-    const minX = bounds.leftPad + 92;
-    const maxX = Math.max(minX, bounds.width - bounds.rightPad - 92);
-    const minY = bounds.topPad + 56;
-    const maxY = Math.max(minY, bounds.height - bounds.bottomPad - 56);
+    const halfW = hubWidth / 2 + 12;
+    const halfH = hubHeight / 2 + 12;
+    const minX = bounds.leftPad + halfW;
+    const maxX = bounds.width - bounds.rightPad - halfW;
+    const minY = bounds.topPad + halfH;
+    const maxY = bounds.height - bounds.bottomPad - halfH;
     return {
-      x: Math.max(minX, Math.min(maxX, rawX)),
-      y: Math.max(minY, Math.min(maxY, rawY)),
+      x: minX >= maxX ? (bounds.leftPad + bounds.width - bounds.rightPad) / 2 : Math.max(minX, Math.min(maxX, rawX)),
+      y: minY >= maxY ? (bounds.topPad + bounds.height - bounds.bottomPad) / 2 : Math.max(minY, Math.min(maxY, rawY)),
     };
-  }, [anchor, bounds]);
+  };
 
   // Helper to mark photo error safely
   const markPhotoFailed = (url: string) => {
@@ -315,11 +318,11 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
 
     if (cityStyles.length === 0) return null;
 
-    if (isMobile) {
+    if (useCompactSheet) {
       return (
         <div className="pointer-events-none absolute inset-0 z-40">
           <style>{CONSTELLATION_STYLES}</style>
-          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[42vh] overflow-y-auto rounded-t-2xl border-t border-x border-white/14 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[min(60vh,320px)] overflow-y-auto rounded-t-2xl border-t border-x border-white/14 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 min-w-0">
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-300" />
@@ -347,8 +350,8 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                     onClick={() => onNavigateFocus({ type: 'style', styleId: st.id })}
                     className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1.5 text-[11.5px] text-museum-ink cursor-pointer"
                   >
-                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
-                    <span className="font-mono text-[10px] text-museum-muted">
+                    <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
+                    <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-museum-muted">
                       {formatCompactYear(st, isEn)}
                     </span>
                     <span>{st.title}</span>
@@ -367,10 +370,18 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       return { id: st.id, width: w, height: 34 };
     });
 
-    const placed = computeRadialSatellites(safeCenter.x, safeCenter.y, inputs, bounds, {
-      baseRadius: cityStyles.length >= 6 ? 168 : 138,
-      padX: 10,
-      padY: 8,
+    const cityHubSub = `${countryName ? `${countryName} · ` : ''}${t('constellation.stylesCountBadge', { count: cityStyles.length })}`;
+    const cityHubWidth = Math.round(
+      Math.min(280, Math.max(168, Math.max(estimateTextWidth(cityName) * 1.08, estimateTextWidth(cityHubSub) * 0.9) + 68)),
+    );
+    const cityHubHeight = 54;
+    const cityCenter = clampHubCenter(cityHubWidth, cityHubHeight);
+    const placed = computeRadialSatellites(cityCenter.x, cityCenter.y, inputs, bounds, {
+      baseRadius: cityStyles.length >= 6 ? 174 : 146,
+      padX: 12,
+      padY: 10,
+      hubWidth: cityHubWidth,
+      hubHeight: cityHubHeight,
     });
     const placedMap = new Map(placed.map((p) => [p.id, p]));
 
@@ -393,8 +404,8 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
             return (
               <g key={st.id}>
                 <line
-                  x1={safeCenter.x}
-                  y1={safeCenter.y}
+                  x1={cityCenter.x}
+                  y1={cityCenter.y}
                   x2={p.x}
                   y2={p.y}
                   stroke={color}
@@ -412,18 +423,18 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
         <div
           className="pointer-events-none absolute h-20 w-20 rounded-full border border-amber-300/40"
           style={{
-            left: `${safeCenter.x}px`,
-            top: `${safeCenter.y}px`,
+            left: `${cityCenter.x}px`,
+            top: `${cityCenter.y}px`,
             animation: 'hubPulse 2.4s ease-in-out infinite',
           }}
         />
 
         {/* Compact City Hub Badge */}
         <div
-          className="pointer-events-auto absolute flex items-center gap-2 rounded-full border border-amber-300/45 bg-[#0c111d]/92 px-3.5 py-2 shadow-[0_12px_36px_rgba(0,0,0,0.65),0_0_24px_rgba(232,176,75,0.22)] backdrop-blur-xl"
+          className="pointer-events-auto absolute flex w-max max-w-[280px] items-center gap-2 rounded-full border border-amber-300/45 bg-[#0c111d]/92 px-3.5 py-2 shadow-[0_12px_36px_rgba(0,0,0,0.65),0_0_24px_rgba(232,176,75,0.22)] backdrop-blur-xl"
           style={{
-            left: `${safeCenter.x}px`,
-            top: `${safeCenter.y}px`,
+            left: `${cityCenter.x}px`,
+            top: `${cityCenter.y}px`,
             transform: 'translate(-50%, -50%)',
             animation: 'satPopIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both',
           }}
@@ -475,7 +486,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 className="h-2 w-2 shrink-0 rounded-full shadow-sm"
                 style={{ backgroundColor: color, boxShadow: `0 0 8px ${color}99` }}
               />
-              <span className="shrink-0 font-mono text-[10px] text-amber-200/80">
+              <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-amber-200/80">
                 {formatCompactYear(st, isEn)}
               </span>
               <span className="truncate text-[11px] font-medium text-museum-ink group-hover:text-white">
@@ -651,19 +662,19 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
 
     const finalSatellites = descriptors.slice(0, 8);
 
-    if (isMobile) {
+    if (useCompactSheet) {
       return (
         <div className="pointer-events-none absolute inset-0 z-40">
           <style>{CONSTELLATION_STYLES}</style>
-          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[42vh] overflow-y-auto rounded-t-2xl border-t border-x border-white/14 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl space-y-2.5">
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[min(60vh,320px)] overflow-y-auto rounded-t-2xl border-t border-x border-white/14 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <span
-                    className="h-2 w-2 rounded-full"
+                    className="h-2 w-2 shrink-0 rounded-full"
                     style={{ backgroundColor: accentColor }}
                   />
-                  <span className="font-mono text-[10px] text-amber-200/85">
+                  <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-amber-200/85">
                     {formatCompactYear(style, isEn)}
                   </span>
                   <span className="truncate text-sm font-semibold text-museum-ink">
@@ -813,12 +824,35 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       );
     }
 
+    const compactYearText = formatCompactYear(style, isEn);
+    const cityLabelText = style.geo?.city ?? unknownCity;
+    const styleHubWidth = Math.round(
+      Math.min(
+        318,
+        Math.max(
+          196,
+          Math.max(
+            estimateTextWidth(`${compactYearText} ${style.title}`) * 1.12 + 72,
+            estimateTextWidth(cityLabelText) * 0.95 + 64,
+          ),
+        ),
+      ),
+    );
+    const styleHubHeight = clusterId && sameCityCount > 1 ? 86 : 62;
+    const styleCenter = clampHubCenter(styleHubWidth, styleHubHeight);
+
     const placed = computeRadialSatellites(
-      safeCenter.x,
-      safeCenter.y,
+      styleCenter.x,
+      styleCenter.y,
       finalSatellites.map((s) => ({ id: s.id, width: s.width, height: s.height })),
       bounds,
-      { baseRadius: 152, padX: 12, padY: 10 },
+      {
+        baseRadius: 168,
+        padX: 12,
+        padY: 10,
+        hubWidth: styleHubWidth,
+        hubHeight: styleHubHeight,
+      },
     );
     const placedMap = new Map(placed.map((p) => [p.id, p]));
 
@@ -852,8 +886,8 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
             return (
               <g key={sat.id}>
                 <line
-                  x1={safeCenter.x}
-                  y1={safeCenter.y}
+                  x1={styleCenter.x}
+                  y1={styleCenter.y}
                   x2={p.x}
                   y2={p.y}
                   stroke={color}
@@ -871,8 +905,8 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
         <div
           className="pointer-events-none absolute h-24 w-24 rounded-full"
           style={{
-            left: `${safeCenter.x}px`,
-            top: `${safeCenter.y}px`,
+            left: `${styleCenter.x}px`,
+            top: `${styleCenter.y}px`,
             border: `1px solid ${accentColor}66`,
             animation: 'hubPulse 2.6s ease-in-out infinite',
           }}
@@ -880,32 +914,35 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
 
         {/* Style Hub Pill */}
         <div
-          className="pointer-events-auto absolute flex max-w-[230px] flex-col rounded-2xl border bg-[#0c111d]/94 px-3.5 py-2 shadow-[0_14px_40px_rgba(0,0,0,0.72)] backdrop-blur-xl"
+          className="pointer-events-auto absolute flex w-max max-w-[310px] flex-col rounded-2xl border bg-[#0c111d]/94 px-3.5 py-2 shadow-[0_14px_40px_rgba(0,0,0,0.72)] backdrop-blur-xl"
           style={{
-            left: `${safeCenter.x}px`,
-            top: `${safeCenter.y}px`,
+            left: `${styleCenter.x}px`,
+            top: `${styleCenter.y}px`,
             borderColor: `${accentColor}88`,
             boxShadow: `0 14px 40px rgba(0,0,0,0.7), 0 0 28px ${accentColor}30`,
             transform: 'translate(-50%, -50%)',
             animation: 'satPopIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both',
           }}
         >
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex items-start justify-between gap-2.5">
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span
                   className="h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: accentColor }}
                 />
-                <span className="font-mono text-[10px] text-amber-200/85">
-                  {formatCompactYear(style, isEn)}
+                <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-amber-200/85">
+                  {compactYearText}
                 </span>
-                <span className="truncate text-[12.5px] font-semibold text-museum-ink">
+                <span
+                  title={style.title}
+                  className="truncate text-[12.5px] font-semibold text-museum-ink"
+                >
                   {style.title}
                 </span>
               </div>
               <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-museum-muted">
-                <span className="truncate">{style.geo?.city ?? unknownCity}</span>
+                <span className="truncate">{cityLabelText}</span>
               </div>
             </div>
             <button
@@ -1202,11 +1239,11 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       </div>
     );
 
-    if (isMobile) {
+    if (useCompactSheet) {
       return (
         <div className="pointer-events-none absolute inset-0 z-40">
           <style>{CONSTELLATION_STYLES}</style>
-          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[42vh] overflow-y-auto rounded-t-2xl border-t border-x border-emerald-400/30 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[min(60vh,320px)] overflow-y-auto rounded-t-2xl border-t border-x border-emerald-400/30 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
             {dockContent}
           </div>
         </div>
@@ -1219,7 +1256,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
         <div
           className="pointer-events-auto absolute w-[calc(100%-32px)] max-w-2xl rounded-2xl border border-white/15 bg-[#0b101c]/92 px-4 py-3 shadow-[0_18px_48px_rgba(0,0,0,0.68)] backdrop-blur-xl"
           style={{
-            top: '178px',
+            top: `${Math.max(bounds.topPad + 6, 152)}px`,
             left: '50%',
             animation: 'dockSlideIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both',
           }}
@@ -1327,11 +1364,11 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       </div>
     );
 
-    if (isMobile) {
+    if (useCompactSheet) {
       return (
         <div className="pointer-events-none absolute inset-0 z-40">
           <style>{CONSTELLATION_STYLES}</style>
-          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[42vh] overflow-y-auto rounded-t-2xl border-t border-x border-amber-300/35 bg-[#0b0f1a]/96 px-3.5 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[min(60vh,320px)] overflow-y-auto rounded-t-2xl border-t border-x border-amber-300/35 bg-[#0b0f1a]/96 px-3.5 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
             {cardContent}
           </div>
         </div>
@@ -1483,11 +1520,11 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       </div>
     );
 
-    if (isMobile) {
+    if (useCompactSheet) {
       return (
         <div className="pointer-events-none absolute inset-0 z-40">
           <style>{CONSTELLATION_STYLES}</style>
-          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[42vh] overflow-y-auto rounded-t-2xl border-t border-x border-purple-400/35 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[min(60vh,320px)] overflow-y-auto rounded-t-2xl border-t border-x border-purple-400/35 bg-[#0b0f1a]/96 px-3 pt-3 pb-5 shadow-2xl backdrop-blur-xl">
             {moveContent}
           </div>
         </div>
@@ -1500,7 +1537,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
         <div
           className="pointer-events-auto absolute w-[calc(100%-32px)] max-w-2xl rounded-2xl border border-purple-400/30 bg-[#0d101f]/92 px-4 py-3 shadow-[0_18px_48px_rgba(0,0,0,0.68),0_0_24px_rgba(192,132,252,0.14)] backdrop-blur-xl"
           style={{
-            top: '178px',
+            top: `${Math.max(bounds.topPad + 6, 152)}px`,
             left: '50%',
             animation: 'dockSlideIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both',
           }}

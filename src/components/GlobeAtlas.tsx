@@ -357,6 +357,9 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     w: typeof window !== 'undefined' ? window.innerWidth : 1280,
     h: typeof window !== 'undefined' ? window.innerHeight : 800,
   }));
+  const desktopHudRef = useRef<HTMLDivElement | null>(null);
+  const mobileHudRef = useRef<HTMLDivElement | null>(null);
+  const [topHudBottom, setTopHudBottom] = useState<number>(0);
 
   // Lookup maps
   const familyById = useMemo(
@@ -423,15 +426,20 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   // Viewport safe bounds for collision resolver and radial constellation
   const bounds = useMemo<ViewportBounds>(() => {
     const isMobile = viewportSize.w < 640;
+    const fallbackTopPad = isMobile ? 96 : 112;
+    const topPad =
+      topHudBottom > 0
+        ? Math.min(Math.max(fallbackTopPad, topHudBottom), Math.max(fallbackTopPad, Math.floor(viewportSize.h * 0.45)))
+        : fallbackTopPad;
     return {
       width: viewportSize.w,
       height: viewportSize.h,
-      topPad: isMobile ? 96 : 112,
+      topPad,
       bottomPad: isMobile ? 64 : 146,
       leftPad: isMobile ? 10 : 16,
       rightPad: isMobile ? 10 : 16,
     };
-  }, [viewportSize]);
+  }, [viewportSize, topHudBottom]);
 
   const maxYear = useMemo(
     () => Math.max(DEFAULT_MAX_YEAR, ...data.styles.map((s) => s.year)),
@@ -1363,9 +1371,32 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     globe.arcsData(arcs);
   }, [arcs]);
 
+  // Measure actual top HUD height so constellation satellites & labels never invade HUD controls
+  useEffect(() => {
+    const measureHud = () => {
+      const desktopEl = desktopHudRef.current;
+      const mobileEl = mobileHudRef.current;
+      const activeEl =
+        desktopEl && desktopEl.offsetHeight > 0
+          ? desktopEl
+          : mobileEl && mobileEl.offsetHeight > 0
+            ? mobileEl
+            : null;
+      if (!activeEl) return;
+      const nextBottom = Math.ceil(activeEl.offsetTop + activeEl.offsetHeight + 10);
+      setTopHudBottom((prev) => (Math.abs(prev - nextBottom) >= 2 ? nextBottom : prev));
+    };
+
+    measureHud();
+    const ro = new ResizeObserver(measureHud);
+    if (desktopHudRef.current) ro.observe(desktopHudRef.current);
+    if (mobileHudRef.current) ro.observe(mobileHudRef.current);
+    return () => ro.disconnect();
+  }, [viewportSize, isEn, focus, focusHistory.length]);
+
   useEffect(() => {
     scheduleSyncRef.current();
-  }, [focus, viewportSize, hubClusterId, isEn]);
+  }, [focus, viewportSize, topHudBottom, hubClusterId, isEn]);
 
   // Time-lapse playback timer
   useEffect(() => {
@@ -1608,7 +1639,10 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       </div>
 
       {/* ==================== MOBILE TOP HUD (< 768px) ==================== */}
-      <div className="pointer-events-none absolute top-2.5 left-2.5 right-2.5 z-20 flex flex-col gap-1.5 md:hidden">
+      <div
+        ref={mobileHudRef}
+        className="pointer-events-none absolute top-2.5 left-2.5 right-2.5 z-20 flex flex-col gap-1.5 md:hidden"
+      >
         {/* Compact single top row: Search + Filter toggle */}
         <div className="pointer-events-auto relative flex items-center gap-1.5">
           <div className="relative min-w-0 flex-1">
@@ -1875,7 +1909,10 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       </div>
 
       {/* ==================== DESKTOP TOP HUD (>= 768px) ==================== */}
-      <div className="pointer-events-none hidden md:flex md:flex-col md:gap-1.5 absolute top-4 left-4 z-20 max-w-[700px]">
+      <div
+        ref={desktopHudRef}
+        className="pointer-events-none hidden md:flex md:flex-col md:gap-1.5 absolute top-4 left-4 z-20 max-w-[700px]"
+      >
         {/* Region Focus Pills + Reset */}
         <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#0b101d]/75 p-1.5 backdrop-blur-xl shadow-lg w-fit max-w-full">
           <span className="inline-flex items-center gap-1 px-2 text-[10.5px] font-medium text-amber-200/85">

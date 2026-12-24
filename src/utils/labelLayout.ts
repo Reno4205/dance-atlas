@@ -128,6 +128,102 @@ function clampNode(node: WorkingNode, bounds: ViewportBounds): void {
   );
 }
 
+function overlapsPair(
+  a: WorkingNode,
+  b: WorkingNode,
+  padX: number,
+  padY: number,
+): boolean {
+  const reqW = (a.width + b.width) / 2 + padX;
+  const reqH = (a.height + b.height) / 2 + padY;
+  return Math.abs(b.x - a.x) < reqW - 0.5 && Math.abs(b.y - a.y) < reqH - 0.5;
+}
+
+function escapePinnedOverlap(
+  fixed: WorkingNode,
+  movable: WorkingNode,
+  allNodes: WorkingNode[],
+  padX: number,
+  padY: number,
+  bounds: ViewportBounds,
+): boolean {
+  if (!overlapsPair(fixed, movable, padX, padY)) {
+    return false;
+  }
+
+  const reqW = (fixed.width + movable.width) / 2 + padX + EPS;
+  const reqH = (fixed.height + movable.height) / 2 + padY + EPS;
+
+  const rawCandidates: Array<[number, number]> = [
+    [fixed.x - reqW, movable.y],
+    [fixed.x + reqW, movable.y],
+    [movable.x, fixed.y - reqH],
+    [movable.x, fixed.y + reqH],
+    [fixed.x - reqW, fixed.y],
+    [fixed.x + reqW, fixed.y],
+    [fixed.x, fixed.y - reqH],
+    [fixed.x, fixed.y + reqH],
+    [fixed.x - reqW, fixed.y - reqH],
+    [fixed.x + reqW, fixed.y - reqH],
+    [fixed.x - reqW, fixed.y + reqH],
+    [fixed.x + reqW, fixed.y + reqH],
+  ];
+
+  let bestX: number | null = null;
+  let bestY: number | null = null;
+  let bestScore = Infinity;
+
+  for (const [rx, ry] of rawCandidates) {
+    const cx = clampToBounds(
+      rx,
+      movable.width / 2,
+      bounds.leftPad,
+      bounds.rightPad,
+      bounds.width,
+    );
+    const cy = clampToBounds(
+      ry,
+      movable.height / 2,
+      bounds.topPad,
+      bounds.bottomPad,
+      bounds.height,
+    );
+
+    const clearX = Math.abs(cx - fixed.x) >= (fixed.width + movable.width) / 2 + padX - 0.5;
+    const clearY = Math.abs(cy - fixed.y) >= (fixed.height + movable.height) / 2 + padY - 0.5;
+    if (!clearX && !clearY) {
+      continue;
+    }
+
+    let peerPenalty = 0;
+    for (let k = 0; k < allNodes.length; k++) {
+      const other = allNodes[k];
+      if (other === movable || other === fixed) continue;
+      const oReqW = (other.width + movable.width) / 2 + padX;
+      const oReqH = (other.height + movable.height) / 2 + padY;
+      const ox = oReqW - Math.abs(cx - other.x);
+      const oy = oReqH - Math.abs(cy - other.y);
+      if (ox > 0 && oy > 0) {
+        peerPenalty += 500 + ox * oy;
+      }
+    }
+
+    const score = Math.hypot(cx - movable.anchorX, cy - movable.anchorY) + peerPenalty;
+    if (score < bestScore) {
+      bestScore = score;
+      bestX = cx;
+      bestY = cy;
+    }
+  }
+
+  if (bestX !== null && bestY !== null) {
+    movable.x = bestX;
+    movable.y = bestY;
+    return true;
+  }
+  return false;
+}
+
 function getMoveWeights(a: WorkingNode, b: WorkingNode): [number, number] {
   if (a.pinned && b.pinned) {
     return [0, 0];
@@ -306,12 +402,31 @@ export function resolveLabelCollisions(
           }
         }
 
+        // If a non-pinned node was clamped back onto a pinned obstacle (e.g. near a viewport edge),
+        // test alternate axes & sides around the pinned box so it cannot stay trapped overlapping it.
+        if (a.pinned && !b.pinned) {
+          escapePinnedOverlap(a, b, nodes, padX, padY, bounds);
+        } else if (b.pinned && !a.pinned) {
+          escapePinnedOverlap(b, a, nodes, padX, padY, bounds);
+        }
+
         movedAny = true;
       }
     }
 
     if (!movedAny && !applySpring) {
       break;
+    }
+  }
+
+  // Final safety pass: guarantee no movable item ends up overlapping a pinned center hub
+  for (let i = 0; i < nodes.length; i++) {
+    const fixed = nodes[i];
+    if (!fixed.pinned) continue;
+    for (let j = 0; j < nodes.length; j++) {
+      const movable = nodes[j];
+      if (movable.pinned) continue;
+      escapePinnedOverlap(fixed, movable, nodes, padX, padY, bounds);
     }
   }
 
@@ -342,7 +457,13 @@ export function computeRadialSatellites(
   centerY: number,
   items: RadialItemInput[],
   bounds: ViewportBounds,
-  options?: { baseRadius?: number; padX?: number; padY?: number },
+  options?: {
+    baseRadius?: number;
+    padX?: number;
+    padY?: number;
+    hubWidth?: number;
+    hubHeight?: number;
+  },
 ): RadialItemPlaced[] {
   if (items.length === 0) {
     return [];
@@ -351,6 +472,8 @@ export function computeRadialSatellites(
   const baseRadius = options?.baseRadius ?? 132;
   const padX = options?.padX ?? 8;
   const padY = options?.padY ?? 6;
+  const hubWidth = options?.hubWidth ?? RADIAL_HUB_WIDTH;
+  const hubHeight = options?.hubHeight ?? RADIAL_HUB_HEIGHT;
   const count = items.length;
 
   const dynamicRadius = baseRadius + Math.max(0, count - 6) * 16;
@@ -374,8 +497,8 @@ export function computeRadialSatellites(
       id: RADIAL_HUB_ID,
       anchorX: centerX,
       anchorY: centerY,
-      width: RADIAL_HUB_WIDTH,
-      height: RADIAL_HUB_HEIGHT,
+      width: hubWidth,
+      height: hubHeight,
       priority: 1_000_000,
       pinned: true,
     },
@@ -385,10 +508,12 @@ export function computeRadialSatellites(
   for (let i = 0; i < count; i++) {
     const item = items[i];
     const angle = startAngle + i * step;
-    const ringFactor = useAlternatingRings ? (i % 2 === 0 ? 0.92 : 1.14) : 1;
-    // Slight horizontal ellipsis so wide pill labels distribute gracefully
-    const rx = dynamicRadius * ringFactor * 1.16;
-    const ry = dynamicRadius * ringFactor * 0.94;
+    const ringFactor = useAlternatingRings ? (i % 2 === 0 ? 0.96 : 1.18) : 1;
+    // Ensure initial ellipse clears the actual hub dimensions + satellite size + padding
+    const minRx = hubWidth / 2 + item.width / 2 + padX + 12;
+    const minRy = hubHeight / 2 + item.height / 2 + padY + 14;
+    const rx = Math.max(dynamicRadius * ringFactor * 1.16, minRx);
+    const ry = Math.max(dynamicRadius * ringFactor * 0.94, minRy);
 
     labelInputs.push({
       id: item.id,
@@ -404,7 +529,7 @@ export function computeRadialSatellites(
   const placed = resolveLabelCollisions(labelInputs, bounds, {
     padX,
     padY,
-    iterations: 36,
+    iterations: 48,
   });
 
   // Skip index 0 (the pinned radial center hub obstacle)
