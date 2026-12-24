@@ -528,7 +528,12 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   }, [focus, stylesWithGeo, styleById, getPioneerStyleIds, moveById]);
 
   const hasReverseFocusDimming = Boolean(
-    focus && (focus.type === 'music' || focus.type === 'pioneer' || focus.type === 'move' || focus.type === 'style'),
+    focus &&
+      (focus.type === 'city' ||
+        focus.type === 'music' ||
+        focus.type === 'pioneer' ||
+        focus.type === 'move' ||
+        focus.type === 'style'),
   );
 
   // Aggregate visible styles by clusterId

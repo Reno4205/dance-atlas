@@ -940,7 +940,12 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                 fontSize="9.8"
                 fontWeight="500"
               >
-                {truncate(`${node.yearLabel} · ${node.subtitle}`, 26)}
+                {truncate(
+                  node.subtitle.includes(node.yearLabel)
+                    ? node.subtitle
+                    : `${node.yearLabel} · ${node.subtitle}`,
+                  28,
+                )}
               </text>
               {hasControversy && (
                 <circle

@@ -365,8 +365,8 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
     }
 
     const inputs = cityStyles.map((st) => {
-      const labelText = `${formatCompactYear(st, isEn)} ${truncateText(st.title, 22)}`;
-      const w = Math.round(Math.min(220, Math.max(142, estimateTextWidth(labelText) + 40)));
+      const labelText = `${formatCompactYear(st, isEn)} ${truncateText(st.title, 26)}`;
+      const w = Math.round(Math.min(256, Math.max(108, estimateTextWidth(labelText) + 42)));
       return { id: st.id, width: w, height: 34 };
     });
 
@@ -518,21 +518,27 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       yt: t('constellation.videoReadyYt'),
       missing: t('constellation.videoMissing'),
     });
+    const videoLabel = t('constellation.playVideo');
+    const videoWidth = Math.round(
+      Math.min(224, Math.max(176, estimateTextWidth(videoLabel) + estimateTextWidth(videoBadge) + 64)),
+    );
+    const fullEntryLabel = t('constellation.fullEntry');
+    const fullEntryWidth = Math.round(Math.min(168, Math.max(114, estimateTextWidth(fullEntryLabel) + 48)));
     const descriptors: SatelliteDescriptor[] = [
       {
         id: 'sat-video',
         kind: 'video',
-        width: 158,
+        width: videoWidth,
         height: 36,
         badge: videoBadge,
-        label: t('constellation.playVideo'),
+        label: videoLabel,
       },
       {
         id: 'sat-encyclopedia',
         kind: 'encyclopedia',
-        width: 122,
+        width: fullEntryWidth,
         height: 34,
-        label: t('constellation.fullEntry'),
+        label: fullEntryLabel,
       },
     ];
 
@@ -553,8 +559,8 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       }
     }
     for (const p of selectedPioneers) {
-      const displayName = truncateText(isEn ? p.name : p.cnName || p.name, 14);
-      const w = Math.round(Math.min(168, Math.max(118, estimateTextWidth(displayName) + 46)));
+      const displayName = truncateText(isEn ? p.name : p.cnName || p.name, 20);
+      const w = Math.round(Math.min(206, Math.max(120, estimateTextWidth(displayName) + 48)));
       descriptors.push({
         id: `sat-pioneer-${p.id}`,
         kind: 'pioneer',
@@ -569,10 +575,10 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       .map((id) => musicById.get(id))
       .filter((m): m is MusicBar => Boolean(m));
     for (const m of matchedMusic.slice(0, 2)) {
-      const title = truncateText(m.title, 12);
+      const title = truncateText(m.title, 22);
       const hasGroove = Boolean(m.groovePreset);
       const w = Math.round(
-        Math.min(198, Math.max(146, estimateTextWidth(title) + (hasGroove ? 86 : 64))),
+        Math.min(238, Math.max(148, estimateTextWidth(title) + (hasGroove ? 92 : 68))),
       );
       descriptors.push({
         id: `sat-music-${m.id}`,
@@ -590,8 +596,9 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
         (m.comparisons ?? []).some((c) => c.styleId === style.id),
     );
     if (matchedMove) {
-      const label = truncateText(matchedMove.title, 13);
-      const w = Math.round(Math.min(176, Math.max(126, estimateTextWidth(label) + 42)));
+      const shortMoveTitle = matchedMove.title.split(/[：:]/)[0].trim() || matchedMove.title;
+      const label = truncateText(shortMoveTitle, 20);
+      const w = Math.round(Math.min(228, Math.max(134, estimateTextWidth(label) + 46)));
       descriptors.push({
         id: `sat-move-${matchedMove.id}`,
         kind: 'move',
@@ -646,8 +653,8 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
       const text = `${conn.direction === 'out' ? '→' : '←'} ${shortCityLabel(
         conn.other.geo?.city,
         unknownCity,
-      )} · ${truncateText(conn.other.title, 10)}`;
-      const w = Math.round(Math.min(188, Math.max(132, estimateTextWidth(text) + 28)));
+      )} · ${truncateText(conn.other.title, 16)}`;
+      const w = Math.round(Math.min(234, Math.max(136, estimateTextWidth(text) + 34)));
       descriptors.push({
         id: `sat-conn-${conn.edge.id}`,
         kind: 'connection',
@@ -745,7 +752,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                       className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-500/10 px-3 py-1 text-[11px] text-amber-100 cursor-pointer"
                     >
                       {renderAvatar(sat.pioneer, 'h-4 w-4 rounded-full', 'text-[8px]')}
-                      <span>{truncateText(isEn ? sat.pioneer.name : sat.pioneer.cnName || sat.pioneer.name, 14)}</span>
+                      <span>{truncateText(isEn ? sat.pioneer.name : sat.pioneer.cnName || sat.pioneer.name, 24)}</span>
                     </button>
                   );
                 }
@@ -758,15 +765,15 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                   return (
                     <div
                       key={sat.id}
-                      className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] text-emerald-100"
+                      className="inline-flex min-h-[38px] max-w-full items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] text-emerald-100"
                     >
                       <button
                         type="button"
                         onClick={() => onNavigateFocus({ type: 'music', musicId: sat.music.id })}
-                        className="inline-flex items-center gap-1 cursor-pointer"
+                        className="inline-flex min-w-0 items-center gap-1 cursor-pointer"
                       >
-                        <Music className="h-3 w-3 text-emerald-300" />
-                        <span>{truncateText(sat.music.title, 14)}</span>
+                        <Music className="h-3 w-3 shrink-0 text-emerald-300" />
+                        <span className="truncate">{sat.music.title}</span>
                       </button>
                       {hasGroove && (
                         <button
@@ -792,15 +799,16 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                   );
                 }
                 if (sat.kind === 'move') {
+                  const shortMoveTitle = sat.move.title.split(/[：:]/)[0].trim() || sat.move.title;
                   return (
                     <button
                       key={sat.id}
                       type="button"
                       onClick={() => onNavigateFocus({ type: 'move', moveId: sat.move.id })}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-purple-400/35 bg-purple-500/12 px-3 py-1 text-[11px] text-purple-100 cursor-pointer"
+                      className="inline-flex min-h-[38px] max-w-full items-center gap-1.5 rounded-full border border-purple-400/35 bg-purple-500/12 px-3 py-1 text-[11px] text-purple-100 cursor-pointer"
                     >
-                      <Layers className="h-3 w-3 text-purple-300" />
-                      <span>{truncateText(sat.move.title, 14)}</span>
+                      <Layers className="h-3 w-3 shrink-0 text-purple-300" />
+                      <span className="truncate">{shortMoveTitle}</span>
                     </button>
                   );
                 }
@@ -1088,6 +1096,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
           }
 
           if (sat.kind === 'move') {
+            const shortMoveTitle = sat.move.title.split(/[：:]/)[0].trim() || sat.move.title;
             return (
               <button
                 key={sat.id}
@@ -1098,7 +1107,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 className="pointer-events-auto group absolute flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-[#120f21]/92 px-2.5 text-left text-[11px] font-medium text-purple-100 shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors hover:border-purple-300/75 hover:bg-[#1e1736] cursor-pointer"
               >
                 <Layers className="h-3.5 w-3.5 shrink-0 text-purple-300" />
-                <span className="truncate">{sat.move.title}</span>
+                <span className="truncate">{shortMoveTitle}</span>
               </button>
             );
           }
@@ -1165,7 +1174,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 </span>
               </div>
               {music.description && (
-                <p className="mt-0.5 line-clamp-1 text-[11px] text-museum-muted">
+                <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-museum-muted">
                   {music.description}
                 </p>
               )}
@@ -1323,7 +1332,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
           </button>
         </div>
 
-        <p className="line-clamp-4 text-[11.5px] leading-relaxed text-museum-ink/88">
+        <p className="line-clamp-6 text-[11.5px] leading-relaxed text-museum-ink/88">
           {pioneer.bio}
         </p>
 

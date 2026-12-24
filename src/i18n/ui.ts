@@ -70,7 +70,7 @@ export const UI_STRINGS = {
   // ===== globe.* =====
   'globe.searchPlaceholder': {
     zh: '搜城市 / 舞种 / 人物 / 音乐 / 动作',
-    en: 'Search cities / styles / pioneers / music / moves',
+    en: 'Search cities, styles, pioneers, music...',
   },
   'globe.clearSearch': { zh: '清除搜索', en: 'Clear search' },
   'globe.noResults': {
