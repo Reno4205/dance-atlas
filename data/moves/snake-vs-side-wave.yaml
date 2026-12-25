@@ -13,7 +13,7 @@ styleIds:
   - "bachata"
 groovePresets:
   - "funk-one"
-  - "salsa-clave"
+  - "bachata-martillo"
 sourceIds:
   - "korke-judith-method"
   - "pacini-bachata"
@@ -53,9 +53,9 @@ comparisons:
       searchQueryYt: "sensual bachata side wave body wave tutorial"
   - styleId: "bachata"
     styleLabel: "Dominican Bachata（传统多米尼加对照）"
-    accentCue: "重音牢牢钉在第 4 拍的踏步/点地（tap）与骨盆回弹，而非上半身的大幅侧波浪。"
+    accentCue: "重音落在第 4 拍的踏步/点地（tap）与骨盆回弹，而非上半身的大幅侧波浪。"
     bodyMechanics: "脊柱相对直立放松，重心低而稳，动作精华集中在脚底细碎切分（footwork）、微屈膝盖带动的自然骨盆摆动，以及极松弛的日常贴身呼吸。"
-    musicality: "紧贴 Requinto 主音吉他、Güira 刮瓜与 Bongo（特别是第 4 拍重音/马丁尼鼓型），上半身很少抢走脚下节奏的戏份。"
+    musicality: "紧贴 Requinto 主音吉他、Güira 金属刮筒与 bongó（特别是第 4 拍重音与 martillo 鼓型），上半身很少抢走脚下节奏的戏份。"
     videos:
       youtube:
         videoId: "csvyhfrLv74"

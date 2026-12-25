@@ -31,11 +31,11 @@ music:
   blues-rnb:
     title: "Blues / R&B / Jump Blues"
     rhythmSignature: "4/4 · Shuffle / Swing"
-    description: "The musical foundation of jazz and swing ballrooms, whose off-beat syncopation and swing bounce gave rise to Lindy Hop, early tap, and postwar R&B party dances."
+    description: "The musical foundation of jazz and swing ballrooms, whose off-beat syncopation and swing bounce gave rise to Lindy Hop, swing-era tap, and postwar R&B party dances."
   funk:
     title: "Funk"
     rhythmSignature: "4/4 · On the One"
-    description: "James Brown locked the heavy accent onto beat one (\"The One\"), creating deeply syncopated basslines that directly birthed Locking, Popping, and the West Coast funk styles."
+    description: "James Brown emphasized beat one (\"The One\"), creating deeply syncopated basslines that profoundly shaped Locking, Popping, and the West Coast funk styles."
   kpop-music:
     title: "K-pop"
     rhythmSignature: "4/4 · Hybrid Pop / Hip-Hop"
@@ -74,8 +74,8 @@ music:
     description: "Jamaica's bass-heavy sound system culture and post-Sleng Teng digital riddims directly shaped Dancehall's community of named, attributed steps."
   afrobeats-music:
     title: "Afrobeats"
-    rhythmSignature: "4/4 · Polyrhythmic Tresillo"
-    description: "Nigerian and Ghanaian pop dance music that swept the globe from the 2010s onward (distinct from Fela Kuti's 1970s Afrobeat), often propelled by viral short-form dance challenges."
+    rhythmSignature: "4/4 · Varied Syncopated Pop (e.g. Tresillo)"
+    description: "Nigerian and Ghanaian pop dance music that swept the globe from the 2010s onward (distinct from Fela Kuti's 1970s Afrobeat), blending diverse West African syncopated grooves with contemporary pop production."
   gospel:
     title: "Gospel"
     rhythmSignature: "4/4 · Call & Response"
@@ -90,7 +90,7 @@ music:
     description: "Sacred Yoruba Batá drums and Cuban congas (tumbadoras) form the centuries-old bedrock of Afro-Cuban body movement, ribcage waves, and the playful call-and-response of Guaguancó."
   bachata-music:
     title: "Bachata"
-    rhythmSignature: "4/4 · Requinto & Bongó Syncopation"
+    rhythmSignature: "4/4 · Requinto & Bongó Martillo"
     description: "Born from Dominican working-class guitar ballads, electrified in the 1990s, and blended with European pop in the 2000s, opening the door for Bachata Sensual's body-wave vocabulary."
 
 styles:
@@ -99,9 +99,9 @@ styles:
     subtitle: "West Africa · Yoruba Sacred Drumming & Polyrhythmic Matrix"
     yearLabel: "Ancient West Africa (millennia)–Present"
     displayYearShort: "Ancient"
-    summary: "Rooted in West African Yoruba polyrhythmic drumming, call-and-response singing, and grounded movement traditions. Carried across the Atlantic by the slave trade, this physical language formed a major cultural matrix informing Cuban Orishas, Brazilian Capoeira and Samba, North American Black social dance, and contemporary Afrobeats."
+    summary: "Rooted in West African Yoruba polyrhythmic drumming, call-and-response singing, and grounded movement traditions. Within scholarly Africanist diaspora frameworks, this physical language shares deep rhythmic threads with Cuban Orishas, Brazilian Capoeira and Samba, North American Black social dance, and contemporary Afrobeats."
     deepDive: "Its core somatic codes include a low, softly bent-knee grounded bounce, layered isolations of pelvis, ribs, and shoulders, and an ear attuned to interlocking drum lines. From Bronx block parties to Rio Carnival, its echo remains unmistakable centuries later."
-    city: "Ile-Ife / Oyo (Yorubaland)"
+    city: "Ilé-Ifẹ̀ / Ọ̀yọ́ (Yorubaland)"
     country: "Nigeria / Benin (West Africa)"
     venue: "Yoruba Sacred Courtyards"
     videoCaption: "Field footage of living Nigerian Yoruba Bàtá drumming and traditional dance, showing drum-dance dialogue and Orisha cultural roots."
@@ -113,7 +113,7 @@ styles:
     displayYearShort: "Ancient"
     summary: "An ancient sacred deity dance and drumming tradition originating centuries to over a millennium ago in West Africa's Yorubaland (Ilé-Ifẹ̀ and the Ọ̀yọ́ Empire, modern-day southwestern Nigeria and Benin). Following the early 19th-century collapse of Ọ̀yọ́, waves of Yoruba captives (called Lucumí in Cuba) carried this system across the Atlantic, sustaining Oshún (rivers and love), Yemayá (the ocean), Eleguá (roads and crossroads), Ogún (iron and labor), and Changó (thunder and fire) through sacred batá drums and call-and-response chants."
     deepDive: "As chronicled in Ned Sublette's Cuba and Its Music (2004), Yvonne Daniel (1995), and Robert Farris Thompson (1974), Orishas (Òrìṣà) are not a modern Cuban invention but an ancient West African liturgical tradition rooted in Yoruba cosmology and talking batá drums. During the 1810s–1830s collapse of Ọ̀yọ́, massive Lucumí arrivals preserved the tradition inside Cuban cabildos and Regla de Ocha (including the 1830s consecration of Cuban añá batá drums linked to African-born masters Añabí and Atandá). From Oshún's flowing torso arcs and Yemayá's ocean swells to Changó's thunderbolt drops and Eleguá's agile crossroads play, this sacred vocabulary anchors the rhythmic bedrock of Cuban Rumba, Son, and Salsa."
-    city: "Ile-Ife / Oyo (Yorubaland)"
+    city: "Ilé-Ifẹ̀ / Ọ̀yọ́ (Yorubaland)"
     country: "Nigeria / Benin (West Africa)"
     venue: "Yorubaland (Ilé-Ifẹ̀ / Ọ̀yọ́) → Cuban Cabildos"
     videoCaption: "Orisha dance rooted in ancient West African Yoruba tradition and sustained in Cuban Lucumí communities, portraying Oshún through flowing arms and sweeping skirt work."
@@ -125,7 +125,7 @@ styles:
     displayYearShort: "Late 19th c."
     summary: "A percussion-driven folk and social dance rooted in mid-to-late 19th-century working-class Cuban courtyards (solares) of Matanzas and Havana. With no single recorded birth date, its oral tradition spans slow, dignified Yambú; flirtatious, game-like Guaguancó (marked by the vacunao); and virtuosic male solo Columbia. It is completely distinct from International Ballroom Rumba."
     deepDive: "Built on wooden clave, tumbadoras (congas), and the improvising quinto drum, Guaguancó sets partners in a rhythmic dialogue of attack and evasion driven by shoulder waves and swaying weight. Canonical ensembles such as Los Muñequitos de Matanzas and Yoruba Andabo carry this tradition forward, nourishing modern Salsa body movement and solo shines."
-    controversy: "Frequently confused with International Ballroom Rumba: the ballroom form stems from Cuban Son and Bolero standardized in 1930s–'40s Britain, whereas authentic Cuban Rumba is a percussion-led folk and street tradition centered on the vacunao."
+    controversy: "Frequently confused with International Ballroom Rumba: the ballroom form stems from Cuban Son and Bolero standardized in mid-20th-century Britain, whereas authentic Cuban Rumba is a percussion-led folk and street tradition (with Guaguancó renowned for the vacunao)."
     city: "Matanzas"
     country: "Cuba"
     venue: "Matanzas Solares"
@@ -265,7 +265,7 @@ styles:
     title: "Azonto"
     subtitle: "2010–11 · Ghana"
     yearLabel: "2010–11"
-    summary: "Paired with Ghanaian hiplife and Azonto tracks, this gesture-driven street dance turns everyday chores—ironing, driving, talking on the phone—into witty few-bar vignettes spiced with facial expressions and hip groove. Spread via YouTube and mobile clips across West Africa, it turned the \"dance challenge\" into standard pop-music rollout."
+    summary: "Paired with Ghanaian hiplife and Azonto tracks, this gesture-driven street dance turns everyday chores—ironing, driving, talking on the phone—into witty few-bar vignettes spiced with facial expressions and hip groove. Spread via YouTube and mobile clips across West Africa and its diaspora, it became one of the mobile era's most influential African dance-challenge waves."
     deepDive: "Azonto's magic lies in its democracy: anyone can fold daily life into the beat. That low barrier to entry and sharp sense of humor made it one of the first African street dances to go genuinely viral in the mobile era."
     city: "Accra"
     country: "Ghana"
@@ -335,12 +335,12 @@ styles:
 
   udc:
     title: "Urban Dance Camp"
-    subtitle: "2000s · German Training Camp"
-    yearLabel: "2000s"
-    summary: "This summer camp in Germany flew in the world's top choreographers and posted slick class videos that swept the internet. When Asian studios copied those class schedules, they mistook \"Urban\" for a standalone dance genre. It was actually a misread label for choreography—yet it shaped global commercial dance education for two decades."
+    subtitle: "2008–Present · Wangen, Germany"
+    yearLabel: "2008–Present"
+    summary: "Founded in Germany in 2008, this summer camp flew in renowned choreographers and posted slick class videos that swept the internet. When many Asian studios copied those class schedules, they mistook \"Urban\" for a standalone dance genre. It was actually a misread label for choreography—yet it shaped global commercial dance education through the 2010s."
     deepDive: "UDC marked the YouTube inflection point in dance transmission: choreography once learned only via traded VHS tapes and costly tours suddenly reached studios everywhere in crisp multi-angle HD."
     controversy: "Its rapid popularity inadvertently reinforced the misconception—especially across Asian studio schedules—that \"Urban\" is a standalone dance style."
-    city: "Wangen / UDC"
+    city: "Wangen, Germany"
     country: "Germany"
     videoCaption: "Signature Urban Dance Camp showcase footage highlighting world-class choreographers' musicality and stage polish."
 
@@ -348,7 +348,7 @@ styles:
     title: "1MILLION / Cover Culture"
     subtitle: "2010s · Seoul · Dance-Practice Videos"
     yearLabel: "2010s"
-    summary: "Seoul studios like 1MILLION filmed choreography with high cameras and smooth long takes, turning \"learning a combo\" into a polished online experience. K-pop point dances, cover crews, and TikTok challenges scaled the model globally, establishing Seoul as the largest commercial choreography hub outside Los Angeles."
+    summary: "Seoul studios like 1MILLION filmed choreography with high cameras and smooth long takes, turning \"learning a combo\" into a polished online experience. K-pop point dances, cover crews, and TikTok challenges scaled the model globally, establishing Seoul as one of Asia's most influential commercial choreography hubs."
     deepDive: "The practice-video format turned studios into film sets: lighting, dynamic camera blocking, small-group select rounds, and clean white walls set the visual benchmark for short-form choreography."
     city: "Seoul"
     country: "South Korea"
@@ -356,8 +356,8 @@ styles:
 
   term:
     title: "Urban → Choreography"
-    subtitle: "2010s–20s · Retirement of a Label"
-    yearLabel: "2010s–20s"
+    subtitle: "2020s · Terminology Shift"
+    yearLabel: "Late 2010s–2020s"
     summary: "Following 2020 and the murder of George Floyd, many studios, competitions, and educators across North America, Europe, and parts of Asia shifted away from the label \"urban,\" arguing it flattened Black-created cultures into a vague commercial adjective. While regional usage still varies, \"choreography,\" \"street dance,\" and \"commercial choreography\" have become more common—underscoring that \"Urban Dance\" was an industry label rather than an independent style."
     deepDive: "The terminology shift goes deeper than rebranding: it asks every dancer and fan to recognize which city, community, and history each movement came from before remixing it into a single combo."
     controversy: "Sparked widespread public debate and studio rebranding over whether \"urban\" erases Black cultural authorship and whitewashes commercial labeling."
@@ -446,7 +446,7 @@ styles:
     title: "Lindy Hop"
     subtitle: "1927 · Savoy Ballroom, Harlem"
     yearLabel: "1927"
-    summary: "The exuberant partner dance of Harlem's Savoy Ballroom during the Swing Era. Pioneers like Frankie Manning turned throws, air steps, and improvised banter into collective joy—marking the first time Black American social dance swept the globe and spawning nearly every swing form that followed."
+    summary: "The exuberant partner dance of Harlem's Savoy Ballroom during the Swing Era. Pioneers like Frankie Manning turned throws, air steps, and improvised banter into collective joy—becoming a landmark global wave of Black American social dance and a core ancestor of many swing forms that followed."
     deepDive: "Built on elastic eight- and six-count loops (the breakaway and swingout), Lindy Hop lets partners lock together and break apart for solo improvisation (shines)—a \"connect, separate, improvise\" grammar echoed in Salsa shines and street-dance cyphers."
     city: "Harlem, NYC"
     country: "USA"
@@ -490,7 +490,7 @@ styles:
     subtitle: "1940s · Broadway Codification · Jack Cole"
     yearLabel: "1940s"
     summary: "This entry covers 1940s Broadway theatrical jazz (distinct from older vernacular Black social jazz dance): Jack Cole distilled Lindy bounce, Harlem ballroom grooves, Indian hand gestures, and balletic isolations into a teachable stage vocabulary, inspiring Bob Fosse and Jerome Robbins."
-    deepDive: "Theatrical jazz was the first Western stage pedagogy to codify independent body-part isolations, bridging ballet's vertical lines with the syncopated pelvic, shoulder, and ribcage rhythms of Black social dance."
+    deepDive: "Theatrical jazz systematically brought independent body-part isolations into Western commercial stage pedagogy, bridging ballet's vertical lines with the syncopated pelvic, shoulder, and ribcage rhythms of Black social dance."
     city: "Manhattan, NYC"
     country: "USA"
     venue: "Broadway"
@@ -500,7 +500,7 @@ styles:
     title: "Jazz Funk"
     subtitle: "1980s · MTV, Concerts & Commercials"
     yearLabel: "1980s"
-    summary: "A commercial hybrid shaped where pop-music industry staging, television, theatrical jazz lines, hip-hop accents, and street grooves intersect—not a single linear offshoot. Most studio \"Jazz\" or \"Jazz Funk\" classes today teach this lineage, unrelated to the 1970s jazz-funk music genre."
+    summary: "A commercial hybrid shaped where pop-music industry staging, television, theatrical jazz lines, hip-hop accents, and street grooves intersect—not a single linear offshoot. Its studio label is distinct from the 1970s instrumental jazz-funk music genre."
     deepDive: "Quick-cut MTV editing shifted choreography from playing to the back balcony toward gripping close-ups: facial performance, shoulder-and-chest accent hits, and unforgettable chorus silhouettes."
     controversy: "Studio \"Jazz Funk\" is a commercial dance term with no direct historical link to the 1970s jazz-funk music genre associated with artists like Herbie Hancock."
     city: "Los Angeles, CA"
@@ -522,7 +522,7 @@ styles:
     title: "Breaking / B-boying"
     subtitle: "1973 · Bronx · Kool Herc's Parties"
     yearLabel: "1973"
-    summary: "When DJ Kool Herc looped the hottest drum breaks on two turntables, b-boys and b-girls exploded into the stretched climax. Starting upright as toprock (echoing James Brown's \"Get on the Good Foot\"), Breaking absorbed martial arts, gymnastics, and Capoeira as it dropped to the floor. The 1984 film Breakin' took it global—and stuck it with the media nickname \"breakdance.\""
+    summary: "When DJ Kool Herc looped the hottest drum breaks on two turntables, b-boys and b-girls exploded into the stretched climax. Starting upright as toprock (influenced by James Brown's \"Get on the Good Foot\"), Breaking drew on gymnastics and martial arts as it dropped to the floor (its circular floorwork is also often compared alongside Brazilian Capoeira). The 1984 film Breakin' took it global—and popularized the media nickname \"breakdance.\""
     deepDive: "A complete Breaking round weaves four foundational elements: Toprock (standing rhythmic dialogue), Downrock/Footwork (floor-level patterns), Power Moves (centrifugal spins and aerial tricks), and Freezes (sculpted stops). Many early Bronx breakers came from Puerto Rican families, naturally infusing Salsa cross-steps into Toprock."
     controversy: "The community strongly prefers Breaking, B-boying, or B-girling, arguing that the media-coined term \"breakdance\" strips away its Bronx block-party and hip-hop cultural roots."
     city: "Bronx, NYC"
@@ -564,7 +564,7 @@ styles:
     title: "Disco Dance Floor"
     subtitle: "1973–79 · The Loft / Paradise Garage"
     yearLabel: "1973–79"
-    summary: "1970s New York DJ parties—David Mancuso's The Loft and Larry Levan's Paradise Garage—freed dancing from fixed partners into shared solo improvisation. Dancers surrendered to the DJ's seamless mix, launching the blueprint for every solo club dance that followed."
+    summary: "1970s New York DJ parties—David Mancuso's The Loft and Larry Levan's Paradise Garage—freed dancing from fixed partners into shared solo improvisation. Dancers surrendered to the DJ's all-night musical flow, laying a foundational blueprint for modern solo club dancing."
     deepDive: "The disco floor sparked a social revolution: Black, Latino, queer, and Italian-American New Yorkers packed one wooden floor where the DJ replaced the band as emotional conductor. That partner-free, music-first sanctuary birthed House Dance and modern club culture."
     city: "Manhattan, NYC"
     country: "USA"
@@ -575,7 +575,7 @@ styles:
     title: "House Dance"
     subtitle: "1980s–90s · New York Club Scene"
     yearLabel: "1980s–90s"
-    summary: "Forged where Chicago's Jack collided with New York club temples (Paradise Garage, Sound Factory, Shelter), House Dance was codified by Brian \"Footwork\" Green, Ejoe Wilson, Caleaf Sellers, and peers into three pillars: jacking, footwork, and lofting—drawing freely from hip-hop, tap, jazz, Salsa, African dance, and Capoeira."
+    summary: "Forged where Chicago's Jack collided with New York club temples (Paradise Garage, Sound Factory, Shelter), House Dance was codified by Brian \"Footwork\" Green, Ejoe Wilson, Caleaf Sellers, and peers into three pillars: jacking, footwork, and lofting—drawing freely from hip-hop, tap, jazz, Salsa, and African grooves (while its floorwork lofting is often compared mechanically with Capoeira)."
     deepDive: "Unlike hip-hop's heavy downward drop, House floats on a continuous fluid torso wave (the jack) and nimble, gliding cross-steps (pas de bourrée, loose legs, cross step). Salsa dancers instantly recognize the syncopation and turns threaded into House footwork."
     city: "Manhattan, NYC"
     country: "USA"
@@ -642,10 +642,11 @@ styles:
     title: "Waacking Revival"
     subtitle: "2000s–2010s · Global Classes & Battles"
     yearLabel: "2000s–2010s"
-    summary: "Brian \"Footwork\" Green relaunched classes in New York and rallied the surviving pioneers back into the spotlight, while artists like Kumari Suraj and Princess Lockerooo carried Waacking onto TV and major battles (So You Think You Can Dance, Juste Debout). Today it stands as a global battle staple sharing queer club roots with Vogue."
-    deepDive: "The revival reconnected 1970s originators with young women and queer dancers across Asia and Europe, expanding the style's speed, musicality, and theatrical range for modern battle stages."
+    summary: "In the 2000s, Brian \"Footwork\" Green relaunched classes in New York and rallied surviving California pioneers back into teaching, while artists like Kumari Suraj and Princess Lockerooo carried Waacking across New York, Los Angeles, TV, and major battles (So You Think You Can Dance, Juste Debout). Today it stands as a global battle staple sharing queer club roots with Vogue."
+    deepDive: "The revival reconnected 1970s originators with young women and queer dancers across New York, Asia, and Europe, expanding the style's speed, musicality, and theatrical range for modern battle stages."
     city: "Los Angeles, CA"
     country: "USA"
+    venue: "Los Angeles / New York Revival"
     videoCaption: "Top international competitors battling at Summer Dance Forever during the global Waacking revival."
 
   oakboog:
@@ -684,7 +685,7 @@ styles:
     title: "Electric Boogaloos"
     subtitle: "1977–78 · From Lockers to Global System"
     yearLabel: "1977–78"
-    summary: "In 1977, Boogaloo Sam teamed up with Nate \"Slide\" Johnson and Joe \"Slim\" Thomas as the Electric Boogaloo Lockers, dropping \"Lockers\" the next year to become the Electric Boogaloos. Spreading through Soul Train, tours, and film in the '80s—and championing the term \"funk styles\" in the '90s to stand apart from breakdance—they remain the source behind nearly every Popping lesson taught today."
+    summary: "In 1977, Boogaloo Sam teamed up with Nate \"Slide\" Johnson and Joe \"Slim\" Thomas as the Electric Boogaloo Lockers, dropping \"Lockers\" the next year to become the Electric Boogaloos. Spreading through Soul Train, tours, and film in the '80s—and championing the term \"funk styles\" in the '90s to stand apart from breakdance—they remain a central lineage behind mainstream Popping pedagogy today."
     deepDive: "They unified scattered West Coast grooves—boogaloo, robot, pop, and tick—into a clear, teachable lineage, etching these kinetic illusions into global pop memory through collaborations with icons like Michael Jackson."
     city: "Fresno, CA"
     country: "USA"
@@ -734,7 +735,7 @@ edges:
   e-reggae-dhall:
     note: "Post-Sleng Teng digital drum machines propelled Jamaican Dancehall into an era of named, attributed steps."
   e-dhall-azonto:
-    note: "Ghana's Azonto echoed the Caribbean–West African playbook of naming everyday moves for rapid community spread."
+    note: "Cross-regional comparison: Ghana's Azonto and Jamaican Dancehall both showcase the playbook of naming everyday moves for rapid community spread."
   e-azonto-afrobeats:
     note: "Azonto's viral challenge model became the launch template for 2010s global Afrobeats."
   e-oakboog-popping:
@@ -748,7 +749,7 @@ edges:
   e-locking-waacking:
     note: "Both grew up in early-1970s LA TV and club scenes, sharing overlapping pioneers such as Shabba-Doo and Jeffrey Daniel."
   e-waacking-houseny:
-    note: "Waacking's expressive arm whips and disco musicality flowed into early New York underground House clubs."
+    note: "Club movement comparison: Waacking's expressive arm whips and disco musicality are frequently compared alongside early New York underground House club culture."
   e-clowning-krump:
     note: "Tight Eyez and Big Mijo broke from Tommy the Clown's Clowning to create the fiercer, rawer Krump."
   e-disco-jack:
@@ -760,7 +761,7 @@ edges:
   e-disco-houseny:
     note: "The continuous-mix solo dance floor of Paradise Garage and The Loft transitioned seamlessly into New York House."
   e-bounce-jookin:
-    note: "New Orleans bounce and buck-jump stomps fed into 1980s–'90s Memphis Gangsta Walk and Jookin."
+    note: "Southern regional comparison: New Orleans Bounce and Memphis Gangsta Walk / Jookin both grew out of local Southern community party scenes, often juxtaposed for their grounded drive and footwork syncopation."
   e-hipparty-litefeet:
     note: "Harlem youth remixed classic social party dances into the upbeat, improvisational subway Showtime culture of Litefeet."
   e-kpop-million:
@@ -768,13 +769,13 @@ edges:
   e-udc-million:
     note: "Germany's Urban Dance Camp HD class-video format inspired Asia's studio choreography video boom."
   e-udc-term:
-    note: "After UDC went viral, global reflection on the misreading of \"Urban\" ultimately fueled the term's retirement."
+    note: "Major platforms like Urban Dance Camp popularized the \"Urban\" label worldwide, also catalyzing later debates and rebranding around terminology."
   e-orishas-cuban-rumba:
     note: "Among multiple African and Spanish influences, 19th-century Lucumí / Yoruba transatlantic migration carried Orisha chants, percussion, and torso waves that formed a vital African-derived strand of Cuban Rumba."
   e-orishas-cuban-son:
     note: "West African Yoruba batá drumming and Afro-Cuban polyrhythm joined Spanish guitar, song traditions, and Oriente local music in nourishing Cuban Son."
   e-cuban-rumba-cuban-son:
-    note: "Sharing the Afro-Cuban working-class communities of Matanzas and Havana, both cross-pollinated groove and percussion."
+    note: "Originating in eastern Oriente, Son traveled to Havana and intersected with Matanzas and Havana's Afro-Cuban working-class Rumba communities, cross-pollinating groove and percussion."
   e-cuban-rumba-salsa:
     note: "Guaguancó's ribcage waves, shoulder rolls, and playful vacunao anchor modern Salsa body movement and shines."
   e-cuban-son-mambo:
@@ -796,7 +797,7 @@ edges:
   e-capoeira-houseny:
     note: "Comparative movement parallel: House lofting's hand supports, dives, and sweeping floor arcs share vivid biomechanical parallels with Capoeira."
   e-reggae-breaking:
-    note: "DJ Kool Herc transplanted Jamaica's heavy-bass sound system block-party blueprint straight into the Bronx birthplace of Breaking."
+    note: "DJ Kool Herc transplanted 1960s–'70s Jamaican sound-system block-party practices into the Bronx, helping nurture Breaking's early floor."
   e-orishas-popping:
     note: "Examined through the Africanist polycentrism framework (Gottschild 1996; Thompson 1974), both traditions cultivate independent ribcage, shoulder, and spinal articulation."
   e-popping-bachata-sensual:
@@ -804,11 +805,11 @@ edges:
   e-robot-popping:
     note: "Bay Area mechanical pauses and illusions (Robotting/Strutting) were systematically folded into Popping vocabulary."
   e-cuban-rumba-intl-rumba:
-    note: "Same name, different dance: Matanzas street Rumba prizes bent knees and vacunao; Ballroom Rumba adapts codified Son/Bolero."
+    note: "Same name, different dance: Matanzas street Rumba prizes bent knees and percussion dialogue (with Guaguancó famous for the vacunao); Ballroom Rumba adapts mid-20th-century codified Son/Bolero."
   e-cuban-son-intl-rumba:
-    note: "When Britain's ISTD standardized International Rumba in the 1940s, its actual music and footwork drew from Cuban Son and Bolero."
+    note: "When Britain's ISTD standardized International Rumba in the mid-20th century, its actual music and footwork drew from Cuban Son and Bolero."
   e-lindy-intl-jive:
-    note: "Loose, low-slung Harlem Lindy Hop was reshaped by European competition floors into upright, blazing-fast International Jive."
+    note: "Loose, low-slung Harlem Lindy Hop / Jitterbug traveled to Europe and was standardized on competition floors into upright, high-speed International Jive."
   e-chachacha-intl-chacha:
     note: "Relaxed, cheeky Cuban social Cha-cha-chá stands in sharp contrast to the straight-legged, razor-sharp ISTD competitive version."
   e-latboog-oakboog:
@@ -820,27 +821,27 @@ edges:
   e-houseny-commercial:
     note: "House's nimble cross-steps and fluid torso groove bridge high-speed transitions in commercial routines."
   e-commercial-kpop:
-    note: "Korean entertainment agencies recruited LA commercial choreographers, turning LA Style into hyper-synchronized idol stages."
+    note: "Korean entertainment agencies recruited LA commercial choreographers and localized Western commercial idioms into hyper-synchronized idol stages."
   e-jazzfunk-kpop:
     note: "Jazz Funk's camera-facing expression, sharp lines, and close-up freezes saturate K-pop fancam choreography."
   e-jack-rave:
     note: "Chicago House jumped the Atlantic, erupting in Britain's 1988 Second Summer of Love as massive outdoor raves."
   e-lindy-jit:
-    note: "Detroit teens sped up Jitterbug and Lindy and ditched the partner hold, creating techno-fueled Detroit Jit."
+    note: "Cross-era footwork comparison: Detroit oral histories often link local Jitterbug / Swing social-dance traditions with high-speed Detroit Jit footwork."
   e-waacking-waackrev:
     note: "After the devastating 1980s–'90s HIV/AIDS crisis, a new generation reconnected with surviving pioneers in the 2000s to revive Waacking globally."
   e-popping-turf:
     note: "Oakland Turfing inherited local Boogaloo and Popping glides, joint illusions, and body control."
   e-locking-turf:
-    note: "Turfing absorbed Locking's theatrical storytelling pauses and sharp hand freezes."
+    note: "Cross-style comparison: Oakland Turfing's storytelling pauses and sharp hand freezes are often compared alongside West Coast Locking vocabulary."
   e-dhall-krump:
-    note: "Jamaican Dancehall's chest-shoulder punch and heavy-bass presence fed into South Central LA Krump's physical intensity."
+    note: "Cross-style comparison: Jamaican Dancehall and South Central LA Krump are often juxtaposed for their explosive chest-shoulder power and intense physical presence."
   e-dhall-jookin:
-    note: "Dancehall video grooves and hip bounce likewise filtered into Southern community dances and Jookin."
+    note: "Cross-style comparison: Dancehall and Memphis Jookin are often viewed side by side for their community party grooves and syncopated footwork."
   e-hipparty-flexing:
     note: "Brooklyn neighborhood parties and TV dance scenes nurtured the leap from social steps into contortion-based Flexing."
   e-disco-ballroom:
-    note: "1970s New York disco floors and Harlem Ballroom shared the same liberated, partner-free queer club ecosystem."
+    note: "In 1970s New York, disco club spaces intersected deeply with the older Harlem Ballroom community through shared music and nightlife."
   e-breaking-hipparty:
     note: "At early Bronx block parties, the same youth battled Breaking in the cypher and danced collective party grooves side by side."
   e-yoruba-roots-orishas:
@@ -971,19 +972,19 @@ pioneers:
     era: "1964–2021"
     city: "Manhattan, NYC"
     role: "Co-founder of Fania Records · Bandleader of the Fania All-Stars"
-    bio: "Dominican-born flutist and producer Johnny Pacheco co-founded Fania Records in New York in 1964 and popularized the catchy label \"Salsa\" (sauce) to unite Cuban Son, Mambo, Puerto Rican rhythms, and New York soul. Leading the Fania All-Stars, he propelled that sound and partner dance into a global phenomenon."
-    signatureNote: "The quiet mastermind who rallied New York's Latino music community into a worldwide cultural movement."
+    bio: "Dominican-born flutist and producer Johnny Pacheco co-founded Fania Records in New York in 1964 and directed the Fania All-Stars, working alongside art director Izzy Sanabria and the Fania team to champion \"Salsa\" as an international banner uniting Cuban Son, Mambo, Puerto Rican rhythms, and New York soul."
+    signatureNote: "The musical mastermind who rallied New York's Latino music community into a worldwide cultural movement."
   joe-cuba:
     era: "1960s–2009"
     city: "Spanish Harlem, NYC"
     role: "Godfather of Latin Boogaloo · Leader of the Joe Cuba Sextet"
-    bio: "Known as the \"Father of Latin Boogaloo,\" Joe Cuba led his sextet in Spanish Harlem to collide Mambo percussion, R&B groove, and bilingual English chants. Their smash 1966 single \"Bang Bang\" defined the Latin Boogaloo era, launching second-generation Nuyorican street-party energy onto pop charts nationwide."
+    bio: "Known as the \"Father of Latin Boogaloo,\" Joe Cuba led his sextet in Spanish Harlem to collide Mambo percussion, R&B groove, and English party chants interwoven with Spanish vocals. Their smash 1966 single \"Bang Bang\" defined the Latin Boogaloo era, launching second-generation Nuyorican street-party energy onto pop charts nationwide."
     signatureNote: "\"Bang Bang\" sold over a million copies, becoming synonymous with New York's 1966 Latin Boogaloo explosion."
   korke-judith:
     era: "2008–Present"
     city: "Cádiz, Spain"
     role: "Co-creators of Bachata Sensual"
-    bio: "In Cádiz, Spain, partners Korke Escalona and Judith Cordero kept Dominican Bachata's eight-count, four-step skeleton while systematically layering in body waves, head rolls, and ribcage isolations. Their ultra-clear mechanical leading pedagogy propelled Bachata Sensual onto Latin social floors and congresses worldwide within a decade."
+    bio: "In Cádiz, Spain, partners Korke Escalona and Judith Cordero kept Dominican Bachata's eight-count rhythmic skeleton while systematically layering in body waves, head rolls, and ribcage isolations. Their ultra-clear mechanical leading pedagogy propelled Bachata Sensual onto Latin social floors and congresses worldwide within a decade."
     signatureNote: "Blended contemporary, jazz/lyrical, ballet, and rhythmic gymnastics isolations into the breath and physical tension of partner leading."
   pierre-lavelle:
     era: "1940s–1950s"
@@ -1002,13 +1003,13 @@ pioneers:
     city: "Salvador, Bahia, Brazil"
     role: "Founder of Modern Capoeira Regional"
     bio: "In Salvador, Bahia, Manoel dos Reis Machado (Mestre Bimba) organized Afro-Brazilian Capoeira into a formal training method, weaving in martial strikes to create faster, sharper Capoeira Regional. Opening Brazil's first officially licensed Capoeira academy in the 1930s, he lifted a once-banned tradition into daylight and out to the world."
-    signatureNote: "Carried Capoeira from banned street circles into academies and global rodas—indirectly inspiring Breaking floorwork."
+    signatureNote: "Carried Capoeira from banned street circles into academies and global rodas—its low-center circle aesthetics are often compared alongside Breaking floorwork."
   lia-kim:
     era: "2014–Present"
     city: "Seoul, South Korea"
     role: "Co-founder of 1MILLION · Face of Modern Choreography Visualization"
     bio: "Starting out as a Popping and Locking battler, Lia Kim co-founded Seoul's powerhouse 1MILLION Dance Studio and crafted iconic chorus hooks for K-pop giants like TWICE and Sunmi. Her crisp high-angle long takes transformed \"learning a dance from a video\" into an everyday ritual of the short-form era."
-    signatureNote: "Guided 1MILLION past 20 million subscribers, cementing Seoul as the biggest commercial choreography exporter outside LA."
+    signatureNote: "Guided 1MILLION past 20 million subscribers, helping establish Seoul as one of Asia's most influential commercial choreography exporters."
   izzy-sanabria:
     era: "1960s–2000s"
     city: "Manhattan / Bronx, NYC"
@@ -1019,7 +1020,7 @@ pioneers:
     era: "1970s–Present"
     city: "Manhattan / Bronx, NYC"
     role: "\"The Mambo King\" · Codifier of New York Salsa On2"
-    bio: "Born in Spanish Harlem to Puerto Rican parents, Eddie Torres absorbed the daring elegance of Palladium-era Mambo dancers and distilled it into a clear, systematic On2 teaching curriculum. Through his classes, performance troupe, and global workshops, he transformed informal social-floor instincts into the international standard for New York Salsa timing, spinning mechanics, and solo shines."
+    bio: "Widely known as \"The Mambo King,\" Eddie Torres absorbed the daring elegance of Palladium-era Mambo dancers and Cuban Son timing, distilling them into a clear, systematic On2 teaching curriculum. Through his classes, performance troupe, and global workshops, he transformed informal social-floor instincts into an international standard for New York Salsa timing, spinning mechanics, and solo shines."
     signatureNote: "His \"Eddie Torres Technique\" established On2 breaking on beat two as a cornerstone of modern Salsa worldwide."
   celia-cruz:
     era: "1950s–2003"
@@ -1031,13 +1032,13 @@ pioneers:
     era: "1930s–1960s"
     city: "New York / Chicago"
     role: "King of Swing · Savoy Integration & Latin-Jazz Bridge"
-    bio: "Clarinetist and bandleader Benny Goodman powered the Swing Era's biggest hits while making landmark decisions to integrate his quartet and spotlight Black musicians alongside white players. He regularly traded fire with Chick Webb's band at Harlem's Savoy Ballroom and later bridged swing with Afro-Cuban rhythm through Chico O'Farrill's daring 1949 bebop-Latin chart \"Undercurrent Blues.\""
+    bio: "Clarinetist and bandleader Benny Goodman powered the Swing Era's biggest hits while making landmark decisions to integrate his quartet and spotlight Black musicians alongside white players. His orchestra shared bills with Black swing bands at Harlem's Savoy Ballroom—helping propel Lindy Hop nationwide—and later bridged swing with Afro-Cuban rhythm through Chico O'Farrill's 1949 bebop-Latin chart \"Undercurrent Blues.\""
     signatureNote: "His 1949 collaboration with Chico O'Farrill on \"Undercurrent Blues\" stands as a key bridge connecting Savoy swing, bebop, and emerging Mambo."
   machito-bauza:
     era: "1940s–1980s"
     city: "Havana / Harlem, NYC"
     role: "Pioneers of Afro-Cuban Jazz · The Savoy-to-Mambo Bridge"
-    bio: "Singer-bandleader Frank \"Machito\" Grillo and musical director Mario Bauzá formed Machito & His Afro-Cubans in 1940, uniting Havana's driving polyrhythms with Harlem big-band jazz harmonies. Honed during nights at the Savoy Ballroom, their landmark \"Tanga\" (1943) ignited Cubop and Afro-Cuban jazz—laying the direct musical foundation for Palladium Mambo and New York Salsa."
+    bio: "Trumpeter and arranger Mario Bauzá played in Chick Webb's Savoy Ballroom swing orchestra during the 1930s before teaming up with singer-bandleader Frank \"Machito\" Grillo in 1940 to form Machito & His Afro-Cubans. Uniting Cuban Son percussion with big-band jazz brass and harmonies, they ignited Afro-Cuban jazz and laid the musical blueprint for Palladium Mambo and New York Salsa."
     signatureNote: "Built the vital bridge linking Harlem's Savoy Swing era to the explosive Afro-Cuban big bands of the Palladium."
   james-brown:
     era: "1950s–2006"
@@ -1055,7 +1056,7 @@ pioneers:
     era: "1970–2016"
     city: "Manhattan, NYC"
     role: "Founder of The Loft · Pioneer of Communal DJ Culture"
-    bio: "In 1970, David Mancuso began hosting invite-only, audiophile parties inside his Manhattan home, The Loft, eliminating cover charges, alcohol, and rigid partner norms in favor of crystal-clear Klipsch speakers and soulful, eclectic records played start-to-finish. His sanctuary directly shaped Larry Levan, Frankie Knuckles, and the spiritual blueprint for Paradise Garage, Disco, and House culture."
+    bio: "In 1970, David Mancuso began hosting invite-only, audiophile parties inside his Manhattan loft, eschewing commercial nightclub barriers and rigid partner norms in favor of high-fidelity sound and soulful, eclectic records played start-to-finish. His sanctuary directly shaped Larry Levan, Frankie Knuckles, and the spiritual blueprint for Paradise Garage, Disco, and House culture."
     signatureNote: "Pioneered the modern club sound system and inclusive dance-floor ethos celebrated in Tim Lawrence's Love Saves the Day."
   ejoe-wilson:
     era: "1980s–Present"

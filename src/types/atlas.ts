@@ -19,7 +19,8 @@ export type GroovePresetId =
   | "hiphop-boombap"
   | "house-4floor"
   | "rumba-guaguanco"
-  | "swing-lindy";
+  | "swing-lindy"
+  | "bachata-martillo";
 
 export interface MusicBar {
   id: string;

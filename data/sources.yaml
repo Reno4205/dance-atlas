@@ -6,7 +6,7 @@
   publisher: "Human Kinetics"
   isbn: "978-1492544456"
   url: "https://us.humankinetics.com/products/beginning-hip-hop-dance-with-web-resource"
-  note: "用户指定的权威入门教材，系统涵盖 Hip-Hop 基础律动、社交舞步、Breaking/Popping/Locking 历史脉络与音乐性训练。"
+  note: "权威入门教材，系统涵盖 Hip-Hop 基础律动、社交舞步、Breaking/Popping/Locking 历史脉络与音乐性训练。"
 
 - id: gottschild-africanist
   title: "Digging the Africanist Presence in American Performance: Dance and Other Contexts"
@@ -72,7 +72,7 @@
   year: 2003
   kind: "book"
   publisher: "Duke University Press"
-  note: "详述 The Loft、Paradise Garage 与 1970 年代纽约 Disco 及俱乐部 DJ 文化如何重塑舞池社交结构。"
+  note: "详述 The Loft、Paradise Garage 与 1970 年代纽约 Disco 及俱乐部 DJ 文化如何改变舞池社交结构。"
 
 - id: check-your-body
   title: "Check Your Body at the Door"
@@ -100,7 +100,7 @@
   author: "Vogue Magazine"
   year: 2023
   kind: "oral-history"
-  note: "汇总 Ballroom 社群资深成员对 Old Way、New Way、Vogue Fem 与主流化争议的口述回忆。"
+  note: "专题口述汇编入口，整理 Ballroom 社群资深成员对 Old Way、New Way、Vogue Fem 与主流化争议的回忆。"
 
 - id: cuba-and-its-music
   title: "Cuba and Its Music: From the First Drums to the Mambo"
@@ -109,7 +109,7 @@
   kind: "book"
   publisher: "Chicago Review Press"
   isbn: "978-1556525162"
-  note: "梳理西非约鲁巴（Ilé-Ifẹ̀ / Ọ̀yọ́）Orishas 与 Batá 圣鼓传统及其在 19 世纪随 Lucumí 族群传入古巴、进而演化出 Rumba、Son 与 Mambo 的跨大西洋音乐史专著。"
+  note: "跨大西洋音乐史专著，梳理西非约鲁巴（Ilé-Ifẹ̀ / Ọ̀yọ́）Orishas 与 Batá 圣鼓传统，以及古巴 Rumba、Son 与 Mambo 等多元传统交汇的演变脉络。"
 
 - id: rumba-cuba-daniel
   title: "Rumba: Dance and Social Change in Contemporary Cuba"
@@ -147,7 +147,7 @@
   author: "Electric Boogaloos"
   year: 2020
   kind: "oral-history"
-  note: "Boogaloo Sam 与 Electric Boogaloos 官方整理的一手历史访谈，说明 Popping、Boogaloo 与 funk styles 的命名与演变。"
+  note: "团体官方参考档案入口，汇总 Boogaloo Sam 与 Electric Boogaloos 关于 Popping、Boogaloo 与 funk styles 命名和演变的一手访谈。"
 
 - id: red-bull-dance
   title: "Red Bull Dance Archives & Pioneer Interviews"
@@ -155,7 +155,7 @@
   year: 2022
   kind: "oral-history"
   url: "https://www.redbull.com/int-en/dance"
-  note: "收录全球街舞先驱与当代 battle 舞者的口述访谈、风格档案与赛事记录。"
+  note: "综合媒体档案入口，收录全球街舞先驱与当代 battle 舞者的口述访谈、风格档案与赛事记录。"
 
 - id: kqed-cities
   title: "If Cities Could Dance"
@@ -163,7 +163,7 @@
   year: 2019
   kind: "documentary"
   url: "https://www.kqed.org/arts/programs/if-cities-could-dance"
-  note: "聚焦美国各城市本土舞种（Turfing、Detroit Jit、Memphis Jookin、Chicago Footwork、New Orleans Bounce 等）的短纪录片系列。"
+  note: "短纪录片系列入口，聚焦美国各城市本土舞种（Turfing、Detroit Jit、Memphis Jookin、Chicago Footwork、New Orleans Bounce 等）。"
 
 - id: ballroom-istd
   title: "Technique of Latin Dancing & ISTD International Latin Syllabus"
@@ -233,4 +233,4 @@
   author: "Korke Escalona & Judith Cordero"
   year: 2018
   kind: "oral-history"
-  note: "Korke 与 Judith 关于 Bachata Sensual 教学体系、融合现代舞/爵士孤立控制与芭蕾及艺术体操训练背景的公开访谈与方法论。"
+  note: "官方教学体系与公开访谈入口，记录 Korke 与 Judith 关于 Bachata Sensual 融合当代舞/爵士隔离控制及芭蕾、艺术体操训练背景的说明。"

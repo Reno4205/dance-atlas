@@ -7,7 +7,7 @@
   bpmRange: [95, 185]
   rhythmSignature: "4/4 · Shuffle / Swing"
   groovePreset: "swing-lindy"
-  description: "爵士与摇摆舞厅的音乐底盘，反拍切分与摇摆律动催生了 Lindy Hop、早期踢踏与战后 R&B 派对舞。"
+  description: "爵士与摇摆舞厅的音乐底盘，反拍切分与摇摆律动催生了 Lindy Hop、摇摆时代踢踏与战后 R&B 派对舞。"
 
 - id: funk
   track: 0
@@ -18,11 +18,11 @@
   bpmRange: [95, 120]
   rhythmSignature: "4/4 · On the One"
   groovePreset: "funk-one"
-  description: "James Brown 把重音钉死在第一拍（The One），极强的切分低音线直接孕育了 Locking、Popping 与西海岸 Funk styles。"
+  description: "James Brown 突出第一拍（The One）重音，强烈的切分低音线深深影响了 Locking、Popping 与西海岸 Funk styles。"
 
 - id: kpop-music
   track: 0
-  from: 1993
+  from: 1992
   to: 2026
   title: "K-pop"
   color: "#5FAFE0"
@@ -116,7 +116,6 @@
   color: "#63C08A"
   bpmRange: [70, 110]
   rhythmSignature: "4/4 · One Drop / Dem Bow"
-  groovePreset: "hiphop-boombap"
   description: "牙买加 sound system 的低音文化与数字节奏（Sleng Teng 之后），直接塑造了以舞步命名的 Dancehall 社群。"
 
 - id: afrobeats-music
@@ -127,8 +126,7 @@
   color: "#63C08A"
   bpmRange: [95, 120]
   rhythmSignature: "4/4 · Varied Syncopated Pop (e.g. Tresillo)"
-  groovePreset: "salsa-clave"
-  description: "2010 年代起席卷全球的尼日利亚与加纳流行舞曲伞形标签（区别于 1970 年代 Fela Kuti 的 Afrobeat），涵盖多种节奏型，内置音频仅展示其中一类代表性 Tresillo 切分律动。"
+  description: "2010 年代起席卷全球的尼日利亚与加纳流行舞曲伞形标签（区别于 1970 年代 Fela Kuti 的 Afrobeat），融合多样化的西非切分节奏与流行制作。"
 
 - id: gospel
   track: 6
@@ -170,6 +168,6 @@
   title: "Bachata"
   color: "#D99F4A"
   bpmRange: [115, 145]
-  rhythmSignature: "4/4 · Requinto & Bongó Syncopation"
-  groovePreset: "salsa-clave"
+  rhythmSignature: "4/4 · Requinto & Bongó Martillo"
+  groovePreset: "bachata-martillo"
   description: "源自多米尼加共和国市井吉他歌谣，经过 1990 年代电吉他化与 2000 年代欧洲流行混音，衍生出 Bachata Sensual 的身体波浪空间。"

@@ -100,10 +100,12 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
       : 0;
 
   const setStopIndex = (idx: number) => {
-    onChangeStopIndex(
-      activeTrail.id,
-      Math.max(0, Math.min(activeTrail.stops.length - 1, idx)),
-    );
+    const nextIdx = Math.max(0, Math.min(activeTrail.stops.length - 1, idx));
+    const nextStop = activeTrail.stops[nextIdx];
+    if (groovePlayer.isPlaying && groovePlayer.activePreset !== nextStop?.groovePreset) {
+      groovePlayer.stop();
+    }
+    onChangeStopIndex(activeTrail.id, nextIdx);
   };
 
   const challengeKey = `${activeTrail.id}:${currentStopIdx}`;
@@ -168,6 +170,9 @@ export const TrailGuideView: React.FC<TrailGuideViewProps> = ({
               key={trail.id}
               type="button"
               onClick={() => {
+                if (trail.id !== activeTrail.id && groovePlayer.isPlaying) {
+                  groovePlayer.stop();
+                }
                 onChangeTrailId(trail.id);
                 setJustStampedCode(null);
               }}

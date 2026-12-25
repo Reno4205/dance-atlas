@@ -7,16 +7,16 @@
 
 - id: broadway
   order: 1
-  cn: "百老汇 · 剧场爵士"
-  en: "BROADWAY · THEATRICAL JAZZ"
-  region: "纽约 · 百老汇"
+  cn: "剧场爵士与商业编舞 · 百老汇 / 洛杉矶"
+  en: "THEATRICAL JAZZ & COMMERCIAL · BROADWAY / LA"
+  region: "纽约百老汇 / 洛杉矶"
   description: "民间与黑人社交动律被系统剧场化、电视化与商业编舞化的舞台通道。"
 
 - id: bronx
   order: 2
-  cn: "布朗克斯 · 街头嘻哈"
-  en: "BRONX & HARLEM · STREET"
-  region: "纽约 · 布朗克斯 / 布鲁克林"
+  cn: "纽约街头 · 布朗克斯 / 哈莱姆 / 布鲁克林"
+  en: "NYC STREET · BRONX / HARLEM / BROOKLYN"
+  region: "纽约 · 布朗克斯 / 哈莱姆 / 布鲁克林"
   description: "从 DJ Kool Herc 街区派对到地铁 Showtime 的纽约街头嘻哈生态。"
 
 - id: nyc-club
@@ -35,8 +35,8 @@
 
 - id: bay-area
   order: 5
-  cn: "湾区 · 奥克兰 / 弗雷斯诺"
-  en: "BAY AREA · OAKLAND / FRESNO"
+  cn: "加州湾区与中央谷地 · 奥克兰 / 弗雷斯诺"
+  en: "BAY AREA & CENTRAL VALLEY · OAKLAND / FRESNO"
   region: "加州 · 湾区与中央谷地"
   description: "Oakland Boogaloo、Robotting、Popping、Electric Boogaloos 与 Turfing 的摇篮。"
 
@@ -56,8 +56,8 @@
 
 - id: south
   order: 8
-  cn: "南方 · 孟菲斯 / 新奥尔良"
-  en: "THE SOUTH · MEMPHIS / NEW ORLEANS"
+  cn: "美国南方 · 地方社群与舞队文化"
+  en: "THE SOUTH · LOCAL COMMUNITIES & DANCE LINES"
   region: "美国南方"
   description: "Bounce、Memphis Jookin 与 J-Setting 等极具社区叙事与身体弹性的南方风格。"
 

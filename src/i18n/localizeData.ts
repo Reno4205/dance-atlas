@@ -1,6 +1,24 @@
 import type { AtlasData } from '../types/atlas';
 import type { AtlasEnOverlay, Lang } from './types';
 
+const EN_UNPROFILED_PIONEER_MAP: Record<string, string> = {
+  '约鲁巴传统鼓手与祭祀社群': 'Yoruba traditional drummers & ceremonial communities',
+  'Yoruba / Lucumí 祭祀社群': 'Yoruba / Lucumí ceremonial communities',
+  '卡利当地舞厅社群': 'Cali social dancehall community',
+  '全球街舞与编舞社群反思': 'Global street & choreography communities',
+};
+
+function translatePhotoCreditEn(credit?: string): string | undefined {
+  if (!credit) return credit;
+  return credit
+    .replace('组合档案，图为 Machito · ', 'Group profile; portrait of Machito · ')
+    .replace('YouTube 教学视频帧', 'YouTube instructional video frame')
+    .replace('YouTube 教学/影像帧', 'YouTube instructional/archival frame')
+    .replace('YouTube 影像帧', 'YouTube video frame')
+    .replace('YouTube 档案帧', 'YouTube archival frame')
+    .replace('Wikimedia Commons 公开影像', 'Wikimedia Commons');
+}
+
 export function localizeAtlasData(
   base: AtlasData,
   en: AtlasEnOverlay,
@@ -62,6 +80,7 @@ export function localizeAtlasData(
       summary: ov.summary ?? s.summary,
       deepDive: ov.deepDive ?? s.deepDive,
       controversy: ov.controversy ?? s.controversy,
+      pioneers: s.pioneers?.map((name) => EN_UNPROFILED_PIONEER_MAP[name] ?? name),
       geo: nextGeo,
       videos: nextVideos,
     };
@@ -74,7 +93,8 @@ export function localizeAtlasData(
 
   const pioneers = base.pioneers.map((p) => {
     const ov = en.pioneers?.[p.id];
-    if (!ov) return p;
+    const fallbackCredit = translatePhotoCreditEn(p.photoCredit);
+    if (!ov) return fallbackCredit !== p.photoCredit ? { ...p, photoCredit: fallbackCredit } : p;
     return {
       ...p,
       role: ov.role ?? p.role,
@@ -82,7 +102,7 @@ export function localizeAtlasData(
       city: ov.city ?? p.city,
       bio: ov.bio ?? p.bio,
       signatureNote: ov.signatureNote ?? p.signatureNote,
-      photoCredit: ov.photoCredit ?? p.photoCredit,
+      photoCredit: ov.photoCredit ?? fallbackCredit,
     };
   });
 

@@ -45,6 +45,36 @@ const AboutModal = React.lazy(() =>
 type ViewTab = 'globe' | 'moves' | 'trails' | 'atlas';
 
 const STORAGE_KEY = 'dance-atlas-stamps-v1';
+const STORAGE_DATES_KEY = 'dance-atlas-stamp-dates-v1';
+
+function readStoredStamps(): { codes: string[]; dates: Record<string, string> } {
+  try {
+    const rawCodes = window.localStorage.getItem(STORAGE_KEY);
+    const parsedCodes = rawCodes ? JSON.parse(rawCodes) : [];
+    const codes = Array.isArray(parsedCodes)
+      ? parsedCodes.filter((c): c is string => typeof c === 'string')
+      : [];
+    const rawDates = window.localStorage.getItem(STORAGE_DATES_KEY);
+    const parsedDates = rawDates ? JSON.parse(rawDates) : {};
+    const dates: Record<string, string> =
+      parsedDates && typeof parsedDates === 'object' && !Array.isArray(parsedDates)
+        ? Object.fromEntries(
+            Object.entries(parsedDates).filter(
+              (entry): entry is [string, string] =>
+                typeof entry[0] === 'string' && typeof entry[1] === 'string',
+            ),
+          )
+        : {};
+    return { codes: Array.from(new Set(codes)), dates };
+  } catch {
+    return { codes: [], dates: {} };
+  }
+}
+
+function formatTodayDotDate(): string {
+  const d = new Date();
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+}
 const baseAtlasData = rawAtlasData as unknown as AtlasData;
 
 let cachedEnOverlay: AtlasEnOverlay | null = null;
@@ -196,16 +226,12 @@ function AppContent() {
   const didSyncInitialUrlRef = useRef(false);
   const lastSyncedHashRef = useRef<string>('');
 
-  const [collectedStampCodes, setCollectedStampCodes] = useState<string[]>(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (!saved) return [];
-      const parsed = JSON.parse(saved);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  });
+  const [collectedStampCodes, setCollectedStampCodes] = useState<string[]>(
+    () => readStoredStamps().codes,
+  );
+  const [stampDates, setStampDates] = useState<Record<string, string>>(
+    () => readStoredStamps().dates,
+  );
 
   const groovePlayer = useGroovePlayer();
 
@@ -215,13 +241,17 @@ function AppContent() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  // Cross-tab synchronization so two tabs never overwrite each other's collected stamps
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(collectedStampCodes));
-    } catch {
-      // ignore storage errors in private mode
-    }
-  }, [collectedStampCodes]);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== STORAGE_KEY && e.key !== STORAGE_DATES_KEY) return;
+      const latest = readStoredStamps();
+      setCollectedStampCodes((prev) => Array.from(new Set([...prev, ...latest.codes])));
+      setStampDates((prev) => ({ ...latest.dates, ...prev }));
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -289,9 +319,20 @@ function AppContent() {
   }, []);
 
   const handleCollectStamp = useCallback((stampCode: string) => {
-    setCollectedStampCodes((prev) =>
-      prev.includes(stampCode) ? prev : [...prev, stampCode],
-    );
+    const latest = readStoredStamps();
+    const mergedCodes = Array.from(new Set([...latest.codes, stampCode]));
+    const mergedDates: Record<string, string> = {
+      ...latest.dates,
+      ...(latest.dates[stampCode] ? {} : { [stampCode]: formatTodayDotDate() }),
+    };
+    setCollectedStampCodes((prev) => Array.from(new Set([...prev, ...mergedCodes])));
+    setStampDates((prev) => ({ ...prev, ...mergedDates }));
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedCodes));
+      window.localStorage.setItem(STORAGE_DATES_KEY, JSON.stringify(mergedDates));
+    } catch {
+      // ignore storage errors in private mode
+    }
   }, []);
 
   const handleViewInAtlas = useCallback((styleIds: string[]) => {
@@ -630,7 +671,11 @@ function AppContent() {
             <span className="font-medium text-[#F4F1EA]">
               {isEn ? activePresetMeta.enName : activePresetMeta.name}
             </span>
-            <span className="ml-1.5 text-[#8D96AA]">{groovePlayer.bpm} BPM</span>
+            <span className="ml-1.5 text-[#8D96AA]">
+              {activePresetMeta.displayBpmMultiplier === 2
+                ? `${groovePlayer.bpm * 2} BPM (${groovePlayer.bpm}×2)`
+                : `${groovePlayer.bpm} BPM`}
+            </span>
           </div>
           <button
             type="button"
@@ -651,6 +696,7 @@ function AppContent() {
           onClose={handleClosePassport}
           data={atlasData}
           collectedStampCodes={collectedStampCodes}
+          stampDates={stampDates}
         />
       </Suspense>
 

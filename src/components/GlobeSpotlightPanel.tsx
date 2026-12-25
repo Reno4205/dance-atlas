@@ -32,6 +32,7 @@ import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
 import { formatCompactYear } from '../utils/yearDisplay';
+import { isDirectionalEdge } from '../utils/edgeDirection';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import { VideoEmbed } from './VideoEmbed';
 import { SourceList } from './SourceList';
@@ -424,7 +425,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                       className="inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-100 transition-colors hover:border-amber-300/65 hover:bg-amber-500/20 cursor-pointer"
                     >
                       <User className="h-3 w-3 text-amber-300" />
-                      <span>{p.cnName || p.name}</span>
+                      <span>{isEn ? p.name : p.cnName || p.name}</span>
                     </button>
                   ))}
                   {linkedMusicBars.map((m) => (
@@ -782,18 +783,39 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                   );
                 })}
               </div>
-            ) : (
-              <div className="flex flex-wrap gap-1.5">
-                {activeStyle.pioneers?.map((name) => (
-                  <span
-                    key={name}
-                    className="rounded-full border border-amber-300/25 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-100"
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
-            )}
+            ) : null}
+            {(() => {
+              const matchedTokens = new Set(
+                matchedPioneers.flatMap((p) =>
+                  [p.name, p.cnName ?? ''].map((x) => x.trim().toLowerCase()).filter(Boolean),
+                ),
+              );
+              const unprofiled = (activeStyle.pioneers ?? []).filter((raw) => {
+                const lower = raw.trim().toLowerCase();
+                for (const tok of matchedTokens) {
+                  if (lower.includes(tok) || tok.includes(lower)) return false;
+                }
+                return true;
+              });
+              if (unprofiled.length === 0) return null;
+              return (
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  {matchedPioneers.length > 0 && (
+                    <span className="text-[10px] text-museum-muted mr-0.5">
+                      {t('sheet.additionalFigures')}
+                    </span>
+                  )}
+                  {unprofiled.map((name) => (
+                    <span
+                      key={name}
+                      className="rounded-full border border-amber-300/25 bg-amber-500/10 px-2.5 py-0.5 text-[11px] text-amber-100"
+                    >
+                      {name}
+                    </span>
+                  ))}
+                </div>
+              );
+            })()}
           </section>
         )}
 
@@ -836,7 +858,8 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                 const isActive =
                   Boolean(presetId) &&
                   groovePlayer.isPlaying &&
-                  groovePlayer.activePreset === presetId;
+                  groovePlayer.activePreset === presetId &&
+                  (groovePlayer.activeSourceId === null || groovePlayer.activeSourceId === bar.id);
                 return (
                   <div
                     key={bar.id}
@@ -861,7 +884,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                     {presetId && meta && (
                       <button
                         type="button"
-                        onClick={() => groovePlayer.toggle(presetId, meta.defaultBpm)}
+                        onClick={() => groovePlayer.toggle(presetId, meta.defaultBpm, bar.id)}
                         aria-label={
                           isActive
                             ? t('sheet.stopBeatTitle')
@@ -938,7 +961,7 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                     </div>
                     <p className="mt-1 text-xs font-medium text-museum-ink">
                       <span className="text-museum-muted font-normal mr-1">
-                        {direction === 'out' ? '→' : '←'}
+                        {isDirectionalEdge(edge) ? (direction === 'out' ? '→' : '←') : '↔'}
                       </span>
                       {other.title}{' '}
                       <span className="font-mono text-[10px] text-museum-muted">
@@ -946,8 +969,19 @@ export const GlobeSpotlightPanel: React.FC<GlobeSpotlightPanelProps> = ({
                       </span>
                     </p>
                     {edge.note && (
-                      <p className="mt-0.5 text-[11px] leading-snug text-museum-muted line-clamp-2">
+                      <p className="mt-0.5 text-[11px] leading-snug text-museum-muted">
                         {edge.note}
+                      </p>
+                    )}
+                    {edge.sourceIds && edge.sourceIds.length > 0 && (
+                      <p className="mt-1 text-[10px] text-museum-muted/75">
+                        {t('sheet.edgeSourcesPrefix')}
+                        {edge.sourceIds
+                          .map((sid) => {
+                            const src = data.sources.find((s) => s.id === sid);
+                            return src ? `${src.author} (${src.year})` : sid;
+                          })
+                          .join(' · ')}
                       </p>
                     )}
                   </button>

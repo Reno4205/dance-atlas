@@ -17,8 +17,8 @@ export const UI_STRINGS = {
   'app.passport': { zh: '舞池护照', en: 'Passport' },
   'app.passportTitle': { zh: '查看时空舞池通行证', en: 'Open Dance Atlas Passport' },
   'app.stats': {
-    zh: '{styles} 舞种 · {pioneers} 位先驱 · {edges} 跨洋脉络 · 开源数字博物馆',
-    en: '{styles} styles · {pioneers} pioneers · {edges} cross-ocean links · Open museum',
+    zh: '{styles} 个谱系节点 · {pioneers} 份先驱档案 · {edges} 条关联 · 开源数字博物馆',
+    en: '{styles} entries · {pioneers} pioneer profiles · {edges} links · Open museum',
   },
   'app.errorKicker': {
     zh: 'Dance Atlas · Display Notice',
@@ -92,12 +92,20 @@ export const UI_STRINGS = {
   'globe.era1976': { zh: '1976 Popping/Funk', en: '1976 Popping/Funk' },
   'globe.era1988': { zh: '1988 俱乐部浪潮', en: '1988 Club Wave' },
   'globe.filterToggle': { zh: '筛选', en: 'Filter' },
-  'globe.stylesCount': { zh: '{count} 舞种', en: '{count} styles' },
-  'globe.citiesCount': { zh: '{count} 城市', en: '{count} cities' },
-  'globe.arcsCount': { zh: '{count} 跨城连线', en: '{count} arcs' },
+  'globe.stylesCount': { zh: '{count} 节点', en: '{count} entries' },
+  'globe.citiesCount': { zh: '{count} 场景', en: '{count} locations' },
+  'globe.arcsCount': { zh: '{count} 跨场景连线', en: '{count} arcs' },
   'globe.scrubberStats': {
-    zh: '{styles} 舞种 · {cities} 城市 · {arcs} 跨城连线',
-    en: '{styles} styles · {cities} cities · {arcs} arcs',
+    zh: '{styles} 节点 · {cities} 场景 · {arcs} 跨场景连线',
+    en: '{styles} entries · {cities} locations · {arcs} arcs',
+  },
+  'globe.emptySliceTitle': {
+    zh: '当前时间切片内暂无收录节点',
+    en: 'No entries recorded in this time window',
+  },
+  'globe.emptySliceSub': {
+    zh: '本图谱收录的历史锚点覆盖 1895–2020 年，可切换回全部年代浏览。',
+    en: 'Current entries span 1895–2020 anchors. Switch back to All eras to view everything.',
   },
   'globe.typeCity': { zh: '城市', en: 'City' },
   'globe.typeStyle': { zh: '舞种', en: 'Style' },
@@ -134,7 +142,7 @@ export const UI_STRINGS = {
   },
   'constellation.sameCityShort': { zh: '← 同城 ({count})', en: '← City ({count})' },
   'constellation.backToCity': { zh: '返回城市', en: 'Back to city' },
-  'constellation.playVideo': { zh: '播放现场视频', en: 'Play clip' },
+  'constellation.playVideo': { zh: '播放参考视频', en: 'Play reference clip' },
   'constellation.fullEntry': { zh: '完整词条', en: 'Full entry' },
   'constellation.openMoveLab': {
     zh: '进入动作对照台对比视频',
@@ -207,7 +215,11 @@ export const UI_STRINGS = {
   'sheet.controversy': { zh: '历史辨析 / 争议提示', en: 'History & Debate' },
   'sheet.pioneers': { zh: '关键人物 · Pioneers', en: 'Pioneers' },
   'sheet.keyFigures': { zh: '关键先驱 · Pioneers', en: 'Key Pioneers' },
-  'sheet.videoTitle': { zh: '现场视频 · Archive Clips', en: 'Archive Clips' },
+  'sheet.additionalFigures': {
+    zh: '更多提及人物 / 社群：',
+    en: 'Additional cited figures / communities:',
+  },
+  'sheet.videoTitle': { zh: '参考影像 · Reference Clips', en: 'Reference Clips' },
   'sheet.theaterMode': { zh: '剧场模式', en: 'Theater mode' },
   'sheet.videoCandidate': {
     zh: 'AI 初筛候选 · 欢迎校准',
@@ -270,11 +282,13 @@ export const UI_STRINGS = {
   'sheet.previewBeatTitle': { zh: '试听 {name}', en: 'Preview {name}' },
   'sheet.stopBeatTitle': { zh: '停止试听节奏', en: 'Stop groove preview' },
   'sheet.connections': { zh: '关联脉络', en: 'Connections' },
-  'sheet.crossCityConnections': { zh: '跨城市脉络', en: 'Cross-city links' },
+  'sheet.crossCityConnections': { zh: '相关脉络与对照', en: 'Connections & Comparisons' },
   'sheet.linksCount': { zh: '{count} 条连接', en: '{count} links' },
   'sheet.linesCount': { zh: '{count} 条连线', en: '{count} links' },
   'sheet.incoming': { zh: '← 上游', en: '← Upstream' },
   'sheet.outgoing': { zh: '→ 下游', en: '→ Downstream' },
+  'sheet.symmetric': { zh: '↔ 对照 / 关联', en: '↔ Comparison / Link' },
+  'sheet.edgeSourcesPrefix': { zh: '关系出处：', en: 'Edge sources: ' },
   'sheet.crossCity': { zh: '跨城', en: 'Cross-city' },
   'sheet.sameCity': { zh: '同城', en: 'Same city' },
   'sheet.relatedMoves': { zh: '关联动作基因 · Move DNA', en: 'Related Move DNA' },
@@ -305,7 +319,7 @@ export const UI_STRINGS = {
 
   // ===== moves.* =====
   'moves.headerKicker': {
-    zh: 'Move DNA Lab · 同源动作对照台',
+    zh: 'Move DNA Lab · 跨舞种动作对照台',
     en: 'Move DNA Lab',
   },
   'moves.headerTitle': {
@@ -340,7 +354,7 @@ export const UI_STRINGS = {
   },
   'moves.bpmLabel': { zh: '{bpm} BPM', en: '{bpm} BPM' },
   'moves.playBeat': { zh: '播放鼓点', en: 'Play groove' },
-  'moves.pauseBeat': { zh: '暂停鼓点', en: 'Pause groove' },
+  'moves.pauseBeat': { zh: '停止鼓点', en: 'Stop groove' },
   'moves.sourcesTitle': { zh: '参考资料 · Sources', en: 'Sources' },
   'moves.comparisonsTitle': {
     zh: '多舞种并排对照（{count}）',
@@ -354,12 +368,12 @@ export const UI_STRINGS = {
   // ===== trails.* =====
   'trails.headerKicker': { zh: 'Museum Trails · 策展导览路线', en: 'Curated Museum Trails' },
   'trails.headerTitle': {
-    zh: '跟着策展人走完 5 分钟舞池穿越',
-    en: 'Take a 5-minute guided walk across the dance floor',
+    zh: '跟着策展人走完 5–6 分钟舞池穿越',
+    en: 'Take a 5–6 minute guided walk across the dance floor',
   },
   'trails.headerSub': {
-    zh: '完成每条路线的小挑战并盖章收集，集齐后可在「舞池护照」中导出 3:4 纪念海报。',
-    en: 'Answer mini challenges along each route to collect stamps, then export a 3:4 poster from your Passport.',
+    zh: '自由浏览各站、体验可选小测验，到达末站即可盖章；护照可随时导出 3:4 纪念海报。',
+    en: 'Explore each stop at your own pace with optional mini challenges; claim your stamp at the final stop and export a 3:4 poster anytime.',
   },
   'trails.empty': { zh: '暂无导览路线数据。', en: 'No trail data yet.' },
   'trails.audienceBeginner': { zh: '初学者入门', en: 'Beginner' },
@@ -394,7 +408,7 @@ export const UI_STRINGS = {
   },
   'trails.viewPassport': { zh: '查看并导出我的舞池护照', en: 'Open & export Passport' },
   'trails.playGrooveCue': { zh: '听一段鼓点 · {name}', en: 'Hear groove · {name}' },
-  'trails.pauseGrooveCue': { zh: '暂停鼓点', en: 'Pause groove' },
+  'trails.pauseGrooveCue': { zh: '停止鼓点', en: 'Stop groove' },
   'trails.passportCount': {
     zh: '舞池护照 ({done}/{total})',
     en: 'Passport ({done}/{total})',
@@ -411,6 +425,7 @@ export const UI_STRINGS = {
   'passport.edgesStat': { zh: '谱系脉络', en: 'Links' },
   'passport.movesStat': { zh: '动作对照', en: 'Move Labs' },
   'passport.collectedAt': { zh: '已盖章 · {date}', en: 'Collected · {date}' },
+  'passport.collectedNoDate': { zh: '已盖章', en: 'Collected' },
   'passport.lockedHint': {
     zh: '完成「{title}」即可点亮',
     en: 'Complete “{title}” to unlock',
@@ -420,7 +435,7 @@ export const UI_STRINGS = {
     en: 'Export 3:4 Passport Poster PNG',
   },
   'passport.exporting': { zh: '正在生成海报…', en: 'Generating poster…' },
-  'passport.exported': { zh: '已下载 3:4 护照海报！', en: '3:4 poster downloaded!' },
+  'passport.exported': { zh: '已发起 3:4 护照海报下载', en: '3:4 poster download started' },
   'passport.exportNote': {
     zh: '生成 900×1200 高清暗调博物馆纪念海报，可直接发小红书 / 朋友圈',
     en: 'Creates a 900×1200 dark-mode museum keepsake poster ready to share',
@@ -441,7 +456,8 @@ export const UI_STRINGS = {
   'passport.posterStampsHeader': { zh: 'OFFICIAL TRAIL STAMPS', en: 'OFFICIAL TRAIL STAMPS' },
   'passport.posterIssued': { zh: 'ISSUED {date}', en: 'ISSUED {date}' },
   'passport.posterUnlocked': { zh: 'COLLECTED · {date}', en: 'COLLECTED · {date}' },
-  'passport.posterLocked': { zh: 'LOCKED · NOT VISITED', en: 'LOCKED · NOT VISITED' },
+  'passport.posterUnlockedNoDate': { zh: '已盖章', en: 'COLLECTED' },
+  'passport.posterLocked': { zh: 'LOCKED · NOT COLLECTED', en: 'LOCKED · NOT COLLECTED' },
   'passport.posterStatStyles': { zh: 'STYLES / 舞种', en: 'STYLES' },
   'passport.posterStatEdges': { zh: 'LINKS / 脉络', en: 'LINKS' },
   'passport.posterStatMoves': { zh: 'MOVES / 动作对照', en: 'MOVE LABS' },
@@ -472,8 +488,8 @@ export const UI_STRINGS = {
   'atlas.fitAll': { zh: '全图', en: 'Fit all' },
   'atlas.readGuideTitle': { zh: '怎么读这张谱系地图', en: 'How to read this scroll' },
   'atlas.readGuideBody': {
-    zh: '横轴＝年代（1900–2026），纵轴＝城市与场景，上方色带是音乐基底。点击任意音乐条可高亮它催生的舞种并直接试听节奏；切换 2.5D 立体切片可透视跨层共振。',
-    en: 'Horizontal axis = era (1900–2026), vertical = city & scene, top band = music substrate. Click any music bar to highlight its dances and hear the groove; switch to 2.5D Strata to inspect cross-layer links.',
+    zh: '横轴＝各条目选定的历史锚点年份（部分传统根源早于 1900 年），纵轴＝地域与场景，上方色带是音乐基底。点击音乐条可高亮关联舞种并试听部分节奏；切换 2.5D 立体切片可观察跨层垂直连柱。',
+    en: 'Horizontal axis = selected historical anchor years (some roots predate 1900), vertical = region & scene, top band = music substrate. Click a music bar to highlight linked styles and preview available grooves; switch to 2.5D Strata to inspect cross-layer pillars.',
   },
   'atlas.readGuideCompact': {
     zh: '点击节点看详情 · 滚轮缩放 · 拖拽平移',
@@ -492,6 +508,10 @@ export const UI_STRINGS = {
   'atlas.musicHighlightNote': {
     zh: '{sig} · 已高亮关联舞种',
     en: '{sig} · linked styles highlighted',
+  },
+  'atlas.musicContextOnly': {
+    zh: '{sig} · 音乐背景条目（暂未直接关联舞种节点）',
+    en: '{sig} · Music context entry (no direct linked styles yet)',
   },
   'atlas.closeMusicInfo': { zh: '关闭音乐信息', en: 'Close music info' },
   'atlas.previewDrums': { zh: '试听鼓组', en: 'Play beat' },
@@ -550,8 +570,8 @@ export const UI_STRINGS = {
     en: 'A zero-backend interactive 3D dance genealogy museum for dancers, educators, and music lovers—mapping a century of street, club, and Afro-Latin/Caribbean lineages via an offline globe, era scrubber, Move DNA Lab, and curated trails.',
   },
   'about.statsLine': {
-    zh: '{styles} 舞种 · {pioneers} 先驱 · {edges} 脉络 · {sources} 来源',
-    en: '{styles} styles · {pioneers} pioneers · {edges} links · {sources} sources',
+    zh: '{styles} 谱系节点 · {pioneers} 先驱档案 · {edges} 关联 · {sources} 来源',
+    en: '{styles} entries · {pioneers} profiles · {edges} links · {sources} sources',
   },
   'about.evidenceHeading': {
     zh: '三级证据标准',
@@ -574,8 +594,8 @@ export const UI_STRINGS = {
     en: 'Attribution & Takedown Notice',
   },
   'about.attributionBody': {
-    zh: '先驱肖像来自 Wikimedia Commons / Wikipedia 及经核验的教学向 YouTube 视频帧；现场与示范视频统一内嵌 Bilibili / YouTube 官方播放器。本项目为非商业性教育文化档案，如权利人认为任何素材涉及署名偏差或版权疑虑，请通过 GitHub Issues 联系，我们将第一时间移除或替换。',
-    en: 'Pioneer portraits are sourced from Wikimedia Commons / Wikipedia and verified educational YouTube video frames. Live and instructional clips embed official Bilibili / YouTube players. This is a non-commercial educational archive; rights holders may request prompt removal or replacement via GitHub Issues.',
+    zh: '本项目为非商业性教育与文化展示档案，开源协议仅适用于本站原创代码与整理编排的数据文本。先驱肖像来自 Wikimedia Commons / Wikipedia 或第三方教学向 YouTube 视频帧，参考视频均通过 Bilibili / YouTube 官方播放器内嵌呈现，相关图像与影像权利仍归原权利人所有。如权利人认为任何素材涉及署名偏差或版权疑虑，请通过 GitHub Issues 联系，我们将第一时间移除或替换。',
+    en: 'This is a non-commercial educational archive; the open-source licenses below apply only to original site code and curated text/data. Pioneer portraits come from Wikimedia Commons / Wikipedia or third-party educational YouTube frames, and reference clips embed official Bilibili / YouTube players; all third-party images and videos remain the property of their respective rights holders. Rights holders may request prompt correction or removal via GitHub Issues.',
   },
   'about.licenseHeading': { zh: '双协议开源', en: 'Dual Open-Source License' },
   'about.licenseCode': { zh: '代码：MIT License', en: 'Code: MIT License' },

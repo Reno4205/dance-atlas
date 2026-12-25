@@ -10,20 +10,20 @@ stops:
     focusStyleIds: ["lindy", "tap", "jazz"]
     focusMoveId: "four-grooves-accent"
     groovePreset: "swing-lindy"
-    narrative: "一切并非从 1970 年代才突然出现。20 世纪上半叶的哈莱姆 Savoy 舞厅里，Lindy Hop 建立了“双人合体 + 随时拉开即兴”的弹性结构，Tap 把双脚变成了打击乐器；随后百老汇的 Jack Cole 把这些动律剧场化，写进了后来的 Jazz 体系。"
+    narrative: "一切并非从 1970 年代才突然出现。20 世纪上半叶的哈莱姆 Savoy 舞厅里，Lindy Hop 建立了“双人合体 + 随时拉开即兴”的弹性结构，Tap 把双脚变成了打击乐器；百老汇编舞家 Jack Cole 则融合爵士动律、现代舞/芭蕾隔离及南亚与加勒比舞台元素，奠定了剧场爵士体系。"
     miniChallenge:
-      question: "以下哪项最准确描述“剧场爵士”（Theatrical Jazz）的诞生？"
+      question: "以下哪项最准确描述“剧场爵士”（Theatrical Jazz）的形成？"
       options:
         - "一种从未经过舞台化的原始民间舞"
-        - "Jack Cole 将 Lindy、哈莱姆动律与芭蕾隔离技术整合后的舞台语汇"
+        - "Jack Cole 融合爵士动律、现代舞/芭蕾隔离与多元舞台语汇建构的体系"
         - "2010 年代韩国首尔发明的短视频挑战"
       correctIndex: 1
-      explanation: "剧场爵士是典型的“被剧场化、可教学化”的舞台产物，也是日后 Jazz Funk 与商业编舞的重要祖先。"
+      explanation: "剧场爵士是典型的舞台化、可教学化体系，也是日后 Jazz Funk 与商业编舞的重要源流之一。"
 
   - title: "第 2 站：布朗克斯街区派对与 Breaking"
     focusStyleIds: ["breaking", "hipparty", "reggae"]
     groovePreset: "hiphop-boombap"
-    narrative: "1973 年，带着牙买加 Sound System 经验的 DJ Kool Herc 在布朗克斯用两只唱机循环延长唱片最炸的鼓点段落（break）。围在圈里的年轻人站着跳 Toprock、贴地跳 Footwork、用 Freeze 收尾——这就是 Breaking，也是 Hip-hop 街头文化的原点。"
+    narrative: "1973 年起，带着牙买加 Sound System 经验的 DJ Kool Herc 在布朗克斯用两只唱机循环延长唱片最炸的鼓点段落（break）。整个 1970 年代里，舞圈中的 b-boys 和 b-girls 逐步发展出站立的 Toprock、贴地的 Footwork 与定格的 Freeze——这就是 Breaking，也是 Hip-hop 街头文化的身体原点。"
     miniChallenge:
       question: "早期嘻哈社群通常更认同哪一个名称？"
       options:
@@ -31,25 +31,25 @@ stops:
         - "Breaking / B-boying / B-girling"
         - "Urban Dance"
       correctIndex: 1
-      explanation: "“Breakdance”是 1984 年主流电影热潮留下的媒体外号，社群内部一般坚持使用 Breaking 或 B-boying / B-girling。"
+      explanation: "“Breakdance”是 1980 年代初主流媒体与 1984 年电影热潮推广的外号，社群内部一般坚持使用 Breaking 或 B-boying / B-girling。"
 
   - title: "第 3 站：加州西海岸 Funk Styles 的双重宇宙"
     focusStyleIds: ["locking", "oakboog", "popping", "ebs"]
     groovePreset: "funk-one"
-    narrative: "几乎在布朗克斯派对兴起的同时，美国西海岸踩着 James Brown 重音在第一拍的 Funk 音乐长出了另一套宇宙：洛杉矶的 Don Campbell 创造充满定格与喜剧互动的 Locking；湾区奥克兰与弗雷斯诺的先驱们则发展出 Oakland Boogaloo、Robotting 和 Popping（Electric Boogaloos）。"
+    narrative: "几乎在布朗克斯派对兴起的同一时代，美国西海岸踩着 Funk 律动长出了另一套宇宙：洛杉矶的 Don Campbell 创造充满定格与喜剧互动的 Locking；湾区奥克兰与弗雷斯诺的先驱们则发展出 Oakland Boogaloo、Robotting 和 Popping（Electric Boogaloos）。"
     miniChallenge:
       question: "Locking 与 Popping 最早共同扎根于哪种音乐律动？"
       options:
-        - "重音钉死第一拍（The One）的 Funk 音乐"
+        - "强调第一拍（The One）与切分低音线的 Funk 音乐"
         - "160 BPM 的芝加哥 Footwork / Juke"
         - "多米尼加吉他歌谣 Bachata"
       correctIndex: 0
-      explanation: "西海岸 Funk Styles 围绕 Funk 的切分低音线与第一拍重音展开，强调突然锁死（lock）或肌肉瞬时收紧（pop）。"
+      explanation: "西海岸 Funk Styles 围绕 Funk 的切分低音线与第一拍重音展开，强调突然定格（lock）或肌肉瞬时收紧释放（pop）。"
 
   - title: "第 4 站：纽约与芝加哥的地下夜店革命"
     focusStyleIds: ["disco", "jack", "houseny", "ballroom"]
     groovePreset: "house-4floor"
-    narrative: "与街头竞技平行，地下俱乐部带来了另一场身体解放：Disco 让人们无需固定舞伴、直接跟着 DJ 连续混音即兴；芝加哥 Warehouse 的四拍底鼓孕育出躯干波浪 Jacking；传入纽约后与 Salsa、Tap、Hip-hop 融合，长成如今的 House Dance。同一片土壤里也盛开了哈莱姆酷儿舞厅的 Ballroom / Vogue。"
+    narrative: "与街头竞技平行，地下俱乐部带来了另一场身体解放：Disco 让人们无需固定舞伴、直接跟着 DJ 连续编排即兴起舞；芝加哥 Warehouse 的四拍底鼓孕育出躯干波浪 Jacking；传入纽约后与 Salsa、Tap、Hip-hop 融合，长成如今的 House Dance。同一时期纽约地下生态也与哈莱姆酷儿舞厅的 Ballroom / Vogue 文化深度交汇。"
     miniChallenge:
       question: "House Dance 的核心引擎“Jacking”主要发生在身体的哪个部位？"
       options:
@@ -62,12 +62,12 @@ stops:
   - title: "第 5 站：所以，为什么 Urban 不是一个舞种？"
     focusStyleIds: ["commercial", "udc", "million", "term"]
     groovePreset: "hiphop-boombap"
-    narrative: "1990 年代起，洛杉矶的商业编舞师把 Hip-hop、Popping、House、Jazz 拆成素材，重新编排来服务 MV 与演唱会。2000 年代德国 Urban Dance Camp 与首尔 1MILLION 的视频传遍亚洲时，舞室顺手把“Urban”写成了课表舞种名——正如学者 E. Moncell Durden 在《Beginning Hip-Hop Dance》(2019) 中所梳理的，它其实是一种混合编舞的工作方式，而非具有独立社区起源的街舞舞种。2020 年后，欧美及部分亚洲舞室与赛事陆续改称 Choreography / Street Dance / Commercial。"
+    narrative: "1990 年代起，洛杉矶的商业编舞师把 Hip-hop、Popping、House、Jazz 拆成素材，重新编排来服务 MV 与演唱会。2008 年创办的德国 Urban Dance Camp 与 2010 年代走红的首尔 1MILLION 视频传遍亚洲时，舞室顺手把“Urban”写成了课表舞种名——正如学者 E. Moncell Durden 在《Beginning Hip-Hop Dance》(2019) 中所梳理的，它其实是一种混合编舞的工作方式，而非具有独立社区起源的街舞舞种。2020 年后，欧美及部分亚洲舞室与赛事陆续改称 Choreography / Street Dance / Commercial。"
     miniChallenge:
       question: "关于“Urban Dance”最准确的理解是？"
       options:
         - "一种诞生于 1960 年代单一城市的独立古老舞种"
-        - "把多种街舞/舞台语汇重组用于视觉与音乐翻译的商业编舞分类/工作方式"
+        - "融合多种街舞与舞台语汇的商业编舞标签/工作方式，而非单一独立舞种"
         - "国际标准舞的第六个官方拉丁舞种"
       correctIndex: 1
-      explanation: "Urban 并非独立舞种，而是历史上的产业标签（亦可参见 Durden《Beginning Hip-Hop Dance》, 2019）；如今舞室普遍改用 Choreography / Street Dance / Commercial 等更清晰的名称。"
+      explanation: "Urban 并非单一独立舞种，而是历史上的产业标签（亦可参见 Durden《Beginning Hip-Hop Dance》, 2019）；如今舞室普遍改用 Choreography / Street Dance / Commercial 等更清晰的名称。"

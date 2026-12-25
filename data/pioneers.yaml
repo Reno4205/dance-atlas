@@ -240,7 +240,7 @@
   era: "1964–2021"
   city: "曼哈顿 · Manhattan, NYC"
   role: "Fania 唱片联合创始人 · Fania All-Stars 乐团指挥"
-  bio: "多米尼加裔长笛演奏家兼制作人 Johnny Pacheco 于 1964 年在纽约联合创立 Fania 唱片，并率先用“Salsa（酱汁）”这一通俗响亮的名字统称融合了古巴 Son、Mambo、波多黎各节拍与纽约灵魂乐的拉丁舞曲。他组建的 Fania All-Stars 将这股声音与双人社交舞风暴推向全世界。"
+  bio: "多米尼加裔长笛演奏家兼制作人 Johnny Pacheco 于 1964 年在纽约联合创立 Fania 唱片，组建并指挥 Fania All-Stars，与艺术总监 Izzy Sanabria 及 Fania 团队一同推动“Salsa”成为串联古巴 Son、Mambo、波多黎各节拍与纽约灵魂乐的国际拉丁舞曲大旗。"
   styleIds: ["salsa"]
   signatureNote: "将纽约拉丁音乐社群凝聚成全球级文化运动的幕后总舵手。"
   photo: "/pioneers/johnny-pacheco.jpg"
@@ -253,7 +253,7 @@
   era: "1960s–2009"
   city: "哈莱姆 · Spanish Harlem, NYC"
   role: "Latin Boogaloo 教父 · Joe Cuba Sextet 领队"
-  bio: "被称为“拉丁布加卢之父”的 Joe Cuba 带领其六重奏乐团在纽约西班牙哈莱姆把 mambo 打击乐、R&B 律动与双语英文喊唱大胆杂交。1966 年那首引爆舞池的《Bang Bang》成为 Latin Boogaloo 时代的最高标志，也让纽约第二代拉丁青年的街头派对声音冲上了全美流行榜单。"
+  bio: "被称为“拉丁布加卢之父”的 Joe Cuba 带领其六重奏乐团在纽约西班牙哈莱姆把 mambo 打击乐、R&B 律动与英语喊唱及西班牙语演唱大胆杂交。1966 年那首引爆舞池的《Bang Bang》成为 Latin Boogaloo 时代的最高标志，也让纽约第二代拉丁青年的街头派对声音冲上了全美流行榜单。"
   styleIds: ["latboog"]
   signatureNote: "《Bang Bang》卖出逾百万张，是 1966 年纽约“拉丁 Boogaloo”风暴的代名词。"
   photo: "/pioneers/joe-cuba.jpg"
@@ -266,9 +266,9 @@
   era: "2008–当代"
   city: "加的斯 · Cádiz, Spain"
   role: "Bachata Sensual 联合创始人"
-  bio: "西班牙加的斯搭档 Korke Escalona 与 Judith Cordero 在保留多米尼加 Bachata 八拍四步拍点骨架的基础上，系统融入了身体波浪（body waves）、头部滚转与胸廓隔离技巧。他们通过高度清晰的引带力学教学法，在十余年间将 Bachata Sensual 推向全球拉丁社交舞池与国际艺术节。"
+  bio: "西班牙加的斯搭档 Korke Escalona 与 Judith Cordero 在保留多米尼加 Bachata 八拍基础拍点骨架的基础上，系统融入了身体波浪（body waves）、头部滚转与胸廓隔离技巧。他们通过高度清晰的引带力学教学法，在十余年间将 Bachata Sensual 推向全球拉丁社交舞池与国际艺术节。"
   styleIds: ["bachata-sensual"]
-  signatureNote: "把现代舞与街舞的波浪控制，重新封装进双人引带的呼吸与物理张力中。"
+  signatureNote: "把当代舞、爵士、芭蕾与艺术体操的波浪隔离控制，重新组织进双人引带的呼吸与物理张力中。"
   photo: "/pioneers/korke-judith.jpg"
   photoCredit: "YouTube 影像帧 · Korke & Judith Demo (Sensual Bachata Festival)"
 
@@ -307,7 +307,7 @@
   role: "现代 Capoeira Regional 创始人"
   bio: "Manoel dos Reis Machado（Mestre Bimba）在巴西巴伊亚萨尔瓦多将非裔战舞 Capoeira 整理出系统训练体系，融合其他搏击动作创立了速度更快、攻防凌厉的 Capoeira Regional。他在 1930 年代开设了巴西历史上第一所获得官方合法许可的 Capoeira 学院，使这项一度被禁的传统得以重见天日并传遍世界。"
   styleIds: ["capoeira"]
-  signatureNote: "他让 Capoeira 从街头禁忌走进学院与全球圆圈（roda），并间接启发了 Breaking 地板动作。"
+  signatureNote: "他让 Capoeira 从街头禁忌走进学院与全球圆圈（roda），其低重心圆圈美学常被与 Breaking 地板动作进行跨舞种对照。"
   photo: "/pioneers/mestre-bimba.jpg"
   photoCredit: "Wikipedia (Fair use)"
 
@@ -320,7 +320,7 @@
   role: "1MILLION 联合创始人 · 当代编舞可视化代表"
   bio: "早年以 Popping 与 Locking 舞者身份活跃的 Lia Kim，随后联合创办首尔传奇舞室 1MILLION Dance Studio，并为 TWICE、宣美等众多 K-pop 艺人打造了标志性的副歌编舞。她擅长用高机位长镜头与极富层次的练习室视频呈现编舞，让“跟着视频学一支舞”成为全球短视频时代的日常景观。"
   styleIds: ["million"]
-  signatureNote: "带领 1MILLION 频道突破两千万订阅，把首尔打造成洛杉矶之外最大的商业编舞输出中心。"
+  signatureNote: "带领 1MILLION 频道突破两千万订阅，让首尔成为亚洲极具全球影响力的商业编舞输出中心之一。"
   photo: "/pioneers/lia-kim.jpg"
   photoCredit: "SBS Radio 에라오 · Wikimedia Commons (CC BY 3.0)"
 
@@ -372,7 +372,7 @@
   role: "“Swing 之王” · Savoy 舞厅传奇乐队领队"
   bio: "单簧管演奏家兼乐队指挥 Benny Goodman 以凌厉精准的摇摆大乐队编排成为 1930 年代“Swing 时代”的象征，他率领的乐队曾多次与黑人乐队在哈莱姆 Savoy 舞厅同台飙演，直接助推 Lindy Hop 风靡全美。1949 年他又委约古巴作曲家 Chico O'Farrill 创作《Undercurrent Blues》，成为连接摇摆大乐队与纽约非裔古巴爵士及 Mambo 圈层的关键跨界桥梁。"
   styleIds: ["lindy", "mambo"]
-  signatureNote: "1938 年率领种族融合乐队登上卡内基音乐厅，晚后亦通过与 Chico O'Farrill 的合作串联起 Swing 与拉丁爵士脉络。"
+  signatureNote: "1938 年率领种族融合乐队登上卡内基音乐厅，后来亦通过与 Chico O'Farrill 的合作串联起 Swing 与拉丁爵士脉络。"
   photo: "/pioneers/benny-goodman.jpg"
   photoCredit: "Wikimedia Commons · Benny Goodman (1942)"
 
@@ -387,7 +387,7 @@
   styleIds: ["lindy", "mambo", "cuban-son", "salsa"]
   signatureNote: "Bauzá 从 Savoy 摇摆乐池走向拉丁打击乐阵地，一手搭起 Swing、Cuban Son、Mambo 与 Salsa 的百年音桥。"
   photo: "/pioneers/machito-bauza.jpg"
-  photoCredit: "Wikimedia Commons · Machito and his sister Graciella Grillo"
+  photoCredit: "组合档案，图为 Machito · Wikimedia Commons"
 
 - id: james-brown
   category: "musician"

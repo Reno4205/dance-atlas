@@ -29,6 +29,7 @@ import { GROOVE_PRESETS, type GroovePlayerState } from '../audio/grooveEngine';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { UiKey } from '../i18n/ui';
 import { SourceList } from './SourceList';
+import { isDirectionalEdge } from '../utils/edgeDirection';
 
 export interface NodeDrawerProps {
   data: AtlasData;
@@ -361,23 +362,40 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                       {style.deepDive}
                     </p>
                   )}
-                  {matchedPioneers.length === 0 && style.pioneers && style.pioneers.length > 0 && (
-                    <div className="mt-3">
-                      <div className="mb-1.5 text-[10.5px] tracking-widest text-[#7F89A0] uppercase">
-                        {t('sheet.keyFigures')}
+                  {style.pioneers && style.pioneers.length > 0 && (() => {
+                    const matchedTokens = new Set(
+                      matchedPioneers.flatMap((p) =>
+                        [p.name, p.cnName ?? ''].map((x) => x.trim().toLowerCase()).filter(Boolean),
+                      ),
+                    );
+                    const unprofiled = style.pioneers.filter((raw) => {
+                      const lower = raw.trim().toLowerCase();
+                      for (const tok of matchedTokens) {
+                        if (lower.includes(tok) || tok.includes(lower)) return false;
+                      }
+                      return true;
+                    });
+                    if (unprofiled.length === 0) return null;
+                    return (
+                      <div className="mt-3">
+                        <div className="mb-1.5 text-[10.5px] tracking-widest text-[#7F89A0] uppercase">
+                          {matchedPioneers.length > 0
+                            ? t('sheet.additionalFigures')
+                            : t('sheet.keyFigures')}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {unprofiled.map((p) => (
+                            <span
+                              key={p}
+                              className="rounded-full border border-white/12 bg-white/5 px-2.5 py-0.5 text-[11.5px] text-[#DCE2EE]"
+                            >
+                              {p}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {style.pioneers.map((p) => (
-                          <span
-                            key={p}
-                            className="rounded-full border border-white/12 bg-white/5 px-2.5 py-0.5 text-[11.5px] text-[#DCE2EE]"
-                          >
-                            {p}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                    );
+                  })()}
                 </div>
               )}
             </section>
@@ -518,7 +536,8 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                   const playingThis =
                     groovePlayer.isPlaying &&
                     m.groovePreset !== undefined &&
-                    groovePlayer.activePreset === m.groovePreset;
+                    groovePlayer.activePreset === m.groovePreset &&
+                    (groovePlayer.activeSourceId === null || groovePlayer.activeSourceId === m.id);
 
                   return (
                     <div
@@ -548,7 +567,7 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                         {m.groovePreset && preset && (
                           <button
                             type="button"
-                            onClick={() => groovePlayer.toggle(m.groovePreset!)}
+                            onClick={() => groovePlayer.toggle(m.groovePreset!, preset.defaultBpm, m.id)}
                             className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
                               playingThis
                                 ? 'border-[#E8B04B]/60 bg-[#E8B04B]/20 text-[#F8D89A]'
@@ -636,7 +655,11 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                                     {other.title}
                                   </span>
                                   <span className="shrink-0 text-[10.5px] text-[#7D879D]">
-                                    {direction === 'out' ? t('sheet.outgoing') : t('sheet.incoming')}
+                                    {isDirectionalEdge(edge)
+                                      ? direction === 'out'
+                                        ? t('sheet.outgoing')
+                                        : t('sheet.incoming')
+                                      : t('sheet.symmetric')}
                                   </span>
                                   <span
                                     className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[9.5px] font-medium ${evidenceMeta.className}`}
@@ -649,6 +672,17 @@ export const NodeDrawer: React.FC<NodeDrawerProps> = ({
                               <p className="mt-1 text-[11.5px] leading-[1.55] text-[#98A2B7]">
                                 {edge.note}
                               </p>
+                              {edge.sourceIds && edge.sourceIds.length > 0 && (
+                                <p className="mt-1 text-[10px] text-[#7B859B]">
+                                  {t('sheet.edgeSourcesPrefix')}
+                                  {edge.sourceIds
+                                    .map((sid) => {
+                                      const src = data.sources.find((s) => s.id === sid);
+                                      return src ? `${src.author} (${src.year})` : sid;
+                                    })
+                                    .join(' · ')}
+                                </p>
+                              )}
                             </button>
                           );
                         })}

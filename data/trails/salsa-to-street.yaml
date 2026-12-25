@@ -10,7 +10,7 @@ stops:
     focusStyleIds: ["orishas", "popping"]
     focusMoveId: "rolls-orishas-popping"
     groovePreset: "rumba-guaguanco"
-    narrative: "先听一段 Batá 圣鼓与康加鼓。从源自西非约鲁巴古代传统、后传至古巴的 Orishas 神祇舞里 Oshún 与 Yemayá 的胸廓波浪，到弗雷斯诺街头 Popping 的脊柱隔离，在 Brenda Dixon Gottschild (1996) 与 Robert Farris Thompson (1974) 论述的非裔离散「多中心（polycentrism）」美学框架下，两类舞种都呈现出胸椎、锁骨与肩胛骨高度分节的身体控制。"
+    narrative: "先用下方简化的古巴 Guaguancó 打击乐鼓点感受非裔古巴多节奏律动（注：Orishas 祭仪实际使用更复杂的 Batá 圣鼓）。从源自西非约鲁巴古代传统、后传至古巴的 Orishas 神祇舞里 Oshún 与 Yemayá 的胸廓波浪，到弗雷斯诺街头 Popping 的脊柱隔离，在 Brenda Dixon Gottschild (1996) 与 Robert Farris Thompson (1974) 论述的非裔离散「多中心（polycentrism）」美学框架下，两类舞种都呈现出胸椎、锁骨与肩胛骨高度分节的身体控制。"
     miniChallenge:
       question: "下面哪一对舞种在“胸肩波浪 / 隔离控制”上体现了非裔离散多中心学者框架下的跨时空呼应？"
       options:
@@ -23,7 +23,7 @@ stops:
   - title: "身体力学横向对照：Popping Snake ↔ Bachata Side Wave"
     focusStyleIds: ["popping", "bachata-sensual"]
     focusMoveId: "snake-vs-side-wave"
-    groovePreset: "salsa-clave"
+    groovePreset: "bachata-martillo"
     narrative: "2008 年西班牙加的斯的 Korke & Judith 创立并推广 Bachata Sensual，将当代舞、爵士、芭蕾与艺术体操的躯干波浪和隔离技术融入双人引带框架。把它的 side wave（侧波）与 Popping 的 snake wave 横向并置，两者在脊柱逐节传导的身体力学上高度相近，非常适合跨舞种教学比较。"
     miniChallenge:
       question: "关于 Bachata Sensual 的 Side Wave 与 Popping Snake 的关系，哪种说法更准确？"
@@ -32,13 +32,13 @@ stops:
         - "两套独立体系的身体力学对照：前者溯源于当代舞/爵士/芭蕾与艺术体操"
         - "取消所有基础拍点，只做自由抛接"
       correctIndex: 1
-      explanation: "Bachata Sensual 保留八拍四步基础框架，融合当代舞、爵士、芭蕾与艺术体操的波浪隔离技术；与 Popping Snake 并列用于对比脊柱传导机制与单双人发力差异。"
+      explanation: "Bachata Sensual 保留每四拍三次换重加一次点地的八拍基础框架，融合当代舞、爵士、芭蕾与艺术体操的波浪隔离技术；与 Popping Snake 并列用于对比脊柱传导机制与单双人发力差异。"
 
   - title: "同名不同物陷阱（一）：两支完全不同的 Rumba"
     focusStyleIds: ["cuban-rumba", "cuban-son", "intl-rumba"]
     focusMoveId: "two-rumbas-contrast"
     groovePreset: "rumba-guaguanco"
-    narrative: "如果你对一个古巴人说“我跳的是伦巴”，然后演示国际国标里的直膝 8 字胯，他多半会愣住。因为国际赛场的 International Rumba 其实源于英国 ISTD 规范化的古巴 Son 与 Bolero，而真正的马坦萨斯 Cuban Rumba 是松膝、贴地、以鼓乐和 vacunao 调情博弈为核心的民间传统。"
+    narrative: "如果你对一个古巴人说“我跳的是伦巴”，然后演示国际国标里的直膝 8 字胯，他多半会愣住。因为国际赛场的 International Rumba 其实源于 20 世纪中期英国 ISTD 规范化的古巴 Son 与 Bolero，而真正的马坦萨斯 Cuban Rumba 是松膝、贴地、以鼓乐互动为核心的民间传统（其中的 Guaguancó 以 vacunao 调情博弈闻名）。"
     miniChallenge:
       question: "International Ballroom Rumba 的直接历史音乐与步法源头实际上是？"
       options:
@@ -46,29 +46,29 @@ stops:
         - "古巴 Son 与慢速 Bolero"
         - "巴西战舞 Capoeira"
       correctIndex: 1
-      explanation: "英国教师在 1940 年代标准化 International Rumba 时提取的是 Son/Bolero 的缓慢抒情结构，沿用了“Rumba”之名。"
+      explanation: "英国教师在 20 世纪中期标准化 International Rumba 时提取的是 Son/Bolero 的缓慢抒情结构，沿用了“Rumba”之名。"
 
   - title: "同名不同物陷阱（二）：1966 年的两个 Boogaloo"
     focusStyleIds: ["latboog", "oakboog"]
     focusMoveId: "two-boogaloos-1966"
     groovePreset: "funk-one"
-    narrative: "同一年（1966），纽约西班牙哈莱姆诞生了混杂 R&B 与 Mambo 的 Latin Boogaloo；而在美国西海岸加州奥克兰，Larry Thompson 做出了摇摆顿点的 Oakland Boogaloo。两者同名异实——只有西海岸那支才最终长成了后来的 Popping / Boogaloo。"
+    narrative: "同一年（1966），纽约西班牙哈莱姆诞生了混杂 R&B 与 Mambo 的 Latin Boogaloo；而在美国西海岸加州奥克兰，包括 Larry Thompson 在内的先驱推动了摇摆顿点的 Oakland Boogaloo。两者同名异实——西海岸这支才是后来 Popping / Boogaloo 体系的重要湾区前身。"
     miniChallenge:
       question: "今天 Popping 世界里提到的“Boogaloo”源自哪里？"
       options:
         - "1966 年纽约西班牙哈莱姆的拉丁派对舞潮"
         - "1966 年加州奥克兰的西海岸 Funk 独舞前身"
-        - "1990 年德国 Urban Dance Camp"
+        - "德国 Urban Dance Camp"
       correctIndex: 1
-      explanation: "Oakland Boogaloo 与 Latin Boogaloo 是 1966 年同一场美国流行舞潮下的“同名异实双胞胎”，前者经 Boogaloo Sam 融入 Popping 体系。"
+      explanation: "Oakland Boogaloo 与 Latin Boogaloo 是 1966 年同一场美国流行舞潮下的“同名异实双胞胎”，前者是后来 Popping / Boogaloo 的重要西海岸前身。"
 
-  - title: "为什么跳 Salsa 的人学 House / Toprock 这么快？"
+  - title: "Salsa、Toprock 与 House 的共通交叉步基因"
     focusStyleIds: ["salsa", "breaking", "houseny", "tap"]
     focusMoveId: "cross-step-footwork"
     groovePreset: "house-4floor"
-    narrative: "1970–80 年代的纽约是极佳的混响室：波多黎各青年把 Salsa 的交叉步带进布朗克斯的 Breaking Toprock；而在 Paradise Garage 等地下夜店，拉丁舞者、Tap 舞者与 Hip-hop 舞者同池竞技，把轻巧的 cross step 编织进了 House Footwork。"
+    narrative: "1970–90 年代的纽约是极佳的混响室：波多黎各青年把 Salsa 的交叉步带进布朗克斯的 Breaking Toprock；而在地下夜店里，拉丁舞者、Tap 舞者与 Hip-hop 舞者同池切磋，把轻巧的 cross step 编织进了 House Footwork。"
     miniChallenge:
-      question: "以下哪种“共通步法基因”让 Salsa 舞者能快速适应 Breaking Toprock 与 House Footwork？"
+      question: "以下哪种“共通步法基因”把 Salsa 独舞与 Breaking Toprock、House Footwork 连在一起？"
       options:
         - "反关节肩肘翻转（Bone Breaking）"
         - "交叉步、重心快速切分与单人即兴（shine / cypher）意识"

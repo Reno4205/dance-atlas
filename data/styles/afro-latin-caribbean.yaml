@@ -10,14 +10,14 @@
   subtitle: "西非 · 约鲁巴圣鼓与复节奏母体"
   soloOrPartner: "group"
   setting: "sacred-folk"
-  summary: "植根于西非约鲁巴地区的复节奏鼓乐、呼应吟唱（call-and-response）与接地舞蹈传统。通过跨大西洋奴隶贸易，这一身体语言演化为古巴 Orishas、巴西 Capoeira 与桑巴、以及北美非裔社交舞与当代 Afrobeats 的共同源头。"
-  deepDive: "其核心身体密码包括低重心微屈膝的接地弹性、骨盆与胸肩的分层隔离运动，以及听觉上多条鼓点并行交织的复节奏感。从纽约街区派对到里约狂欢节，都能在数百年的跨海迁徙里认出它的影子。"
+  summary: "植根于西非约鲁巴地区的复节奏鼓乐、呼应吟唱（call-and-response）与接地舞蹈传统。在非裔离散身体美学框架下，这一传统与古巴 Orishas、巴西 Capoeira 与桑巴、北美非裔社交舞以及当代 Afrobeats 共享深层律动底色。"
+  deepDive: "其核心身体密码包括低重心微屈膝的接地弹性、骨盆与胸肩的分层隔离运动，以及听觉上多条鼓点并行交织的复节奏感。从纽约街区派对到里约狂欢节，都能在跨大西洋文化迁徙与演变中看见它的回响。"
   pioneers:
     - "约鲁巴传统鼓手与祭祀社群"
   geo:
     lat: 7.4905
     lng: 4.5521
-    city: "伊费 / 奥约 · Ile-Ife / Oyo"
+    city: "伊费 / 奥约 · Ilé-Ifẹ̀ / Ọ̀yọ́"
     country: "尼日利亚 / 贝宁（西非）"
     region: "africa"
     venue: "Yoruba Sacred Courtyards"
@@ -48,7 +48,7 @@
   geo:
     lat: 7.4905
     lng: 4.5521
-    city: "伊费 / 奥约 · Ile-Ife / Oyo"
+    city: "伊费 / 奥约 · Ilé-Ifẹ̀ / Ọ̀yọ́"
     country: "尼日利亚 / 贝宁（西非）"
     region: "africa"
     venue: "Yorubaland (Ilé-Ifẹ̀ / Ọ̀yọ́) → Cuban Cabildos"
@@ -93,7 +93,7 @@
   sourceIds:
     - "rumba-cuba-daniel"
     - "cuba-and-its-music"
-  controversy: "极易与国际标准舞的 International Ballroom Rumba 混淆：后者源于 1930–40 年代英国标准化改造的古巴 Son/Bolero，而真正的古巴 Rumba 是以打击乐与 vacunao 为核心的民间/街头传统。"
+  controversy: "极易与国际标准舞的 International Ballroom Rumba 混淆：后者源于 20 世纪中期英国标准化改造的古巴 Son/Bolero，而真正的古巴 Rumba 是以打击乐对话为核心的民间/街头传统（其中 Guaguancó 以 vacunao 调情博弈著称）。"
 
 - id: capoeira
   lane: afro-latin
@@ -120,8 +120,7 @@
     country: "巴西"
     region: "south-america"
     clusterId: "salvador"
-  musicIds:
-    - "afro-cuban-percussion"
+  musicIds: []
   sourceIds:
     - "capoeira-lewis"
     - "red-bull-dance"
@@ -150,8 +149,7 @@
     region: "south-america"
     venue: "Praça Onze / Escolas de Samba"
     clusterId: "rio"
-  musicIds:
-    - "afro-cuban-percussion"
+  musicIds: []
   sourceIds:
     - "vianna-samba"
 
@@ -493,7 +491,7 @@
   subtitle: "2010–11 · 加纳"
   soloOrPartner: "solo"
   setting: "street"
-  summary: "加纳 hiplife / azonto 音乐配上的手势舞：日常动作（熨衣、开车、打电话）被编成短短几拍，配上表情与胯部律动。它经 YouTube 和手机传遍西非，把“舞蹈挑战”变成流行音乐的标准宣发方式。"
+  summary: "加纳 hiplife / azonto 音乐配上的手势舞：日常动作（熨衣、开车、打电话）被编成短短几拍，配上表情与胯部律动。它经 YouTube 和手机迅速传遍西非与海外离散社群，成为移动互联网时代极具影响力的非洲舞蹈挑战浪潮之一。"
   deepDive: "Azonto 的魅力在于“人人都能把生活动作编进节拍”：极低的模仿门槛与高度的即兴幽默感，使它成为移动互联网时代最早实现全球病毒式扩散的非洲街头舞步。"
   pioneers:
     - "Fuse ODG"

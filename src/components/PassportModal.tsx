@@ -12,6 +12,7 @@ export interface PassportModalProps {
   onClose: () => void;
   data: AtlasData;
   collectedStampCodes: string[];
+  stampDates?: Record<string, string>;
 }
 
 function drawRoundedRect(
@@ -103,7 +104,11 @@ function drawStampSeal(
   ctx.fillStyle = collected ? 'rgba(244,241,234,0.72)' : 'rgba(244,241,234,0.25)';
   ctx.font = `14px ${sansFont}`;
   ctx.fillText(
-    collected ? t('passport.posterUnlocked', { date: dateStr }) : t('passport.posterLocked'),
+    collected
+      ? dateStr
+        ? t('passport.posterUnlocked', { date: dateStr })
+        : t('passport.posterUnlockedNoDate')
+      : t('passport.posterLocked'),
     0,
     42,
     radius * 1.5,
@@ -115,16 +120,17 @@ function drawStampSeal(
 function generatePassportPosterPng(
   data: AtlasData,
   collectedStampCodes: string[],
+  stampDates: Record<string, string>,
   lang: Lang,
   t: TranslateFn,
-) {
+): boolean {
   const width = 900;
   const height = 1200;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) return false;
 
   const sansFont =
     lang === 'en'
@@ -296,7 +302,7 @@ function generatePassportPosterPng(
         trails.length <= 3 ? 102 : 84,
         trailItem,
         collectedStampCodes.includes(trailItem.stampCode),
-        dateStr,
+        stampDates[trailItem.stampCode] ?? '',
         idx,
         lang,
         t,
@@ -321,6 +327,7 @@ function generatePassportPosterPng(
   link.download = `dance-atlas-passport-${lang}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
+  return true;
 }
 
 export const PassportModal: React.FC<PassportModalProps> = ({
@@ -328,6 +335,7 @@ export const PassportModal: React.FC<PassportModalProps> = ({
   onClose,
   data,
   collectedStampCodes,
+  stampDates = {},
 }) => {
   const { lang, t } = useLanguage();
   const [exported, setExported] = useState(false);
@@ -336,13 +344,9 @@ export const PassportModal: React.FC<PassportModalProps> = ({
 
   if (!isOpen) return null;
 
-  const today = new Date();
-  const dateLabel = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(
-    today.getDate(),
-  ).padStart(2, '0')}`;
-
   const handleExport = () => {
-    generatePassportPosterPng(data, collectedStampCodes, lang, t);
+    const ok = generatePassportPosterPng(data, collectedStampCodes, stampDates, lang, t);
+    if (!ok) return;
     setExported(true);
     window.setTimeout(() => setExported(false), 2600);
   };
@@ -458,7 +462,9 @@ export const PassportModal: React.FC<PassportModalProps> = ({
                     </div>
                     <div className="text-xs text-white/45">
                       {collected
-                        ? t('passport.collectedAt', { date: dateLabel })
+                        ? stampDates[trail.stampCode]
+                          ? t('passport.collectedAt', { date: stampDates[trail.stampCode] })
+                          : t('passport.collectedNoDate')
                         : t('passport.lockedHint', { title: trail.title })}
                     </div>
                   </div>

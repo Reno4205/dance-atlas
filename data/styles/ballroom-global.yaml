@@ -153,20 +153,20 @@
   lane: east-asia-europe
   family: grey
   track: 1
-  year: 2005
-  yearLabel: "2000s"
+  year: 2008
+  yearLabel: "2008–当代"
   title: "Urban Dance Camp"
-  subtitle: "2000s · 德国训练营"
+  subtitle: "2008–当代 · 德国旺根训练营"
   soloOrPartner: "group"
   setting: "industry"
-  summary: "这个在德国举办的夏季训练营把全球最红的编舞师请来教课，课程录像在网上疯传；亚洲舞室照搬课表时，把 Urban 当成了一个舞种的名字。它其实是 choreography（编舞）的误读，却深刻塑造了 2000–2010 年代全球商业舞蹈教育。"
+  summary: "2008 年创办于德国的夏季训练营把全球知名编舞师请来教课，高清课程录像在网上广为流传；不少亚洲舞室照搬课表时，把 Urban 当成了一个舞种的名字。它其实是 choreography（编舞）的误读，却深刻影响了 2010 年代全球商业舞蹈教育。"
   deepDive: "UDC 代表了 YouTube 时代舞蹈传播的转折点：过去只能靠 VHS 录像带和跨国巡回习得的编舞语汇，开始通过高清多机位课程录像瞬间覆盖全球舞室。"
   pioneers:
     - "Urban Dance Camp (Germany)"
   geo:
     lat: 48.3400
     lng: 7.8700
-    city: "德国 · Wangen / UDC"
+    city: "德国旺根 · Wangen, Germany"
     country: "德国"
     region: "europe"
     clusterId: "germany-udc"
@@ -188,7 +188,7 @@
   subtitle: "2010s · 首尔 · 练习室视频"
   soloOrPartner: "group"
   setting: "industry"
-  summary: "首尔的 1MILLION 等舞室用高机位、长镜头拍摄编舞与练习室视频，让“学一支舞”变成可以线上完成的事；K-pop 的 point dance、cover 团与 TikTok 挑战把这种模式推向全球，也让首尔成为洛杉矶之外最大的商业编舞输出地。"
+  summary: "首尔的 1MILLION 等舞室用高机位、长镜头拍摄编舞与练习室视频，让“学一支舞”变成可以线上完成的事；K-pop 的 point dance、cover 团与 TikTok 挑战把这种模式推向全球，也让首尔成为亚洲最具全球影响力的商业编舞输出中心之一。"
   deepDive: "练习室视频把舞室变成了电影片场：灯光、运镜、小组收尾（showcase groups）与干净的白底空间共同确立了当代短视频时代“编舞可视化”的审美标准。"
   pioneers:
     - "1MILLION Dance Studio"
@@ -213,10 +213,10 @@
   lane: east-asia-europe
   family: grey
   track: 2
-  year: 2016
-  yearLabel: "2010s–20s"
+  year: 2020
+  yearLabel: "2010s末–2020s"
   title: "Urban → Choreography"
-  subtitle: "2010s–20s · 术语的退场"
+  subtitle: "2020s · 术语讨论与更名"
   soloOrPartner: "group"
   setting: "industry"
   summary: "2020 年 George Floyd 事件后，欧美与部分亚洲主流舞室、赛事及教育机构陆续弃用 urban——批评者认为它把黑人创造的文化抹平成商业形容词，转而改称 choreography、street dance、commercial choreography；不同地区的使用习惯仍有差异。它从来不是独立舞种，而是一个产业分类。"

@@ -10,6 +10,8 @@ export interface GroovePresetMeta {
   defaultBpm: number;
   bpmRange: [number, number];
   steps: number; // 16
+  gridMode: '1bar-4beat' | '2bar-8count';
+  displayBpmMultiplier: 1 | 2;
   accentSteps: number[]; // 0-indexed key accents in 16-step bar
   description: string;
   enDescription: string;
@@ -23,29 +25,49 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     id: 'salsa-clave',
     name: 'Salsa 2-3 Son Clave',
     enName: 'Son Clave · Tumbao',
-    defaultBpm: 108,
-    bpmRange: [80, 132],
+    defaultBpm: 94,
+    bpmRange: [78, 115],
     steps: 16,
+    gridMode: '2bar-8count',
+    displayBpmMultiplier: 2,
     accentSteps: [2, 4, 8, 11, 14],
-    description: '经典的 2-3 Son Clave 响木骨架叠合温和的 Conga Tumbao 脉冲，前松后紧的切分呼吸。',
-    enDescription: 'Classic 2-3 Son Clave woodblock spine layered over a warm Conga Tumbao pulse—relaxed up front, tightly syncopated behind.',
-    accentLabel: '2-3 响木重拍（Clave）',
-    enAccentLabel: '2-3 Son Clave accents',
+    description: '两小节 8 拍循环的 2-3 Son Clave 响木骨架叠合 Conga Tumbao（第 2、6 拍拍击，4/4& 与 8/8& 开放音）。',
+    enDescription: 'Two-bar, 8-count 2-3 Son Clave woodblock spine layered over Conga Tumbao (slaps on counts 2 & 6, open tones on 4/4& and 8/8&).',
+    accentLabel: '2-3 响木重拍（两小节 8 拍）',
+    enAccentLabel: '2-3 Son Clave (2-bar 8-count)',
     color: '#E8B04B',
   },
   'rumba-guaguanco': {
     id: 'rumba-guaguanco',
     name: 'Rumba Guaguancó',
     enName: 'Rumba Clave · Congas',
-    defaultBpm: 98,
-    bpmRange: [76, 124],
+    defaultBpm: 92,
+    bpmRange: [76, 112],
     steps: 16,
+    gridMode: '2bar-8count',
+    displayBpmMultiplier: 2,
     accentSteps: [2, 4, 8, 11, 15],
-    description: '非洲古巴伦巴 Clave 叠合木质 Palitos 与开放/拍击 Conga 对话，第 15 步后推带来浓烈拉扯感。',
-    enDescription: 'Afro-Cuban rumba clave interlocking woody palitos with open/slap conga dialogue; the pushed step 15 adds unmistakable tension.',
-    accentLabel: 'Rumba Clave 延迟切分',
-    enAccentLabel: 'Rumba clave delayed push',
+    description: '简化的两小节 8 拍 2-3 Rumba Clave 示例，三击侧最后一击延后至 8&（循环末格），配木质 Palitos 与 Conga 对话。',
+    enDescription: 'Simplified two-bar, 8-count 2-3 rumba clave where the final stroke of the 3-side shifts to the "and" of 8, layered with palitos and congas.',
+    accentLabel: 'Rumba Clave（三击侧末击延后至 8&）',
+    enAccentLabel: 'Rumba clave (final 3-side stroke on 8&)',
     color: '#63C08A',
+  },
+  'bachata-martillo': {
+    id: 'bachata-martillo',
+    name: 'Bachata · Martillo 4 拍重音',
+    enName: 'Bachata · Martillo & Güira',
+    defaultBpm: 128,
+    bpmRange: [112, 146],
+    steps: 16,
+    gridMode: '1bar-4beat',
+    displayBpmMultiplier: 1,
+    accentSteps: [0, 4, 8, 12],
+    description: '多米尼加 Bachata 基础 4/4 拍示范：Bongó martillo 鼓型叠合 Güira 金属刮筒，突出第 4 拍重音点地感与低音 1-3-4 脉冲。',
+    enDescription: 'Dominican bachata 4/4 reference groove: bongó martillo pattern with metallic güira pulse, bass on 1-3-4, and a clear beat-4 tap accent.',
+    accentLabel: 'Bongó Martillo + 第 4 拍重音',
+    enAccentLabel: 'Bongó martillo + beat-4 accent',
+    color: '#F472B6',
   },
   'funk-one': {
     id: 'funk-one',
@@ -54,11 +76,13 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     defaultBpm: 108,
     bpmRange: [84, 130],
     steps: 16,
+    gridMode: '1bar-4beat',
+    displayBpmMultiplier: 1,
     accentSteps: [0, 4, 10, 12],
-    description: '重炮底鼓与电贝斯在第 1 拍（Step 0）猛烈砸下，军鼓锁死 2、4 拍，紧致十六分踩镲推动卡点。',
-    enDescription: 'Heavy kick and electric bass slam straight down on Beat 1 (step 0), snare locks 2 & 4, and tight 16th hi-hats drive every hit.',
-    accentLabel: '重砸第 1 拍（On The One）',
-    enAccentLabel: 'Heavy downbeat on The One',
+    description: '厚重底鼓与电贝斯在第 1 拍（Step 0）集中落点，军鼓稳稳落在 2、4 拍，紧致十六分踩镲推动切分。',
+    enDescription: 'Heavy kick and electric bass anchor Beat 1 (step 0), snare anchors 2 & 4, and tight 16th hi-hats drive syncopated accents.',
+    accentLabel: '强化第 1 拍（On The One）',
+    enAccentLabel: 'Strong downbeat on The One',
     color: '#F07A45',
   },
   'hiphop-boombap': {
@@ -68,9 +92,11 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     defaultBpm: 92,
     bpmRange: [72, 116],
     steps: 16,
+    gridMode: '1bar-4beat',
+    displayBpmMultiplier: 1,
     accentSteps: [0, 4, 7, 10, 12],
-    description: '松弛厚重的 Boom-Bap 底鼓（0/7/10）与清脆军鼓（4/12），带着街头摇摆感的律动口袋。',
-    enDescription: 'Loose, weighty boom-bap kicks (0/7/10) and crisp backbeat snares (4/12) tucked into a swung street groove pocket.',
+    description: '松弛厚重的 Boom-Bap 底鼓（0/7/10）与清脆军鼓（2、4 拍），带着街头摇摆感的律动口袋。',
+    enDescription: 'Loose, weighty boom-bap kicks (0/7/10) and crisp backbeat snares (beats 2 & 4) tucked into a swung street groove pocket.',
     accentLabel: '切分底鼓与 2/4 军鼓',
     enAccentLabel: 'Syncopated kick & 2/4 snare',
     color: '#E65A82',
@@ -82,6 +108,8 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     defaultBpm: 122,
     bpmRange: [110, 136],
     steps: 16,
+    gridMode: '1bar-4beat',
+    displayBpmMultiplier: 1,
     accentSteps: [0, 2, 4, 6, 8, 10, 12, 14],
     description: '标志性四四拍底鼓每拍稳推，反拍开镲（2/6/10/14）点燃地板弹力，轻拍手点亮 2、4 拍。',
     enDescription: 'Iconic four-on-the-floor kick driving every quarter note, offbeat open hi-hats (2/6/10/14) lifting the floor, and claps on 2 & 4.',
@@ -96,11 +124,13 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
     defaultBpm: 132,
     bpmRange: [100, 170],
     steps: 16,
-    accentSteps: [0, 4, 7, 8, 12, 15],
-    description: '三连音摇摆感觉的叮叮镲（Spang-a-lang）配合低音贝斯步行线，轻盈上扬的舞厅推进感。',
-    enDescription: 'Triplet-swung ride cymbal ("spang-a-lang") paired with a walking upright bassline for buoyant, upward ballroom momentum.',
-    accentLabel: '摇摆叮叮镲 + 步行贝斯',
-    enAccentLabel: 'Swung ride + walking bass',
+    gridMode: '1bar-4beat',
+    displayBpmMultiplier: 1,
+    accentSteps: [0, 4, 6, 8, 12, 14],
+    description: '2:1 三连音近似摇摆的叮叮镲（Spang-a-lang）配合低音贝斯步行线，轻盈上扬的舞厅推进感（实际摇摆比例随速度与演奏风格变化）。',
+    enDescription: 'Triplet-based (2:1) swing ride cymbal ("spang-a-lang") paired with a walking upright bassline; actual swing ratios vary with tempo and style.',
+    accentLabel: '三连音摇摆叮叮镲 + 步行贝斯',
+    enAccentLabel: 'Triplet-swung ride + walking bass',
     color: '#D9A84E',
   },
 };
@@ -108,10 +138,11 @@ export const GROOVE_PRESETS: Record<GroovePresetId, GroovePresetMeta> = {
 export interface GroovePlayerState {
   isPlaying: boolean;
   activePreset: GroovePresetId | null;
+  activeSourceId: string | null;
   bpm: number;
-  play: (presetId: GroovePresetId, customBpm?: number) => void;
+  play: (presetId: GroovePresetId, customBpm?: number, sourceId?: string | null) => void;
   stop: () => void;
-  toggle: (presetId: GroovePresetId, customBpm?: number) => void;
+  toggle: (presetId: GroovePresetId, customBpm?: number, sourceId?: string | null) => void;
   setBpm: (bpm: number) => void;
 }
 
@@ -420,18 +451,44 @@ function triggerGrooveStep(
 
   switch (preset) {
     case 'salsa-clave': {
-      // 2-3 Son Clave woodblock
+      // 2-3 Son Clave woodblock (2-bar 8-count grid: steps 0..15 = 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 &)
       if (step === 2 || step === 4 || step === 8 || step === 11 || step === 14) {
         playWoodblock(ctx, t, step === 8 ? 1980 : 1780, step === 8 || step === 2 ? 0.36 : 0.29, 0.075);
       }
-      // Conga Tumbao pulse
+      // Conga Tumbao: heel on 1/5 (0,8), slap on 2/6 (2,10), open tones on 4/4& & 8/8& (6,7,14,15)
       if (step === 0 || step === 8) playConga(ctx, t, 185, 0.18, 0.12, false);
-      if (step === 3 || step === 11) playConga(ctx, t, 290, 0.28, 0.09, true);
+      if (step === 2 || step === 10) playConga(ctx, t, 290, 0.28, 0.09, true);
       if (step === 6 || step === 7 || step === 14 || step === 15) {
         playConga(ctx, t, step % 2 === 0 ? 196 : 225, 0.25, 0.18, false);
       }
       // Soft shaker pulse
       if (step % 2 === 0) playHat(ctx, t, step % 4 === 0 ? 0.065 : 0.04, false);
+      break;
+    }
+
+    case 'bachata-martillo': {
+      // Bachata 4/4: bongó martillo (macho/hembra alternation) + distinct beat-4 open hembra accent
+      if (step === 0 || step === 4 || step === 8) {
+        playConga(ctx, t, 340, 0.22, 0.08, false);
+      }
+      if (step === 2 || step === 6 || step === 10 || step === 14) {
+        playConga(ctx, t, 420, 0.16, 0.06, true);
+      }
+      if (step === 12) {
+        // Signature beat-4 low open bongó (hembra) tap accent
+        playConga(ctx, t, 178, 0.36, 0.2, false);
+      }
+      // Crisp metallic güira eighth-note scrape + pickup on 4&
+      if (step % 2 === 0) {
+        playHat(ctx, t, step === 12 ? 0.15 : step % 4 === 0 ? 0.11 : 0.07, step === 12);
+      } else if (step === 15) {
+        playHat(ctx, t, 0.08, false);
+      }
+      // Bachata bass pulse: 1, 2&, 3, 4
+      if (step === 0) playBass(ctx, t, 82.4, 0.26, 0.24); // E2
+      if (step === 6) playBass(ctx, t, 98.0, 0.18, 0.16); // G2
+      if (step === 8) playBass(ctx, t, 110.0, 0.24, 0.22); // A2
+      if (step === 12) playBass(ctx, t, 98.0, 0.22, 0.2); // G2
       break;
     }
 
@@ -498,11 +555,11 @@ function triggerGrooveStep(
     }
 
     case 'swing-lindy': {
-      // Swing ride pattern (triplets feel across 0, 4, 7, 8, 12, 15)
+      // Exact 2:1 triplet-swung ride pattern: downbeats at 0, 4, 8, 12; swung skip notes at 6, 14 (66.7% of beat)
       if (step === 0 || step === 4 || step === 8 || step === 12) {
         playRide(ctx, t, 0.18, step === 0 || step === 8);
       }
-      if (step === 7 || step === 15) {
+      if (step === 6 || step === 14) {
         playRide(ctx, t, 0.125, false);
       }
       // Crisp hi-hat chick on 2 & 4
@@ -532,6 +589,7 @@ const SCHEDULE_AHEAD_SEC = 0.09;
 export function useGroovePlayer(): GroovePlayerState {
   const [isPlaying, setIsPlaying] = useState(false);
   const [activePreset, setActivePreset] = useState<GroovePresetId | null>(null);
+  const [activeSourceId, setActiveSourceId] = useState<string | null>(null);
   const [bpm, setBpmState] = useState(108);
 
   const timerRef = useRef<number | null>(null);
@@ -539,6 +597,7 @@ export function useGroovePlayer(): GroovePlayerState {
   const playingRef = useRef(false);
   const playGenRef = useRef(0);
   const presetRef = useRef<GroovePresetId | null>(null);
+  const sourceIdRef = useRef<string | null>(null);
   const bpmRef = useRef(108);
   const stepRef = useRef(0);
   const nextStepTimeRef = useRef(0);
@@ -559,9 +618,11 @@ export function useGroovePlayer(): GroovePlayerState {
     clearTimers();
     playingRef.current = false;
     presetRef.current = null;
+    sourceIdRef.current = null;
     stepRef.current = 0;
     setIsPlaying(false);
     setActivePreset(null);
+    setActiveSourceId(null);
     emitGrooveStep(-1);
     const gen = playGenRef.current;
     window.setTimeout(() => {
@@ -596,11 +657,12 @@ export function useGroovePlayer(): GroovePlayerState {
       }, delayMs);
       uiTimersRef.current.push(uiTimer);
 
-      // Preserve slight swing feel for swing-lindy & hiphop-boombap on odd steps
+      // Exact 2:1 triplet swing for swing-lindy (steps 0+1 = 2/3 beat, steps 2+3 = 1/3 beat)
+      // and light 16th-note pocket swing for hiphop-boombap
       const baseSec = 60 / bpmRef.current / 4;
       let factor = 1;
       if (preset === 'swing-lindy') {
-        factor = step % 2 === 0 ? 1.24 : 0.76;
+        factor = step % 4 < 2 ? 4 / 3 : 2 / 3;
       } else if (preset === 'hiphop-boombap') {
         factor = step % 2 === 0 ? 1.12 : 0.88;
       }
@@ -610,7 +672,7 @@ export function useGroovePlayer(): GroovePlayerState {
   }, []);
 
   const play = useCallback(
-    (presetId: GroovePresetId, customBpm?: number) => {
+    (presetId: GroovePresetId, customBpm?: number, sourceId: string | null = null) => {
       playGenRef.current += 1;
       const gen = playGenRef.current;
       clearTimers();
@@ -623,12 +685,14 @@ export function useGroovePlayer(): GroovePlayerState {
       if (!ctx) return;
 
       presetRef.current = presetId;
+      sourceIdRef.current = sourceId;
       bpmRef.current = clampedBpm;
       stepRef.current = 0;
       nextStepTimeRef.current = ctx.currentTime + 0.02;
       playingRef.current = true;
 
       setActivePreset(presetId);
+      setActiveSourceId(sourceId);
       setBpmState(clampedBpm);
       setIsPlaying(true);
 
@@ -639,11 +703,13 @@ export function useGroovePlayer(): GroovePlayerState {
   );
 
   const toggle = useCallback(
-    (presetId: GroovePresetId, customBpm?: number) => {
-      if (playingRef.current && presetRef.current === presetId) {
+    (presetId: GroovePresetId, customBpm?: number, sourceId: string | null = null) => {
+      const sameSource =
+        sourceId === null ? true : sourceIdRef.current === sourceId;
+      if (playingRef.current && presetRef.current === presetId && sameSource) {
         stop();
       } else {
-        play(presetId, customBpm);
+        play(presetId, customBpm, sourceId);
       }
     },
     [play, stop],
@@ -662,6 +728,7 @@ export function useGroovePlayer(): GroovePlayerState {
       playGenRef.current += 1;
       clearTimers();
       playingRef.current = false;
+      sourceIdRef.current = null;
       emitGrooveStep(-1);
       suspendAudioContext();
     };
@@ -671,12 +738,13 @@ export function useGroovePlayer(): GroovePlayerState {
     () => ({
       isPlaying,
       activePreset,
+      activeSourceId,
       bpm,
       play,
       stop,
       toggle,
       setBpm,
     }),
-    [isPlaying, activePreset, bpm, play, stop, toggle, setBpm],
+    [isPlaying, activePreset, activeSourceId, bpm, play, stop, toggle, setBpm],
   );
 }

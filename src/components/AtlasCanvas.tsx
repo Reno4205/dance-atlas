@@ -164,6 +164,11 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
     [data.families]
   );
 
+  const pioneerById = useMemo(
+    () => new Map(data.pioneers.map((p) => [p.id, p])),
+    [data.pioneers]
+  );
+
   const nodePositions = useMemo(() => {
     const map = new Map<
       string,
@@ -464,23 +469,35 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
 
   // Search results
   const searchResults = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const normalizeText = (s: string) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    const q = normalizeText(searchQuery.trim());
     if (!q) return [];
     return data.styles
       .filter((s) => {
-        const hay = [
-          s.title,
-          s.subtitle,
-          s.yearLabel,
-          String(s.year),
-          ...(s.pioneers ?? []),
-        ]
-          .join(' ')
-          .toLowerCase();
+        const linkedPioneers = (s.pioneerIds ?? []).flatMap((pid) => {
+          const p = pioneerById.get(pid);
+          return p ? [p.name, p.cnName ?? ''] : [];
+        });
+        const hay = normalizeText(
+          [
+            s.title,
+            s.subtitle,
+            s.yearLabel,
+            String(s.year),
+            s.geo?.city ?? '',
+            s.geo?.country ?? '',
+            ...(s.pioneers ?? []),
+            ...linkedPioneers,
+          ].join(' '),
+        );
         return hay.includes(q);
       })
       .slice(0, 8);
-  }, [data.styles, searchQuery]);
+  }, [data.styles, pioneerById, searchQuery]);
 
   // Determine active highlight sets
   const focusId = hoveredStyleId ?? selectedStyleId;
@@ -488,6 +505,14 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
   const activeMusicBar = useMemo(
     () => (activeMusicId ? data.music.find((m) => m.id === activeMusicId) ?? null : null),
     [activeMusicId, data.music]
+  );
+
+  const activeMusicLinkedCount = useMemo(
+    () =>
+      activeMusicId
+        ? data.styles.filter((s) => s.musicIds.includes(activeMusicId)).length
+        : 0,
+    [activeMusicId, data.styles]
   );
 
   const relatedStyleIds = useMemo(() => {
@@ -606,7 +631,6 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
     } else if (activeMusicId) {
       data.styles
         .filter((s) => s.musicIds.includes(activeMusicId))
-        .slice(0, 12)
         .forEach((s) => {
           const sPos = nodePositions.get(s.id);
           if (sPos) {
@@ -725,7 +749,8 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
             const isPlayingThis =
               groovePlayer.isPlaying &&
               music.groovePreset !== undefined &&
-              groovePlayer.activePreset === music.groovePreset;
+              groovePlayer.activePreset === music.groovePreset &&
+              (groovePlayer.activeSourceId === null || groovePlayer.activeSourceId === music.id);
             return (
               <g
                 key={music.id}
@@ -1110,7 +1135,9 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                 const isPlayingThis =
                   groovePlayer.isPlaying &&
                   music.groovePreset !== undefined &&
-                  groovePlayer.activePreset === music.groovePreset;
+                  groovePlayer.activePreset === music.groovePreset &&
+                  (groovePlayer.activeSourceId === null ||
+                    groovePlayer.activeSourceId === music.id);
                 return (
                   <button
                     key={music.id}
@@ -1622,7 +1649,9 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
               </span>
             </div>
             <div className="mt-0.5 text-[11px] text-[#9EA7BC]">
-              {t('atlas.musicHighlightNote', { sig: activeMusicBar.rhythmSignature })}
+              {activeMusicLinkedCount > 0
+                ? t('atlas.musicHighlightNote', { sig: activeMusicBar.rhythmSignature })
+                : t('atlas.musicContextOnly', { sig: activeMusicBar.rhythmSignature })}
             </div>
             <p className="mt-1 text-[11.5px] leading-relaxed text-[#C4CCD9]">
               {activeMusicBar.description}
@@ -1640,10 +1669,18 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
             {activeMusicBar.groovePreset && (
               <button
                 type="button"
-                onClick={() => groovePlayer.toggle(activeMusicBar.groovePreset!)}
+                onClick={() =>
+                  groovePlayer.toggle(
+                    activeMusicBar.groovePreset!,
+                    GROOVE_PRESETS[activeMusicBar.groovePreset!].defaultBpm,
+                    activeMusicBar.id,
+                  )
+                }
                 className={`mt-1 flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-medium transition ${
                   groovePlayer.isPlaying &&
-                  groovePlayer.activePreset === activeMusicBar.groovePreset
+                  groovePlayer.activePreset === activeMusicBar.groovePreset &&
+                  (groovePlayer.activeSourceId === null ||
+                    groovePlayer.activeSourceId === activeMusicBar.id)
                     ? 'border-[#E8B04B]/65 bg-[#E8B04B]/24 text-[#FCE2A8]'
                     : 'border-white/18 bg-white/8 text-[#F4F1EA] hover:bg-white/16'
                 }`}
@@ -1654,7 +1691,9 @@ export const AtlasCanvas: React.FC<AtlasCanvasProps> = ({
                 }
               >
                 {groovePlayer.isPlaying &&
-                groovePlayer.activePreset === activeMusicBar.groovePreset ? (
+                groovePlayer.activePreset === activeMusicBar.groovePreset &&
+                (groovePlayer.activeSourceId === null ||
+                  groovePlayer.activeSourceId === activeMusicBar.id) ? (
                   <>
                     <Square className="h-2.5 w-2.5 fill-current" />
                     <span>{t('sheet.stopBeat')}</span>

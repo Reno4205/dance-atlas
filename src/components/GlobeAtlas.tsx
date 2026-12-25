@@ -35,6 +35,7 @@ import type { UiKey } from '../i18n/ui';
 import { formatCompactYear } from '../utils/yearDisplay';
 import { parseCityLabel } from '../utils/cityLabel';
 import { isStyleVisibleAtTime, MIN_TIMELINE_YEAR } from '../utils/timeVisibility';
+import { isDirectionalEdge } from '../utils/edgeDirection';
 import {
   isPointVisibleOnGlobe,
   resolveLabelCollisions,
@@ -202,6 +203,23 @@ const SEARCH_KIND_META: Record<
     border: 'rgba(192, 132, 252, 0.36)',
     color: '#E9D5FF',
   },
+};
+
+function normalizeSearchText(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+const CLUSTER_SEARCH_ALIASES: Record<string, string[]> = {
+  'nyc-manhattan': ['new york', 'nyc', '纽约', '曼哈顿'],
+  'nyc-harlem': ['new york', 'nyc', '纽约', '哈莱姆'],
+  'nyc-bronx': ['new york', 'nyc', '纽约', '布朗克斯'],
+  'nyc-brooklyn': ['new york', 'nyc', '纽约', '布鲁克林'],
+  'los-angeles': ['la', 'los angeles', '洛杉矶'],
+  'sf-oakland': ['bay area', 'oakland', '奥克兰', '湾区'],
+  'germany-udc': ['wangen', 'germany', 'udc', '德国', '旺根'],
 };
 
 function escapeHtml(text: string): string {
@@ -485,7 +503,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     if (focus.type === 'city') {
       hubId = focus.clusterId;
       clusterIds.add(focus.clusterId);
-      for (const s of stylesWithGeo) {
+      for (const s of visibleStyles) {
         if (s.geo?.clusterId === focus.clusterId) {
           styleIds.add(s.id);
         }
@@ -498,7 +516,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         clusterIds.add(st.geo.clusterId);
       }
     } else if (focus.type === 'music') {
-      for (const s of stylesWithGeo) {
+      for (const s of visibleStyles) {
         if ((s.musicIds ?? []).includes(focus.musicId)) {
           styleIds.add(s.id);
           if (s.geo?.clusterId) clusterIds.add(s.geo.clusterId);
@@ -507,6 +525,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     } else if (focus.type === 'pioneer') {
       const pids = getPioneerStyleIds(focus.pioneerId);
       for (const sid of pids) {
+        if (!visibleStyleIdSet.has(sid)) continue;
         styleIds.add(sid);
         const st = styleById.get(sid);
         if (st?.geo?.clusterId) clusterIds.add(st.geo.clusterId);
@@ -514,6 +533,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     } else if (focus.type === 'move') {
       const mv = moveById.get(focus.moveId);
       for (const sid of mv?.styleIds ?? []) {
+        if (!visibleStyleIdSet.has(sid)) continue;
         styleIds.add(sid);
         const st = styleById.get(sid);
         if (st?.geo?.clusterId) clusterIds.add(st.geo.clusterId);
@@ -525,7 +545,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       activeMatchClusterIds: clusterIds,
       hubClusterId: hubId,
     };
-  }, [focus, stylesWithGeo, styleById, getPioneerStyleIds, moveById]);
+  }, [focus, visibleStyles, visibleStyleIdSet, styleById, getPioneerStyleIds, moveById]);
 
   const hasReverseFocusDimming = Boolean(
     focus &&
@@ -634,6 +654,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
 
       const isDimmed = hasFocus && !isActive;
       const baseColor = EDGE_COLOR_MAP[edge.kind] ?? '#60A5FA';
+      const directed = isDirectionalEdge(edge);
 
       items.push({
         id: edge.id,
@@ -645,9 +666,11 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         color: isDimmed
           ? hexToRgba(baseColor, 0.06)
           : isActive
-            ? [hexToRgba(baseColor, 0.42), hexToRgba(baseColor, 0.88)]
+            ? directed
+              ? [hexToRgba(baseColor, 0.42), hexToRgba(baseColor, 0.88)]
+              : [hexToRgba(baseColor, 0.68), hexToRgba(baseColor, 0.68)]
             : [hexToRgba(baseColor, 0.1), hexToRgba(baseColor, 0.26)],
-        label: `${src.geo.city} (${src.title}) → ${tgt.geo.city} (${tgt.title})`,
+        label: `${src.geo.city} (${src.title}) ${directed ? '→' : '↔'} ${tgt.geo.city} (${tgt.title})`,
         isActive,
         isDimmed,
       });
@@ -718,9 +741,13 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     const curIsEn = isEnRef.current;
     const isMobileViewport = curBounds.width < 640;
 
+    const camAlt = Math.max(0.25, typeof pov.altitude === 'number' ? pov.altitude : 1.8);
+    const labelMinDot = Math.max(0.14, Math.min(0.62, 1 / (1 + camAlt) - 0.04));
+    const focusMinDot = Math.max(0.06, labelMinDot - 0.08);
+
     const inputs: LabelInput[] = [];
     for (const c of curClusters) {
-      if (!isPointVisibleOnGlobe(c.lat, c.lng, pov.lat, pov.lng, 0.14)) {
+      if (!isPointVisibleOnGlobe(c.lat, c.lng, pov.lat, pov.lng, labelMinDot)) {
         continue;
       }
       const coords = globe.getScreenCoords(c.lat, c.lng, 0.02);
@@ -777,7 +804,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     const targetCoords = focusAnchorCoordsRef.current;
     if (!targetCoords) {
       setFocusAnchor((prev) => (prev === null ? prev : null));
-    } else if (!isPointVisibleOnGlobe(targetCoords.lat, targetCoords.lng, pov.lat, pov.lng, 0.06)) {
+    } else if (!isPointVisibleOnGlobe(targetCoords.lat, targetCoords.lng, pov.lat, pov.lng, focusMinDot)) {
       setFocusAnchor((prev) => (prev === null ? prev : null));
     } else {
       const anchor = globe.getScreenCoords(targetCoords.lat, targetCoords.lng, 0.025);
@@ -846,16 +873,15 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     [startFollowLoop],
   );
 
-  // Ensure a style's year is visible under current time scrubber
+  // Ensure a style's year is visible under current time scrubber (reuses unified visibility logic)
   const ensureStyleYearVisible = useCallback(
     (style: StyleNode) => {
+      if (isStyleVisibleAtTime(style.year, timeMode, activeYear)) {
+        return;
+      }
       if (timeMode === 'cumulative' && activeYear !== null && style.year > activeYear) {
         setActiveYear(Math.max(MIN_YEAR, style.year));
-      } else if (
-        timeMode === 'window' &&
-        activeYear !== null &&
-        Math.abs(style.year - activeYear) > 8
-      ) {
+      } else if (timeMode === 'window') {
         setTimeMode('all');
         setActiveYear(null);
       }
@@ -1054,20 +1080,22 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
 
   // Multi-Entity Search (all 5 types: city / style / pioneer / music / move)
   const searchResults = useMemo<SearchResultItem[]>(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = normalizeSearchText(searchQuery.trim());
     if (!q) return [];
     const hits: SearchResultItem[] = [];
 
-    // 1. Cities
+    // 1. Cities (with diacritic normalization & common aliases)
     const seenCities = new Set<string>();
     for (const c of allCityCoordsById.values()) {
       if (seenCities.has(c.clusterId)) continue;
       seenCities.add(c.clusterId);
-      const cityLower = c.city.toLowerCase();
-      const countryLower = c.country.toLowerCase();
+      const cityNorm = normalizeSearchText(c.city);
+      const countryNorm = normalizeSearchText(c.country);
+      const aliases = (CLUSTER_SEARCH_ALIASES[c.clusterId] ?? []).map(normalizeSearchText);
       let score = 0;
-      if (cityLower.includes(q)) score += 7;
-      if (countryLower.includes(q)) score += 3;
+      if (cityNorm.includes(q)) score += 7;
+      if (aliases.some((al) => al === q || (q.length >= 2 && al.includes(q)))) score += 6;
+      if (countryNorm.includes(q)) score += 3;
       if (score > 0) {
         const count = stylesWithGeo.filter((s) => s.geo?.clusterId === c.clusterId).length;
         hits.push({
@@ -1082,15 +1110,17 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       }
     }
 
-    // 2. Styles
+    // 2. Styles (including raw style.pioneers list so unprofiled figures remain searchable)
     for (const s of stylesWithGeo) {
-      const titleLower = s.title.toLowerCase();
-      const subtitleLower = (s.subtitle ?? '').toLowerCase();
-      const venueLower = (s.geo?.venue ?? '').toLowerCase();
+      const titleNorm = normalizeSearchText(s.title);
+      const subtitleNorm = normalizeSearchText(s.subtitle ?? '');
+      const venueNorm = normalizeSearchText(s.geo?.venue ?? '');
+      const rawPioneersNorm = normalizeSearchText((s.pioneers ?? []).join(' '));
       let score = 0;
-      if (titleLower.includes(q)) score += 8;
-      if (subtitleLower.includes(q)) score += 4;
-      if (venueLower.includes(q)) score += 2;
+      if (titleNorm.includes(q)) score += 8;
+      if (subtitleNorm.includes(q)) score += 4;
+      if (rawPioneersNorm.includes(q)) score += 5;
+      if (venueNorm.includes(q)) score += 2;
       if (score > 0) {
         hits.push({
           key: `style:${s.id}`,
@@ -1106,13 +1136,13 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
 
     // 3. Pioneers
     for (const p of data.pioneers ?? []) {
-      const nameLower = p.name.toLowerCase();
-      const cnLower = (p.cnName ?? '').toLowerCase();
-      const roleLower = (p.role ?? '').toLowerCase();
-      const cityLower = (p.city ?? '').toLowerCase();
+      const nameNorm = normalizeSearchText(p.name);
+      const cnNorm = normalizeSearchText(p.cnName ?? '');
+      const roleNorm = normalizeSearchText(p.role ?? '');
+      const cityNorm = normalizeSearchText(p.city ?? '');
       let score = 0;
-      if (nameLower.includes(q) || cnLower.includes(q)) score += 9;
-      if (roleLower.includes(q) || cityLower.includes(q)) score += 2;
+      if (nameNorm.includes(q) || cnNorm.includes(q)) score += 9;
+      if (roleNorm.includes(q) || cityNorm.includes(q)) score += 2;
       if (score > 0) {
         hits.push({
           key: `pioneer:${p.id}`,
@@ -1128,9 +1158,9 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
 
     // 4. Music
     for (const m of data.music ?? []) {
-      const titleLower = m.title.toLowerCase();
-      const sigLower = (m.rhythmSignature ?? '').toLowerCase();
-      const descLower = (m.description ?? '').toLowerCase();
+      const titleLower = normalizeSearchText(m.title);
+      const sigLower = normalizeSearchText(m.rhythmSignature ?? '');
+      const descLower = normalizeSearchText(m.description ?? '');
       let score = 0;
       if (titleLower.includes(q)) score += 8;
       if (sigLower.includes(q)) score += 4;
@@ -1201,13 +1231,13 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       .polygonCapColor(() => '#161F33')
       .polygonSideColor(() => 'rgba(13, 18, 32, 0.7)')
       .polygonStrokeColor(() => 'rgba(164, 190, 232, 0.24)')
-      .polygonAltitude(0.008)
+      .polygonAltitude(0.005)
       .polygonsTransitionDuration(0)
       .pathsData(usStatePaths)
       .pathPoints('points')
       .pathPointLat('lat')
       .pathPointLng('lng')
-      .pathPointAlt(0.011)
+      .pathPointAlt(0.009)
       .pathColor(() => 'rgba(232, 176, 75, 0.22)')
       .pathStroke(0.45)
       .pathTransitionDuration(0)
@@ -1273,11 +1303,33 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       .arcEndLng('endLng')
       .arcColor('color')
       .arcStroke(() => null)
-      .arcAltitudeAutoScale(0.24)
-      .arcDashLength((d) => ((d as GlobeArcDatum).isActive ? 0.86 : 1))
-      .arcDashGap((d) => ((d as GlobeArcDatum).isActive ? 0.14 : 0))
+      .arcAltitude((d) => {
+        const a = d as GlobeArcDatum;
+        const dLat = ((a.endLat - a.startLat) * Math.PI) / 180;
+        const dLng = ((a.endLng - a.startLng) * Math.PI) / 180;
+        const lat1 = (a.startLat * Math.PI) / 180;
+        const lat2 = (a.endLat * Math.PI) / 180;
+        const h =
+          Math.sin(dLat / 2) ** 2 +
+          Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+        const ang = 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h)));
+        return Math.min(0.32, Math.max(0.055, ang * 0.24));
+      })
+      .arcDashLength((d) => {
+        const a = d as GlobeArcDatum;
+        if (!a.isActive) return 1;
+        return isDirectionalEdge(a.edge) ? 0.86 : 0.32;
+      })
+      .arcDashGap((d) => {
+        const a = d as GlobeArcDatum;
+        if (!a.isActive) return 0;
+        return isDirectionalEdge(a.edge) ? 0.14 : 0.16;
+      })
       .arcDashInitialGap((d) => ((d as GlobeArcDatum).isActive ? 0.2 : 0))
-      .arcDashAnimateTime((d) => ((d as GlobeArcDatum).isActive ? 6800 : 0))
+      .arcDashAnimateTime((d) => {
+        const a = d as GlobeArcDatum;
+        return a.isActive && isDirectionalEdge(a.edge) ? 6800 : 0;
+      })
       .arcLabel((d) => {
         const a = d as GlobeArcDatum;
         return `<div style="padding:5px 9px;border-radius:8px;background:rgba(10,14,24,0.92);border:1px solid rgba(255,255,255,0.14);color:#f4f1ea;font-size:11px;">${escapeHtml(a.label)}</div>`;
@@ -2218,6 +2270,24 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         groovePlayer={groovePlayer}
       />
 
+      {/* Empty Timeline Slice Notice */}
+      {stylesWithGeo.length > 0 && visibleStyles.length === 0 && (
+        <div className="pointer-events-auto absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-amber-300/35 bg-[#0b101d]/92 px-5 py-3.5 text-center shadow-2xl backdrop-blur-xl">
+          <p className="text-xs font-medium text-museum-ink">{t('globe.emptySliceTitle')}</p>
+          <p className="mt-1 text-[11px] text-museum-muted">{t('globe.emptySliceSub')}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setTimeMode('all');
+              setActiveYear(null);
+            }}
+            className="mt-2.5 inline-flex items-center gap-1 rounded-full border border-amber-300/50 bg-amber-500/20 px-3 py-1 text-[11px] font-medium text-amber-100 hover:bg-amber-500/30 cursor-pointer"
+          >
+            {t('globe.timeAll')}
+          </button>
+        </div>
+      )}
+
       {/* On-Demand Detail Sheet (Video Theater / Encyclopedia) */}
       {detailSheet !== null && (
         <GlobeSpotlightPanel
@@ -2233,7 +2303,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
             navigateFocus({ type: 'city', clusterId });
           }}
           onFocusStyle={(styleId) => {
-            setDetailSheet(null);
+            setDetailSheet((prev) => (prev ? { ...prev, styleId } : null));
             navigateFocus({ type: 'style', styleId });
           }}
           onFocusMusic={(musicId) => {

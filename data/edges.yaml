@@ -90,9 +90,9 @@
 - id: e-dhall-azonto
   source: dhall
   target: azonto
-  kind: influence
-  evidenceLevel: documented
-  note: "加纳 Azonto 延续了“命名生活动作 + 社群快速复制”的加勒比—西非舞步传播机制。"
+  kind: move_dna
+  evidenceLevel: comparative_note
+  note: "跨区域传播对照：加纳 Azonto 与牙买加 Dancehall 均呈现「命名生活动作 + 社群快速扩散」的流行舞步机制。"
   sourceIds: ["red-bull-dance", "stolzoff-dancehall"]
 
 - id: e-azonto-afrobeats
@@ -138,7 +138,7 @@
 - id: e-locking-waacking
   source: locking
   target: waacking
-  kind: influence
+  kind: venue_overlap
   evidenceLevel: documented
   note: "两者同生于 1970 年代初洛杉矶电视与夜店生态，早期先驱（如 Shabba-Doo、Jeffrey Daniel）高度重叠。"
   sourceIds: ["durden-beginning-hiphop", "red-bull-dance"]
@@ -146,9 +146,9 @@
 - id: e-waacking-houseny
   source: waacking
   target: houseny
-  kind: influence
-  evidenceLevel: documented
-  note: "Waacking 的甩臂表达与 disco 音乐感在纽约地下夜店生态中流入早期 House。"
+  kind: move_dna
+  evidenceLevel: comparative_note
+  note: "俱乐部动作对照：Waacking 的手臂表现力与 disco 乐感常与早期纽约地下 House 舞池文化进行横向比较。"
   sourceIds: ["check-your-body", "red-bull-dance"]
 
 - id: e-clowning-krump
@@ -194,9 +194,9 @@
 - id: e-bounce-jookin
   source: bounce
   target: jookin
-  kind: influence
-  evidenceLevel: documented
-  note: "新奥尔良 bounce 与 buck jump 的重踏与摆臂流入 1980–90 年代孟菲斯 Gangsta Walk 与 Jookin。"
+  kind: move_dna
+  evidenceLevel: comparative_note
+  note: "美国南方区域对照：新奥尔良 Bounce 与孟菲斯 Gangsta Walk / Jookin 均扎根南方本土社群派对生态，在低重心律动与脚下切分上常被并置观察。"
   sourceIds: ["kqed-cities"]
 
 - id: e-hipparty-litefeet
@@ -226,9 +226,9 @@
 - id: e-udc-term
   source: udc
   target: term
-  kind: influence
+  kind: terminology
   evidenceLevel: documented
-  note: "Urban Dance Camp 走红后，全球舞圈对“Urban”一词的误读与反思最终促成术语退场。"
+  note: "Urban Dance Camp 等大型活动让「Urban」标签风行一时，也推动了此后全球舞圈围绕术语归属的讨论与更名。"
   sourceIds: ["durden-beginning-hiphop", "red-bull-dance"]
 
 # ================= 新增 37 条跨舞种 / 身体 DNA / 对照边 =================
@@ -253,7 +253,7 @@
   target: cuban-son
   kind: influence
   evidenceLevel: documented
-  note: "两者共享马坦萨斯与哈瓦那的非裔工人社区土壤，在身体松弛度与打击乐语汇上互相滋养。"
+  note: "发源于古巴东方省（Oriente）的 Son 传至哈瓦那后，与马坦萨斯及哈瓦那的非裔工人社区 Rumba 传统交汇，在身体松弛度与打击乐语汇上互相滋养。"
   sourceIds: ["rumba-cuba-daniel", "cuba-and-its-music"]
 
 - id: e-cuban-rumba-salsa
@@ -285,7 +285,7 @@
   target: bachata-sensual
   kind: lineage
   evidenceLevel: documented
-  note: "Korke & Judith 保留多米尼加 Bachata 的八拍四步骨架，拓展出强调躯干波浪的现代双人分支。"
+  note: "Korke & Judith 保留多米尼加 Bachata 的八拍基础拍点骨架，拓展出强调躯干波浪的现代双人分支。"
   sourceIds: ["korke-judith-method", "pacini-bachata"]
 
 - id: e-salsa-houseny
@@ -339,9 +339,9 @@
 - id: e-reggae-breaking
   source: reggae
   target: breaking
-  kind: venue_overlap
+  kind: influence
   evidenceLevel: documented
-  note: "DJ Kool Herc 将牙买加 Sound System 的重低音街区派对模式带入布朗克斯，孕育 Breaking 诞生地。"
+  note: "DJ Kool Herc 将牙买加 1960–70 年代 Sound System 的重低音街区派对模式带入布朗克斯，为早期 Breaking 提供了重要舞池土壤。"
   sourceIds: ["cant-stop-wont-stop", "stolzoff-dancehall"]
 
 - id: e-orishas-popping
@@ -373,7 +373,7 @@
   target: intl-rumba
   kind: contrast
   evidenceLevel: documented
-  note: "同名不同物对照：马坦萨斯民间鼓乐 Rumba 强调松膝与 vacunao；国际国标 Rumba 实源于规范化的 Son/Bolero。"
+  note: "同名不同物对照：马坦萨斯民间鼓乐 Rumba 强调松膝与打击乐对话（其中 Guaguancó 以 vacunao 闻名）；国际国标 Rumba 实源于 20 世纪中期规范化的 Son/Bolero。"
   sourceIds: ["rumba-cuba-daniel", "ballroom-istd"]
 
 - id: e-cuban-son-intl-rumba
@@ -381,15 +381,15 @@
   target: intl-rumba
   kind: lineage
   evidenceLevel: documented
-  note: "英国 ISTD 在 1940 年代标准化 International Rumba 时，真正提取的音乐与步法骨架来自古巴 Son 与 Bolero。"
+  note: "英国 ISTD 在 20 世纪中期标准化 International Rumba 时，真正提取的音乐与步法骨架来自古巴 Son 与 Bolero。"
   sourceIds: ["ballroom-istd", "cuba-and-its-music"]
 
 - id: e-lindy-intl-jive
   source: lindy
   target: intl-jive
-  kind: contrast
+  kind: influence
   evidenceLevel: documented
-  note: "自由即兴、低重心摆荡的哈莱姆 Lindy Hop，经欧洲赛场规范化后变成直立高速的 International Jive。"
+  note: "自由即兴、低重心摆荡的哈莱姆 Lindy Hop / Jitterbug 传入欧洲后，经赛场标准化演变为直立高速的 International Jive。"
   sourceIds: ["ballroom-istd", "stearns-jazz-dance"]
 
 - id: e-chachacha-intl-chacha
@@ -435,9 +435,9 @@
 - id: e-commercial-kpop
   source: commercial
   target: kpop
-  kind: lineage
+  kind: influence
   evidenceLevel: documented
-  note: "韩国娱乐工业直接聘请洛杉矶商业编舞师，将 LA Style 转化为高同步率的偶像舞台。"
+  note: "韩国娱乐工业广泛聘请洛杉矶商业编舞师，并将欧美商业编舞语汇本土化为高同步率的偶像舞台。"
   sourceIds: ["fuhr-kpop", "oh-kpop-dance"]
 
 - id: e-jazzfunk-kpop
@@ -459,9 +459,9 @@
 - id: e-lindy-jit
   source: lindy
   target: jit
-  kind: lineage
-  evidenceLevel: documented
-  note: "底特律青少年将 Jitterbug / Lindy 加速并脱离双人握持，演化出跳在 techno 上的 Detroit Jit。"
+  kind: move_dna
+  evidenceLevel: comparative_note
+  note: "跨年代步法对照：底特律本地口述史常将早期 Jitterbug / Swing 社交舞传统与高速 Detroit Jit 脚步联系起来讨论，具体早期演化以社群口述脉络为主。"
   sourceIds: ["kqed-cities", "red-bull-dance"]
 
 - id: e-waacking-waackrev
@@ -484,24 +484,24 @@
   source: locking
   target: turf
   kind: move_dna
-  evidenceLevel: documented
-  note: "Turfing 吸收了 Locking 的戏剧化叙事停顿与手部定格表达。"
+  evidenceLevel: comparative_note
+  note: "跨舞种动作对照：奥克兰 Turfing 的叙事停顿与手部定格表达，常与西海岸 Locking 语汇进行横向对照。"
   sourceIds: ["kqed-cities"]
 
 - id: e-dhall-krump
   source: dhall
   target: krump
   kind: move_dna
-  evidenceLevel: documented
-  note: "牙买加 Dancehall 的胸肩爆发与重低音气场影响了南洛杉矶 Krump 的身体张力。"
+  evidenceLevel: comparative_note
+  note: "跨舞种动作对照：牙买加 Dancehall 与南洛杉矶 Krump 在胸肩爆发力与高能量身体张力上常被横向比较。"
   sourceIds: ["rize", "stolzoff-dancehall", "red-bull-dance"]
 
 - id: e-dhall-jookin
   source: dhall
   target: jookin
   kind: move_dna
-  evidenceLevel: documented
-  note: "Dancehall 录影带里的律动与胯部弹跳同样渗透进美国南方的社区舞步与 Jookin 生态。"
+  evidenceLevel: comparative_note
+  note: "跨舞种动作对照：Dancehall 与孟菲斯 Jookin 在派对律动与脚下切分节奏感上常被舞者并置观察。"
   sourceIds: ["kqed-cities", "stolzoff-dancehall"]
 
 - id: e-hipparty-flexing
@@ -517,7 +517,7 @@
   target: ballroom
   kind: venue_overlap
   evidenceLevel: documented
-  note: "1970 年代纽约的 Disco 舞池与哈莱姆 Ballroom 共享同一套解放身体、无固定舞伴的酷儿夜店空间。"
+  note: "1970 年代纽约 Disco 俱乐部与起源更早的哈莱姆 Ballroom 社群在音乐与夜店空间中深度交汇。"
   sourceIds: ["love-saves-the-day", "paris-is-burning"]
 
 - id: e-breaking-hipparty
@@ -564,7 +564,7 @@
 - id: e-yoruba-roots-afrobeats
   source: yoruba-roots
   target: afrobeats
-  kind: lineage
+  kind: influence
   evidenceLevel: scholarly_framework
   note: "学者框架视角：当代拉各斯与阿克拉的 Afrobeats 延续了西非复节奏底鼓与松弛接地律动的美学基因。"
   sourceIds: ["thompson-african-art", "gottschild-africanist", "red-bull-dance"]
@@ -580,7 +580,7 @@
 - id: e-capoeira-samba-rio
   source: capoeira
   target: samba-rio
-  kind: venue_overlap
+  kind: move_dna
   evidenceLevel: documented
-  note: "两者共享巴西非裔社群的圆圈聚会（roda）与街头打击乐生态，在敏捷的脚下闪转与重心切换上彼此呼应。"
+  note: "两者同属巴西非裔社群的圆圈聚会（roda）与街头打击乐文化语境，在敏捷的脚下闪转与重心切换上彼此呼应。"
   sourceIds: ["capoeira-lewis", "vianna-samba"]

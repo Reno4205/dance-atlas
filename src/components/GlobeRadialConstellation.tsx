@@ -26,6 +26,7 @@ import type { UiKey } from '../i18n/ui';
 import { computeRadialSatellites, type ViewportBounds } from '../utils/labelLayout';
 import { formatCompactYear } from '../utils/yearDisplay';
 import { shortCityLabel } from '../utils/cityLabel';
+import { isDirectionalEdge } from '../utils/edgeDirection';
 
 const PIONEER_CAT_META: Record<PioneerCategory, { labelKey: UiKey; className: string }> = {
   dancer: {
@@ -507,8 +508,10 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
     const family = familyById.get(style.family);
     const accentColor = family?.color ?? '#E8B04B';
     const clusterId = style.geo?.clusterId;
-    const sameCityCount = clusterId
-      ? data.styles.filter((s) => s.geo?.clusterId === clusterId).length
+    const sameCityOtherCount = clusterId
+      ? data.styles.filter(
+          (s) => s.geo?.clusterId === clusterId && visibleStyleIds.has(s.id) && s.id !== style.id,
+        ).length
       : 0;
 
     // Build up to 8 categorized dimension satellites
@@ -650,7 +653,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
     const remainingSlots = Math.max(0, 8 - descriptors.length);
     const unknownCity = t('constellation.unknownCity');
     for (const conn of rawConnections.slice(0, Math.min(2, remainingSlots))) {
-      const text = `${conn.direction === 'out' ? '→' : '←'} ${shortCityLabel(
+      const arrowSym = isDirectionalEdge(conn.edge)
+        ? conn.direction === 'out'
+          ? '→'
+          : '←'
+        : '↔';
+      const text = `${arrowSym} ${shortCityLabel(
         conn.other.geo?.city,
         unknownCity,
       )} · ${truncateText(conn.other.title, 16)}`;
@@ -690,13 +698,13 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                 </div>
                 <div className="mt-0.5 flex items-center gap-2 text-[10.5px] text-museum-muted">
                   <span>{style.geo?.city ?? unknownCity}</span>
-                  {clusterId && sameCityCount > 1 && (
+                  {clusterId && sameCityOtherCount > 0 && (
                     <button
                       type="button"
                       onClick={() => onNavigateFocus({ type: 'city', clusterId })}
                       className="text-amber-300 underline-offset-2 hover:underline cursor-pointer"
                     >
-                      {t('constellation.sameCityShort', { count: sameCityCount })}
+                      {t('constellation.sameCityShort', { count: sameCityOtherCount })}
                     </button>
                   )}
                 </div>
@@ -761,7 +769,9 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                   const isPlaying =
                     hasGroove &&
                     groovePlayer.isPlaying &&
-                    groovePlayer.activePreset === sat.music.groovePreset;
+                    groovePlayer.activePreset === sat.music.groovePreset &&
+                    (groovePlayer.activeSourceId === null ||
+                      groovePlayer.activeSourceId === sat.music.id);
                   return (
                     <div
                       key={sat.id}
@@ -784,6 +794,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                             groovePlayer.toggle(
                               sat.music.groovePreset!,
                               GROOVE_PRESETS[sat.music.groovePreset!].defaultBpm,
+                              sat.music.id,
                             );
                           }}
                           className="ml-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/25 text-emerald-100 cursor-pointer"
@@ -819,7 +830,13 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                     onClick={() => onNavigateFocus({ type: 'style', styleId: sat.other.id })}
                     className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-[11px] text-sky-100 cursor-pointer"
                   >
-                    <span>{sat.direction === 'out' ? '→' : '←'}</span>
+                    <span>
+                      {isDirectionalEdge(sat.edge)
+                        ? sat.direction === 'out'
+                          ? '→'
+                          : '←'
+                        : '↔'}
+                    </span>
                     <span>{shortCityLabel(sat.other.geo?.city, unknownCity)}</span>
                     <span className="opacity-70">·</span>
                     <span>{truncateText(sat.other.title, 12)}</span>
@@ -846,7 +863,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
         ),
       ),
     );
-    const styleHubHeight = clusterId && sameCityCount > 1 ? 86 : 62;
+    const styleHubHeight = clusterId && sameCityOtherCount > 0 ? 86 : 62;
     const styleCenter = clampHubCenter(styleHubWidth, styleHubHeight);
 
     const placed = computeRadialSatellites(
@@ -962,14 +979,14 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
               <X className="h-3 w-3" />
             </button>
           </div>
-          {clusterId && sameCityCount > 1 && (
+          {clusterId && sameCityOtherCount > 0 && (
             <button
               type="button"
               onClick={() => onNavigateFocus({ type: 'city', clusterId })}
               className="mt-1.5 inline-flex items-center gap-1 self-start rounded-full border border-amber-300/25 bg-amber-500/10 px-2 py-0.5 text-[9.5px] text-amber-200 transition-colors hover:border-amber-300/50 hover:bg-amber-500/18 cursor-pointer"
             >
               <ArrowLeft className="h-2.5 w-2.5" />
-              <span>{t('constellation.sameCityStyles', { count: sameCityCount })}</span>
+              <span>{t('constellation.sameCityStyles', { count: sameCityOtherCount })}</span>
             </button>
           )}
         </div>
@@ -1044,7 +1061,9 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
             const isPlaying =
               hasGroove &&
               groovePlayer.isPlaying &&
-              groovePlayer.activePreset === sat.music.groovePreset;
+              groovePlayer.activePreset === sat.music.groovePreset &&
+              (groovePlayer.activeSourceId === null ||
+                groovePlayer.activeSourceId === sat.music.id);
             return (
               <div
                 key={sat.id}
@@ -1076,6 +1095,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
                       groovePlayer.toggle(
                         sat.music.groovePreset!,
                         GROOVE_PRESETS[sat.music.groovePreset!].defaultBpm,
+                        sat.music.id,
                       );
                     }}
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer ${
@@ -1123,7 +1143,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
               className="pointer-events-auto group absolute flex items-center gap-1 rounded-full border border-sky-400/35 bg-[#0c1422]/92 px-2.5 text-left text-[11px] text-sky-100 shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors hover:border-sky-300/70 hover:bg-[#132036] cursor-pointer"
             >
               <span className="shrink-0 text-sky-300 font-semibold">
-                {sat.direction === 'out' ? '→' : '←'}
+                {isDirectionalEdge(sat.edge) ? (sat.direction === 'out' ? '→' : '←') : '↔'}
               </span>
               <span className="shrink-0 text-[10px] text-sky-200/80">
                 {shortCityLabel(sat.other.geo?.city, unknownCity)}
@@ -1320,6 +1340,12 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
               <p className="mt-0.5 text-[10px] text-museum-muted">
                 {pioneer.role}
               </p>
+              {pioneer.city && (
+                <p className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-amber-200/75">
+                  <MapPin className="h-2.5 w-2.5 shrink-0" />
+                  <span>{pioneer.city}</span>
+                </p>
+              )}
             </div>
           </div>
           <button
@@ -1477,7 +1503,7 @@ export const GlobeRadialConstellation: React.FC<GlobeRadialConstellationProps> =
             <div className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-2">
                 <h3 className="text-sm font-semibold text-museum-ink">{move.title}</h3>
-                {move.enTitle && (
+                {move.enTitle && move.enTitle !== move.title && (
                   <span className="text-[11px] text-purple-200/75">{move.enTitle}</span>
                 )}
               </div>

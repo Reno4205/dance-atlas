@@ -74,11 +74,18 @@ const EVIDENCE_STYLE: Record<
   },
 };
 
-const STEP_LABELS = [
+const STEP_LABELS_4BEAT = [
   '1', 'e', '&', 'a',
   '2', 'e', '&', 'a',
   '3', 'e', '&', 'a',
   '4', 'e', '&', 'a',
+];
+
+const STEP_LABELS_8COUNT = [
+  '1', '&', '2', '&',
+  '3', '&', '4', '&',
+  '5', '&', '6', '&',
+  '7', '&', '8', '&',
 ];
 
 interface ComparisonCardProps {
@@ -152,11 +159,14 @@ const GrooveStepGrid: React.FC<{
   isThisPresetPlaying: boolean;
 }> = ({ activePresetMeta, isThisPresetPlaying }) => {
   const currentStep = useGrooveStep();
+  const labels =
+    activePresetMeta.gridMode === '2bar-8count' ? STEP_LABELS_8COUNT : STEP_LABELS_4BEAT;
+  const downbeatMod = activePresetMeta.gridMode === '2bar-8count' ? 2 : 4;
   return (
     <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-[repeat(16,minmax(0,1fr))]">
-      {STEP_LABELS.map((label, idx) => {
+      {labels.map((label, idx) => {
         const isAccent = activePresetMeta.accentSteps.includes(idx);
-        const isDownbeat = idx % 4 === 0;
+        const isDownbeat = idx % downbeatMod === 0;
         const isCurrent = isThisPresetPlaying && currentStep === idx;
 
         return (
@@ -296,7 +306,16 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
             <button
               key={move.id}
               type="button"
-              onClick={() => onSelectMove(move.id)}
+              onClick={() => {
+                if (
+                  move.id !== activeMove.id &&
+                  groovePlayer.isPlaying &&
+                  !(move.groovePresets ?? []).includes(groovePlayer.activePreset as GroovePresetId)
+                ) {
+                  groovePlayer.stop();
+                }
+                onSelectMove(move.id);
+              }}
               className={`group flex w-[78vw] max-w-[290px] shrink-0 snap-start flex-col items-start gap-2 rounded-2xl border p-3.5 text-left transition-all md:w-auto md:max-w-none md:shrink md:p-4 ${
                 isSelected
                   ? 'border-amber-400/45 bg-[#171B25] shadow-[0_0_24px_rgba(232,176,75,0.08)]'
@@ -511,7 +530,9 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
                 </span>
                 <label className="flex items-center gap-2 text-xs text-white/65">
                   <span className="font-mono text-[#F4F1EA]">
-                    {t('moves.bpmLabel', { bpm: displayBpm })}
+                    {activePresetMeta.displayBpmMultiplier === 2
+                      ? `${displayBpm * 2} BPM (${displayBpm}×2)`
+                      : t('moves.bpmLabel', { bpm: displayBpm })}
                   </span>
                   <input
                     type="range"

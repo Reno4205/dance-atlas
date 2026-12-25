@@ -22,6 +22,7 @@ const GroovePresetIdSchema = z.enum([
   'house-4floor',
   'rumba-guaguanco',
   'swing-lindy',
+  'bachata-martillo',
 ]);
 
 const FamilySchema = z.object({
