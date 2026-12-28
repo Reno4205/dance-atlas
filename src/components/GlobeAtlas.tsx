@@ -17,6 +17,7 @@ import {
   RotateCcw,
   Search,
   SlidersHorizontal,
+  Sparkles,
   User,
   X,
 } from 'lucide-react';
@@ -112,6 +113,85 @@ const DEFAULT_MAX_YEAR = 2025;
 // Frame the Atlantic diaspora (West Africa, Caribbean, Americas & Western Europe) on entry
 const INITIAL_POV = { lat: 20, lng: -46, altitude: 2.05 };
 let hasAutoPlayedIntro = false;
+
+type EntryHookId = 'latin' | 'urban';
+
+const ENTRY_HOOK_CONFIG: Record<
+  EntryHookId,
+  {
+    styleIds: string[];
+    pov: { lat: number; lng: number; altitude: number };
+    bannerKey: UiKey;
+    ctaKey: UiKey;
+  }
+> = {
+  latin: {
+    styleIds: [
+      'yoruba-roots',
+      'orishas',
+      'cuban-rumba',
+      'cuban-son',
+      'salsa',
+      'latboog',
+      'oakboog',
+      'popping',
+      'breaking',
+      'houseny',
+      'bachata',
+      'bachata-sensual',
+    ],
+    pov: { lat: 24, lng: -76, altitude: 1.85 },
+    bannerKey: 'globe.hookBannerLatin',
+    ctaKey: 'globe.hookOpenMoves',
+  },
+  urban: {
+    styleIds: ['jazz', 'jazzfunk', 'commercial', 'udc', 'kpop', 'million', 'term'],
+    pov: { lat: 36, lng: 14, altitude: 2.25 },
+    bannerKey: 'globe.hookBannerUrban',
+    ctaKey: 'globe.hookOpenTerm',
+  },
+};
+
+function getIntroStoryCaption(year: number, isEn: boolean): string {
+  if (year < 1910) {
+    return isEn
+      ? 'West African Yoruba Roots · Polycentric drums & sacred movement'
+      : '西非约鲁巴古源 · 多中心律动与圣鼓传统';
+  }
+  if (year < 1927) {
+    return isEn
+      ? 'Cuba & Brazil · Rumba, Son & Samba take root across the Atlantic'
+      : '古巴与巴西 · Rumba、Son 与桑巴在跨大西洋院落生根';
+  }
+  if (year < 1947) {
+    return isEn
+      ? 'Harlem Swing Era · Savoy Ballroom Lindy Hop & Broadway Jazz'
+      : '哈莱姆摇摆时代 · Savoy 舞厅 Lindy Hop 与百老汇爵士';
+  }
+  if (year < 1966) {
+    return isEn
+      ? 'NYC Palladium Mambo & British Ballroom Latin codification'
+      : '纽约 Palladium Mambo 与英国国标拉丁分岔';
+  }
+  if (year < 1973) {
+    return isEn
+      ? '1966 Two Boogaloos · LA Locking & underground clubs ignite'
+      : '1966 双城同名 Boogaloo · 洛杉矶 Locking 与地下俱乐部';
+  }
+  if (year < 1981) {
+    return isEn
+      ? 'Bronx Breaking & California Popping / Funk explode side by side'
+      : '布朗克斯 Breaking 与加州 Popping / Funk 双线爆发';
+  }
+  if (year < 2000) {
+    return isEn
+      ? 'Chicago Warehouse → NYC House, UK Rave & K-pop choreography'
+      : '芝加哥 Warehouse → 纽约 House、英国 Rave 与韩国 K-pop';
+  }
+  return isEn
+    ? 'Global Fusion · Bachata Sensual, Afrobeats & Urban → Choreography'
+    : '全球融合 · Bachata Sensual、Afrobeats 与 Urban → Choreography';
+}
 
 const REGION_PRESETS: ReadonlyArray<{
   id: string;
@@ -370,6 +450,9 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     shouldRunIntro ? MIN_YEAR : null,
   );
   const [isPlayingTime, setIsPlayingTime] = useState(false);
+  const [isIntroPlaying, setIsIntroPlaying] = useState(false);
+  const [showEntryHooks, setShowEntryHooks] = useState(false);
+  const [activeHookId, setActiveHookId] = useState<EntryHookId | null>(null);
   const isIntroPlaybackRef = useRef(shouldRunIntro);
   const [activeRegionId, setActiveRegionId] = useState<string>('global');
   const [enabledEdgeKinds, setEnabledEdgeKinds] = useState<Set<EdgeKind>>(
@@ -511,13 +594,21 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     [pioneerById, stylesWithGeo],
   );
 
-  // Compute active matching styleIds & clusterIds dynamically from focus
+  // Compute active matching styleIds & clusterIds dynamically from focus or entry hook
   const { activeMatchStyleIds, activeMatchClusterIds, hubClusterId } = useMemo(() => {
     const styleIds = new Set<string>();
     const clusterIds = new Set<string>();
     let hubId: string | null = null;
 
     if (!focus) {
+      if (activeHookId) {
+        for (const sid of ENTRY_HOOK_CONFIG[activeHookId].styleIds) {
+          if (!visibleStyleIdSet.has(sid)) continue;
+          styleIds.add(sid);
+          const st = styleById.get(sid);
+          if (st?.geo?.clusterId) clusterIds.add(st.geo.clusterId);
+        }
+      }
       return { activeMatchStyleIds: styleIds, activeMatchClusterIds: clusterIds, hubClusterId: hubId };
     }
 
@@ -566,15 +657,16 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       activeMatchClusterIds: clusterIds,
       hubClusterId: hubId,
     };
-  }, [focus, visibleStyles, visibleStyleIdSet, styleById, getPioneerStyleIds, moveById]);
+  }, [focus, activeHookId, visibleStyles, visibleStyleIdSet, styleById, getPioneerStyleIds, moveById]);
 
   const hasReverseFocusDimming = Boolean(
-    focus &&
-      (focus.type === 'city' ||
-        focus.type === 'music' ||
-        focus.type === 'pioneer' ||
-        focus.type === 'move' ||
-        focus.type === 'style'),
+    activeHookId ||
+      (focus &&
+        (focus.type === 'city' ||
+          focus.type === 'music' ||
+          focus.type === 'pioneer' ||
+          focus.type === 'move' ||
+          focus.type === 'style')),
   );
 
   // Aggregate visible styles by clusterId
@@ -652,7 +744,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
 
   // Cross-cluster arcs
   const arcs = useMemo<GlobeArcDatum[]>(() => {
-    const hasFocus = Boolean(focus);
+    const hasFocus = Boolean(focus) || Boolean(activeHookId);
     const items: GlobeArcDatum[] = [];
     for (const edge of data.edges ?? []) {
       if (!enabledEdgeKinds.has(edge.kind)) continue;
@@ -671,6 +763,9 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       } else if (focus) {
         isActive =
           activeMatchStyleIds.has(edge.source) || activeMatchStyleIds.has(edge.target);
+      } else if (activeHookId) {
+        isActive =
+          activeMatchStyleIds.has(edge.source) && activeMatchStyleIds.has(edge.target);
       }
 
       const isDimmed = hasFocus && !isActive;
@@ -697,7 +792,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       });
     }
     return items;
-  }, [data.edges, enabledEdgeKinds, visibleStyleIdSet, styleById, focus, activeMatchStyleIds]);
+  }, [data.edges, enabledEdgeKinds, visibleStyleIdSet, styleById, focus, activeHookId, activeMatchStyleIds]);
 
   // Anchor coordinates for GlobeRadialConstellation
   const focusAnchorCoords = useMemo<{ lat: number; lng: number } | null>(() => {
@@ -914,7 +1009,10 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   const navigateFocus = useCallback(
     (next: GlobeFocus, pushHistory = true) => {
       isIntroPlaybackRef.current = false;
+      setIsIntroPlaying(false);
       setIsPlayingTime(false);
+      setShowEntryHooks(false);
+      setActiveHookId(null);
       const prev = focusRef.current;
 
       if (pushHistory && prev && !focusEquals(prev, next)) {
@@ -1095,11 +1193,21 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
       if (focus) {
         e.preventDefault();
         handleClearFocusRef.current();
+        return;
+      }
+      if (showEntryHooks) {
+        e.preventDefault();
+        setShowEntryHooks(false);
+        return;
+      }
+      if (activeHookId) {
+        e.preventDefault();
+        setActiveHookId(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [detailSheet, focus, isSearchFocused]);
+  }, [detailSheet, focus, isSearchFocused, showEntryHooks, activeHookId]);
 
   // Multi-Entity Search (all 5 types: city / style / pioneer / music / move)
   const searchResults = useMemo<SearchResultItem[]>(() => {
@@ -1484,6 +1592,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     hasAutoPlayedIntro = true;
     const startTimer = window.setTimeout(() => {
       if (isIntroPlaybackRef.current && !focusRef.current) {
+        setIsIntroPlaying(true);
         setIsPlayingTime(true);
       }
     }, 650);
@@ -1500,9 +1609,13 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
         if (current >= maxYear) {
           const wasIntro = isIntroPlaybackRef.current;
           isIntroPlaybackRef.current = false;
+          setIsIntroPlaying(false);
           setIsPlayingTime(false);
           if (wasIntro) {
             setTimeMode('all');
+            if (!focusRef.current) {
+              setShowEntryHooks(true);
+            }
             return null;
           }
           return maxYear;
@@ -1512,6 +1625,34 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     }, stepMs);
     return () => window.clearInterval(timer);
   }, [isPlayingTime, maxYear]);
+
+  const handleSkipIntro = () => {
+    isIntroPlaybackRef.current = false;
+    setIsIntroPlaying(false);
+    setIsPlayingTime(false);
+    setTimeMode('all');
+    setActiveYear(null);
+    if (!focusRef.current) {
+      setShowEntryHooks(true);
+    }
+  };
+
+  const handleSelectEntryHook = (hook: EntryHookId | 'free') => {
+    isIntroPlaybackRef.current = false;
+    setIsIntroPlaying(false);
+    setIsPlayingTime(false);
+    setShowEntryHooks(false);
+    setTimeMode('all');
+    setActiveYear(null);
+    if (hook === 'free') {
+      setActiveHookId(null);
+      return;
+    }
+    setFocus(null);
+    setDetailSheet(null);
+    setActiveHookId(hook);
+    flyToPov(ENTRY_HOOK_CONFIG[hook].pov, 950);
+  };
 
   const handleRegionJump = (preset: (typeof REGION_PRESETS)[number]) => {
     setActiveRegionId(preset.id);
@@ -1525,10 +1666,12 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
 
   const handleTogglePlayTime = () => {
     isIntroPlaybackRef.current = false;
+    setIsIntroPlaying(false);
     if (isPlayingTime) {
       setIsPlayingTime(false);
       return;
     }
+    setShowEntryHooks(false);
     if (timeMode === 'all' || activeYear === null || activeYear >= maxYear) {
       setTimeMode('cumulative');
       setActiveYear(MIN_YEAR);
@@ -1538,14 +1681,18 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
 
   const handleSliderChange = (nextYear: number) => {
     isIntroPlaybackRef.current = false;
+    setIsIntroPlaying(false);
     setIsPlayingTime(false);
+    setShowEntryHooks(false);
     setActiveYear(nextYear);
     if (timeMode === 'all') setTimeMode('cumulative');
   };
 
   const handleEraBookmark = (year: number | null, mode: TimeMode) => {
     isIntroPlaybackRef.current = false;
+    setIsIntroPlaying(false);
     setIsPlayingTime(false);
+    setShowEntryHooks(false);
     setTimeMode(mode);
     setActiveYear(year);
   };
@@ -2367,6 +2514,131 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
           onOpenMoveLab={onOpenMove}
           groovePlayer={groovePlayer}
         />
+      )}
+
+      {/* Synchronized Intro Era Caption Pill (only while initial auto-play is running) */}
+      {isIntroPlaying && activeYear !== null && !focus && (
+        <div className="pointer-events-auto absolute bottom-[68px] left-1/2 z-30 flex w-[calc(100%-24px)] max-w-xl -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-amber-300/35 bg-[#0a0f1c]/90 px-3.5 py-2.5 shadow-[0_14px_36px_rgba(0,0,0,0.65)] backdrop-blur-xl md:bottom-[142px]">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="shrink-0 rounded-lg border border-amber-300/40 bg-amber-400/18 px-2 py-0.5 font-editorial text-sm font-semibold tabular-nums text-amber-100">
+              {activeYear}
+            </span>
+            <p className="truncate text-xs font-medium text-[#F4F1EA] sm:text-[13px]">
+              {getIntroStoryCaption(activeYear, isEn)}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleSkipIntro}
+            className="shrink-0 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-[#C8D0E0] transition hover:border-amber-300/40 hover:text-white cursor-pointer"
+          >
+            {t('globe.introSkip')}
+          </button>
+        </div>
+      )}
+
+      {/* 3 Human-Language Entry Hooks (shown once intro finishes or when reopened) */}
+      {showEntryHooks && !focus && !isIntroPlaying && detailSheet === null && (
+        <div className="pointer-events-auto absolute bottom-[68px] left-1/2 z-30 w-[calc(100%-20px)] max-w-2xl -translate-x-1/2 rounded-2xl border border-amber-300/30 bg-[#0a0f1c]/94 p-3.5 shadow-[0_18px_48px_rgba(0,0,0,0.72)] backdrop-blur-xl md:bottom-[142px] md:p-4">
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-amber-200">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span>{t('globe.hookHeading')}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowEntryHooks(false)}
+              className="flex h-6 w-6 items-center justify-center rounded-full text-museum-muted hover:bg-white/10 hover:text-white cursor-pointer"
+              aria-label={t('constellation.closeFocus')}
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <button
+              type="button"
+              onClick={() => handleSelectEntryHook('latin')}
+              className="group flex flex-col items-start gap-1 rounded-xl border border-amber-300/25 bg-amber-400/[0.08] p-2.5 text-left transition hover:border-amber-300/55 hover:bg-amber-400/[0.15] cursor-pointer"
+            >
+              <span className="text-xs font-semibold leading-snug text-[#FBF5E6] group-hover:text-amber-100">
+                {t('globe.hookLatinTitle')}
+              </span>
+              <span className="text-[10.5px] leading-relaxed text-[#B8C0D0]">
+                {t('globe.hookLatinSub')}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectEntryHook('urban')}
+              className="group flex flex-col items-start gap-1 rounded-xl border border-sky-300/25 bg-sky-400/[0.08] p-2.5 text-left transition hover:border-sky-300/55 hover:bg-sky-400/[0.15] cursor-pointer"
+            >
+              <span className="text-xs font-semibold leading-snug text-[#F4F8FF] group-hover:text-sky-100">
+                {t('globe.hookUrbanTitle')}
+              </span>
+              <span className="text-[10.5px] leading-relaxed text-[#B8C0D0]">
+                {t('globe.hookUrbanSub')}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectEntryHook('free')}
+              className="group flex flex-col items-start gap-1 rounded-xl border border-white/12 bg-white/[0.04] p-2.5 text-left transition hover:border-white/30 hover:bg-white/[0.09] cursor-pointer"
+            >
+              <span className="text-xs font-semibold leading-snug text-[#F4F1EA]">
+                {t('globe.hookFreeTitle')}
+              </span>
+              <span className="text-[10.5px] leading-relaxed text-[#9CA6BC]">
+                {t('globe.hookFreeSub')}
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Active Entry Hook Insight Banner */}
+      {activeHookId && !focus && detailSheet === null && (
+        <div className="pointer-events-auto absolute bottom-[68px] left-1/2 z-30 flex w-[calc(100%-24px)] max-w-2xl -translate-x-1/2 flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-300/35 bg-[#0b101d]/94 px-3.5 py-2.5 shadow-2xl backdrop-blur-xl md:bottom-[142px]">
+          <p className="min-w-0 flex-1 text-xs leading-relaxed text-[#F4F1EA]">
+            {t(ENTRY_HOOK_CONFIG[activeHookId].bannerKey)}
+          </p>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                if (activeHookId === 'latin') {
+                  onOpenMove('cross-step-footwork');
+                } else {
+                  setActiveHookId(null);
+                  navigateFocus({ type: 'style', styleId: 'term' });
+                  setDetailSheet({ mode: 'encyclopedia', styleId: 'term' });
+                }
+              }}
+              className="rounded-full border border-amber-300/45 bg-amber-400/18 px-3 py-1 text-[11px] font-medium text-amber-100 transition hover:bg-amber-400/30 cursor-pointer"
+            >
+              {t(ENTRY_HOOK_CONFIG[activeHookId].ctaKey)}
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveHookId(null)}
+              className="flex h-6 w-6 items-center justify-center rounded-full border border-white/12 bg-white/[0.05] text-museum-muted hover:text-white cursor-pointer"
+              aria-label={t('globe.clearFocus')}
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Subtle Re-open Entry Hooks Pill when idle */}
+      {!showEntryHooks && !isIntroPlaying && !focus && !activeHookId && detailSheet === null && (
+        <button
+          type="button"
+          onClick={() => setShowEntryHooks(true)}
+          className="pointer-events-auto absolute right-3 bottom-[68px] z-20 inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-[#0b101d]/86 px-3 py-1.5 text-[11px] font-medium text-amber-200/95 shadow-lg backdrop-blur-xl transition hover:border-amber-300/60 hover:bg-[#131a2c] md:bottom-[140px] cursor-pointer"
+        >
+          <Sparkles className="h-3 w-3" />
+          <span>{t('globe.introStartHere')}</span>
+        </button>
       )}
 
       {/* ==================== MOBILE BOTTOM TIME SCRUBBER (< 768px, ~48px tall) ==================== */}

@@ -1,13 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
+  ChevronDown,
+  ChevronUp,
   Info,
   Layers,
   MapPin,
   Pause,
   Play,
   Radio,
-  Sparkles,
   Volume2,
 } from 'lucide-react';
 import type { AtlasData, EvidenceLevel, MoveCategory, MoveComparison, MoveDNA } from '../types/atlas';
@@ -103,13 +104,11 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
       {/* Top family color bar */}
       <div className="h-1 w-full" style={{ backgroundColor: familyColor }} />
 
-      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
-        {/* Card header */}
+      <div className="flex flex-1 flex-col gap-3.5 p-4 sm:p-5">
+        {/* Card header + 1-line accent cue */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-white/80"
-            >
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-white/80">
               <span
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: familyColor }}
@@ -125,29 +124,29 @@ function ComparisonVideoCard({ moveId, comp, familyColor, familyName }: Comparis
           </div>
         </div>
 
-        {/* Mechanics & Musicality */}
-        <div className="space-y-3 rounded-xl border border-white/[0.06] bg-[#171B25]/80 p-3.5 text-sm">
-          <div>
-            <div className="mb-1 text-[11px] font-semibold tracking-wider text-white/45 uppercase">
-              {t('moves.bodyMechanicsLabel')}
-            </div>
-            <p className="leading-relaxed text-[#E4DFD3]/90">{comp.bodyMechanics}</p>
-          </div>
-          <div className="border-t border-white/[0.06] pt-3">
-            <div className="mb-1 text-[11px] font-semibold tracking-wider text-white/45 uppercase">
-              {t('moves.musicalityLabel')}
-            </div>
-            <p className="leading-relaxed text-[#C9CDD6]">{comp.musicality}</p>
-          </div>
-        </div>
-
-        {/* Shared Video Player */}
+        {/* Video Player front-and-center so visual comparison happens immediately */}
         <VideoEmbed
           embedKey={`${moveId}:${comp.styleId}`}
           videos={comp.videos}
           accentColor={familyColor}
           variant="card"
         />
+
+        {/* Compact Mechanics & Musicality */}
+        <div className="space-y-2.5 rounded-xl border border-white/[0.06] bg-[#171B25]/80 p-3 text-[13px]">
+          <div>
+            <div className="mb-0.5 text-[10.5px] font-semibold tracking-wider text-white/45 uppercase">
+              {t('moves.bodyMechanicsLabel')}
+            </div>
+            <p className="leading-relaxed text-[#E4DFD3]/90">{comp.bodyMechanics}</p>
+          </div>
+          <div className="border-t border-white/[0.06] pt-2.5">
+            <div className="mb-0.5 text-[10.5px] font-semibold tracking-wider text-white/45 uppercase">
+              {t('moves.musicalityLabel')}
+            </div>
+            <p className="leading-relaxed text-[#C9CDD6]">{comp.musicality}</p>
+          </div>
+        </div>
       </div>
     </article>
   );
@@ -217,7 +216,7 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
   groovePlayer,
 }) => {
   const { isEn, t } = useLanguage();
-  const [perspective, setPerspective] = useState<'beginner' | 'veteran'>('beginner');
+  const [showDeepDive, setShowDeepDive] = useState(false);
   const [selectedPresetByMove, setSelectedPresetByMove] = useState<Record<string, GroovePresetId>>({});
 
   const activeMove: MoveDNA | undefined = useMemo(() => {
@@ -394,59 +393,43 @@ export const MoveLabView: React.FC<MoveLabViewProps> = ({
           </button>
         </div>
 
-        {/* Evidence Boundary Note */}
-        {activeMove.evidenceNote && (
-          <div
-            className={`flex items-start gap-2.5 rounded-2xl border px-3.5 py-3 text-xs leading-relaxed sm:px-4 ${activeEvidenceMeta.calloutClass}`}
-          >
-            <Info className={`mt-0.5 h-4 w-4 shrink-0 ${activeEvidenceMeta.iconClass}`} />
-            <div className="space-y-0.5">
-              <div className="text-[11px] font-semibold tracking-wider uppercase opacity-90">
-                {t('evidence.noteLabel')}
-              </div>
-              <p className="text-[12.5px] leading-relaxed opacity-90">
-                {activeMove.evidenceNote}
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* Beginner / Veteran Toggle Panel */}
-        <div className="space-y-3 rounded-2xl border border-white/10 bg-[#171B25] p-3.5 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex w-full overflow-hidden rounded-xl border border-white/10 bg-[#0B0D13] p-1 sm:inline-flex sm:w-auto">
-              <button
-                type="button"
-                onClick={() => setPerspective('beginner')}
-                className={`inline-flex min-h-[40px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:flex-none sm:px-3 sm:text-sm ${
-                  perspective === 'beginner'
-                    ? 'bg-white/12 text-[#F4F1EA]'
-                    : 'text-white/50 hover:text-white/80'
-                }`}
-              >
-                <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">{t('moves.beginnerTab')}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPerspective('veteran')}
-                className={`inline-flex min-h-[40px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:flex-none sm:px-3 sm:text-sm ${
-                  perspective === 'veteran'
-                    ? 'bg-amber-500/18 text-amber-200'
-                    : 'text-white/50 hover:text-white/80'
-                }`}
-              >
-                <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">{t('moves.veteranTab')}</span>
-              </button>
-            </div>
-            <span className="text-xs text-white/40">
-              {perspective === 'beginner' ? t('moves.beginnerHint') : t('moves.veteranHint')}
-            </span>
-          </div>
-          <p className="text-sm leading-7 text-[#EAE5DA]/90 sm:text-[15px]">
-            {perspective === 'beginner' ? activeMove.beginnerSummary : activeMove.veteranInsight}
+        {/* Concise Plain-Language Takeaway + Expandable Deep Dive & Evidence Boundary */}
+        <div className="space-y-3 rounded-2xl border border-white/10 bg-[#171B25] p-3.5 sm:p-4">
+          <p className="text-sm leading-relaxed text-[#EAE5DA]/95 sm:text-[15px]">
+            {activeMove.beginnerSummary}
           </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-2.5">
+            <button
+              type="button"
+              onClick={() => setShowDeepDive((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-200/90 transition hover:text-amber-100 cursor-pointer"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>
+                {showDeepDive ? t('moves.collapseInsight') : t('moves.expandInsight')}
+              </span>
+              {showDeepDive ? (
+                <ChevronUp className="h-3.5 w-3.5" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5" />
+              )}
+            </button>
+          </div>
+          {showDeepDive && (
+            <div className="space-y-3 border-t border-white/[0.06] pt-3">
+              <p className="text-sm leading-7 text-[#D7D2C6]">
+                {activeMove.veteranInsight}
+              </p>
+              {activeMove.evidenceNote && (
+                <div
+                  className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-relaxed ${activeEvidenceMeta.calloutClass}`}
+                >
+                  <Info className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${activeEvidenceMeta.iconClass}`} />
+                  <p className="opacity-90">{activeMove.evidenceNote}</p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Interactive Groove Rhythm Strip */}

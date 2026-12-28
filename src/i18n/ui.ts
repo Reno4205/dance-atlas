@@ -107,6 +107,52 @@ export const UI_STRINGS = {
     zh: '本图谱收录的历史锚点覆盖 1895–2020 年，可切换回全部年代浏览。',
     en: 'Current entries span 1895–2020 anchors. Switch back to All eras to view everything.',
   },
+  'globe.introSkip': { zh: '跳过', en: 'Skip' },
+  'globe.introStartHere': { zh: '从哪看起？', en: 'Start here' },
+  'globe.hookHeading': {
+    zh: '百年的舞池脉络已展开，想从哪条线索切入？',
+    en: 'A century of dance, mapped — where do you want to start?',
+  },
+  'globe.hookLatinTitle': {
+    zh: '我跳拉丁舞，街舞跟我有什么关系？',
+    en: 'I dance Latin — how does Street Dance connect?',
+  },
+  'globe.hookLatinSub': {
+    zh: '看西非 → 古巴 → 纽约 Salsa 与 Popping / House / Toprock 的共振',
+    en: 'Trace West Africa → Cuba → NYC Salsa, Popping, House & Toprock',
+  },
+  'globe.hookUrbanTitle': {
+    zh: '舞室课表里的 Urban 到底是什么？',
+    en: 'What is “Urban Dance” on studio schedules?',
+  },
+  'globe.hookUrbanSub': {
+    zh: '沿洛杉矶 → 德国 UDC → 首尔 1MILLION 看懂商业编舞与更名潮',
+    en: 'Follow LA → Germany UDC → Seoul 1MILLION & the shift to Choreography',
+  },
+  'globe.hookFreeTitle': {
+    zh: '直接探索地球',
+    en: 'Explore the globe freely',
+  },
+  'globe.hookFreeSub': {
+    zh: '点击任意城市展开舞种、先驱与音乐星图',
+    en: 'Click any city to bloom styles, pioneers & grooves',
+  },
+  'globe.hookBannerLatin': {
+    zh: '拉丁 ↔ 街舞脉络已高亮：点亮起城市探索，或直接进入动作对照台',
+    en: 'Latin ↔ Street links highlighted — click a glowing city or compare moves',
+  },
+  'globe.hookBannerUrban': {
+    zh: '商业编舞与 Urban 演变线已高亮：洛杉矶 → 德国 → 首尔',
+    en: 'Commercial & Urban terminology path highlighted: LA → Germany → Seoul',
+  },
+  'globe.hookOpenMoves': {
+    zh: '看动作对照 →',
+    en: 'Compare moves →',
+  },
+  'globe.hookOpenTerm': {
+    zh: '看 Urban 更名词条 →',
+    en: 'Read Urban entry →',
+  },
   'globe.typeCity': { zh: '城市', en: 'City' },
   'globe.typeStyle': { zh: '舞种', en: 'Style' },
   'globe.typePioneer': { zh: '人物', en: 'Pioneer' },
@@ -345,8 +391,16 @@ export const UI_STRINGS = {
     en: 'Axis, syncopation & lineage semantics',
   },
   'moves.highlightOnGlobe': {
-    zh: '在谱系图中高亮这些舞种',
-    en: 'Highlight these styles on Globe',
+    zh: '在地球仪上看分布',
+    en: 'Show on 3D Globe',
+  },
+  'moves.expandInsight': {
+    zh: '展开资深解剖 / 音乐学解析',
+    en: 'Expand mechanics & musicology',
+  },
+  'moves.collapseInsight': {
+    zh: '收起资深解析',
+    en: 'Hide deep dive',
   },
   'moves.grooveStripTitle': {
     zh: '互动鼓点对照 · Groove Sequencer',
@@ -566,8 +620,8 @@ export const UI_STRINGS = {
     en: 'Non-Commercial Open Dance Archive',
   },
   'about.intro': {
-    zh: '一座面向舞者、老师与音乐爱好者的零后端交互式 3D 舞蹈谱系博物馆，以离线全球地球仪、时间轴切片、动作 DNA 对照台与主题导览，系统呈现街头、俱乐部与拉丁/非裔加勒比舞种的百年迁徙与共振脉络。',
-    en: 'A zero-backend interactive 3D dance genealogy museum for dancers, educators, and music lovers—mapping a century of street, club, and Afro-Latin/Caribbean lineages via an offline globe, era scrubber, Move DNA Lab, and curated trails.',
+    zh: '一座面向舞者、老师与音乐爱好者的零后端交互式 3D 舞蹈谱系博物馆，以离线全球地球仪、百年时间轴演进与跨舞种动作对照台，系统呈现街头、俱乐部与拉丁/非裔加勒比舞种的跨洋迁徙与共振脉络。',
+    en: 'A zero-backend interactive 3D dance genealogy museum for dancers, educators, and music lovers—mapping a century of street, club, and Afro-Latin/Caribbean lineages via an offline globe, timeline playback, and the Move DNA Lab.',
   },
   'about.statsLine': {
     zh: '{styles} 谱系节点 · {pioneers} 先驱档案 · {edges} 关联 · {sources} 来源',
