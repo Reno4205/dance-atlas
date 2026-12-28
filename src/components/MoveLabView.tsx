@@ -43,7 +43,7 @@ const EDITORIAL_MOVE_ORDER: string[] = [
 ];
 
 const SHORT_JUMP_LABELS: Record<string, { zh: string; en: string }> = {
-  'cross-step-footwork': { zh: '交叉步三种人生', en: 'Cross-Step ×3' },
+  'cross-step-footwork': { zh: 'Salsa Step 三种人生', en: 'Salsa Step ×3' },
   'two-rumbas-contrast': { zh: '两支不同的 Rumba', en: 'Two Rumbas' },
   'rolls-orishas-popping': { zh: '胸肩波浪', en: 'Torso Rolls' },
   'two-boogaloos-1966': { zh: '1966 双城 Boogaloo', en: 'Two Boogaloos' },

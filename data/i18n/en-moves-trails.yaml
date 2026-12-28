@@ -1,24 +1,24 @@
 moves:
   cross-step-footwork:
-    title: "Three Lives of the Cross-Step: Salsa × Toprock × House"
-    tagline: "The same basic cross-step—cross in front, shift weight, step out—evolves completely different knee height, torso angle, and breath under three different drum traditions."
-    evidenceNote: "Documented urban convergence in 1970s–'90s New York: Puerto Rican dancers carried Salsa steps into Bronx Toprock, while overlapping 1980s–'90s club scenes blended Latin, Tap, and Hip-Hop footwork into House (Schloss 2009; Sommer 2011; Flores 2000; Durden 2019)."
-    beginnerSummary: "If you filmed a cross-step purely from above as a footprint diagram, Salsa's Suzy Q, Breaking's Toprock Cross Step, and House's Pas de Bourrée would look almost identical. Put them back into the music and watch the knees and weight shifts, though, and it clicks immediately: the foot pattern is just the shell; the rhythmic philosophy is the soul."
-    veteranInsight: "The cross-step is a litmus test for whether a dancer truly understands a style. Salsa turns the cross-twist into continuous friction around the pelvic axis (pivoting on the ball of the foot with clave syncopation); Toprock uses the 2 & 4 snare to turn the cross into confrontational setup and tension; House decompresses ballet's Pas de Bourrée into a buoyant float over four-on-the-floor beats, keeping the weight hovering between the toes and thin air."
+    title: "Three Lives of the Salsa Step: Salsa × Breaking × House"
+    tagline: "The exact same 3-step alternating motif (step out/back → recover → return to center) grows completely different knee bounce, posture, and physical gravity under three drum traditions."
+    evidenceNote: "Documented urban convergence in 1970s–'90s New York: Puerto Rican dancers carried Salsa's 3-step rhythm directly into Bronx Breaking Toprock (still called the Salsa Step), while overlapping 1980s–'90s club scenes established the Salsa Step / Salsa Hop as a core NY House foundation (Schloss 2009; Sommer 2011; Flores 2000; Durden 2019)."
+    beginnerSummary: "To judge whether two styles truly share the same step, check two hard rules: equal weight-transfer count per cycle and matching stepping direction/alternation. Salsa's Back/Side Basic (1-2-3 / 5-6-7), Breaking Toprock's Salsa Step, and NY House's Salsa Step (Salsa Hop) are structurally identical triplets—each performs three weight shifts per side (step out/back → recover → center) before mirroring the other side, and all three even share the name 'Salsa Step.' Put them back into their own music, though, and the contrast is unmistakable: the footwork skeleton is just the shell; the rhythmic philosophy is the soul."
+    veteranInsight: "This comparison holds up both biomechanically and historically. During the 1970s–'90s, New York Puerto Rican and Latino dancers carried Salsa's 3-step weight transfer straight into Bronx Toprock and underground House clubs. Using the exact same 3-step cycle, Salsa channels it into grounded ball-of-the-foot glide and natural pelvic sway; Breaking Toprock adds expressive bounce and wide confrontational arms punching the 2 & 4 snare; NY House floats the exact same 3-step cadence on springy ankles and continuous torso jacking over a ~120 BPM four-on-the-floor kick."
     comparisons:
       salsa:
-        styleLabel: "Salsa (Suzy Q / Crossover Shines)"
-        accentCue: "Step on 1-2-3 / 5-6-7 (with break steps on 1/5 in On1 or 2/6 in On2) within the 8-count phrase, pressing the ball of the foot into the floor on the cross while rotating through the hips."
-        bodyMechanics: "Compact stance with soft, close knees and an upright torso holding subtle counter-rotation; the footwork is a grounded step-twist-recover glide with virtually no hopping."
-        musicality: "Anchored to the clave (2-3 / 3-2) and conga slap (beats 2 and 6), often playing with speed changes and syncopation during solo shines to highlight instrumental fills."
+        styleLabel: "Salsa (Back / Side Basic)"
+        accentCue: "Three weight transfers per side (1-2-3 / 5-6-7; break on 1/5 in On1 or 2/6 in On2): step out/back → recover → return to center, alternating sides."
+        bodyMechanics: "Compact stance with soft, close knees and grounded ball-of-the-foot transfers that drive natural pelvic motion—smooth glide with virtually no hopping."
+        musicality: "Anchored to the clave (2-3 / 3-2) and conga slap (beats 2 and 6), leaving counts 4 and 8 for breath and weight continuation."
       breaking:
-        styleLabel: "Breaking Toprock (Cross Step / Indian Step)"
-        accentCue: "Lean the chest back to open up or tuck slightly low on the cross, landing squarely on the boom-bap kick and snare of the breakbeat."
-        bodyMechanics: "Wide stance with an expressive knee bounce and sweeping arms that pair with the cross-step—part boxer's feint, part competitive street presence claiming the cypher floor."
-        musicality: "Builds momentum before hitting the floor (drop / footwork), often punctuating heavy beats with freezes, head snaps, or battle gestures (burns) aimed at an opponent."
+        styleLabel: "Breaking Toprock (Salsa Step / Salsa Rock)"
+        accentCue: "The exact same 3-step cycle per side (step out/back → recover → center), layered with bounce and attitude landing squarely on the boom-bap kick and 2 & 4 snare."
+        bodyMechanics: "Wide stance with an expressive knee bounce and sweeping arms claiming the cypher floor—transforming a social basic into competitive battle presence."
+        musicality: "Builds momentum before hitting the floor (drop / footwork), often punctuating the recovery with chest hits, head snaps, or battle gestures (burns)."
       houseny:
-        styleLabel: "NY House (Pas de Bourrée)"
-        accentCue: "A brisk three-step weight switch (typically back-side-front, with front-cross variations) weaving cleanly between and right on top of a ~120 BPM four-on-the-floor kick drum."
+        styleLabel: "NY House (Salsa Step / Salsa Hop)"
+        accentCue: "The exact same 3-step alternating cycle (out/back → recover → center), rebounding briskly across a ~120 BPM four-on-the-floor kick drum."
         bodyMechanics: "Live, springy ankles with weight kept slightly forward and buoyant, riding the continuous House jack through the torso; never stomp dead-weight into the floor—rebound like a coil."
         musicality: "Resonates with the relentless pulse of four-on-the-floor, chasing effortless endurance, looseness, and spatial flow built for hours inside a loft or club."
 
