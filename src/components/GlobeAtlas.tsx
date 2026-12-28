@@ -109,7 +109,9 @@ interface SearchResultItem {
 
 const MIN_YEAR = MIN_TIMELINE_YEAR;
 const DEFAULT_MAX_YEAR = 2025;
-const INITIAL_POV = { lat: 24, lng: -76, altitude: 1.75 };
+// Frame the Atlantic diaspora (West Africa, Caribbean, Americas & Western Europe) on entry
+const INITIAL_POV = { lat: 20, lng: -46, altitude: 2.05 };
+let hasAutoPlayedIntro = false;
 
 const REGION_PRESETS: ReadonlyArray<{
   id: string;
@@ -347,9 +349,28 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const globeRef = useRef<GlobeInstance | null>(null);
 
-  const [timeMode, setTimeMode] = useState<TimeMode>('all');
-  const [activeYear, setActiveYear] = useState<number | null>(null);
+  const shouldRunIntro = useMemo(() => {
+    if (hasAutoPlayedIntro) return false;
+    if (selectedStyleId || (highlightStyleIds && highlightStyleIds.length > 0)) return false;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return false;
+    }
+    return true;
+    // Only evaluate once on initial mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const [timeMode, setTimeMode] = useState<TimeMode>(() =>
+    shouldRunIntro ? 'cumulative' : 'all',
+  );
+  const [activeYear, setActiveYear] = useState<number | null>(() =>
+    shouldRunIntro ? MIN_YEAR : null,
+  );
   const [isPlayingTime, setIsPlayingTime] = useState(false);
+  const isIntroPlaybackRef = useRef(shouldRunIntro);
   const [activeRegionId, setActiveRegionId] = useState<string>('global');
   const [enabledEdgeKinds, setEnabledEdgeKinds] = useState<Set<EdgeKind>>(
     () => new Set<EdgeKind>(DEFAULT_ENABLED_EDGE_KINDS),
@@ -892,6 +913,8 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   // Unified bidirectional focus navigation
   const navigateFocus = useCallback(
     (next: GlobeFocus, pushHistory = true) => {
+      isIntroPlaybackRef.current = false;
+      setIsPlayingTime(false);
       const prev = focusRef.current;
 
       if (pushHistory && prev && !focusEquals(prev, next)) {
@@ -1455,19 +1478,38 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
     scheduleSyncRef.current();
   }, [focus, viewportSize, topHudBottom, hubClusterId, isEn]);
 
+  // Auto-play timeline once on initial page load (earliest -> latest)
+  useEffect(() => {
+    if (!shouldRunIntro) return;
+    hasAutoPlayedIntro = true;
+    const startTimer = window.setTimeout(() => {
+      if (isIntroPlaybackRef.current && !focusRef.current) {
+        setIsPlayingTime(true);
+      }
+    }, 650);
+    return () => window.clearTimeout(startTimer);
+  }, [shouldRunIntro]);
+
   // Time-lapse playback timer
   useEffect(() => {
     if (!isPlayingTime) return;
+    const stepMs = isIntroPlaybackRef.current ? 95 : 160;
     const timer = window.setInterval(() => {
       setActiveYear((prev) => {
         const current = prev ?? MIN_YEAR;
         if (current >= maxYear) {
+          const wasIntro = isIntroPlaybackRef.current;
+          isIntroPlaybackRef.current = false;
           setIsPlayingTime(false);
+          if (wasIntro) {
+            setTimeMode('all');
+            return null;
+          }
           return maxYear;
         }
         return current + 1;
       });
-    }, 180);
+    }, stepMs);
     return () => window.clearInterval(timer);
   }, [isPlayingTime, maxYear]);
 
@@ -1482,6 +1524,7 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   };
 
   const handleTogglePlayTime = () => {
+    isIntroPlaybackRef.current = false;
     if (isPlayingTime) {
       setIsPlayingTime(false);
       return;
@@ -1494,11 +1537,14 @@ export const GlobeAtlas: React.FC<GlobeAtlasProps> = ({
   };
 
   const handleSliderChange = (nextYear: number) => {
+    isIntroPlaybackRef.current = false;
+    setIsPlayingTime(false);
     setActiveYear(nextYear);
     if (timeMode === 'all') setTimeMode('cumulative');
   };
 
   const handleEraBookmark = (year: number | null, mode: TimeMode) => {
+    isIntroPlaybackRef.current = false;
     setIsPlayingTime(false);
     setTimeMode(mode);
     setActiveYear(year);
