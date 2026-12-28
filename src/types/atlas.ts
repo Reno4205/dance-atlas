@@ -172,6 +172,21 @@ export type MoveCategory =
   | "groove-rhythm"
   | "history-contrast";
 
+export interface MoveMashupChapter {
+  timeSec: number;
+  label: string;
+  enLabel?: string;
+  styleId?: string;
+}
+
+export interface MoveMashupVideo {
+  durationLabel?: string;
+  localSrc?: string;
+  bilibili?: VideoClipBili;
+  youtube?: VideoClipYt;
+  chapters?: MoveMashupChapter[];
+}
+
 export interface MoveDNA {
   id: string;
   title: string;
@@ -185,6 +200,7 @@ export interface MoveDNA {
   styleIds: string[];
   groovePresets?: GroovePresetId[];
   sourceIds?: string[];
+  mashupVideo?: MoveMashupVideo;
   comparisons: MoveComparison[];
 }
 

@@ -395,12 +395,28 @@ export const UI_STRINGS = {
     en: 'Show on 3D Globe',
   },
   'moves.expandInsight': {
-    zh: '展开资深解剖 / 音乐学解析',
-    en: 'Expand mechanics & musicology',
+    zh: '展开资深解剖、证据说明与文献',
+    en: 'Expand deep dive, evidence & sources',
   },
   'moves.collapseInsight': {
     zh: '收起资深解析',
     en: 'Hide deep dive',
+  },
+  'moves.mashupBadge': {
+    zh: '精华对比混剪',
+    en: 'Curated Comparison Cut',
+  },
+  'moves.clipSwitchLabel': {
+    zh: '切换对照片段',
+    en: 'Switch clip',
+  },
+  'moves.showBeatGrid': {
+    zh: '展开节拍器',
+    en: 'Show beat grid',
+  },
+  'moves.hideBeatGrid': {
+    zh: '收起节拍器',
+    en: 'Hide beat grid',
   },
   'moves.grooveStripTitle': {
     zh: '互动鼓点对照 · Groove Sequencer',

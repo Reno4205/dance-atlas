@@ -182,6 +182,21 @@ const MoveComparisonSchema = z.object({
   }),
 });
 
+const MoveMashupChapterSchema = z.object({
+  timeSec: z.number().min(0),
+  label: z.string().min(1),
+  enLabel: z.string().optional(),
+  styleId: z.string().optional(),
+});
+
+const MoveMashupVideoSchema = z.object({
+  durationLabel: z.string().optional(),
+  localSrc: z.string().optional(),
+  bilibili: VideoClipBiliSchema.optional(),
+  youtube: VideoClipYtSchema.optional(),
+  chapters: z.array(MoveMashupChapterSchema).optional(),
+});
+
 const MoveDNASchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -200,6 +215,7 @@ const MoveDNASchema = z.object({
   styleIds: z.array(z.string()),
   groovePresets: z.array(GroovePresetIdSchema).optional(),
   sourceIds: z.array(z.string()).optional(),
+  mashupVideo: MoveMashupVideoSchema.optional(),
   comparisons: z.array(MoveComparisonSchema),
 });
 
